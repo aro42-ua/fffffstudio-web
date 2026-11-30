@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfumería-Belleza María José · Medina de Rioseco</title>
+<meta name="description" content="Perfumería y productos cosméticos e higiénicos en Medina de Rioseco (Valladolid). Maqueta de propuesta de diseño web.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    --ink:#241a1f;
+    --plum:#462034;
+    --plum-soft:#5d2f46;
+    --rose:#c98b84;
+    --rose-pale:#e8c7bf;
+    --gold:#b0894c;
+    --gold-pale:#e3cfa6;
+    --sand:#f5ece4;
+    --cream:#fdfaf7;
+    --white:#ffffff;
+    --muted:#6f5a61;
+    --line:#e5d7cd;
+    --bar-h:42px;
+    --serif:ui-serif,Georgia,"Iowan Old Style","Times New Roman",Times,serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --maxw:1120px;
+    --r:18px;
+    --shadow:0 18px 50px -24px rgba(36,26,31,.35);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    padding-top:var(--bar-h);
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.65;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.14;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+  a{color:inherit}
+
+  /* ---------- barra fija de propuesta ---------- */
+  .proposal-bar{
+    position:fixed;inset:0 0 auto 0;height:var(--bar-h);z-index:100;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--ink);color:#f3e7e2;
+    font-size:12px;letter-spacing:.055em;text-transform:uppercase;
+    padding:0 14px;text-align:center;
+    border-bottom:1px solid rgba(224,196,185,.22);
+  }
+  .proposal-bar span{
+    display:block;max-width:100%;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  section{position:relative}
+  .eyebrow{
+    font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--gold);margin:0 0 18px;font-weight:600;
+  }
+  .eyebrow.on-dark{color:var(--gold-pale)}
+  .lead{font-size:18px;color:var(--muted);max-width:62ch}
+  .rule{width:46px;height:1px;background:var(--gold);margin:0 0 22px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(90% 70% at 85% 8%,rgba(201,139,132,.34),transparent 60%),
+      radial-gradient(70% 60% at 8% 95%,rgba(176,137,76,.30),transparent 62%),
+      linear-gradient(158deg,#3a1a2b 0%,var(--plum) 46%,#2a1620 100%);
+    color:#fcf5f1;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:rgba(240,214,206,.22);pointer-events:none;
+  }
+  .hero-inner{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:54px;align-items:center;
+    padding:92px 0 104px;position:relative;z-index:1;
+  }
+  .brandmark{display:flex;align-items:center;gap:13px;margin-bottom:34px}
+  .brandmark .mono{
+    width:42px;height:42px;flex:0 0 42px;border-radius:50%;
+    display:grid;place-items:center;
+    background:linear-gradient(145deg,var(--gold-pale),var(--rose));
+    color:#3a1a2b;font-family:var(--serif);font-size:18px;letter-spacing:.02em;
+  }
+  .brandmark .txt{font-size:12.5px;letter-spacing:.17em;text-transform:uppercase;color:#edd6cf}
+  h1{font-size:clamp(2.3rem,4.6vw,3.65rem);color:#fffaf7}
+  h1 em{font-style:italic;color:var(--rose-pale)}
+  .hero p.lead{color:#e9d6d0;margin-top:22px;font-size:18.5px;max-width:48ch}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 28px;border-radius:999px;text-decoration:none;
+    font-size:15.5px;font-weight:600;letter-spacing:.01em;
+    border:1px solid transparent;transition:transform .18s ease,background .18s ease,color .18s ease;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--rose-pale),var(--rose));color:#3a1a2b}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{border-color:rgba(240,214,206,.5);color:#f6e6e1}
+  .btn-ghost:hover{background:rgba(246,230,225,.12)}
+  .btn svg{flex:0 0 auto}
+  .hero-meta{
+    margin-top:40px;padding-top:26px;border-top:1px solid rgba(240,214,206,.22);
+    display:flex;flex-wrap:wrap;gap:12px 34px;
+    font-size:13.5px;letter-spacing:.04em;color:#e0c8c2;
+  }
+  .hero-meta b{font-weight:600;color:#fff6f2}
+  .hero-art{display:grid;place-items:center}
+  .hero-art svg{width:100%;max-width:330px;height:auto;filter:drop-shadow(0 28px 44px rgba(0,0,0,.4))}
+
+  /* ---------- categorías ---------- */
+  .section-pad{padding:96px 0}
+  .section-head{max-width:640px;margin-bottom:52px}
+  .section-head h2{font-size:clamp(1.85rem,3.1vw,2.6rem)}
+  .section-head p{margin-top:18px}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--r);
+    padding:30px 26px 32px;display:flex;flex-direction:column;gap:14px;
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .card .ico{
+    width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+    background:linear-gradient(145deg,var(--sand),#efe0d5);color:var(--plum);
+  }
+  .card h3{font-size:1.2rem}
+  .card p{font-size:15.2px;color:var(--muted);line-height:1.6}
+
+  /* ---------- pasos ---------- */
+  .steps-sec{background:var(--sand)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;counter-reset:s}
+  .step{
+    background:var(--cream);border-radius:var(--r);padding:34px 28px 32px;
+    border:1px solid #ece0d7;position:relative;
+  }
+  .step .num{
+    font-family:var(--serif);font-size:2.5rem;line-height:1;
+    color:var(--rose);display:block;margin-bottom:16px;
+  }
+  .step h3{font-size:1.22rem;margin-bottom:11px}
+  .step p{font-size:15.2px;color:var(--muted)}
+
+  /* ---------- marcas (apartado preparado) ---------- */
+  .brands-sec{background:var(--cream)}
+  .brands-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:10px}
+  .brand-slot{
+    border:1px dashed #d8c4b7;border-radius:14px;background:#fffdfb;
+    min-height:94px;display:grid;place-items:center;text-align:center;padding:16px;
+    color:#9d8880;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+  }
+  .note{
+    margin-top:26px;padding:18px 22px;border-left:3px solid var(--gold);
+    background:var(--sand);border-radius:0 12px 12px 0;
+    font-size:14.6px;color:var(--muted);max-width:70ch;
+  }
+
+  /* ---------- contacto ---------- */
+  .contact-sec{
+    background:linear-gradient(170deg,#2d1823 0%,var(--plum) 60%,#3b1c2d 100%);
+    color:#f6e8e3;
+  }
+  .contact-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:52px;align-items:start}
+  .contact-sec h2{color:#fffaf7;font-size:clamp(1.85rem,3.1vw,2.5rem)}
+  .contact-sec .lead{color:#e4cdc7;margin-top:18px}
+  .cinfo{margin-top:38px;display:grid;gap:4px}
+  .cinfo .row{
+    display:grid;grid-template-columns:30px 1fr;gap:16px;align-items:start;
+    padding:17px 0;border-top:1px solid rgba(240,214,206,.2);
+  }
+  .cinfo .row:last-child{border-bottom:1px solid rgba(240,214,206,.2)}
+  .cinfo .ic{color:var(--rose-pale);padding-top:3px}
+  .cinfo .lbl{
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:#c9a9a2;margin-bottom:4px;
+  }
+  .cinfo .val{font-size:16.5px;color:#fff8f5;line-height:1.5;word-break:break-word}
+  .cinfo .val a{text-decoration:none;border-bottom:1px solid rgba(232,199,191,.45)}
+  .cinfo .val a:hover{border-bottom-color:var(--rose-pale)}
+  .pending{
+    display:inline-block;font-size:12.5px;letter-spacing:.06em;
+    padding:3px 11px;border-radius:999px;
+    background:rgba(227,207,166,.16);border:1px solid rgba(227,207,166,.4);
+    color:var(--gold-pale);
+  }
+  .map-card{
+    background:rgba(253,250,247,.97);border-radius:var(--r);padding:16px 16px 14px;
+    box-shadow:var(--shadow);
+  }
+  .map-card svg{display:block;width:100%;height:auto;border-radius:11px}
+  .map-foot{
+    font-size:12.8px;color:#7a6168;padding:12px 6px 2px;line-height:1.5;
+  }
+
+  /* ---------- pie ---------- */
+  footer{background:var(--ink);color:#e7d5d0;padding:56px 0 40px}
+  .foot-top{
+    display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start;
+    padding-bottom:30px;border-bottom:1px solid rgba(231,213,208,.18);
+  }
+  .foot-name{font-family:var(--serif);font-size:1.4rem;color:#fff8f5}
+  .foot-top p{font-size:14.6px;color:#c6b0ab;margin-top:9px;line-height:1.6}
+  .foot-top a{color:#f0ddd8;text-decoration:none;border-bottom:1px solid rgba(240,221,216,.35);word-break:break-word}
+  .foot-cols{display:grid;gap:7px;font-size:14.6px;color:#c6b0ab}
+  .studio-line{
+    margin-top:28px;font-size:13.6px;color:#b79f9a;line-height:1.6;
+  }
+  .studio-line strong{color:#eddcd7;font-weight:600}
+
+  /* ---------- animación ---------- */
+  .reveal{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
+  html.js .reveal{opacity:0;transform:translateY(16px)} /* inactivo: sin clase js */
+  html.js .reveal.in{opacity:1;transform:none}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    *{animation:none!important}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .cards,.brands-grid{grid-template-columns:repeat(2,1fr)}
+    .hero-inner,.contact-grid{grid-template-columns:1fr}
+    .hero-art{order:-1}
+    .hero-art svg{max-width:238px}
+    .steps{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    :root{--bar-h:54px;--r:16px}
+    body{font-size:16.5px}
+    .proposal-bar{font-size:10.6px;letter-spacing:.03em;line-height:1.35;padding:0 12px}
+    .proposal-bar span{white-space:normal;overflow:visible;text-overflow:clip}
+    .wrap{padding:0 20px}
+    .hero-inner{padding:52px 0 72px;gap:34px}
+    .section-pad{padding:62px 0}
+    .section-head{margin-bottom:34px}
+    .cards,.brands-grid{grid-template-columns:1fr}
+    .cta-row{flex-direction:column;align-items:stretch}
+    .btn{justify-content:center}
+    .hero-meta{gap:10px 20px;font-size:13px}
+    .card,.step{padding:26px 22px}
+    .contact-grid{gap:38px}
+    .foot-top{flex-direction:column;gap:22px}
+  }
+</style>
+</head>
+<body>
+
+<div class="proposal-bar" role="note">
+  <span>Propuesta de diseño · maqueta no oficial · FFFFFFstudio · Ángel Rubio</span>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div>
+        <div class="brandmark">
+          <div class="mono" aria-hidden="true">MJ</div>
+          <div class="txt">Perfumería-Belleza María José</div>
+        </div>
+        <h1>Tu perfumería de confianza en <em>Medina de Rioseco</em></h1>
+        <p class="lead">Perfumería y productos cosméticos e higiénicos, con atención personal y consejo directo en el mostrador. Pregúntanos por teléfono o pásate por la tienda.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="tel:+34983701230">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            Llamar al 983 701 230
+          </a>
+          <a class="btn btn-ghost" href="#contacto">Dónde estamos</a>
+        </div>
+        <div class="hero-meta">
+          <div><b>Calle Ventura García Escobar, 1</b> · Medina de Rioseco</div>
+          <div>Horario: <b>Consultar horario</b></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 280 340" role="presentation">
+          <defs>
+            <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fdeee9" stop-opacity=".95"/>
+              <stop offset=".5" stop-color="#e8c7bf" stop-opacity=".75"/>
+              <stop offset="1" stop-color="#b0894c" stop-opacity=".55"/>
+            </linearGradient>
+            <linearGradient id="cap" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e3cfa6"/>
+              <stop offset="1" stop-color="#9c7636"/>
+            </linearGradient>
+            <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#e8c7bf" stop-opacity=".5"/>
+              <stop offset="1" stop-color="#e8c7bf" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="140" cy="176" r="128" fill="url(#halo)"/>
+          <g stroke="#e3cfa6" stroke-opacity=".5" fill="none">
+            <circle cx="140" cy="176" r="118" stroke-dasharray="2 9"/>
+            <circle cx="140" cy="176" r="96"/>
+          </g>
+          <rect x="124" y="30" width="32" height="30" rx="6" fill="url(#cap)"/>
+          <rect x="131" y="58" width="18" height="26" fill="#d8bb8d" opacity=".9"/>
+          <path d="M96 92h88a24 24 0 0 1 24 24v130a34 34 0 0 1-34 34h-68a34 34 0 0 1-34-34V116a24 24 0 0 1 24-24Z" fill="url(#glass)" stroke="#f3dfd8" stroke-opacity=".8" stroke-width="1.5"/>
+          <path d="M112 112h24v150a18 18 0 0 1-18 18h-6a10 10 0 0 1-10-10V126a14 14 0 0 1 10-14Z" fill="#fff" opacity=".28"/>
+          <g opacity=".85">
+            <path d="M118 196c12-9 22-9 34 0s22 9 34 0" stroke="#8d5b58" stroke-opacity=".35" fill="none" stroke-width="1.4"/>
+            <path d="M118 212c12-9 22-9 34 0s22 9 34 0" stroke="#8d5b58" stroke-opacity=".25" fill="none" stroke-width="1.4"/>
+          </g>
+          <g fill="#fdeee9" opacity=".75">
+            <circle cx="214" cy="104" r="3.6"/><circle cx="60" cy="140" r="2.6"/>
+            <circle cx="232" cy="212" r="2.2"/><circle cx="48" cy="236" r="3"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ CATEGORÍAS ============ -->
+<section class="section-pad" id="productos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Qué encontrarás en la tienda</p>
+      <h2>Perfumería, cosmética e higiene, con asesoramiento incluido</h2>
+      <p class="lead">Categorías habituales de nuestro mostrador. Si buscas algo concreto y no lo ves, lo mejor es preguntarnos: te decimos al momento si lo tenemos o si podemos conseguirlo.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="ico" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v3h-4z"/><path d="M9 5h6l1.6 2.4A5 5 0 0 1 17.5 10v8a3 3 0 0 1-3 3h-5a3 3 0 0 1-3-3v-8a5 5 0 0 1 .9-2.6Z"/><path d="M7 13h10"/></svg>
+        </div>
+        <h3>Perfumería</h3>
+        <p>Fragancias para mujer, hombre y uso compartido, en distintos formatos y tamaños, incluidas opciones pensadas para regalo.</p>
+      </article>
+      <article class="card reveal">
+        <div class="ico" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5S14.4 18.2 12 20.5c-2.4-2.3-3.6-5.1-3.6-8.5S9.6 5.8 12 3.5Z"/><path d="M3.5 12h17"/></svg>
+        </div>
+        <h3>Cosmética facial y corporal</h3>
+        <p>Cremas e hidratantes de rostro y cuerpo, limpieza facial, contorno de ojos y productos de tratamiento para distintos tipos de piel.</p>
+      </article>
+      <article class="card reveal">
+        <div class="ico" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 0 0 2-2v-8H5v8a2 2 0 0 0 2 2Z"/><path d="M5 11l1.4-4.2A3 3 0 0 1 9.2 4.6h5.6a3 3 0 0 1 2.8 2.2L19 11"/><path d="M10 15h4"/></svg>
+        </div>
+        <h3>Higiene y cuidado personal</h3>
+        <p>Geles y jabones, champús y acondicionadores, desodorantes, cuidado dental y el resto de productos de higiene del día a día.</p>
+      </article>
+      <article class="card reveal">
+        <div class="ico" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12.5a8.5 8.5 0 1 1-4.3-7.4"/><path d="M8.5 12.2l2.6 2.6 5.6-6.4"/><path d="M19 3.2l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1Z"/></svg>
+        </div>
+        <h3>Asesoramiento</h3>
+        <p>Te ayudamos a elegir según lo que buscas: a quién va dirigido, qué tipo de piel tiene o qué presupuesto quieres ajustar. Sin prisa y en persona.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRIMERA VISITA ============ -->
+<section class="section-pad steps-sec" id="visita">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Cómo te atendemos</p>
+      <h2>Tu primera visita, en tres pasos</h2>
+      <p class="lead">Una tienda de barrio funciona mejor cuando se habla. Así es la forma más cómoda de resolverlo.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <span class="num">1</span>
+        <h3>Cuéntanos qué buscas</h3>
+        <p>Por teléfono o en el mostrador. Vale tanto un producto concreto como una idea suelta: un regalo, algo para una piel sensible o reponer lo de siempre.</p>
+      </article>
+      <article class="step reveal">
+        <span class="num">2</span>
+        <h3>Te proponemos opciones</h3>
+        <p>Vemos juntos qué hay disponible en tienda y comparamos alternativas de formato y precio, para que decidas con la información delante.</p>
+      </article>
+      <article class="step reveal">
+        <span class="num">3</span>
+        <h3>Lo preparamos a tu gusto</h3>
+        <p>Te lo dejamos listo para recoger y, si es un detalle, preparado para regalo. Si algo no está en ese momento, te decimos cómo lo gestionamos.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARCAS (APARTADO PREPARADO) ============ -->
+<section class="section-pad brands-sec" id="marcas">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Marcas</p>
+      <h2>Las marcas de la tienda, en su sitio</h2>
+      <p class="lead">Este apartado queda preparado para que la perfumería liste aquí las marcas con las que trabaja. Los huecos se rellenan con los nombres y los logotipos que nos facilite el negocio.</p>
+    </div>
+    <div class="brands-grid">
+      <div class="brand-slot reveal">Marca por confirmar</div>
+      <div class="brand-slot reveal">Marca por confirmar</div>
+      <div class="brand-slot reveal">Marca por confirmar</div>
+      <div class="brand-slot reveal">Marca por confirmar</div>
+      <div class="brand-slot reveal">Marca por confirmar</div>
+      <div class="brand-slot reveal">Marca por confirmar</div>
+      <div class="brand-slot reveal">Marca por confirmar</div>
+      <div class="brand-slot reveal">Marca por confirmar</div>
+    </div>
+    <p class="note reveal">En esta maqueta no se ha incluido ninguna marca comercial: solo el negocio puede decir con qué marcas trabaja. Lo mismo ocurre con el horario, los precios y las fotografías de la tienda, que aparecen como datos pendientes de facilitar.</p>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="section-pad contact-sec" id="contacto">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="eyebrow on-dark">Contacto y localización</p>
+        <h2>Estamos en el centro de Medina de Rioseco</h2>
+        <p class="lead">Lo más rápido es una llamada: te confirmamos disponibilidad antes de que te muevas de casa.</p>
+        <div class="cinfo">
+          <div class="row">
+            <span class="ic" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            </span>
+            <div>
+              <div class="lbl">Teléfonos</div>
+              <div class="val">
+                <a href="tel:+34983701230">983 701 230</a><br>
+                <a href="tel:+34625564429">625 564 429</a>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <span class="ic" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <div>
+              <div class="lbl">Dirección</div>
+              <div class="val">Calle Ventura García Escobar, 1<br>47800 Medina de Rioseco (Valladolid)</div>
+            </div>
+          </div>
+          <div class="row">
+            <span class="ic" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2.2"/></svg>
+            </span>
+            <div>
+              <div class="lbl">Horario</div>
+              <div class="val"><span class="pending">Consultar horario</span></div>
+            </div>
+          </div>
+          <div class="row">
+            <span class="ic" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg>
+            </span>
+            <div>
+              <div class="lbl">Correo</div>
+              <div class="val"><a href="mailto:mj_rubiolopez@hotmail.com">mj_rubiolopez@hotmail.com</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="map-card">
+          <svg viewBox="0 0 400 300" role="img" aria-label="Mapa esquemático: la tienda está en el número 1 de la Calle Ventura García Escobar, en Medina de Rioseco.">
+            <defs>
+              <linearGradient id="mapbg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f7efe8"/>
+                <stop offset="1" stop-color="#efe2d6"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="300" rx="10" fill="url(#mapbg)"/>
+            <!-- manzanas (sin rotular) -->
+            <g fill="#e6d6c7" opacity=".9">
+              <rect x="22" y="22" width="120" height="86" rx="5"/>
+              <rect x="166" y="22" width="90" height="86" rx="5"/>
+              <rect x="280" y="22" width="98" height="86" rx="5"/>
+              <rect x="22" y="196" width="104" height="82" rx="5"/>
+              <rect x="150" y="196" width="112" height="82" rx="5"/>
+              <rect x="286" y="196" width="92" height="82" rx="5"/>
+            </g>
+            <!-- viario secundario (sin rotular) -->
+            <g stroke="#ffffff" stroke-width="11" stroke-linecap="round">
+              <path d="M154 18v100"/>
+              <path d="M268 18v100"/>
+              <path d="M138 190v98"/>
+              <path d="M274 190v98"/>
+            </g>
+            <!-- calle verificada -->
+            <path d="M14 152h372" stroke="#ffffff" stroke-width="26" stroke-linecap="round"/>
+            <path d="M14 152h372" stroke="#c99a8f" stroke-width="2" stroke-dasharray="10 9" opacity=".65"/>
+            <text x="30" y="178" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif"
+                  font-size="13.5" font-weight="600" fill="#5d2f46" letter-spacing=".2">
+              Calle Ventura García Escobar
+            </text>
+            <!-- marcador nº 1 -->
+            <g transform="translate(300 152)">
+              <circle r="21" fill="#462034" opacity=".1"/>
+              <circle r="13" fill="#462034" opacity=".16"/>
+              <path d="M0-30a11.5 11.5 0 0 1 11.5 11.5C11.5-10 0 2 0 2s-11.5-12-11.5-20.5A11.5 11.5 0 0 1 0-30Z" fill="#462034"/>
+              <circle cy="-18.5" r="4.4" fill="#e8c7bf"/>
+              <rect x="-21" y="8" width="42" height="21" rx="10.5" fill="#462034"/>
+              <text x="0" y="22.6" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif"
+                    font-size="11.5" font-weight="600" fill="#fdeee9">Nº 1</text>
+            </g>
+            <!-- rosa de los vientos -->
+            <g transform="translate(360 262)" opacity=".55">
+              <circle r="15" fill="none" stroke="#9d8880" stroke-width="1"/>
+              <path d="M0-11 3.4-2.6 0 0-3.4-2.6Z" fill="#5d2f46"/>
+              <text x="0" y="-17.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#6f5a61">N</text>
+            </g>
+          </svg>
+          <p class="map-foot">Mapa esquemático orientativo, no a escala. Se rotula únicamente la Calle Ventura García Escobar, la vía verificada de la dirección; el resto del viario se representa sin nombre.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PIE ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-name">Perfumería-Belleza María José</div>
+        <p>
+          Perfumería y productos cosméticos e higiénicos<br>
+          Calle Ventura García Escobar, 1 · 47800 Medina de Rioseco (Valladolid)
+        </p>
+      </div>
+      <div class="foot-cols">
+        <div><a href="tel:+34983701230">983 701 230</a> · <a href="tel:+34625564429">625 564 429</a></div>
+        <div><a href="mailto:mj_rubiolopez@hotmail.com">mj_rubiolopez@hotmail.com</a></div>
+        <div>Horario: Consultar horario</div>
+      </div>
+    </div>
+    <p class="studio-line">
+      <strong>Propuesta de rediseño presentada por FFFFFFstudio — Ángel Rubio, diseñador web · Alicante</strong><br>
+      Maqueta de demostración sin vínculo oficial con el negocio. Los datos de contacto y la dirección proceden de fuentes públicas verificadas; el horario, las marcas, los precios y las fotografías quedan pendientes de facilitar por el negocio.
+    </p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var items = document.querySelectorAll('.reveal');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce || !('IntersectionObserver' in window)){
+    for(var i=0;i<items.length;i++){ items[i].classList.add('in'); }
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  items.forEach(function(el,idx){
+    el.style.transitionDelay = Math.min(idx%4,3)*70 + 'ms';
+    io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>
