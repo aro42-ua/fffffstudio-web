@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mármoles Fernández Barrones · Lebrija</title>
+<meta name="description" content="Propuesta de diseño (maqueta no oficial) para Mármoles Fernández Barrones, taller de mármol y piedra natural en Lebrija, Sevilla.">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --ink:#171513;
+    --ink-2:#2a2623;
+    --stone:#6d665f;
+    --line:#ddd6cc;
+    --cream:#f6f2ea;
+    --cream-2:#ece6da;
+    --paper:#fdfbf7;
+    --bronze:#8a6a3b;
+    --bronze-2:#a8844c;
+    --vein:#cfc6b8;
+    --radius:2px;
+    --maxw:1180px;
+    --pad:clamp(20px,5vw,56px);
+  }
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    padding-top:40px;
+  }
+  img,svg{max-width:100%}
+  h1,h2,h3{margin:0;line-height:1.12;font-weight:600;letter-spacing:-.015em}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+  .sans{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  .eyebrow{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--bronze);font-weight:700;margin:0 0 18px
+  }
+
+  /* ---------- barra fija ---------- */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:var(--ink);color:#e9e3d8;
+    min-height:40px;display:flex;align-items:center;justify-content:center;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:11.5px;letter-spacing:.07em;
+    padding:8px 14px;text-align:center;
+    border-bottom:1px solid #3a342c;
+  }
+  .topbar span{display:inline-block;max-width:100%}
+
+  /* ---------- nav ---------- */
+  .nav{border-bottom:1px solid var(--line);background:var(--paper)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .mark{flex:0 0 auto}
+  .brand b{display:block;font-size:17px;letter-spacing:-.01em;font-weight:600;line-height:1.2}
+  .brand small{display:block;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--stone)}
+  .nav-links{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12.5px;letter-spacing:.06em}
+  .nav-links a{text-decoration:none;color:var(--ink-2);padding-bottom:2px;border-bottom:1px solid transparent}
+  .nav-links a:hover{border-bottom-color:var(--bronze)}
+
+  /* ---------- botones ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:13.5px;letter-spacing:.06em;font-weight:600;
+    text-decoration:none;padding:14px 22px;border-radius:var(--radius);
+    border:1px solid var(--ink);background:var(--ink);color:var(--cream);
+  }
+  .btn:hover{background:var(--bronze);border-color:var(--bronze)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:#c9c0b2}
+  .btn-ghost:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+  .btn-light{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+  .btn-light:hover{background:var(--bronze-2);border-color:var(--bronze-2);color:#fff}
+  .btn-outline-light{background:transparent;color:var(--cream);border-color:rgba(236,230,218,.4)}
+  .btn-outline-light:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;background:var(--ink);color:#f1ece2;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+  .hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,4vw,56px);align-items:center;padding-top:clamp(56px,7vw,92px);padding-bottom:clamp(56px,7vw,92px)}
+  .hero h1{font-size:clamp(34px,5.2vw,62px);letter-spacing:-.025em}
+  .hero h1 em{font-style:normal;color:var(--bronze-2)}
+  .hero p.lede{margin-top:22px;font-size:clamp(16px,1.35vw,19px);color:#cfc7b9;max-width:34em}
+  .hero .eyebrow{color:var(--bronze-2)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .hero-meta{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 28px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a79e90}
+  .slab{position:relative;border:1px solid rgba(236,230,218,.18);border-radius:var(--radius);overflow:hidden;background:#201d1a}
+  .slab svg{display:block;width:100%;height:auto}
+  .slab-cap{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:10.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:#8d8578;padding:12px 16px;border-top:1px solid rgba(236,230,218,.14)
+  }
+
+  /* ---------- secciones ---------- */
+  section{scroll-margin-top:56px}
+  .band{padding-top:clamp(56px,6.5vw,92px);padding-bottom:clamp(56px,6.5vw,92px)}
+  .band-cream{background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .band-dark{background:var(--ink-2);color:#ece6da}
+  .head{max-width:46em;margin-bottom:clamp(32px,4vw,50px)}
+  .head h2{font-size:clamp(26px,3.4vw,40px)}
+  .head p{margin-top:16px;color:var(--stone);font-size:17px}
+  .band-dark .head p{color:#aba291}
+  .rule{width:48px;height:2px;background:var(--bronze);margin-bottom:22px}
+
+  /* ---------- trabajos ---------- */
+  .works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+  .work{background:var(--paper);padding:clamp(24px,3vw,38px);display:flex;flex-direction:column;gap:16px}
+  .work-ico{width:46px;height:46px;flex:0 0 auto}
+  .work h3{font-size:21px}
+  .work p{color:var(--stone);font-size:16px}
+  .work ul{margin:0;padding-left:18px;color:var(--stone);font-size:15px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  .work ul li{margin-bottom:5px}
+  .work-num{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.18em;color:var(--bronze);font-weight:700}
+
+  /* ---------- galeria ---------- */
+  .gal-note{
+    display:flex;gap:14px;align-items:flex-start;
+    border:1px dashed #c3b9a8;background:#fffdf8;border-radius:var(--radius);
+    padding:18px 20px;margin-bottom:30px
+  }
+  .gal-note svg{flex:0 0 auto}
+  .gal-note p{font-size:15.5px;color:var(--ink-2)}
+  .gal-note b{color:var(--ink)}
+  .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .card{border:1px solid var(--line);background:var(--paper);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .ph{
+    position:relative;aspect-ratio:4/3;background:
+      repeating-linear-gradient(135deg,#f0ebe1 0 10px,#e8e2d5 10px 20px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    border-bottom:1px solid var(--line);padding:16px;text-align:center
+  }
+  .ph span{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:10.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:#8d8477
+  }
+  .card-body{padding:16px 18px 18px}
+  .card-body h3{font-size:16.5px}
+  .card-body p{margin-top:6px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13px;color:var(--stone)}
+  .tag{
+    display:inline-block;margin-top:12px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);
+    border:1px solid #e0d6c3;background:#faf6ee;padding:4px 9px;border-radius:999px
+  }
+
+  /* ---------- pasos ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,34px);counter-reset:s}
+  .step{border-top:2px solid var(--bronze);padding-top:22px}
+  .step b{
+    display:block;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11px;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--bronze-2);margin-bottom:12px
+  }
+  .step h3{font-size:20px;margin-bottom:10px}
+  .step p{color:#aba291;font-size:16px}
+  .steps-cta{margin-top:clamp(32px,4vw,46px);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .steps-cta small{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12.5px;color:#9c9282;letter-spacing:.04em}
+
+  /* ---------- contacto ---------- */
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);align-items:start}
+  .dl{border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .row dt{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--stone);margin:0}
+  .row dd{margin:0;font-size:17px;overflow-wrap:break-word}
+  .row dd a{text-decoration:none;border-bottom:1px solid var(--bronze-2);padding-bottom:1px}
+  .row dd a:hover{color:var(--bronze)}
+  .tels{display:flex;flex-direction:column;gap:8px}
+  .tel{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-size:19px;letter-spacing:.01em}
+  .tel svg{flex:0 0 auto}
+  .tel span{border-bottom:1px solid var(--bronze-2)}
+  .tel:hover span{color:var(--bronze)}
+  .hours{display:inline-flex;align-items:center;gap:8px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:.04em;color:var(--ink-2);background:#faf6ee;border:1px solid #e3d9c7;border-radius:999px;padding:6px 13px}
+  .map{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fffdf9}
+  .map svg{display:block;width:100%;height:auto}
+  .map-cap{padding:12px 16px;border-top:1px solid var(--line);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone)}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:#bdb4a5;padding-top:clamp(44px,5vw,64px);padding-bottom:36px}
+  .foot-top{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;padding-bottom:30px;border-bottom:1px solid #35302a}
+  footer h3{color:#f1ece2;font-size:20px;margin-bottom:12px}
+  footer p{font-size:15.5px}
+  footer a{color:#e4ddd0;text-decoration:none;border-bottom:1px solid rgba(168,132,76,.7)}
+  footer a:hover{color:#fff;border-bottom-color:#fff}
+  .foot-mail{font-size:19px;display:inline-block;margin-top:4px;overflow-wrap:break-word}
+  .foot-bottom{padding-top:26px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.05em;color:#8a8275}
+  .credit{color:#a79e90}
+
+  @media (max-width:900px){
+    .hero-in{grid-template-columns:1fr}
+    .works{grid-template-columns:1fr}
+    .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .steps{grid-template-columns:1fr}
+    .contact{grid-template-columns:1fr}
+    .foot-top{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    body{font-size:16px;padding-top:52px}
+    .topbar{font-size:10.5px;letter-spacing:.04em;line-height:1.45}
+    .nav-links{display:none}
+    .gal{grid-template-columns:1fr}
+    .row{grid-template-columns:1fr;gap:4px;padding:14px 0}
+    .btn{padding:13px 18px;font-size:13px}
+    .hero-cta .btn{flex:1 1 100%;justify-content:center}
+    .tel{font-size:18px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar"><span>Propuesta de diseño · maqueta no oficial · FFFFFFstudio · Ángel Rubio</span></div>
+
+<!-- definiciones SVG compartidas -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <linearGradient id="gStone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a342d"/><stop offset=".5" stop-color="#262220"/><stop offset="1" stop-color="#141211"/>
+    </linearGradient>
+    <linearGradient id="gSlab" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#efe9de"/><stop offset=".45" stop-color="#ddd5c7"/><stop offset="1" stop-color="#c9c0b0"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <div class="brand">
+      <svg class="mark" width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+        <rect x="1" y="1" width="36" height="36" fill="url(#gStone)"/>
+        <path d="M1 26 L13 12 L21 20 L29 10 L37 18 L37 37 L1 37 Z" fill="#8a6a3b" opacity=".75"/>
+        <path d="M1 31 L11 22 L19 29 L28 20 L37 27 L37 37 L1 37 Z" fill="#cfc6b8" opacity=".55"/>
+        <rect x="1" y="1" width="36" height="36" fill="none" stroke="#8a6a3b" stroke-width="1.5"/>
+      </svg>
+      <span>
+        <b>Mármoles Fernández Barrones</b>
+        <small>Mármol y piedra natural · Lebrija</small>
+      </span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#trabajos">Trabajos</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#presupuesto">Presupuesto</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <svg class="hero-bg" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="1200" height="560" fill="url(#gStone)"/>
+    <g fill="none" stroke="#b8ac98" stroke-opacity=".16">
+      <path d="M-40 420 C 180 330, 300 470, 520 360 S 900 400, 1240 250" stroke-width="2.5"/>
+      <path d="M-40 470 C 200 400, 340 520, 560 410 S 920 450, 1240 300" stroke-width="1.2"/>
+      <path d="M-40 120 C 220 200, 380 60, 600 150 S 980 90, 1240 170" stroke-width="1.6"/>
+      <path d="M-40 160 C 240 250, 400 110, 620 200 S 1000 140, 1240 220" stroke-width=".8"/>
+      <path d="M200 -20 C 260 160, 160 300, 300 460 S 260 600, 340 620" stroke-width="1"/>
+      <path d="M880 -20 C 820 140, 960 280, 860 440 S 940 580, 900 620" stroke-width="1"/>
+    </g>
+    <g fill="#8a6a3b" fill-opacity=".1">
+      <path d="M-40 430 C 180 340, 300 480, 520 370 S 900 410, 1240 260 L1240 560 L-40 560 Z"/>
+    </g>
+  </svg>
+  <div class="wrap hero-in">
+    <div>
+      <p class="eyebrow">Taller en Lebrija · Sevilla</p>
+      <h1>Trabajos en mármol y<br><em>piedra natural</em> a medida</h1>
+      <p class="lede">Encimeras de cocina y baño, lápidas y trabajos de cementerio, escaleras, solados y piezas cortadas a medida. Cuéntenos qué necesita y le pasamos presupuesto.</p>
+      <div class="hero-cta">
+        <a class="btn btn-light" href="tel:+34955972448">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 1.6 5 1.2 6.6 4.3 5.2 5.4a7.6 7.6 0 0 0 5.4 5.4l1.1-1.4 3.1 1.6-.4 1.8c-.2.9-1.1 1.5-2 1.3C7.9 13.7 2.3 8.1 1.1 3.6c-.2-.9.4-1.8 1.3-2z" fill="currentColor"/></svg>
+          Llamar al 955 972 448
+        </a>
+        <a class="btn btn-outline-light" href="tel:+34667809550">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 1.6 5 1.2 6.6 4.3 5.2 5.4a7.6 7.6 0 0 0 5.4 5.4l1.1-1.4 3.1 1.6-.4 1.8c-.2.9-1.1 1.5-2 1.3C7.9 13.7 2.3 8.1 1.1 3.6c-.2-.9.4-1.8 1.3-2z" fill="currentColor"/></svg>
+          667 809 550
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span>Calle Molinos, 45 · Lebrija</span>
+        <span>Consultar horario</span>
+      </div>
+    </div>
+    <div class="slab">
+      <svg viewBox="0 0 420 300" aria-label="Representación esquemática de una plancha de piedra natural">
+        <rect width="420" height="300" fill="url(#gSlab)"/>
+        <g fill="none" stroke="#9a907e" stroke-opacity=".55">
+          <path d="M-10 210 C 70 160, 120 250, 200 190 S 330 220, 430 130" stroke-width="3"/>
+          <path d="M-10 235 C 80 190, 140 275, 220 215 S 350 245, 430 160" stroke-width="1.2"/>
+          <path d="M-10 70 C 80 110, 150 30, 230 80 S 350 40, 430 95" stroke-width="2"/>
+          <path d="M-10 95 C 90 135, 160 55, 240 105 S 360 65, 430 120" stroke-width=".9"/>
+          <path d="M120 -10 C 150 70, 95 150, 140 230 S 110 290, 130 310" stroke-width="1"/>
+          <path d="M310 -10 C 285 80, 340 160, 300 240 S 335 295, 315 310" stroke-width="1"/>
+        </g>
+        <g stroke="#8a6a3b" stroke-opacity=".3" fill="none">
+          <path d="M-10 215 C 70 165, 120 255, 200 195 S 330 225, 430 135" stroke-width="6"/>
+        </g>
+        <rect x="6" y="6" width="408" height="288" fill="none" stroke="#b3a894" stroke-width="1.5"/>
+      </svg>
+      <div class="slab-cap">Ilustración de la maqueta · pendiente de fotos reales del taller</div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= TRABAJOS ================= -->
+<section id="trabajos" class="band">
+  <div class="wrap">
+    <div class="head">
+      <div class="rule"></div>
+      <p class="eyebrow">Qué hacemos</p>
+      <h2>Trabajos del taller</h2>
+      <p>Mármol, granito y piedra natural cortados, pulidos y colocados según la medida de cada encargo.</p>
+    </div>
+    <div class="works">
+
+      <article class="work">
+        <svg class="work-ico" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="4" y="16" width="40" height="7" rx="1" fill="#2a2623"/>
+          <rect x="4" y="23" width="40" height="3" fill="#8a6a3b"/>
+          <rect x="8" y="26" width="32" height="16" fill="none" stroke="#6d665f" stroke-width="2"/>
+          <path d="M8 34h32" stroke="#ddd6cc" stroke-width="2"/>
+          <circle cx="24" cy="30" r="1.8" fill="#8a6a3b"/>
+        </svg>
+        <p class="work-num">01</p>
+        <h3>Encimeras de cocina y baño</h3>
+        <p>Tableros, encimeras y lavabos en mármol o granito, cortados a la medida del mueble y con los huecos del fregadero y la placa donde correspondan.</p>
+        <ul>
+          <li>Medición en la vivienda</li>
+          <li>Cantos y acabados pulidos</li>
+          <li>Faldones y remates a juego</li>
+        </ul>
+      </article>
+
+      <article class="work">
+        <svg class="work-ico" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M14 42V18a10 10 0 0 1 20 0v24z" fill="#2a2623"/>
+          <path d="M14 42V18a10 10 0 0 1 20 0v24z" fill="none" stroke="#2a2623" stroke-width="2"/>
+          <path d="M24 22v12M19 27h10" stroke="#cfc6b8" stroke-width="2.2"/>
+          <rect x="9" y="42" width="30" height="4" rx="1" fill="#8a6a3b"/>
+        </svg>
+        <p class="work-num">02</p>
+        <h3>Lápidas y trabajos de cementerio</h3>
+        <p>Lápidas, tapas, jardineras y placas en mármol y granito, con la rotulación y los elementos que la familia indique.</p>
+        <ul>
+          <li>Letras y numeración grabadas</li>
+          <li>Reposición y arreglo de piezas</li>
+          <li>Medidas según el nicho o la sepultura</li>
+        </ul>
+      </article>
+
+      <article class="work">
+        <svg class="work-ico" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M6 42h10V32h10V22h10V12h6" fill="none" stroke="#2a2623" stroke-width="3" stroke-linejoin="miter"/>
+          <path d="M6 42h10V32h10V22h10V12h6v34H6z" fill="#8a6a3b" fill-opacity=".18"/>
+          <path d="M16 32h10M26 22h10" stroke="#8a6a3b" stroke-width="2"/>
+        </svg>
+        <p class="work-num">03</p>
+        <h3>Escaleras y solados</h3>
+        <p>Peldaños, tabicas, rodapiés, umbrales y solados de interior y exterior en piedra natural, cortados pieza a pieza.</p>
+        <ul>
+          <li>Peldaños y zanquines</li>
+          <li>Vierteaguas y albardillas</li>
+          <li>Rodapiés a juego con el suelo</li>
+        </ul>
+      </article>
+
+      <article class="work">
+        <svg class="work-ico" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="7" y="13" width="34" height="22" rx="1" fill="none" stroke="#2a2623" stroke-width="2"/>
+          <path d="M7 24h34" stroke="#ddd6cc" stroke-width="2"/>
+          <path d="M18 13v22M30 13v22" stroke="#6d665f" stroke-width="1.6" stroke-dasharray="3 3"/>
+          <path d="M7 40h34" stroke="#8a6a3b" stroke-width="2.5"/>
+          <path d="M7 38v4M41 38v4" stroke="#8a6a3b" stroke-width="2.5"/>
+        </svg>
+        <p class="work-num">04</p>
+        <h3>Piezas a medida</h3>
+        <p>Chimeneas, mesas, bancadas, fuentes, placas y cualquier pieza fuera de medida estándar: se dibuja, se corta y se remata en el taller.</p>
+        <ul>
+          <li>Plantillas sobre el hueco real</li>
+          <li>Trabajo sobre plano o croquis</li>
+          <li>Reparación de piezas antiguas</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALERIA ================= -->
+<section id="galeria" class="band band-cream">
+  <div class="wrap">
+    <div class="head">
+      <div class="rule"></div>
+      <p class="eyebrow">Galería</p>
+      <h2>Trabajos realizados</h2>
+      <p>Este es el apartado donde irían las fotos del taller. En esta maqueta los huecos están vacíos a propósito.</p>
+    </div>
+
+    <div class="gal-note">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="none" stroke="#8a6a3b" stroke-width="2"/>
+        <path d="M12 7v7M12 16.5v1.2" stroke="#8a6a3b" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <p><b>Galería preparada y pendiente de sus fotos.</b> Cada hueco admite una foto del trabajo y el tipo de trabajo que es. No hemos puesto ninguna imagen: las fotos las pone el taller, para que lo que se vea sea mármol suyo y no de un banco de imágenes.</p>
+    </div>
+
+    <div class="gal">
+      <article class="card">
+        <div class="ph">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <rect x="2" y="6" width="30" height="22" rx="2" fill="none" stroke="#a79c8b" stroke-width="2"/>
+            <path d="M2 23l8-7 6 5 5-4 11 9" fill="none" stroke="#a79c8b" stroke-width="2"/>
+            <circle cx="11" cy="13" r="2.4" fill="#a79c8b"/>
+          </svg>
+          <span>Hueco para foto</span>
+        </div>
+        <div class="card-body">
+          <h3>Tipo de trabajo</h3>
+          <p>Ej.: encimera de cocina</p>
+          <span class="tag">Pendiente de foto</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="ph">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <rect x="2" y="6" width="30" height="22" rx="2" fill="none" stroke="#a79c8b" stroke-width="2"/>
+            <path d="M2 23l8-7 6 5 5-4 11 9" fill="none" stroke="#a79c8b" stroke-width="2"/>
+            <circle cx="11" cy="13" r="2.4" fill="#a79c8b"/>
+          </svg>
+          <span>Hueco para foto</span>
+        </div>
+        <div class="card-body">
+          <h3>Tipo de trabajo</h3>
+          <p>Ej.: lápida o trabajo de cementerio</p>
+          <span class="tag">Pendiente de foto</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="ph">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <rect x="2" y="6" width="30" height="22" rx="2" fill="none" stroke="#a79c8b" stroke-width="2"/>
+            <path d="M2 23l8-7 6 5 5-4 11 9" fill="none" stroke="#a79c8b" stroke-width="2"/>
+            <circle cx="11" cy="13" r="2.4" fill="#a79c8b"/>
+          </svg>
+          <span>Hueco para foto</span>
+        </div>
+        <div class="card-body">
+          <h3>Tipo de trabajo</h3>
+          <p>Ej.: escalera o solado</p>
+          <span class="tag">Pendiente de foto</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="ph">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <rect x="2" y="6" width="30" height="22" rx="2" fill="none" stroke="#a79c8b" stroke-width="2"/>
+            <path d="M2 23l8-7 6 5 5-4 11 9" fill="none" stroke="#a79c8b" stroke-width="2"/>
+            <circle cx="11" cy="13" r="2.4" fill="#a79c8b"/>
+          </svg>
+          <span>Hueco para foto</span>
+        </div>
+        <div class="card-body">
+          <h3>Tipo de trabajo</h3>
+          <p>Ej.: encimera de baño o lavabo</p>
+          <span class="tag">Pendiente de foto</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="ph">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <rect x="2" y="6" width="30" height="22" rx="2" fill="none" stroke="#a79c8b" stroke-width="2"/>
+            <path d="M2 23l8-7 6 5 5-4 11 9" fill="none" stroke="#a79c8b" stroke-width="2"/>
+            <circle cx="11" cy="13" r="2.4" fill="#a79c8b"/>
+          </svg>
+          <span>Hueco para foto</span>
+        </div>
+        <div class="card-body">
+          <h3>Tipo de trabajo</h3>
+          <p>Ej.: pieza a medida</p>
+          <span class="tag">Pendiente de foto</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="ph">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <rect x="2" y="6" width="30" height="22" rx="2" fill="none" stroke="#a79c8b" stroke-width="2"/>
+            <path d="M2 23l8-7 6 5 5-4 11 9" fill="none" stroke="#a79c8b" stroke-width="2"/>
+            <circle cx="11" cy="13" r="2.4" fill="#a79c8b"/>
+          </svg>
+          <span>Hueco para foto</span>
+        </div>
+        <div class="card-body">
+          <h3>Tipo de trabajo</h3>
+          <p>Ej.: material en el taller</p>
+          <span class="tag">Pendiente de foto</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRESUPUESTO ================= -->
+<section id="presupuesto" class="band band-dark">
+  <div class="wrap">
+    <div class="head">
+      <div class="rule"></div>
+      <p class="eyebrow" style="color:var(--bronze-2)">Cómo trabajamos</p>
+      <h2>Cómo pedir presupuesto</h2>
+      <p>Tres pasos, sin compromiso. Cada trabajo se valora por su medida, su material y su acabado.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <b>Paso 1</b>
+        <h3>Llámenos o escríbanos</h3>
+        <p>Cuéntenos qué necesita: encimera, lápida, escalera o una pieza concreta. Si tiene medidas o una foto del hueco, mejor.</p>
+      </div>
+      <div class="step">
+        <b>Paso 2</b>
+        <h3>Vemos medidas y material</h3>
+        <p>Tomamos las medidas reales donde haga falta y elegimos juntos el material y el acabado que encaja con el trabajo.</p>
+      </div>
+      <div class="step">
+        <b>Paso 3</b>
+        <h3>Le pasamos el presupuesto</h3>
+        <p>Recibe el presupuesto con el trabajo detallado. Si da el visto bueno, se corta en el taller y se coloca.</p>
+      </div>
+    </div>
+    <div class="steps-cta">
+      <a class="btn btn-light" href="tel:+34955972448">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 1.6 5 1.2 6.6 4.3 5.2 5.4a7.6 7.6 0 0 0 5.4 5.4l1.1-1.4 3.1 1.6-.4 1.8c-.2.9-1.1 1.5-2 1.3C7.9 13.7 2.3 8.1 1.1 3.6c-.2-.9.4-1.8 1.3-2z" fill="currentColor"/></svg>
+        Pedir presupuesto por teléfono
+      </a>
+      <a class="btn btn-outline-light" href="mailto:barronesle@hotmail.com">Pedir presupuesto por email</a>
+      <small>Consultar horario</small>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section id="contacto" class="band">
+  <div class="wrap">
+    <div class="head">
+      <div class="rule"></div>
+      <p class="eyebrow">Contacto</p>
+      <h2>Dónde estamos</h2>
+      <p>El taller está en Calle Molinos, en Lebrija. Puede llamar a cualquiera de los dos teléfonos.</p>
+    </div>
+    <div class="contact">
+      <div>
+        <div class="tels">
+          <a class="tel" href="tel:+34955972448">
+            <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 1.6 5 1.2 6.6 4.3 5.2 5.4a7.6 7.6 0 0 0 5.4 5.4l1.1-1.4 3.1 1.6-.4 1.8c-.2.9-1.1 1.5-2 1.3C7.9 13.7 2.3 8.1 1.1 3.6c-.2-.9.4-1.8 1.3-2z" fill="#8a6a3b"/></svg>
+            <span>955 972 448</span>
+          </a>
+          <a class="tel" href="tel:+34667809550">
+            <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 1.6 5 1.2 6.6 4.3 5.2 5.4a7.6 7.6 0 0 0 5.4 5.4l1.1-1.4 3.1 1.6-.4 1.8c-.2.9-1.1 1.5-2 1.3C7.9 13.7 2.3 8.1 1.1 3.6c-.2-.9.4-1.8 1.3-2z" fill="#8a6a3b"/></svg>
+            <span>667 809 550</span>
+          </a>
+        </div>
+        <dl class="dl" style="margin-top:26px">
+          <div class="row"><dt>Dirección</dt><dd>Calle Molinos, 45<br>41740 Lebrija (Sevilla)</dd></div>
+          <div class="row"><dt>Email</dt><dd><a href="mailto:barronesle@hotmail.com">barronesle@hotmail.com</a></dd></div>
+          <div class="row"><dt>Horario</dt><dd><span class="hours">
+            <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="#8a6a3b" stroke-width="1.6"/><path d="M8 4.4V8l2.6 1.8" fill="none" stroke="#8a6a3b" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Consultar horario</span></dd></div>
+          <div class="row"><dt>Zona</dt><dd>Lebrija y su comarca</dd></div>
+        </dl>
+      </div>
+      <div class="map">
+        <svg viewBox="0 0 520 380" aria-label="Mapa esquemático de la situación del taller en Calle Molinos, 45, Lebrija">
+          <rect width="520" height="380" fill="#fbf8f2"/>
+          <g stroke="#e6ded0" stroke-width="1">
+            <path d="M0 40H520M0 80H520M0 120H520M0 160H520M0 200H520M0 240H520M0 280H520M0 320H520M0 360H520"/>
+            <path d="M40 0V380M80 0V380M120 0V380M160 0V380M200 0V380M240 0V380M280 0V380M320 0V380M360 0V380M400 0V380M440 0V380M480 0V380"/>
+          </g>
+          <!-- manzanas -->
+          <g fill="#f0ebe0">
+            <rect x="46" y="54" width="150" height="110" rx="2"/>
+            <rect x="232" y="54" width="120" height="110" rx="2"/>
+            <rect x="390" y="54" width="100" height="110" rx="2"/>
+            <rect x="46" y="238" width="150" height="100" rx="2"/>
+            <rect x="232" y="238" width="258" height="100" rx="2"/>
+          </g>
+          <!-- viales secundarios -->
+          <g stroke="#ded5c5" stroke-width="12" stroke-linecap="square">
+            <path d="M214 20V360"/>
+            <path d="M371 20V360"/>
+            <path d="M20 36H500"/>
+            <path d="M20 356H500"/>
+          </g>
+          <!-- calle Molinos -->
+          <path d="M20 201H500" stroke="#2a2623" stroke-width="20" stroke-linecap="square"/>
+          <path d="M20 201H500" stroke="#f3eee4" stroke-width="2" stroke-dasharray="16 14"/>
+          <text x="34" y="231" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.6" fill="#2a2623">CALLE MOLINOS</text>
+          <!-- marcador -->
+          <g>
+            <circle cx="266" cy="168" r="27" fill="#8a6a3b" fill-opacity=".13"/>
+            <path d="M266 143a16 16 0 0 0-16 16c0 11.5 16 32 16 32s16-20.5 16-32a16 16 0 0 0-16-16z" fill="#8a6a3b"/>
+            <circle cx="266" cy="159" r="5.6" fill="#fbf8f2"/>
+          </g>
+          <g font-family="Helvetica Neue,Helvetica,Arial,sans-serif">
+            <rect x="300" y="96" width="190" height="46" rx="2" fill="#2a2623"/>
+            <text x="313" y="116" font-size="13" font-weight="700" fill="#f3eee4">Nº 45 · El taller</text>
+            <text x="313" y="132" font-size="11" letter-spacing=".8" fill="#b5ab99">41740 Lebrija (Sevilla)</text>
+          </g>
+          <text x="38" y="300" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="10.5" letter-spacing="1.4" fill="#9a9080">LEBRIJA</text>
+          <rect x="1" y="1" width="518" height="378" fill="none" stroke="#e0d7c7" stroke-width="2"/>
+        </svg>
+        <div class="map-cap">Mapa esquemático · no a escala</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <h3>Mármoles Fernández Barrones</h3>
+        <p>Taller de trabajos en mármol y piedra natural.<br>Calle Molinos, 45 · 41740 Lebrija (Sevilla)</p>
+        <p style="margin-top:12px">Teléfonos: <a href="tel:+34955972448">955 972 448</a> · <a href="tel:+34667809550">667 809 550</a></p>
+      </div>
+      <div>
+        <h3>Escríbanos</h3>
+        <a class="foot-mail" href="mailto:barronesle@hotmail.com">barronesle@hotmail.com</a>
+        <p style="margin-top:12px">Consultar horario</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="credit">Propuesta de rediseño presentada por FFFFFFstudio — Ángel Rubio, diseñador web · Alicante</span>
+      <span>Maqueta no oficial</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

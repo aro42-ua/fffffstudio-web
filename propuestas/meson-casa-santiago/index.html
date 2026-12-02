@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesón Casa Santiago · Órgiva — propuesta de diseño</title>
+<meta name="description" content="Maqueta no oficial de web para Mesón Casa Santiago, Órgiva (Granada). Propuesta de FFFFFFstudio, Ángel Rubio.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --clay:#9c3f22;
+  --clay-dark:#6f2a14;
+  --olive:#4f5a37;
+  --cream:#f6efe4;
+  --cream-2:#efe4d4;
+  --ink:#241c16;
+  --ink-soft:#5c4f44;
+  --line:rgba(36,28,22,.14);
+  --white:#fffdf9;
+  --shadow:0 1px 2px rgba(36,28,22,.06),0 10px 30px rgba(36,28,22,.07);
+  --r:14px;
+  --maxw:1120px;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+img,svg{max-width:100%}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.14;margin:0;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+@media (max-width:480px){.wrap{padding:0 18px}}
+
+/* ---------- barra fija ---------- */
+.notice,.notice-spacer{
+  font-family:var(--sans);
+  font-size:12.5px;
+  letter-spacing:.04em;
+  line-height:1.45;
+  padding:9px 18px;
+  text-align:center;
+}
+.notice{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  background:var(--ink);
+  color:#f2e8da;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.notice b{font-weight:600;color:#fff}
+.notice-spacer{visibility:hidden}
+
+/* ---------- cabecera ---------- */
+.site-head{
+  border-bottom:1px solid var(--line);
+  background:rgba(246,239,228,.9);
+}
+.site-head .inner{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding-top:16px;padding-bottom:16px;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand .mark{flex:none}
+.brand .txt{min-width:0}
+.brand .name{
+  font-family:var(--serif);font-size:17px;line-height:1.1;display:block;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.brand .loc{
+  display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-soft);margin-top:3px;
+}
+.nav{display:flex;align-items:center;gap:22px;font-size:14px}
+.nav a{text-decoration:none;color:var(--ink-soft)}
+.nav a:hover{color:var(--clay)}
+.nav a.btn-primary{color:#fff}
+.nav a.btn-primary:hover{color:#fff}
+@media (max-width:860px){.nav{display:none}}
+
+/* ---------- botones ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-size:15px;font-weight:600;text-decoration:none;
+  padding:13px 20px;border-radius:999px;border:1px solid transparent;
+  transition:transform .15s ease, background .15s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--clay);color:#fff;box-shadow:0 6px 18px rgba(156,63,34,.28)}
+.btn-primary:hover{background:var(--clay-dark)}
+.btn-ghost{border-color:rgba(36,28,22,.25);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);background:rgba(36,28,22,.04)}
+.btn-sm{padding:10px 16px;font-size:14px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:var(--cream)}
+.hero .sierra{
+  position:absolute;left:0;right:0;bottom:0;width:100%;height:220px;
+  display:block;pointer-events:none;
+}
+.hero .inner{position:relative;z-index:2;padding-top:72px;padding-bottom:150px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--clay);font-weight:600;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--clay);display:block}
+.hero h1{font-size:clamp(34px,5.2vw,58px);margin:18px 0 0}
+.hero .lead{margin-top:18px;font-size:17.5px;color:var(--ink-soft);max-width:36em}
+.hero .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .meta{
+  margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 22px;
+  font-size:14px;color:var(--ink-soft);
+}
+.hero .meta span{display:inline-flex;align-items:center;gap:8px}
+@media (max-width:520px){.hero .meta{flex-direction:column;gap:10px}}
+
+/* tarjeta de llamada */
+.callcard{
+  background:var(--white);border:1px solid var(--line);border-radius:18px;
+  padding:26px;box-shadow:var(--shadow);
+}
+.callcard .k{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.callcard .phone{
+  display:block;font-family:var(--serif);font-size:clamp(28px,4vw,36px);
+  color:var(--clay-dark);text-decoration:none;margin-top:8px;letter-spacing:.01em;
+}
+.callcard .phone:hover{color:var(--clay)}
+.callcard hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.callcard .row{display:flex;justify-content:space-between;gap:14px;font-size:14px;margin-top:9px}
+.callcard .row span:first-child{color:var(--ink-soft)}
+.callcard .row span:last-child{text-align:right;font-weight:600}
+.callcard .btn{width:100%;margin-top:20px}
+@media (max-width:880px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero .inner{padding-top:48px;padding-bottom:130px}
+  .hero .sierra{height:170px}
+}
+
+/* ---------- secciones ---------- */
+section{position:relative}
+.band{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec{padding-top:74px;padding-bottom:74px}
+@media (max-width:620px){.sec{padding-top:52px;padding-bottom:52px}}
+.sec-head{max-width:46em}
+.sec-head h2{font-size:clamp(26px,3.4vw,38px);margin-top:14px}
+.sec-head p{margin-top:14px;color:var(--ink-soft);font-size:16.5px}
+
+/* aviso de contenido pendiente */
+.pending{
+  display:flex;gap:12px;align-items:flex-start;
+  margin-top:28px;padding:16px 18px;
+  background:var(--cream-2);border:1px dashed rgba(156,63,34,.4);border-radius:12px;
+  font-size:14.5px;color:var(--ink-soft);
+}
+.pending svg{flex:none;margin-top:2px}
+.pending b{color:var(--ink)}
+
+/* rejilla de bloques */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+@media (max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:540px){.cards{grid-template-columns:1fr}}
+.card{
+  background:var(--cream);border:1px solid var(--line);border-radius:var(--r);
+  padding:22px;display:flex;flex-direction:column;min-width:0;
+}
+.band .card{background:var(--cream)}
+.card .ico{
+  width:42px;height:42px;border-radius:11px;background:rgba(156,63,34,.1);
+  display:flex;align-items:center;justify-content:center;flex:none;
+}
+.card h3{font-size:19px;margin-top:16px}
+.card p{margin-top:9px;font-size:14.5px;color:var(--ink-soft)}
+.tag{
+  margin-top:auto;align-self:flex-start;
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;
+  color:var(--olive);background:rgba(79,90,55,.12);
+  padding:5px 10px;border-radius:999px;
+}
+.ph-lines{margin-top:18px;margin-bottom:16px;display:flex;flex-direction:column;gap:7px}
+.ph-lines i{display:block;height:8px;border-radius:4px;background:rgba(36,28,22,.1)}
+.ph-lines i:nth-child(2){width:86%}
+.ph-lines i:nth-child(3){width:64%}
+
+/* ---------- pasos ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+@media (max-width:780px){.steps{grid-template-columns:1fr}}
+.step{
+  position:relative;background:var(--white);border:1px solid var(--line);
+  border-radius:var(--r);padding:26px 24px;
+}
+.band .step{background:var(--cream)}
+.step .num{
+  font-family:var(--serif);font-size:15px;font-weight:600;color:#fff;
+  width:34px;height:34px;border-radius:50%;background:var(--olive);
+  display:flex;align-items:center;justify-content:center;
+}
+.step h3{font-size:19px;margin-top:16px}
+.step p{margin-top:9px;font-size:14.5px;color:var(--ink-soft)}
+.step .mini{margin-top:14px;font-size:13.5px}
+.step .mini a{color:var(--clay-dark);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(156,63,34,.35)}
+
+/* ---------- contacto ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:34px;align-items:start}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
+.info{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--r);
+  padding:26px;box-shadow:var(--shadow);
+}
+.info dl{margin:0}
+.info .item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.info .item:first-child{padding-top:0}
+.info .item:last-child{border-bottom:0;padding-bottom:0}
+.info .item .ico{
+  width:38px;height:38px;border-radius:10px;background:rgba(79,90,55,.12);
+  display:flex;align-items:center;justify-content:center;flex:none;
+}
+.info dt{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.info dd{margin:5px 0 0;font-size:16px;overflow-wrap:anywhere}
+.info dd a{text-decoration:none;color:var(--clay-dark);font-weight:600}
+.info dd a:hover{color:var(--clay)}
+.info .note{font-size:13.5px;color:var(--ink-soft);margin-top:4px}
+
+.mapcard{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--r);
+  overflow:hidden;box-shadow:var(--shadow);
+}
+.mapcard figure{margin:0;background:var(--cream-2)}
+.mapcard svg{display:block;width:100%;height:auto}
+.mapcard figcaption{
+  padding:14px 20px 18px;font-size:13.5px;color:var(--ink-soft);
+  border-top:1px solid var(--line);
+}
+.mapcard figcaption b{color:var(--ink);font-weight:600}
+
+/* ---------- pie ---------- */
+.foot{background:var(--ink);color:#e8dccc;padding:56px 0 34px}
+.foot a{color:#fff}
+.foot-top{display:grid;grid-template-columns:1.2fr .8fr;gap:30px}
+@media (max-width:760px){.foot-top{grid-template-columns:1fr;gap:24px}}
+.foot .fname{font-family:var(--serif);font-size:21px;color:#fff}
+.foot .fsub{margin-top:8px;font-size:14px;color:#b7a894;max-width:34em}
+.foot .flist{display:flex;flex-direction:column;gap:10px;font-size:15px}
+.foot .flist a{text-decoration:none;overflow-wrap:anywhere}
+.foot .flist a:hover{text-decoration:underline}
+.foot .flabel{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#9b8c79;margin-bottom:4px}
+.foot-rule{border:0;border-top:1px solid rgba(255,255,255,.14);margin:32px 0 20px}
+.foot-sign{font-size:13px;color:#b7a894;line-height:1.6}
+.foot-sign b{color:#fff;font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="notice">Propuesta de diseño · maqueta no oficial · <b>FFFFFFstudio</b> · Ángel Rubio</div>
+<div class="notice-spacer" aria-hidden="true">Propuesta de diseño · maqueta no oficial · FFFFFFstudio · Ángel Rubio</div>
+
+<header class="site-head">
+  <div class="wrap inner">
+    <div class="brand">
+      <svg class="mark" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="11" fill="#9c3f22"/>
+        <path d="M13 10v8a3.5 3.5 0 0 0 7 0v-8" fill="none" stroke="#f6efe4" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M16.5 10v20" fill="none" stroke="#f6efe4" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M26.5 30v-9c2.2-.5 3.5-2.4 3.5-6 0-3-.9-5-3.5-5s-3.5 2-3.5 5c0 3.6 1.3 5.5 3.5 6" fill="none" stroke="#f6efe4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="txt">
+        <span class="name">Mesón Casa Santiago</span>
+        <span class="loc">Órgiva · La Alpujarra</span>
+      </span>
+    </div>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#carta">La web</a>
+      <a href="#reservar">Cómo reservar</a>
+      <a href="#contacto">Contacto</a>
+      <a class="btn btn-primary btn-sm" href="tel:+34618223455">Llamar 618 223 455</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap inner">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Mesón en Órgiva, Granada</span>
+        <h1>Comer en el centro de Órgiva, a un paso de la Alpujarra</h1>
+        <p class="lead">Mesón Casa Santiago está en la Plaza García Moreno, en pleno casco de Órgiva. Esta página reúne en un solo sitio lo que hoy hay que preguntar por teléfono: dónde estamos, cómo llegar y cómo reservar mesa.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="tel:+34618223455">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/></svg>
+            Llamar: 618 223 455
+          </a>
+          <a class="btn btn-ghost" href="#contacto">Cómo llegar</a>
+        </div>
+        <div class="meta">
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9c3f22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Plaza García Moreno 13, Órgiva
+          </span>
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9c3f22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Consultar horario
+          </span>
+        </div>
+      </div>
+
+      <aside class="callcard" aria-label="Datos de contacto">
+        <span class="k">Reservas y pedidos</span>
+        <a class="phone" href="tel:+34618223455">618 223 455</a>
+        <hr>
+        <div class="row"><span>Dirección</span><span>Plaza García Moreno 13</span></div>
+        <div class="row"><span>Municipio</span><span>18400 Órgiva (Granada)</span></div>
+        <div class="row"><span>Horario</span><span>Consultar horario</span></div>
+        <a class="btn btn-primary" href="tel:+34618223455">Llamar ahora</a>
+      </aside>
+    </div>
+  </div>
+
+  <svg class="sierra" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 150 L120 104 L230 136 L352 72 L470 122 L600 60 L720 112 L846 78 L980 128 L1100 92 L1230 134 L1340 108 L1440 142 L1440 220 L0 220 Z" fill="rgba(79,90,55,.16)"/>
+    <path d="M0 184 L140 156 L280 178 L430 140 L580 172 L730 146 L880 180 L1030 154 L1180 182 L1320 160 L1440 186 L1440 220 L0 220 Z" fill="rgba(156,63,34,.14)"/>
+  </svg>
+</section>
+
+<!-- BLOQUES DEL SECTOR -->
+<section id="carta" class="band">
+  <div class="wrap sec">
+    <div class="sec-head">
+      <span class="eyebrow">Estructura propuesta</span>
+      <h2>Los apartados que tendría la web</h2>
+      <p>Cada bloque está maquetado y listo para recibir el contenido real del mesón. En esta maqueta aparecen vacíos a propósito.</p>
+    </div>
+
+    <div class="pending">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9c3f22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+      <span><b>Contenido pendiente de facilitar.</b> No se incluye ningún plato, precio ni horario: los bloques se dejan preparados y se rellenan con la información que facilite el mesón.</span>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <span class="ico">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#9c3f22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18M18 3v18"/><path d="M6 3h12v4a6 6 0 0 1-12 0Z"/></svg>
+        </span>
+        <h3>Carta</h3>
+        <p>Platos agrupados por apartados, con alérgenos y opciones sin gluten o vegetarianas si procede.</p>
+        <div class="ph-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+        <span class="tag">Bloque preparado</span>
+      </article>
+
+      <article class="card">
+        <span class="ico">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#9c3f22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8 14h5"/></svg>
+        </span>
+        <h3>Menú del día</h3>
+        <p>Espacio fijo para los platos de cada jornada, editable sin tocar el resto de la web.</p>
+        <div class="ph-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+        <span class="tag">Bloque preparado</span>
+      </article>
+
+      <article class="card">
+        <span class="ico">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#9c3f22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.3 11a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        </span>
+        <h3>Para llevar</h3>
+        <p>Qué se puede encargar por teléfono y cómo recogerlo en la plaza, con el número siempre visible.</p>
+        <div class="ph-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+        <span class="tag">Bloque preparado</span>
+      </article>
+
+      <article class="card">
+        <span class="ico">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#9c3f22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M19 8v6M16 11h6"/></svg>
+        </span>
+        <h3>Reservas</h3>
+        <p>Grupos, mesas en terraza y comidas familiares: qué conviene avisar con antelación.</p>
+        <div class="ph-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+        <span class="tag">Bloque preparado</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO RESERVAR -->
+<section id="reservar">
+  <div class="wrap sec">
+    <div class="sec-head">
+      <span class="eyebrow">Sin formularios ni intermediarios</span>
+      <h2>Cómo reservar en tres pasos</h2>
+      <p>La reserva se cierra por teléfono, como ya se hace hoy. La web solo se encarga de que el turista que busca dónde comer en Órgiva encuentre el número y la dirección.</p>
+    </div>
+
+    <ol class="steps" style="list-style:none;padding:0;margin-top:34px">
+      <li class="step">
+        <span class="num">1</span>
+        <h3>Llama al mesón</h3>
+        <p>Un solo toque desde el móvil. El número está fijo en la cabecera y al final de cada apartado.</p>
+        <p class="mini"><a href="tel:+34618223455">618 223 455</a></p>
+      </li>
+      <li class="step">
+        <span class="num">2</span>
+        <h3>Di día, hora y personas</h3>
+        <p>Indica cuántos sois y si os interesa una mesa concreta. Para el día y la hora, consultar horario.</p>
+        <p class="mini">Consultar horario</p>
+      </li>
+      <li class="step">
+        <span class="num">3</span>
+        <h3>Llega a la Plaza García Moreno</h3>
+        <p>El mesón está en el número 13, en el casco de Órgiva. El mapa de más abajo sitúa la plaza.</p>
+        <p class="mini"><a href="#contacto">Ver cómo llegar</a></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="band">
+  <div class="wrap sec">
+    <div class="sec-head">
+      <span class="eyebrow">Contacto</span>
+      <h2>Dónde estamos</h2>
+      <p>Datos reales del negocio. El plano es un esquema orientativo dibujado para esta maqueta, no un mapa de navegación.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="info">
+        <dl>
+          <div class="item">
+            <span class="ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4f5a37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/></svg>
+            </span>
+            <div>
+              <dt>Teléfono</dt>
+              <dd><a href="tel:+34618223455">618 223 455</a></dd>
+            </div>
+          </div>
+          <div class="item">
+            <span class="ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4f5a37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <div>
+              <dt>Dirección</dt>
+              <dd>Plaza García Moreno 13<br>18400 Órgiva (Granada)</dd>
+            </div>
+          </div>
+          <div class="item">
+            <span class="ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4f5a37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <div>
+              <dt>Horario</dt>
+              <dd>Consultar horario</dd>
+              <p class="note">Se publicará cuando lo facilite el mesón.</p>
+            </div>
+          </div>
+          <div class="item">
+            <span class="ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4f5a37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
+            </span>
+            <div>
+              <dt>Correo</dt>
+              <dd><a href="mailto:casasantiagobar@gmail.com">casasantiagobar@gmail.com</a></dd>
+            </div>
+          </div>
+        </dl>
+      </div>
+
+      <div class="mapcard">
+        <figure>
+          <svg viewBox="0 0 560 360" role="img" aria-label="Plano esquemático de la Plaza García Moreno, en Órgiva, con la ubicación del mesón en el número 13.">
+            <rect width="560" height="360" fill="#efe4d4"/>
+            <g stroke="#ded0bb" stroke-width="1">
+              <path d="M0 40h560M0 120h560M0 200h560M0 280h560M80 0v360M200 0v360M340 0v360M460 0v360"/>
+            </g>
+            <!-- manzanas -->
+            <g fill="#e2d5c0" stroke="#d3c3aa" stroke-width="1.5">
+              <rect x="34" y="34" width="150" height="86" rx="6"/>
+              <rect x="34" y="208" width="120" height="118" rx="6"/>
+              <rect x="400" y="34" width="126" height="104" rx="6"/>
+              <rect x="408" y="222" width="118" height="104" rx="6"/>
+              <rect x="212" y="34" width="112" height="60" rx="6"/>
+            </g>
+            <!-- calles -->
+            <g stroke="#f8f3ea" stroke-linecap="round">
+              <path d="M0 170h560" stroke-width="26"/>
+              <path d="M196 0v360" stroke-width="22"/>
+              <path d="M360 170 430 360" stroke-width="18"/>
+            </g>
+            <g stroke="#e6d9c4" stroke-width="1.5" stroke-dasharray="7 9">
+              <path d="M0 170h560"/><path d="M196 0v360"/>
+            </g>
+            <!-- plaza -->
+            <path d="M212 196h176a10 10 0 0 1 10 10v86a10 10 0 0 1-10 10H212a10 10 0 0 1-10-10v-86a10 10 0 0 1 10-10Z" fill="#dfe3d2" stroke="#c6cdb2" stroke-width="2"/>
+            <g fill="#4f5a37" opacity=".5">
+              <circle cx="238" cy="228" r="9"/><circle cx="238" cy="276" r="9"/>
+              <circle cx="362" cy="228" r="9"/><circle cx="362" cy="276" r="9"/>
+            </g>
+            <text x="300" y="258" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#5c4f44">Plaza García Moreno</text>
+            <!-- marcador -->
+            <g>
+              <path d="M300 150c0 16-18 30-18 30s-18-14-18-30a18 18 0 0 1 36 0Z" transform="translate(0,-14)" fill="#9c3f22"/>
+              <circle cx="282" cy="122" r="6.5" fill="#f6efe4"/>
+            </g>
+            <rect x="306" y="96" width="150" height="46" rx="9" fill="#241c16"/>
+            <text x="320" y="116" font-family="Georgia, serif" font-size="14" fill="#fffdf9">Mesón Casa Santiago</text>
+            <text x="320" y="133" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#b7a894">Plaza García Moreno 13</text>
+            <!-- rosa de los vientos -->
+            <g transform="translate(508 320)">
+              <circle r="22" fill="#f8f3ea" stroke="#d3c3aa" stroke-width="1.5"/>
+              <path d="M0 -15 4 0 0 4 -4 0Z" fill="#9c3f22"/>
+              <path d="M0 15 4 0 0 -4 -4 0Z" fill="#c6cdb2"/>
+              <text x="0" y="-23" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#5c4f44">N</text>
+            </g>
+          </svg>
+        </figure>
+        <figcaption><b>Plano esquemático</b> dibujado en SVG para esta propuesta. En la web definitiva iría acompañado de un enlace al mapa real y de fotografías facilitadas por el mesón.</figcaption>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PIE -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="fname">Mesón Casa Santiago</div>
+        <p class="fsub">Plaza García Moreno 13, 18400 Órgiva (Granada). Mesón en el casco de Órgiva, en la Alpujarra. Horario: consultar horario.</p>
+      </div>
+      <div class="flist">
+        <div>
+          <div class="flabel">Teléfono</div>
+          <a href="tel:+34618223455">618 223 455</a>
+        </div>
+        <div>
+          <div class="flabel">Correo</div>
+          <a href="mailto:casasantiagobar@gmail.com">casasantiagobar@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <hr class="foot-rule">
+    <p class="foot-sign">Propuesta de rediseño presentada por <b>FFFFFFstudio</b> — Ángel Rubio, diseñador web · Alicante</p>
+    <p class="foot-sign" style="margin-top:8px">Maqueta no oficial, sin relación contractual con el negocio. No contiene horarios, platos, precios ni opiniones: esos contenidos se incorporarían con la información facilitada por el mesón.</p>
+  </div>
+</footer>
+
+</body>
+</html>

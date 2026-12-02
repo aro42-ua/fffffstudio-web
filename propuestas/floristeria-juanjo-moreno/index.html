@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floristería Juanjo Moreno · Lebrija</title>
+<meta name="description" content="Maqueta de propuesta de web para Floristería Juanjo Moreno, Lebrija (Sevilla). Propuesta no oficial de FFFFFFstudio.">
+<style>
+  :root{
+    --verde-900:#13291f;
+    --verde-800:#1b3a2b;
+    --verde-600:#2f5d44;
+    --verde-300:#8fb39c;
+    --crema:#f7f2e9;
+    --crema-2:#efe6d7;
+    --rosa:#c9657a;
+    --rosa-claro:#f0cdd3;
+    --terracota:#c47d52;
+    --tinta:#20221f;
+    --tinta-60:#5b625b;
+    --linea:rgba(19,41,31,.14);
+    --bar-h:46px;
+    --r:18px;
+    --sombra:0 18px 40px -22px rgba(19,41,31,.45);
+    --serif:"Iowan Old Style","Palatino Linotype","Palatino","Book Antiqua",Georgia,"Times New Roman",serif;
+    --sans:"Helvetica Neue",Helvetica,Arial,"Segoe UI",system-ui,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--sans);
+    color:var(--tinta);
+    background:var(--crema);
+    line-height:1.6;
+    overflow-x:hidden;
+    padding-top:var(--bar-h);
+  }
+  img,svg{max-width:100%}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.14;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+
+  /* ---------- barra fija ---------- */
+  .aviso{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    min-height:var(--bar-h);
+    display:flex;align-items:center;justify-content:center;
+    gap:.5em;
+    padding:7px 14px;
+    background:var(--verde-900);
+    color:#e9efe9;
+    font-size:12px;letter-spacing:.055em;text-transform:uppercase;
+    text-align:center;
+    border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .aviso span{display:block}
+
+  .wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 24px}
+  section{position:relative}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(1100px 520px at 88% -10%, rgba(201,101,122,.22), transparent 62%),
+      radial-gradient(760px 480px at 6% 108%, rgba(143,179,156,.34), transparent 60%),
+      linear-gradient(170deg,#fbf8f1 0%,var(--crema) 48%,var(--crema-2) 100%);
+    border-bottom:1px solid var(--linea);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center;
+    padding:76px 0 84px;
+  }
+  .kicker{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;
+    color:var(--verde-600);font-weight:700;
+    background:rgba(255,255,255,.72);
+    border:1px solid var(--linea);
+    border-radius:999px;padding:7px 15px;
+    margin-bottom:22px;
+  }
+  .kicker i{width:7px;height:7px;border-radius:50%;background:var(--rosa);display:block}
+  .hero h1{font-size:clamp(34px,5.1vw,62px)}
+  .hero h1 em{font-style:italic;color:var(--verde-600)}
+  .hero .lead{
+    margin-top:20px;max-width:42ch;font-size:clamp(15.5px,1.25vw,18px);color:var(--tinta-60);
+  }
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 22px;border-radius:999px;
+    font-weight:700;font-size:15px;text-decoration:none;
+    border:1px solid transparent;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .btn svg{flex:none}
+  .btn-main{background:var(--verde-800);color:#fff;box-shadow:var(--sombra)}
+  .btn-main:hover{transform:translateY(-2px);background:var(--verde-900)}
+  .btn-ghost{background:rgba(255,255,255,.7);color:var(--verde-900);border-color:var(--linea)}
+  .btn-ghost:hover{background:#fff}
+  .hero-note{margin-top:18px;font-size:13.5px;color:var(--tinta-60)}
+  .hero-note b{color:var(--verde-800)}
+
+  .hero-art{position:relative;display:flex;justify-content:center}
+  .hero-art .card{
+    width:100%;max-width:430px;
+    background:linear-gradient(165deg,#fff,#fbf6ee);
+    border:1px solid var(--linea);border-radius:26px;
+    box-shadow:var(--sombra);
+    padding:26px 26px 22px;
+  }
+  .hero-art .card figcaption{
+    margin-top:14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--tinta-60);text-align:center;
+  }
+
+  /* ---------- barra de datos ---------- */
+  .datos{background:var(--verde-900);color:#eaf0ea}
+  .datos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.12)}
+  .datos-grid > div{background:var(--verde-900);padding:24px 26px}
+  .datos .et{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--verde-300)}
+  .datos .vl{font-family:var(--serif);font-size:19px;margin-top:6px;line-height:1.35}
+  .datos a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+
+  /* ---------- títulos de sección ---------- */
+  .sec{padding:84px 0}
+  .sec-head{max-width:62ch;margin-bottom:40px}
+  .sec-head .et{
+    font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--rosa);font-weight:700;
+  }
+  .sec-head h2{font-size:clamp(26px,3.3vw,40px);margin-top:12px}
+  .sec-head p{margin-top:14px;color:var(--tinta-60);font-size:16px}
+
+  /* ---------- servicios ---------- */
+  .servicios{background:#fff;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:20px}
+  .card-s{
+    background:linear-gradient(175deg,#fff,#faf6ef);
+    border:1px solid var(--linea);border-radius:var(--r);
+    padding:26px 24px 24px;display:flex;flex-direction:column;
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .card-s:hover{transform:translateY(-3px);box-shadow:var(--sombra)}
+  .card-s .ico{
+    width:54px;height:54px;border-radius:14px;display:grid;place-items:center;
+    background:var(--crema-2);border:1px solid var(--linea);margin-bottom:18px;
+  }
+  .card-s h3{font-size:21px}
+  .card-s p{margin-top:10px;color:var(--tinta-60);font-size:14.8px}
+  .card-s ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:7px}
+  .card-s li{
+    font-size:12px;letter-spacing:.02em;color:var(--verde-800);
+    background:var(--crema);border:1px solid var(--linea);border-radius:999px;padding:5px 11px;
+  }
+  .card-s .pie{margin-top:auto;padding-top:18px;font-size:13px;color:var(--verde-600);font-weight:700}
+
+  /* ---------- pasos ---------- */
+  .pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:22px}
+  .paso{
+    position:relative;background:#fff;border:1px solid var(--linea);border-radius:var(--r);
+    padding:28px 24px 26px;
+  }
+  .paso .n{
+    font-family:var(--serif);font-size:40px;line-height:1;color:var(--rosa-claro);
+    display:block;margin-bottom:10px;
+  }
+  .paso h3{font-size:19px}
+  .paso p{margin-top:9px;color:var(--tinta-60);font-size:14.8px}
+
+  /* ---------- galería ---------- */
+  .galeria{background:#fff;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+  .gal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+  .hueco{
+    aspect-ratio:4/5;border-radius:16px;
+    border:1.5px dashed rgba(19,41,31,.26);
+    background:
+      repeating-linear-gradient(135deg,rgba(143,179,156,.14) 0 10px,transparent 10px 20px),
+      var(--crema);
+    display:grid;place-items:center;text-align:center;padding:16px;
+  }
+  .hueco span{font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--tinta-60)}
+
+  /* ---------- contacto ---------- */
+  .contacto{background:linear-gradient(180deg,var(--crema),var(--crema-2))}
+  .cont-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  .panel{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:28px 26px}
+  .dl{margin:0;display:grid;gap:18px}
+  .dl .fila{display:flex;gap:14px;align-items:flex-start}
+  .dl .fila .ic{
+    flex:none;width:40px;height:40px;border-radius:11px;background:var(--crema-2);
+    border:1px solid var(--linea);display:grid;place-items:center;
+  }
+  .dl dt{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--tinta-60)}
+  .dl dd{margin:3px 0 0;font-family:var(--serif);font-size:19px;line-height:1.35;overflow-wrap:anywhere}
+  .dl dd a{text-decoration:none;border-bottom:1.5px solid var(--rosa-claro)}
+  .dl dd small{display:block;font-family:var(--sans);font-size:13px;color:var(--tinta-60);margin-top:4px}
+  .mapa{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:18px;overflow:hidden}
+  .mapa figcaption{margin-top:12px;font-size:12.5px;color:var(--tinta-60);text-align:center}
+  .mapa svg{display:block;width:100%;height:auto;border-radius:12px}
+
+  /* ---------- pie ---------- */
+  footer{background:var(--verde-900);color:#dfe8e0;padding:54px 0 42px}
+  .pie-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:start}
+  footer h3{font-size:24px;color:#fff}
+  footer p{font-size:14.5px;color:#b9c8bd;margin-top:10px}
+  footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);overflow-wrap:anywhere}
+  .pie-legal{
+    margin-top:38px;padding-top:20px;border-top:1px solid rgba(255,255,255,.16);
+    font-size:12.5px;color:#9fb3a5;line-height:1.7;
+  }
+  .flor-linea{display:flex;justify-content:center;padding:6px 0 0;opacity:.5}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:38px;padding:52px 0 60px}
+    .datos-grid{grid-template-columns:1fr}
+    .cont-grid{grid-template-columns:1fr}
+    .pie-grid{grid-template-columns:1fr;gap:22px}
+    .sec{padding:62px 0}
+  }
+  @media (max-width:560px){
+    :root{--bar-h:62px}
+    .aviso{font-size:10.5px;letter-spacing:.04em;line-height:1.45;flex-wrap:wrap;gap:0 .45em;padding:8px 12px}
+    .wrap{padding:0 18px}
+    .hero-grid{padding:40px 0 50px}
+    .sec{padding:52px 0}
+    .sec-head{margin-bottom:28px}
+    .cards,.pasos{grid-template-columns:1fr}
+    .gal-grid{grid-template-columns:1fr 1fr}
+    .panel,.paso,.card-s{padding:22px 18px}
+    .mapa{padding:14px}
+    .dl dd.mail{font-family:var(--sans);font-size:14.5px;line-height:1.45}
+    .btn{width:100%;justify-content:center}
+    .cta-row{gap:10px}
+    .hero-art .card{max-width:300px;padding:18px 18px 14px;border-radius:22px}
+    .hero-grid{gap:30px}
+  }
+</style>
+</head>
+<body>
+
+<div class="aviso">
+  <span>Propuesta de diseño · maqueta no oficial · FFFFFFstudio · Ángel Rubio</span>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="kicker"><i></i>Floristería en Lebrija (Sevilla)</span>
+        <h1>Floristería<br><em>Juanjo Moreno</em></h1>
+        <p class="lead">Ramos, centros, bodas, coronas y envíos a domicilio en Lebrija. Un encargo se resuelve con una llamada: nos cuentas la ocasión y lo preparamos.</p>
+        <div class="cta-row">
+          <a class="btn btn-main" href="tel:+34699859239">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
+            Llamar al 699 859 239
+          </a>
+          <a class="btn btn-ghost" href="#encargar">Cómo encargar</a>
+        </div>
+        <p class="hero-note">Avenida Andalucía, 20 · Lebrija · <b>Consultar horario</b></p>
+      </div>
+
+      <div class="hero-art">
+        <figure class="card" style="margin:0">
+          <svg viewBox="0 0 400 330" role="img" aria-label="Ilustración de un ramo de flores dibujado en líneas" style="display:block;width:100%;height:auto">
+            <defs>
+              <linearGradient id="gPapel" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f3ece0"/><stop offset="1" stop-color="#e3d8c6"/>
+              </linearGradient>
+              <linearGradient id="gRosa" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e8909f"/><stop offset="1" stop-color="#c9657a"/>
+              </linearGradient>
+              <linearGradient id="gCrema" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fbf4e6"/><stop offset="1" stop-color="#eddcbe"/>
+              </linearGradient>
+            </defs>
+
+            <!-- tallos -->
+            <g stroke="#2f5d44" stroke-width="2.4" fill="none" stroke-linecap="round">
+              <path d="M200 300 C196 240 180 200 150 160"/>
+              <path d="M200 300 C202 240 212 198 240 158"/>
+              <path d="M200 300 C198 245 198 200 198 150"/>
+              <path d="M200 300 C194 250 170 220 128 206"/>
+              <path d="M200 300 C208 252 232 222 274 208"/>
+            </g>
+            <!-- hojas -->
+            <g fill="#8fb39c" opacity=".95">
+              <path d="M198 232 C176 226 162 210 160 192 C182 196 196 212 198 232Z"/>
+              <path d="M202 248 C224 242 238 226 240 208 C218 212 204 228 202 248Z"/>
+              <path d="M196 268 C178 266 166 256 162 244 C180 244 192 254 196 268Z"/>
+            </g>
+
+            <!-- flor rosa grande -->
+            <g transform="translate(198 134)">
+              <g fill="url(#gRosa)">
+                <ellipse cx="0" cy="-26" rx="15" ry="22"/>
+                <ellipse cx="25" cy="-8" rx="15" ry="22" transform="rotate(72)"/>
+                <ellipse cx="15" cy="21" rx="15" ry="22" transform="rotate(144)"/>
+                <ellipse cx="-15" cy="21" rx="15" ry="22" transform="rotate(216)"/>
+                <ellipse cx="-25" cy="-8" rx="15" ry="22" transform="rotate(288)"/>
+              </g>
+              <circle r="11" fill="#f5e3c4"/>
+              <circle r="4.5" fill="#c47d52"/>
+            </g>
+
+            <!-- flor crema izquierda -->
+            <g transform="translate(149 155)">
+              <g fill="url(#gCrema)" stroke="#dcc8a6" stroke-width="1">
+                <ellipse cx="0" cy="-18" rx="11" ry="17"/>
+                <ellipse cx="17" cy="-6" rx="11" ry="17" transform="rotate(72)"/>
+                <ellipse cx="11" cy="15" rx="11" ry="17" transform="rotate(144)"/>
+                <ellipse cx="-11" cy="15" rx="11" ry="17" transform="rotate(216)"/>
+                <ellipse cx="-17" cy="-6" rx="11" ry="17" transform="rotate(288)"/>
+              </g>
+              <circle r="7.5" fill="#c47d52" opacity=".85"/>
+            </g>
+
+            <!-- flor crema derecha -->
+            <g transform="translate(241 152)">
+              <g fill="url(#gCrema)" stroke="#dcc8a6" stroke-width="1">
+                <ellipse cx="0" cy="-16" rx="10" ry="15"/>
+                <ellipse cx="15" cy="-5" rx="10" ry="15" transform="rotate(72)"/>
+                <ellipse cx="10" cy="13" rx="10" ry="15" transform="rotate(144)"/>
+                <ellipse cx="-10" cy="13" rx="10" ry="15" transform="rotate(216)"/>
+                <ellipse cx="-15" cy="-5" rx="10" ry="15" transform="rotate(288)"/>
+              </g>
+              <circle r="6.5" fill="#c9657a" opacity=".8"/>
+            </g>
+
+            <!-- capullos laterales -->
+            <g>
+              <circle cx="128" cy="204" r="9" fill="#c9657a" opacity=".8"/>
+              <circle cx="274" cy="206" r="9" fill="#e8909f" opacity=".85"/>
+            </g>
+
+            <!-- papel del ramo -->
+            <path d="M138 252 L200 318 L262 252 C244 282 222 296 200 296 C178 296 156 282 138 252Z" fill="url(#gPapel)" stroke="#d6c7ae" stroke-width="1.4"/>
+            <path d="M200 318 L200 296" stroke="#c47d52" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M168 282 C182 292 218 292 232 282" stroke="#c47d52" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <figcaption>Ilustración de la maqueta · sin fotografías</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ DATOS ============ -->
+<section class="datos" aria-label="Datos de contacto">
+  <div class="datos-grid">
+    <div>
+      <div class="et">Teléfono</div>
+      <div class="vl"><a href="tel:+34699859239">699 859 239</a></div>
+    </div>
+    <div>
+      <div class="et">Dónde estamos</div>
+      <div class="vl">Avenida Andalucía, 20<br>41740 Lebrija (Sevilla)</div>
+    </div>
+    <div>
+      <div class="et">Horario</div>
+      <div class="vl">Consultar horario</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS ============ -->
+<section class="sec servicios" id="servicios">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="et">Lo que hacemos</div>
+      <h2>Flores para el día de siempre y para el día señalado</h2>
+      <p>Cada encargo se habla antes de prepararlo: la ocasión, el color, el tamaño y cuándo lo necesitas. Si quieres saber el coste de una pieza concreta, consúltanos por teléfono.</p>
+    </div>
+
+    <div class="cards">
+      <!-- ramos y centros -->
+      <article class="card-s">
+        <div class="ico">
+          <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+            <g fill="#c9657a"><ellipse cx="16" cy="9" rx="4" ry="6"/><ellipse cx="16" cy="9" rx="6" ry="4"/></g>
+            <circle cx="16" cy="9" r="2.6" fill="#f5e3c4"/>
+            <path d="M16 15 C16 21 16 24 16 28" stroke="#2f5d44" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M16 21 C12 20 10 17 10 14 C14 15 16 18 16 21Z" fill="#8fb39c"/>
+            <path d="M16 24 C20 23 22 20 22 17 C18 18 16 21 16 24Z" fill="#8fb39c"/>
+          </svg>
+        </div>
+        <h3>Ramos y centros</h3>
+        <p>Ramos de mano y centros para casa, regalo, agradecimiento o una mesa concreta. Se montan según la flor disponible en el día.</p>
+        <ul><li>Ramo de mano</li><li>Centro de mesa</li><li>Para regalo</li></ul>
+        <div class="pie">Consultar precio</div>
+      </article>
+
+      <!-- bodas y eventos -->
+      <article class="card-s">
+        <div class="ico">
+          <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="12" cy="20" r="6.5" fill="none" stroke="#c47d52" stroke-width="2"/>
+            <circle cx="20" cy="20" r="6.5" fill="none" stroke="#c9657a" stroke-width="2"/>
+            <g fill="#8fb39c"><ellipse cx="16" cy="7" rx="3" ry="4.5"/></g>
+            <circle cx="16" cy="7" r="1.8" fill="#c9657a"/>
+          </svg>
+        </div>
+        <h3>Bodas y eventos</h3>
+        <p>Ramo de novia, prendidos, coche, iglesia y decoración del sitio donde se celebra. Se trabaja con cita previa para ver colores y cantidades.</p>
+        <ul><li>Ramo de novia</li><li>Prendidos</li><li>Decoración</li></ul>
+        <div class="pie">Consultar precio</div>
+      </article>
+
+      <!-- coronas y difuntos -->
+      <article class="card-s">
+        <div class="ico">
+          <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="9" fill="none" stroke="#2f5d44" stroke-width="3"/>
+            <circle cx="16" cy="7" r="2.4" fill="#c9657a"/>
+            <circle cx="25" cy="16" r="2.4" fill="#f0cdd3"/>
+            <circle cx="16" cy="25" r="2.4" fill="#f0cdd3"/>
+            <circle cx="7" cy="16" r="2.4" fill="#c9657a"/>
+          </svg>
+        </div>
+        <h3>Coronas y trabajos de difuntos</h3>
+        <p>Coronas, centros y ramos para tanatorio, iglesia o cementerio, con la dedicatoria que nos indiques. Atendemos avisos con poca antelación.</p>
+        <ul><li>Coronas</li><li>Centros</li><li>Dedicatoria</li></ul>
+        <div class="pie">Consultar precio</div>
+      </article>
+
+      <!-- envíos -->
+      <article class="card-s">
+        <div class="ico">
+          <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="4" y="12" width="15" height="10" rx="2" fill="none" stroke="#2f5d44" stroke-width="2"/>
+            <path d="M19 15h5l4 4v3h-9z" fill="none" stroke="#2f5d44" stroke-width="2"/>
+            <circle cx="9" cy="24" r="2.5" fill="#c47d52"/>
+            <circle cx="23" cy="24" r="2.5" fill="#c47d52"/>
+            <ellipse cx="11.5" cy="8" rx="2.6" ry="3.6" fill="#c9657a"/>
+          </svg>
+        </div>
+        <h3>Envíos a domicilio en Lebrija</h3>
+        <p>Llevamos el encargo a la dirección que nos digas dentro de Lebrija. Nos dices el día y la franja, y confirmamos por teléfono si es posible.</p>
+        <ul><li>Lebrija</li><li>Día y franja</li><li>Con tarjeta</li></ul>
+        <div class="pie">Consultar precio</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CÓMO ENCARGAR ============ -->
+<section class="sec" id="encargar">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="et">Cómo encargar</div>
+      <h2>Tres pasos, una llamada</h2>
+      <p>No hace falta rellenar nada: el encargo se concreta hablando.</p>
+    </div>
+    <div class="pasos">
+      <article class="paso">
+        <span class="n">1</span>
+        <h3>Llamas y nos cuentas la ocasión</h3>
+        <p>Al 699 859 239. Ramo, centro, boda, corona o envío: con saber para qué es y cuándo lo necesitas ya podemos orientarte.</p>
+      </article>
+      <article class="paso">
+        <span class="n">2</span>
+        <h3>Acordamos la pieza</h3>
+        <p>Flor disponible, color, tamaño y dedicatoria si lleva. Te decimos el precio antes de prepararlo y lo dejamos confirmado.</p>
+      </article>
+      <article class="paso">
+        <span class="n">3</span>
+        <h3>Lo recoges o lo llevamos</h3>
+        <p>Pasas por Avenida Andalucía, 20, o lo entregamos en el domicilio que nos indiques dentro de Lebrija.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERÍA VACÍA ============ -->
+<section class="sec galeria" id="galeria">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="et">Galería</div>
+      <h2>Espacio preparado para vuestras fotos</h2>
+      <p>Esta galería está vacía a propósito: la maqueta no incluye ninguna fotografía. Los huecos quedan listos para colocar imágenes reales de los trabajos de la floristería cuando se hagan.</p>
+    </div>
+    <div class="gal-grid">
+      <div class="hueco"><span>Hueco para foto</span></div>
+      <div class="hueco"><span>Hueco para foto</span></div>
+      <div class="hueco"><span>Hueco para foto</span></div>
+      <div class="hueco"><span>Hueco para foto</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="sec contacto" id="contacto">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="et">Contacto</div>
+      <h2>Estamos en Avenida Andalucía</h2>
+      <p>Lo más rápido es llamar. Si prefieres pasarte, aquí tienes dónde estamos.</p>
+    </div>
+
+    <div class="cont-grid">
+      <div class="panel">
+        <dl class="dl">
+          <div class="fila">
+            <div class="ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f5d44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
+            </div>
+            <div>
+              <dt>Teléfono</dt>
+              <dd><a href="tel:+34699859239">699 859 239</a></dd>
+            </div>
+          </div>
+
+          <div class="fila">
+            <div class="ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f5d44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <dt>Dirección</dt>
+              <dd>Avenida Andalucía, 20<br>41740 Lebrija (Sevilla)</dd>
+            </div>
+          </div>
+
+          <div class="fila">
+            <div class="ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f5d44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            </div>
+            <div>
+              <dt>Horario</dt>
+              <dd>Consultar horario<small>Llámanos y te confirmamos si estamos abiertos ahora mismo.</small></dd>
+            </div>
+          </div>
+
+          <div class="fila">
+            <div class="ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f5d44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd class="mail"><a href="mailto:morenoramirezjuanjose@gmail.com">morenoramirezjuanjose@gmail.com</a></dd>
+            </div>
+          </div>
+        </dl>
+
+        <div style="margin-top:26px">
+          <a class="btn btn-main" href="tel:+34699859239">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
+            Llamar ahora
+          </a>
+        </div>
+      </div>
+
+      <figure class="mapa" style="margin:0">
+        <svg viewBox="0 0 520 380" role="img" aria-label="Mapa esquemático de la zona de Avenida Andalucía, 20, en Lebrija">
+          <rect width="520" height="380" fill="#f3efe5"/>
+          <!-- manzanas -->
+          <g fill="#e6e0d1">
+            <rect x="24" y="24" width="150" height="104" rx="7"/>
+            <rect x="214" y="24" width="120" height="104" rx="7"/>
+            <rect x="374" y="24" width="122" height="104" rx="7"/>
+            <rect x="24" y="252" width="150" height="104" rx="7"/>
+            <rect x="214" y="252" width="120" height="104" rx="7"/>
+            <rect x="374" y="252" width="122" height="104" rx="7"/>
+          </g>
+          <!-- avenida principal -->
+          <rect x="0" y="152" width="520" height="76" fill="#ffffff"/>
+          <line x1="0" y1="190" x2="520" y2="190" stroke="#d8cfb9" stroke-width="3" stroke-dasharray="20 16"/>
+          <!-- calles transversales -->
+          <rect x="174" y="0" width="40" height="380" fill="#ffffff"/>
+          <rect x="334" y="0" width="40" height="380" fill="#ffffff"/>
+          <!-- zona verde -->
+          <g>
+            <rect x="398" y="276" width="74" height="56" rx="8" fill="#dce8dd"/>
+            <circle cx="420" cy="296" r="8" fill="#8fb39c"/>
+            <circle cx="446" cy="312" r="10" fill="#8fb39c"/>
+          </g>
+          <!-- etiquetas -->
+          <text x="18" y="146" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#5b625b" letter-spacing="1.6">AVENIDA ANDALUCÍA</text>
+          <text x="382" y="268" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5b625b">zona verde</text>
+          <!-- marcador -->
+          <g transform="translate(248 150)">
+            <path d="M0 42 C0 42 -26 16 -26 -4 A26 26 0 0 1 26 -4 C26 16 0 42 0 42Z" fill="#c9657a"/>
+            <circle cx="0" cy="-5" r="10.5" fill="#fff"/>
+            <ellipse cx="0" cy="-5" rx="3.4" ry="5" fill="#c9657a"/>
+            <ellipse cx="0" cy="-5" rx="5" ry="3.4" fill="#c9657a"/>
+          </g>
+          <g transform="translate(248 206)">
+            <rect x="-96" y="0" width="192" height="46" rx="10" fill="#13291f"/>
+            <text x="0" y="19" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">Floristería Juanjo Moreno</text>
+            <text x="0" y="36" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#b9c8bd">Avenida Andalucía, 20</text>
+          </g>
+        </svg>
+        <figcaption>Mapa esquemático dibujado para la maqueta. No es un plano a escala.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PIE ============ -->
+<footer>
+  <div class="wrap">
+    <div class="pie-grid">
+      <div>
+        <h3>Floristería Juanjo Moreno</h3>
+        <p>Avenida Andalucía, 20 · 41740 Lebrija (Sevilla)<br>Consultar horario</p>
+      </div>
+      <div>
+        <p style="margin-top:0">Teléfono<br><a href="tel:+34699859239">699 859 239</a></p>
+        <p>Email<br><a href="mailto:morenoramirezjuanjose@gmail.com">morenoramirezjuanjose@gmail.com</a></p>
+      </div>
+    </div>
+
+    <div class="flor-linea" aria-hidden="true">
+      <svg width="120" height="26" viewBox="0 0 120 26">
+        <line x1="0" y1="13" x2="44" y2="13" stroke="#8fb39c" stroke-width="1.2"/>
+        <line x1="76" y1="13" x2="120" y2="13" stroke="#8fb39c" stroke-width="1.2"/>
+        <g transform="translate(60 13)">
+          <g fill="#c9657a"><ellipse cx="0" cy="-6" rx="3.4" ry="5.4"/><ellipse cx="0" cy="6" rx="3.4" ry="5.4"/><ellipse cx="-6" cy="0" rx="5.4" ry="3.4"/><ellipse cx="6" cy="0" rx="5.4" ry="3.4"/></g>
+          <circle r="2.6" fill="#f5e3c4"/>
+        </g>
+      </svg>
+    </div>
+
+    <p class="pie-legal">
+      Propuesta de rediseño presentada por FFFFFFstudio — Ángel Rubio, diseñador web · Alicante<br>
+      Maqueta no oficial, sin relación comercial con el negocio. Los datos de contacto son públicos. No se han incluido fotografías, precios, horarios ni opiniones: todo eso lo aporta la floristería.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

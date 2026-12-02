@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forja Antonio González — Taller de forja en Lebrija (Sevilla)</title>
+<meta name="description" content="Maqueta de propuesta de diseño web para Forja Antonio González, taller de forja artesanal en Lebrija (Sevilla). Documento no oficial.">
+<style>
+:root{
+  --ink:#0d0c0b;
+  --iron:#141311;
+  --iron-2:#1c1a17;
+  --iron-3:#262320;
+  --line:rgba(226,208,186,.14);
+  --line-2:rgba(226,208,186,.26);
+  --sand:#f3ece3;
+  --sand-dim:#c3b8aa;
+  --mute:#8d8277;
+  --ember:#d4701d;
+  --ember-hi:#f2a63c;
+  --steel:#8fa0a8;
+  --r:14px;
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+body{
+  background:var(--ink);
+  color:var(--sand);
+  font-family:"Helvetica Neue",Helvetica,Arial,"Segoe UI",sans-serif;
+  font-size:16px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.12;font-weight:700;letter-spacing:-.015em}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+
+/* ---------- barra fija de propuesta ---------- */
+.bar-slot{visibility:hidden;pointer-events:none}
+.bar,.bar-slot{
+  width:100%;
+  background:#0a0908;
+  border-bottom:1px solid var(--line-2);
+  padding:9px 16px;
+  text-align:center;
+}
+.bar{position:fixed;top:0;left:0;right:0;z-index:90}
+.bar span,.bar-slot span{
+  display:inline-block;
+  font-size:11.5px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:#cdb79a;
+  line-height:1.5;
+}
+.bar span b{color:var(--ember-hi);font-weight:700}
+
+/* ---------- utilidades ---------- */
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.eyebrow{
+  font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ember-hi);font-weight:700;margin-bottom:14px;
+}
+.lede{color:var(--sand-dim);font-size:clamp(15px,1.5vw,17px);max-width:62ch}
+section{padding:clamp(56px,7vw,96px) 0;position:relative}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line-2),transparent)}
+
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 22px;border-radius:999px;text-decoration:none;
+  font-weight:700;font-size:15px;letter-spacing:.01em;
+  border:1px solid transparent;transition:.18s ease;
+}
+.btn-main{background:linear-gradient(180deg,#e2831f,#b85a12);color:#1a0f04;box-shadow:0 10px 30px -12px rgba(212,112,29,.75)}
+.btn-main:hover{filter:brightness(1.08)}
+.btn-ghost{border-color:var(--line-2);color:var(--sand)}
+.btn-ghost:hover{border-color:var(--ember);color:var(--ember-hi)}
+.btn svg{flex:0 0 auto}
+
+/* ---------- cabecera ---------- */
+.head{
+  position:relative;z-index:5;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:18px;padding:22px 0;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.brand-mark{flex:0 0 auto;width:44px;height:44px}
+.brand-txt{min-width:0}
+.brand-name{font-size:17px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.brand-sub{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--mute)}
+.head-tel{
+  display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+  font-weight:700;font-size:15px;border:1px solid var(--line-2);
+  padding:10px 16px;border-radius:999px;white-space:nowrap;
+}
+.head-tel:hover{border-color:var(--ember);color:var(--ember-hi)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  padding-top:clamp(36px,5vw,58px);
+  padding-bottom:clamp(56px,7vw,92px);
+  background:
+    radial-gradient(900px 520px at 78% 8%,rgba(212,112,29,.20),transparent 62%),
+    radial-gradient(700px 460px at 8% 92%,rgba(143,160,168,.10),transparent 60%),
+    linear-gradient(180deg,#121110,#0d0c0b);
+}
+.hero-art{
+  position:absolute;right:-6%;top:50%;transform:translateY(-50%);
+  width:min(600px,58vw);opacity:.34;pointer-events:none;
+}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,62px);letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--ember-hi)}
+.hero .lede{margin-top:20px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cta-note{margin-top:14px;font-size:13px;color:var(--mute)}
+.hero-panel{
+  border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));
+  padding:22px;backdrop-filter:blur(2px);
+}
+.hero-panel h3{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--sand-dim);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{
+  font-size:13px;padding:7px 13px;border-radius:999px;
+  border:1px solid var(--line-2);color:var(--sand-dim);background:rgba(255,255,255,.02);
+}
+
+/* ---------- trabajos ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:18px;margin-top:40px}
+.card{
+  border:1px solid var(--line);border-radius:var(--r);padding:24px;
+  background:linear-gradient(180deg,var(--iron-2),var(--iron));
+  transition:.2s ease;position:relative;overflow:hidden;
+}
+.card:hover{border-color:var(--line-2);transform:translateY(-3px)}
+.card-ico{width:100%;height:104px;display:block;margin-bottom:18px}
+.card h3{font-size:19px;margin-bottom:9px}
+.card p{font-size:14.5px;color:var(--sand-dim)}
+.card-tag{
+  position:absolute;top:0;left:24px;height:3px;width:42px;
+  background:linear-gradient(90deg,var(--ember),transparent);
+}
+
+/* ---------- galería vacía ---------- */
+.gal-head{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+.pending{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px dashed var(--line-2);border-radius:999px;
+  padding:9px 16px;font-size:13px;color:var(--ember-hi);
+  background:rgba(212,112,29,.07);
+}
+.pending i{width:7px;height:7px;border-radius:50%;background:var(--ember);display:inline-block;flex:0 0 auto}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.slot{border:1px solid var(--line);border-radius:var(--r);background:var(--iron);overflow:hidden}
+.slot-ph{
+  position:relative;aspect-ratio:4/3;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.035) 0 1px,transparent 1px) 0 0/16px 16px,
+    linear-gradient(180deg,#1b1917,#131210);
+  border-bottom:1px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+  text-align:center;padding:16px;
+}
+.slot-ph svg{width:34px;height:34px;opacity:.6}
+.slot-ph span{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.slot-body{padding:16px 18px}
+.slot-body strong{display:block;font-size:14px;letter-spacing:.01em}
+.slot-line{
+  margin-top:10px;height:9px;border-radius:5px;
+  background:repeating-linear-gradient(90deg,rgba(226,208,186,.16) 0 14px,transparent 14px 22px);
+}
+.slot-line.short{width:58%;margin-top:7px}
+.slot-cap{margin-top:12px;font-size:12.5px;color:var(--mute)}
+.gal-foot{
+  margin-top:26px;border:1px solid var(--line);border-radius:var(--r);
+  padding:20px 22px;background:rgba(255,255,255,.02);font-size:14.5px;color:var(--sand-dim);
+}
+.gal-foot b{color:var(--sand)}
+
+/* ---------- pasos ---------- */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(252px,1fr));gap:18px;margin-top:40px;counter-reset:s}
+.step{
+  border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;
+  background:linear-gradient(180deg,var(--iron-2),var(--iron));position:relative;
+}
+.step-n{
+  width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:17px;color:var(--ember-hi);
+  border:1px solid rgba(212,112,29,.45);background:rgba(212,112,29,.1);margin-bottom:16px;
+}
+.step h3{font-size:18px;margin-bottom:9px}
+.step p{font-size:14.5px;color:var(--sand-dim)}
+
+/* ---------- contacto ---------- */
+.contact{background:linear-gradient(180deg,#100f0e,#0d0c0b)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:30px;margin-top:38px;align-items:start}
+.c-list{display:grid;gap:14px}
+.c-item{
+  display:flex;gap:15px;align-items:center;
+  border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;
+  background:linear-gradient(180deg,var(--iron-2),var(--iron));text-decoration:none;
+}
+a.c-item:hover{border-color:var(--ember)}
+.c-ico{flex:0 0 auto;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:rgba(212,112,29,.12);border:1px solid rgba(212,112,29,.3)}
+.c-k{display:block;font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--mute)}
+.c-v{display:block;font-size:17px;font-weight:700;margin-top:3px;word-break:break-word;overflow-wrap:anywhere}
+.c-v small{display:block;font-size:13px;font-weight:400;color:var(--sand-dim);margin-top:3px;letter-spacing:0}
+.map{
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  background:linear-gradient(180deg,#15140f,#121110);
+}
+.map svg{display:block;width:100%;height:auto}
+.map-cap{padding:14px 18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+
+/* ---------- pie ---------- */
+footer{border-top:1px solid var(--line-2);background:#0a0908;padding:44px 0 40px}
+.f-grid{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-start}
+.f-name{font-size:16px;font-weight:700}
+.f-meta{font-size:14px;color:var(--sand-dim);margin-top:8px;line-height:1.85}
+.f-meta a{color:var(--ember-hi);text-decoration:none;overflow-wrap:anywhere}
+.f-studio{
+  margin-top:30px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:12.5px;letter-spacing:.07em;color:var(--mute);line-height:1.8;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .hero-grid,.contact-grid{grid-template-columns:1fr}
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-art{position:static;transform:none;width:100%;max-width:420px;margin:28px auto 0;opacity:.55;display:block}
+  .hero-grid{gap:28px}
+}
+@media (max-width:620px){
+  .wrap{padding:0 16px}
+  .bar,.bar-slot{padding:8px 14px}
+  .bar span,.bar-slot span{font-size:10px;letter-spacing:.07em}
+  .head{padding:18px 0;gap:14px}
+  .brand-name{font-size:16px;white-space:normal}
+  .head-tel{font-size:14px;padding:9px 14px}
+  .btn{width:100%;justify-content:center}
+  .cta-row{gap:10px}
+  .card,.step{padding:22px 20px}
+  .gal-head{align-items:flex-start}
+  .gal{grid-template-columns:1fr}
+  .f-grid{flex-direction:column;gap:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== barra fija: propuesta ===== -->
+<div class="bar-slot" aria-hidden="true"><span>Propuesta de diseño · maqueta no oficial · FFFFFFstudio · Ángel Rubio</span></div>
+<div class="bar" role="note"><span>Propuesta de diseño · maqueta no oficial · <b>FFFFFFstudio</b> · Ángel Rubio</span></div>
+
+<!-- ===== hero ===== -->
+<header class="hero">
+  <div class="wrap">
+    <div class="head">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="gMark" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f2a63c"/><stop offset="1" stop-color="#b85a12"/>
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="45" height="45" rx="10" fill="none" stroke="rgba(226,208,186,.26)"/>
+          <path d="M14 36V17a5 5 0 0 1 10 0v14a5 5 0 0 0 10 0V12" fill="none" stroke="url(#gMark)" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="34" cy="11" r="2.6" fill="#f2a63c"/>
+          <circle cx="14" cy="37" r="2.6" fill="#f2a63c"/>
+        </svg>
+        <div class="brand-txt">
+          <div class="brand-name">Forja Antonio González</div>
+          <div class="brand-sub">Taller de forja · Lebrija</div>
+        </div>
+      </div>
+      <a class="head-tel" href="tel:+34649548637">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f2a63c" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M5 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L15 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3z"/>
+        </svg>
+        649 548 637
+      </a>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Herrería artesanal en Lebrija (Sevilla)</div>
+        <h1>Hierro trabajado <em>a mano</em>, pieza a pieza.</h1>
+        <p class="lede">Rejas, barandillas, puertas, cancelas y trabajos a medida para viviendas y locales. Tome las medidas, cuéntenos la idea y la forjamos en el taller.</p>
+        <div class="cta-row">
+          <a class="btn btn-main" href="tel:+34649548637">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1a0f04" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M5 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L15 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3z"/>
+            </svg>
+            Llamar al 649 548 637
+          </a>
+          <a class="btn btn-ghost" href="#trabajos">Ver tipos de trabajo</a>
+        </div>
+        <p class="cta-note">Una llamada basta para empezar. También por correo: forjaantoniogonzalez@hotmail.com</p>
+      </div>
+
+      <div class="hero-panel">
+        <h3>El taller</h3>
+        <div class="chips">
+          <span class="chip">Forja artesanal</span>
+          <span class="chip">Hierro a medida</span>
+          <span class="chip">Obra nueva y reformas</span>
+          <span class="chip">Particulares y locales</span>
+          <span class="chip">Lebrija (Sevilla)</span>
+        </div>
+        <div class="rule" style="margin:20px 0"></div>
+        <h3>Contacto directo</h3>
+        <div class="chips">
+          <span class="chip">Tel. 649 548 637</span>
+          <span class="chip">Consultar horario</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- motivo de forja en SVG -->
+    <svg class="hero-art" viewBox="0 0 400 320" aria-hidden="true">
+      <defs>
+        <linearGradient id="gScroll" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f2a63c" stop-opacity=".9"/>
+          <stop offset="1" stop-color="#8fa0a8" stop-opacity=".45"/>
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="url(#gScroll)" stroke-width="2.4" stroke-linecap="round">
+        <rect x="30" y="24" width="340" height="272" rx="6" stroke-width="3.4"/>
+        <path d="M200 40v240"/>
+        <path d="M130 40v240M270 40v240"/>
+        <path d="M40 160h320"/>
+        <path d="M200 160c-26 0-46-20-46-44s20-40 46-40 46 18 46 40-20 44-46 44z" stroke-width="2"/>
+        <path d="M200 160c-26 0-46 20-46 44s20 40 46 40 46-18 46-40-20-44-46-44z" stroke-width="2"/>
+        <path d="M154 116c-18-10-34-4-38 10s8 26 22 22 18-18 16-32z" stroke-width="1.8"/>
+        <path d="M246 116c18-10 34-4 38 10s-8 26-22 22-18-18-16-32z" stroke-width="1.8"/>
+        <path d="M154 204c-18 10-34 4-38-10s8-26 22-22 18 18 16 32z" stroke-width="1.8"/>
+        <path d="M246 204c18 10 34 4 38-10s-8-26-22-22-18 18-16 32z" stroke-width="1.8"/>
+        <path d="M100 60c14 0 22 10 22 22" stroke-width="1.6"/>
+        <path d="M300 60c-14 0-22 10-22 22" stroke-width="1.6"/>
+      </g>
+      <g fill="#f2a63c" opacity=".85">
+        <circle cx="130" cy="160" r="4"/><circle cx="270" cy="160" r="4"/>
+        <circle cx="200" cy="72" r="3.4"/><circle cx="200" cy="248" r="3.4"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<div class="rule"></div>
+
+<!-- ===== trabajos ===== -->
+<section id="trabajos">
+  <div class="wrap">
+    <div class="eyebrow">Tipos de trabajo</div>
+    <h2 style="font-size:clamp(26px,3.6vw,40px)">Lo que se hace en una forja</h2>
+    <p class="lede" style="margin-top:16px">Cada pieza se mide, se corta y se monta para el hueco en el que va. Estos son los trabajos habituales del taller.</p>
+
+    <div class="cards">
+      <article class="card">
+        <span class="card-tag"></span>
+        <svg class="card-ico" viewBox="0 0 160 104" aria-hidden="true">
+          <g fill="none" stroke="#d4701d" stroke-width="2.6" stroke-linecap="round">
+            <rect x="18" y="12" width="124" height="80" rx="3" stroke="#8fa0a8" stroke-width="3"/>
+            <path d="M40 12v80M62 12v80M84 12v80M106 12v80M128 12v80" stroke="#c9ad8c" stroke-width="2"/>
+            <path d="M18 52h124" stroke="#c9ad8c" stroke-width="2"/>
+            <path d="M51 52c0-9 7-14 15-14s15 6 15 14-7 14-15 14-15-6-15-14z" opacity=".95"/>
+            <path d="M81 52c0-9 7-14 15-14s15 6 15 14-7 14-15 14-15-6-15-14z" opacity=".95"/>
+          </g>
+        </svg>
+        <h3>Rejas</h3>
+        <p>Rejas para ventanas, huecos de fachada y patios, con el dibujo y la separación de barrotes que pida cada hueco.</p>
+      </article>
+
+      <article class="card">
+        <span class="card-tag"></span>
+        <svg class="card-ico" viewBox="0 0 160 104" aria-hidden="true">
+          <g fill="none" stroke-linecap="round">
+            <path d="M14 92h132" stroke="#8fa0a8" stroke-width="3"/>
+            <path d="M18 92V72h26V52h26V32h26V16" stroke="#8fa0a8" stroke-width="3"/>
+            <path d="M22 72V40M48 52V22M74 32V8" stroke="#c9ad8c" stroke-width="2"/>
+            <path d="M14 48l26-20 26-20 26-4" stroke="#d4701d" stroke-width="3.2"/>
+            <path d="M106 92V22h34" stroke="#c9ad8c" stroke-width="2"/>
+            <path d="M118 92V34M132 92V34" stroke="#c9ad8c" stroke-width="2"/>
+            <path d="M104 22h40" stroke="#d4701d" stroke-width="3.2"/>
+          </g>
+        </svg>
+        <h3>Barandillas y escaleras</h3>
+        <p>Barandillas de escalera, balcón y terraza, y estructuras de escalera en hierro, resueltas sobre la medida real del hueco.</p>
+      </article>
+
+      <article class="card">
+        <span class="card-tag"></span>
+        <svg class="card-ico" viewBox="0 0 160 104" aria-hidden="true">
+          <g fill="none" stroke-linecap="round">
+            <path d="M24 94V36a56 56 0 0 1 112 0v58" stroke="#8fa0a8" stroke-width="3"/>
+            <path d="M80 94V30" stroke="#d4701d" stroke-width="3"/>
+            <path d="M44 94V40M62 94V33M98 94V33M116 94V40" stroke="#c9ad8c" stroke-width="2"/>
+            <path d="M24 66h112" stroke="#c9ad8c" stroke-width="2"/>
+            <path d="M62 54c0-7 8-11 18-11s18 4 18 11-8 11-18 11-18-4-18-11z" stroke="#d4701d" stroke-width="2.4"/>
+            <circle cx="68" cy="80" r="3.4" fill="#f2a63c" stroke="none"/>
+            <circle cx="92" cy="80" r="3.4" fill="#f2a63c" stroke="none"/>
+          </g>
+        </svg>
+        <h3>Puertas y cancelas</h3>
+        <p>Puertas de entrada, cancelas de paso y portones para cochera o finca, con cerradura y herrajes montados en el taller.</p>
+      </article>
+
+      <article class="card">
+        <span class="card-tag"></span>
+        <svg class="card-ico" viewBox="0 0 160 104" aria-hidden="true">
+          <g fill="none" stroke-linecap="round">
+            <path d="M30 78h84a8 8 0 0 0 8-8c0-8-10-10-24-10H46c-10 0-16-5-16-12" stroke="#8fa0a8" stroke-width="3"/>
+            <path d="M44 78v14h58V78" stroke="#8fa0a8" stroke-width="3"/>
+            <path d="M94 44l22-22" stroke="#d4701d" stroke-width="4"/>
+            <path d="M108 10l26 26-12 12-26-26z" stroke="#d4701d" stroke-width="3"/>
+            <path d="M58 48c6-10 20-10 26 0" stroke="#f2a63c" stroke-width="2.2"/>
+            <path d="M48 34c4-8 14-8 18 0" stroke="#f2a63c" stroke-width="2" opacity=".7"/>
+          </g>
+        </svg>
+        <h3>Trabajos a medida</h3>
+        <p>Piezas sueltas y encargos especiales en hierro: estructuras, cerramientos, elementos decorativos y arreglos sobre trabajos ya montados.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ===== galería preparada y vacía ===== -->
+<section id="galeria">
+  <div class="wrap">
+    <div class="gal-head">
+      <div>
+        <div class="eyebrow">Galería de trabajos</div>
+        <h2 style="font-size:clamp(26px,3.6vw,40px)">Los trabajos del taller, aquí</h2>
+        <p class="lede" style="margin-top:16px">La forja se vende enseñándola. Esta sección está maquetada y lista: cada hueco espera una foto del trabajo terminado y una línea que diga qué es y dónde se montó.</p>
+      </div>
+      <span class="pending"><i></i> Pendiente de las fotos del taller</span>
+    </div>
+
+    <div class="gal">
+      <article class="slot">
+        <div class="slot-ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c9ad8c" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10.5" r="2"/><path d="M3 17l5-4 4 3 3-2 6 5"/></svg>
+          <span>Hueco para foto</span>
+        </div>
+        <div class="slot-body">
+          <strong>Reja de ventana</strong>
+          <div class="slot-line"></div>
+          <div class="slot-line short"></div>
+          <p class="slot-cap">Una línea de descripción: qué pieza es y dónde se montó.</p>
+        </div>
+      </article>
+
+      <article class="slot">
+        <div class="slot-ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c9ad8c" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10.5" r="2"/><path d="M3 17l5-4 4 3 3-2 6 5"/></svg>
+          <span>Hueco para foto</span>
+        </div>
+        <div class="slot-body">
+          <strong>Barandilla de escalera</strong>
+          <div class="slot-line"></div>
+          <div class="slot-line short"></div>
+          <p class="slot-cap">Una línea de descripción: qué pieza es y dónde se montó.</p>
+        </div>
+      </article>
+
+      <article class="slot">
+        <div class="slot-ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c9ad8c" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10.5" r="2"/><path d="M3 17l5-4 4 3 3-2 6 5"/></svg>
+          <span>Hueco para foto</span>
+        </div>
+        <div class="slot-body">
+          <strong>Cancela de entrada</strong>
+          <div class="slot-line"></div>
+          <div class="slot-line short"></div>
+          <p class="slot-cap">Una línea de descripción: qué pieza es y dónde se montó.</p>
+        </div>
+      </article>
+
+      <article class="slot">
+        <div class="slot-ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c9ad8c" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10.5" r="2"/><path d="M3 17l5-4 4 3 3-2 6 5"/></svg>
+          <span>Hueco para foto</span>
+        </div>
+        <div class="slot-body">
+          <strong>Portón de cochera</strong>
+          <div class="slot-line"></div>
+          <div class="slot-line short"></div>
+          <p class="slot-cap">Una línea de descripción: qué pieza es y dónde se montó.</p>
+        </div>
+      </article>
+
+      <article class="slot">
+        <div class="slot-ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c9ad8c" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10.5" r="2"/><path d="M3 17l5-4 4 3 3-2 6 5"/></svg>
+          <span>Hueco para foto</span>
+        </div>
+        <div class="slot-body">
+          <strong>Trabajo a medida</strong>
+          <div class="slot-line"></div>
+          <div class="slot-line short"></div>
+          <p class="slot-cap">Una línea de descripción: qué pieza es y dónde se montó.</p>
+        </div>
+      </article>
+
+      <article class="slot">
+        <div class="slot-ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c9ad8c" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Hueco libre</span>
+        </div>
+        <div class="slot-body">
+          <strong>Añadir trabajo</strong>
+          <div class="slot-line"></div>
+          <div class="slot-line short"></div>
+          <p class="slot-cap">La galería crece sola: cada trabajo nuevo, una foto más.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="gal-foot">
+      <b>Qué hace falta para rellenarla:</b> una foto de cada trabajo terminado, hecha de frente y con luz de día, y una frase corta por pieza. Con eso la galería queda publicada tal como se ve aquí. Los títulos de esta maqueta son de ejemplo y se sustituyen por los trabajos reales del taller.
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ===== presupuesto ===== -->
+<section id="presupuesto">
+  <div class="wrap">
+    <div class="eyebrow">Cómo pedir presupuesto</div>
+    <h2 style="font-size:clamp(26px,3.6vw,40px)">Tres pasos, sin complicaciones</h2>
+
+    <div class="steps">
+      <article class="step">
+        <div class="step-n">1</div>
+        <h3>Llame o escriba</h3>
+        <p>Al 649 548 637 o al correo del taller. Cuente qué necesita: reja, barandilla, puerta, cancela o un trabajo a medida.</p>
+      </article>
+      <article class="step">
+        <div class="step-n">2</div>
+        <h3>Medidas y detalles</h3>
+        <p>Se concretan las medidas del hueco, el tipo de pieza y el acabado. Si hace falta, se ve el sitio antes de dar precio.</p>
+      </article>
+      <article class="step">
+        <div class="step-n">3</div>
+        <h3>Presupuesto y fabricación</h3>
+        <p>Se le pasa el presupuesto del trabajo. Aceptado, la pieza se forja en el taller y se monta en su sitio.</p>
+      </article>
+    </div>
+
+    <div class="cta-row" style="margin-top:34px">
+      <a class="btn btn-main" href="tel:+34649548637">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1a0f04" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M5 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L15 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3z"/>
+        </svg>
+        Pedir presupuesto por teléfono
+      </a>
+      <a class="btn btn-ghost" href="mailto:forjaantoniogonzalez@hotmail.com">Escribir un correo</a>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ===== contacto ===== -->
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div class="eyebrow">Contacto</div>
+    <h2 style="font-size:clamp(26px,3.6vw,40px)">El taller está en Lebrija</h2>
+
+    <div class="contact-grid">
+      <div class="c-list">
+        <a class="c-item" href="tel:+34649548637">
+          <span class="c-ico">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f2a63c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L15 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></svg>
+          </span>
+          <span>
+            <span class="c-k">Teléfono</span>
+            <span class="c-v">649 548 637<small>Pulse para llamar</small></span>
+          </span>
+        </a>
+
+        <div class="c-item">
+          <span class="c-ico">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f2a63c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          </span>
+          <span>
+            <span class="c-k">Dirección</span>
+            <span class="c-v">Avenida Cañada Real<small>41740 Lebrija (Sevilla)</small></span>
+          </span>
+        </div>
+
+        <div class="c-item">
+          <span class="c-ico">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f2a63c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          </span>
+          <span>
+            <span class="c-k">Horario</span>
+            <span class="c-v">Consultar horario<small>Llame al taller y se lo confirman</small></span>
+          </span>
+        </div>
+
+        <a class="c-item" href="mailto:forjaantoniogonzalez@hotmail.com">
+          <span class="c-ico">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f2a63c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+          </span>
+          <span>
+            <span class="c-k">Correo</span>
+            <span class="c-v">forjaantoniogonzalez@hotmail.com</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="map">
+        <svg viewBox="0 0 520 390" role="img" aria-label="Mapa esquemático: el taller en Avenida Cañada Real, Lebrija">
+          <defs>
+            <pattern id="pGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M40 0H0v40" fill="none" stroke="rgba(226,208,186,.07)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="520" height="390" fill="#121110"/>
+          <rect width="520" height="390" fill="url(#pGrid)"/>
+
+          <!-- manzanas -->
+          <g fill="rgba(143,160,168,.08)" stroke="rgba(226,208,186,.1)">
+            <rect x="46" y="48" width="130" height="92" rx="4"/>
+            <rect x="214" y="48" width="104" height="92" rx="4"/>
+            <rect x="356" y="48" width="118" height="92" rx="4"/>
+            <rect x="46" y="256" width="118" height="92" rx="4"/>
+            <rect x="204" y="256" width="136" height="92" rx="4"/>
+            <rect x="380" y="256" width="94" height="92" rx="4"/>
+          </g>
+
+          <!-- viario secundario -->
+          <g stroke="rgba(226,208,186,.2)" stroke-width="6" stroke-linecap="round" fill="none">
+            <path d="M196 30v330"/>
+            <path d="M338 30v330"/>
+            <path d="M30 160h460" stroke-width="5"/>
+          </g>
+
+          <!-- avenida principal -->
+          <g fill="none">
+            <path d="M12 212h496" stroke="rgba(242,166,60,.22)" stroke-width="26" stroke-linecap="round"/>
+            <path d="M12 212h496" stroke="#d4701d" stroke-width="4"/>
+            <path d="M12 212h496" stroke="#f2a63c" stroke-width="2" stroke-dasharray="16 14" opacity=".85"/>
+          </g>
+          <text x="26" y="196" fill="#f2a63c" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="1.2">AVENIDA CAÑADA REAL</text>
+
+          <!-- marcador taller -->
+          <g>
+            <circle cx="268" cy="212" r="26" fill="rgba(212,112,29,.16)"/>
+            <circle cx="268" cy="212" r="14" fill="#0d0c0b" stroke="#f2a63c" stroke-width="3"/>
+            <path d="M262 212l4.5 4.5 9-9.5" fill="none" stroke="#f2a63c" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M268 186v-40" stroke="rgba(242,166,60,.5)" stroke-width="2" stroke-dasharray="4 5"/>
+            <rect x="174" y="100" width="188" height="44" rx="8" fill="#17150f" stroke="rgba(242,166,60,.45)"/>
+            <text x="268" y="121" text-anchor="middle" fill="#f3ece3" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700">Forja Antonio González</text>
+            <text x="268" y="136" text-anchor="middle" fill="#8d8277" font-family="Helvetica,Arial,sans-serif" font-size="11.5" letter-spacing="1">TALLER DE FORJA</text>
+          </g>
+
+          <text x="494" y="370" text-anchor="end" fill="#6f665e" font-family="Helvetica,Arial,sans-serif" font-size="11.5" letter-spacing="1.4">LEBRIJA · SEVILLA</text>
+          <g stroke="rgba(226,208,186,.3)" stroke-width="2" fill="none">
+            <path d="M34 366h56M34 360v12M90 360v12"/>
+          </g>
+        </svg>
+        <div class="map-cap">Esquema orientativo del emplazamiento, no a escala. En la web definitiva iría aquí el mapa con la ubicación exacta del taller.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== pie ===== -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="f-name">Forja Antonio González</div>
+        <div class="f-meta">
+          Taller de forja · Herrería artesanal<br>
+          Avenida Cañada Real, 41740 Lebrija (Sevilla)
+        </div>
+      </div>
+      <div>
+        <div class="f-name">Contacto</div>
+        <div class="f-meta">
+          Tel. <a href="tel:+34649548637">649 548 637</a><br>
+          <a href="mailto:forjaantoniogonzalez@hotmail.com">forjaantoniogonzalez@hotmail.com</a><br>
+          Consultar horario
+        </div>
+      </div>
+      <div>
+        <div class="f-name">Secciones</div>
+        <div class="f-meta">
+          <a href="#trabajos" style="color:var(--sand-dim)">Tipos de trabajo</a><br>
+          <a href="#galeria" style="color:var(--sand-dim)">Galería de trabajos</a><br>
+          <a href="#contacto" style="color:var(--sand-dim)">Contacto</a>
+        </div>
+      </div>
+    </div>
+    <div class="f-studio">
+      Propuesta de rediseño presentada por FFFFFFstudio — Ángel Rubio, diseñador web · Alicante
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

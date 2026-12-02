@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iturbe · Agroturismo en Busturia (Bizkaia) — maqueta de propuesta</title>
+<meta name="description" content="Maqueta no oficial de propuesta de web para Iturbe, agroturismo en Busturia, Reserva de la Biosfera de Urdaibai. FFFFFFstudio — Ángel Rubio.">
+<style>
+  :root{
+    --verde-900:#13251c;
+    --verde-800:#1b3326;
+    --verde-700:#254534;
+    --verde-500:#3f6b4f;
+    --verde-300:#7ea98a;
+    --verde-100:#dfeadf;
+    --crema:#f7f3ea;
+    --crema-2:#efe8da;
+    --tierra:#b2653c;
+    --tierra-claro:#d58b5c;
+    --tinta:#1d241f;
+    --tinta-60:#4e5a51;
+    --linea:rgba(29,36,31,.14);
+    --blanco:#fffdf8;
+    --barra:46px;
+    --r:18px;
+    --sombra:0 1px 2px rgba(19,37,28,.06), 0 10px 30px rgba(19,37,28,.07);
+    --maxw:1140px;
+    --ff: ui-serif, Georgia, "Times New Roman", serif;
+    --fs: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:var(--fs);
+    color:var(--tinta);
+    background:var(--crema);
+    font-size:16px;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  img,svg{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3,h4{font-family:var(--ff);font-weight:600;line-height:1.12;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  /* ---------- Barra fija de propuesta ---------- */
+  .aviso{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    min-height:var(--barra);
+    display:flex;align-items:center;justify-content:center;
+    gap:10px;
+    background:var(--verde-900);
+    color:#e8f0e6;
+    font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+    padding:8px 16px;text-align:center;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .aviso span{display:inline-block}
+  .aviso .pt{width:6px;height:6px;border-radius:50%;background:var(--tierra-claro);flex:0 0 auto}
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky;top:var(--barra);z-index:50;
+    background:rgba(247,243,234,.92);
+    backdrop-filter:saturate(140%) blur(8px);
+    border-bottom:1px solid var(--linea);
+  }
+  .nav-in{display:flex;align-items:center;gap:20px;min-height:68px;flex-wrap:wrap;padding:10px 24px}
+  .marca{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto}
+  .marca .sig{width:36px;height:36px;flex:0 0 auto}
+  .marca b{font-family:var(--ff);font-size:21px;letter-spacing:.02em;font-weight:600;display:block;line-height:1}
+  .marca small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-60);margin-top:3px}
+  .menu{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+  .menu a{text-decoration:none;font-size:14px;color:var(--verde-700);padding:6px 0;border-bottom:1px solid transparent}
+  .menu a:hover{border-bottom-color:var(--tierra)}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:14.5px;font-weight:600;text-decoration:none;
+    padding:12px 20px;border-radius:999px;border:1px solid transparent;
+    white-space:nowrap;
+  }
+  .btn-pri{background:var(--verde-700);color:#fdfbf6}
+  .btn-pri:hover{background:var(--verde-800)}
+  .btn-sec{background:transparent;color:var(--verde-800);border-color:rgba(37,69,52,.3)}
+  .btn-sec:hover{border-color:var(--verde-700);background:rgba(37,69,52,.05)}
+  .btn-lum{background:var(--crema);color:var(--verde-900)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#f2f6ef;border-color:rgba(255,255,255,.35)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:#f3f7ef;
+    background:
+      radial-gradient(1200px 520px at 78% -10%, rgba(126,169,138,.35), transparent 60%),
+      radial-gradient(800px 480px at 8% 110%, rgba(178,101,60,.3), transparent 62%),
+      linear-gradient(170deg, var(--verde-800) 0%, var(--verde-900) 72%);
+  }
+  .hero-svg{position:absolute;inset:auto 0 0 0;width:100%;height:auto;opacity:.5;pointer-events:none}
+  .hero-in{position:relative;z-index:2;padding:76px 24px 108px;max-width:var(--maxw);margin:0 auto}
+  .pill{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    border:1px solid rgba(255,255,255,.28);border-radius:999px;
+    padding:7px 14px;color:#dceadb;margin-bottom:26px;
+  }
+  .hero h1{font-size:clamp(2.35rem,6.2vw,4.1rem);max-width:19ch}
+  .hero h1 em{font-style:italic;color:var(--verde-300)}
+  .hero .lead{margin-top:22px;max-width:46ch;font-size:clamp(1rem,2.4vw,1.16rem);color:#d9e4d7}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:40px;
+    padding-top:24px;border-top:1px solid rgba(255,255,255,.16);
+    font-size:13.5px;color:#cddcca;
+  }
+  .hero-meta div{display:flex;align-items:center;gap:9px}
+
+  /* ---------- Secciones ---------- */
+  section{scroll-margin-top:calc(var(--barra) + 80px)}
+  .sec{padding:84px 0}
+  .sec.alt{background:var(--crema-2)}
+  .sec.oscura{background:var(--verde-800);color:#eef3ea}
+  .eyebrow{
+    font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--tierra);font-weight:700;margin-bottom:14px;
+  }
+  .sec.oscura .eyebrow{color:var(--tierra-claro)}
+  .sec h2{font-size:clamp(1.75rem,4vw,2.6rem);max-width:24ch}
+  .sec .intro{margin-top:16px;max-width:58ch;color:var(--tinta-60);font-size:1.02rem}
+  .sec.oscura .intro{color:#c8d6c5}
+  .head{max-width:640px;margin-bottom:46px}
+
+  /* ---------- Servicios ---------- */
+  .grid{display:grid;gap:20px}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{
+    background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r);
+    padding:28px 26px;box-shadow:var(--sombra);
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .card .ic{width:40px;height:40px;color:var(--verde-500)}
+  .card h3{font-size:1.2rem}
+  .card p{font-size:.95rem;color:var(--tinta-60)}
+  .card .nota{
+    margin-top:auto;padding-top:14px;border-top:1px dashed var(--linea);
+    font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--verde-500);font-weight:600;
+  }
+
+  /* ---------- Pasos ---------- */
+  .pasos{counter-reset:p;display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .paso{
+    position:relative;padding:30px 26px;border-radius:var(--r);
+    background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);
+  }
+  .paso::before{
+    counter-increment:p;content:"0" counter(p);
+    font-family:var(--ff);font-size:2.4rem;line-height:1;
+    color:var(--verde-300);display:block;margin-bottom:16px;
+  }
+  .paso h3{font-size:1.15rem;color:#f4f8f1}
+  .paso p{margin-top:10px;font-size:.94rem;color:#c6d4c3}
+  .tira{
+    margin-top:28px;padding:18px 22px;border-radius:14px;
+    background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.12);
+    display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between;
+  }
+  .tira p{font-size:.95rem;color:#d6e2d3}
+
+  /* ---------- Hueco galería ---------- */
+  .galeria{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hueco{
+    border:1.5px dashed rgba(37,69,52,.3);border-radius:16px;
+    background:
+      repeating-linear-gradient(135deg, rgba(37,69,52,.045) 0 10px, transparent 10px 20px),
+      var(--blanco);
+    min-height:170px;padding:20px;
+    display:flex;flex-direction:column;justify-content:flex-end;gap:6px;
+  }
+  .hueco b{font-family:var(--ff);font-size:1.02rem;font-weight:600}
+  .hueco span{font-size:12.5px;color:var(--tinta-60)}
+  .hueco .ic{width:26px;height:26px;color:var(--verde-500);margin-bottom:auto}
+
+  /* ---------- Contacto ---------- */
+  .contacto{display:grid;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}
+  .datos{
+    background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r);
+    padding:30px 28px;box-shadow:var(--sombra);
+  }
+  .dato{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--linea)}
+  .dato:first-of-type{padding-top:0}
+  .dato:last-of-type{border-bottom:0;padding-bottom:0}
+  .dato .ic{width:22px;height:22px;flex:0 0 auto;color:var(--verde-500);margin-top:4px}
+  .dato dt{font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--tinta-60);font-weight:700}
+  .dato dd{margin:5px 0 0;font-size:1.05rem;font-family:var(--ff)}
+  .dato dd a{text-decoration:none;border-bottom:1px solid rgba(37,69,52,.25)}
+  .dato dd small{display:block;font-family:var(--fs);font-size:12.5px;color:var(--tinta-60);margin-top:5px;letter-spacing:0}
+  .mapa{
+    border-radius:var(--r);overflow:hidden;border:1px solid var(--linea);
+    background:var(--blanco);box-shadow:var(--sombra);
+  }
+  .mapa svg{width:100%;height:auto}
+  .mapa .pie-mapa{
+    padding:14px 20px;border-top:1px solid var(--linea);
+    font-size:12.5px;color:var(--tinta-60);
+    display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;
+  }
+  .leyenda{display:inline-flex;align-items:center;gap:7px}
+  .leyenda i{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+  /* ---------- Pie ---------- */
+  footer{background:var(--verde-900);color:#cfdccc;padding:60px 0 34px}
+  .pie-top{display:grid;gap:30px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr)}
+  footer h4{font-size:1.5rem;color:#f2f7ef}
+  footer p{font-size:.92rem;margin-top:12px;max-width:40ch}
+  footer a{color:#e6efe2}
+  .pie-lista{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:.93rem}
+  .pie-t{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--verde-300);font-weight:700;margin-bottom:16px}
+  .pie-bot{
+    margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);
+    display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;
+    font-size:12.5px;color:#a9bca6;
+  }
+  .firma{color:#dbe7d7}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .g3,.pasos,.galeria{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .contacto{grid-template-columns:1fr}
+    .pie-top{grid-template-columns:1fr 1fr}
+    .pie-top > div:first-child{grid-column:1 / -1}
+  }
+  @media (max-width:640px){
+    :root{--barra:56px}
+    .wrap{padding:0 18px}
+    .nav-in{padding:9px 16px;min-height:58px;gap:10px;flex-wrap:nowrap}
+    .menu{display:none}
+    .nav .btn{padding:9px 13px;font-size:13px;gap:6px}
+    .marca{gap:9px;min-width:0}
+    .marca .sig{width:30px;height:30px}
+    .marca b{font-size:17px}
+    .marca small{font-size:9px;letter-spacing:.1em}
+    .hero-in{padding:52px 18px 76px}
+    .hero h1{max-width:100%}
+    .sec{padding:60px 0}
+    .g3,.g2,.pasos,.galeria{grid-template-columns:1fr}
+    .card,.datos{padding:24px 20px}
+    .cta .btn{flex:1 1 100%;justify-content:center}
+    .hero-meta{gap:12px;flex-direction:column}
+    .pie-top{grid-template-columns:1fr}
+    .aviso{font-size:10.5px;letter-spacing:.04em;line-height:1.35}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    a{transition:background-color .18s ease, border-color .18s ease, color .18s ease}
+  }
+</style>
+</head>
+<body>
+
+<!-- BARRA FIJA DE PROPUESTA -->
+<div class="aviso" role="note">
+  <span class="pt" aria-hidden="true"></span>
+  <span>Propuesta de diseño · maqueta no oficial · FFFFFFstudio · Ángel Rubio</span>
+</div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="marca" href="#inicio">
+      <svg class="sig" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="none" stroke="#254534" stroke-width="1.4"/>
+        <path d="M10 31l8-9 5 5 5-8 10 12z" fill="none" stroke="#3f6b4f" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 31v-5l5-4 5 4v5" fill="none" stroke="#b2653c" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M8 36c5-2 9 2 14 0s9-2 14 0" fill="none" stroke="#7ea98a" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+      <span>
+        <b>Iturbe</b>
+        <small>Agroturismo · Busturia</small>
+      </span>
+    </a>
+    <nav aria-label="Secciones">
+      <ul class="menu">
+        <li><a href="#casa">La casa</a></li>
+        <li><a href="#estancia">Tu estancia</a></li>
+        <li><a href="#entorno">Entorno</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-pri" href="tel:+34636328135">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 13l5 2v3a2 2 0 0 1-2.2 2A16 16 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></svg>
+      636 328 135
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <svg class="hero-svg" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 196c120-34 206 8 318-14s188-58 306-40 180 70 288 56 196-56 318-40 210 44 210 44V300H0z" fill="#1b3326"/>
+    <path d="M0 232c140-26 232 18 356-2s200-48 320-30 182 58 290 46 192-44 300-28 174 32 174 32V300H0z" fill="#15281e"/>
+    <g stroke="#7ea98a" stroke-width="1.1" fill="none" opacity=".55">
+      <path d="M980 246v-26l22-18 22 18v26"/>
+      <path d="M996 246v-14h14v14"/>
+      <path d="M966 220l36-30 36 30"/>
+      <path d="M1096 248c0-14 6-22 6-22s6 8 6 22"/>
+      <path d="M1102 248v-12"/>
+      <path d="M300 250c0-16 7-26 7-26s7 10 7 26"/>
+      <path d="M307 250v-14"/>
+      <path d="M360 252c0-12 5-20 5-20s5 8 5 20"/>
+    </g>
+    <path d="M0 276c160 0 240 14 420 14s300-16 460-16 420 18 560 18V300H0z" fill="#101f18" opacity=".9"/>
+  </svg>
+  <div class="hero-in">
+    <span class="pill">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 15c4-2 7 2 11 0s7-1 7-1M3 10c4-2 7 2 11 0s7-1 7-1"/></svg>
+      Reserva de la Biosfera de Urdaibai
+    </span>
+    <h1>Dormir donde el caserío <em>sigue siendo</em> caserío.</h1>
+    <p class="lead">Iturbe es un agroturismo en Busturia, en pleno Urdaibai. Alojamiento rural con el ritmo del baserri: campo alrededor, silencio de verdad y la ría a un paso.</p>
+    <div class="cta">
+      <a class="btn btn-lum" href="tel:+34636328135">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 13l5 2v3a2 2 0 0 1-2.2 2A16 16 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></svg>
+        Llamar al 636 328 135
+      </a>
+      <a class="btn btn-ghost" href="#estancia">Cómo reservar</a>
+    </div>
+    <div class="hero-meta">
+      <div>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+        Barrio San Bartolomé, 20B · Busturia (Bizkaia)
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>
+        Consultar horario
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10l8-6 8 6v10H4z"/><path d="M10 20v-6h4v6"/></svg>
+        Consultar disponibilidad y precio
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS / LA CASA -->
+<section class="sec" id="casa">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">La casa</p>
+      <h2>Un alojamiento rural, sin más adornos</h2>
+      <p class="intro">Apartados pensados para quien busca campo, descanso y un sitio desde el que salir a andar. Los detalles concretos de cada apartado se cierran con la propiedad antes de publicar.</p>
+    </div>
+    <div class="grid g3">
+      <article class="card">
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 22L24 9l16 13"/><path d="M12 22v17h24V22"/><path d="M20 39v-10h8v10"/></svg>
+        <h3>Alojamiento</h3>
+        <p>Habitaciones en caserío, con el espacio y la calma propios de una casa rural en funcionamiento.</p>
+        <p class="nota">Consultar disponibilidad y precio</p>
+      </article>
+      <article class="card">
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 34c0-8 6-14 14-14s14 6 14 14z"/><path d="M24 20v-6"/><path d="M18 14h12"/><path d="M8 38h32"/></svg>
+        <h3>Vida de baserri</h3>
+        <p>El entorno agrícola no es decorado: forma parte de la estancia y del día a día de la casa.</p>
+        <p class="nota">Detalle a confirmar con la propiedad</p>
+      </article>
+      <article class="card">
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 30c6-4 11 3 17-1s13 1 19-3"/><path d="M6 38c6-4 11 3 17-1s13 1 19-3"/><path d="M28 18c0-6 5-10 5-10s5 4 5 10-5 8-5 8-5-2-5-8z"/></svg>
+        <h3>Urdaibai a la puerta</h3>
+        <p>Busturia está dentro de la Reserva de la Biosfera de Urdaibai: marismas, bosque y pueblos pequeños.</p>
+        <p class="nota">Rutas y visitas por la zona</p>
+      </article>
+      <article class="card">
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="24" cy="24" r="15"/><path d="M24 9v30M9 24h30"/><path d="M14 14c6 4 14 4 20 0M14 34c6-4 14-4 20 0"/></svg>
+        <h3>Base para excursiones</h3>
+        <p>Punto de partida para recorrer la comarca a pie o en coche, volviendo a dormir al campo.</p>
+        <p class="nota">Información en la llegada</p>
+      </article>
+      <article class="card">
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16h24v22H12z"/><path d="M12 24h24"/><path d="M19 16v-5M29 16v-5"/></svg>
+        <h3>Estancias cortas y largas</h3>
+        <p>Fines de semana, puentes o temporadas más largas, según calendario de la casa.</p>
+        <p class="nota">Consultar disponibilidad y precio</p>
+      </article>
+      <article class="card">
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M24 40s12-10 12-19a12 12 0 1 0-24 0c0 9 12 19 12 19z"/><circle cx="24" cy="20" r="4.5"/></svg>
+        <h3>Cómo llegar</h3>
+        <p>Barrio San Bartolomé, 20B, 48350 Busturia (Bizkaia). Indicaciones por teléfono si hace falta.</p>
+        <p class="nota">Consultar horario</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TU ESTANCIA / PASOS -->
+<section class="sec oscura" id="estancia">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Tu estancia</p>
+      <h2>Reservar es hablar con la casa</h2>
+      <p class="intro">Sin intermediarios y sin pasar por un portal: tres pasos y la respuesta la da quien lleva el agroturismo.</p>
+    </div>
+    <div class="pasos">
+      <article class="paso">
+        <h3>Llama o escribe</h3>
+        <p>Al 636 328 135 o a agroiturbe@outlook.es, con las fechas que tengas en mente y cuántos vais a ser.</p>
+      </article>
+      <article class="paso">
+        <h3>Confirmamos fechas</h3>
+        <p>Te decimos si hay sitio y qué apartado encaja. Consultar disponibilidad y precio para esas fechas concretas.</p>
+      </article>
+      <article class="paso">
+        <h3>Nos vemos en Busturia</h3>
+        <p>Queda acordada la hora de llegada y cómo encontrar la casa en el barrio San Bartolomé.</p>
+      </article>
+    </div>
+    <div class="tira">
+      <p>Teléfono directo de la casa, sin formularios intermedios.</p>
+      <a class="btn btn-lum" href="tel:+34636328135">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 13l5 2v3a2 2 0 0 1-2.2 2A16 16 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></svg>
+        Llamar al 636 328 135
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ENTORNO + HUECO GALERÍA -->
+<section class="sec alt" id="entorno">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Entorno</p>
+      <h2>Busturia, dentro de Urdaibai</h2>
+      <p class="intro">Esta maqueta deja los huecos de fotografía preparados y vacíos a propósito: las imágenes definitivas serían de la casa y del entorno, propiedad del agroturismo y alojadas en su propio dominio.</p>
+    </div>
+    <div class="galeria">
+      <div class="hueco">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 18V6h18v12z"/><path d="M3 15l5-4 4 3 3-3 6 5"/><circle cx="8.5" cy="9.5" r="1.4"/></svg>
+        <b>Hueco de fotografía</b>
+        <span>Exterior del caserío · pendiente de sesión</span>
+      </div>
+      <div class="hueco">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 18V6h18v12z"/><path d="M3 15l5-4 4 3 3-3 6 5"/><circle cx="8.5" cy="9.5" r="1.4"/></svg>
+        <b>Hueco de fotografía</b>
+        <span>Interior y habitaciones · pendiente de sesión</span>
+      </div>
+      <div class="hueco">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 18V6h18v12z"/><path d="M3 15l5-4 4 3 3-3 6 5"/><circle cx="8.5" cy="9.5" r="1.4"/></svg>
+        <b>Hueco de fotografía</b>
+        <span>Entorno y marismas · pendiente de sesión</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="sec" id="contacto">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Contacto</p>
+      <h2>Hablar con Iturbe</h2>
+      <p class="intro">Los datos de contacto reales del agroturismo, visibles desde cualquier punto de la página.</p>
+    </div>
+    <div class="contacto">
+      <div class="datos">
+        <dl style="margin:0">
+          <div class="dato">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 13l5 2v3a2 2 0 0 1-2.2 2A16 16 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></svg>
+            <div>
+              <dt>Teléfono</dt>
+              <dd><a href="tel:+34636328135">636 328 135</a></dd>
+            </div>
+          </div>
+          <div class="dato">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+            <div>
+              <dt>Dirección</dt>
+              <dd>Barrio San Bartolomé, 20B<br>48350 Busturia (Bizkaia)</dd>
+            </div>
+          </div>
+          <div class="dato">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>
+            <div>
+              <dt>Horario</dt>
+              <dd>Consultar horario<small>Se fija con la propiedad antes de publicar.</small></dd>
+            </div>
+          </div>
+          <div class="dato">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>
+            <div>
+              <dt>Correo</dt>
+              <dd><a href="mailto:agroiturbe@outlook.es">agroiturbe@outlook.es</a></dd>
+            </div>
+          </div>
+          <div class="dato">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10l8-6 8 6v10H4z"/><path d="M10 20v-6h4v6"/></svg>
+            <div>
+              <dt>Reservas</dt>
+              <dd>Consultar disponibilidad y precio<small>Respuesta directa de la casa, por teléfono o correo.</small></dd>
+            </div>
+          </div>
+        </dl>
+      </div>
+
+      <div class="mapa">
+        <svg viewBox="0 0 560 380" role="img" aria-label="Mapa esquemático: situación de Iturbe en el barrio San Bartolomé de Busturia, junto a la ría de Urdaibai.">
+          <rect width="560" height="380" fill="#f3efe4"/>
+          <!-- agua / ría -->
+          <path d="M0 0h190c-18 50-62 78-70 130-8 54 34 88 24 146-6 36-34 70-46 104H0z" fill="#cfe0dd"/>
+          <path d="M120 0c-14 46-54 76-62 126-8 52 32 86 24 142-5 34-28 68-40 100" fill="none" stroke="#a8c6c2" stroke-width="2"/>
+          <text x="46" y="200" font-family="Georgia, serif" font-size="14" fill="#5d7f7b" transform="rotate(-70 46 200)">Ría de Urdaibai</text>
+          <!-- verde / campo -->
+          <path d="M190 0h370v380H250c16-40 46-70 54-112 9-48-28-76-30-124-2-52 22-100-84-144z" fill="#e7eddd"/>
+          <g fill="none" stroke="#c9d7bd" stroke-width="2">
+            <path d="M300 40c40 18 70 10 110 26M330 110c44 10 76-4 118 10M360 190c40 14 72 2 112 14M330 266c48 8 82-6 128 8M300 330c44 12 78 0 120 12"/>
+          </g>
+          <!-- carretera principal -->
+          <path d="M150 380c40-66 74-98 86-156 12-60-18-96-10-150C232 30 250 12 262 0" fill="none" stroke="#e8dcc3" stroke-width="20" stroke-linecap="round"/>
+          <path d="M150 380c40-66 74-98 86-156 12-60-18-96-10-150C232 30 250 12 262 0" fill="none" stroke="#c8b78f" stroke-width="2" stroke-dasharray="10 9"/>
+          <text x="186" y="352" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#8a7c58" transform="rotate(-62 186 352)">Hacia Gernika</text>
+          <text x="268" y="34" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#8a7c58">Hacia Bermeo</text>
+          <!-- camino al barrio -->
+          <path d="M236 198c56 4 94-20 162-22" fill="none" stroke="#efe6d2" stroke-width="12" stroke-linecap="round"/>
+          <path d="M236 198c56 4 94-20 162-22" fill="none" stroke="#c8b78f" stroke-width="1.6" stroke-dasharray="7 7"/>
+          <!-- nucleo busturia -->
+          <g>
+            <circle cx="214" cy="268" r="7" fill="#7e9b85"/>
+            <text x="228" y="272" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#44584a">Busturia</text>
+          </g>
+          <!-- barrio san bartolome -->
+          <g>
+            <circle cx="296" cy="190" r="5.5" fill="#9bb0a1"/>
+            <text x="286" y="212" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#55685a">Barrio</text>
+            <text x="286" y="226" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#55685a">San Bartolomé</text>
+          </g>
+          <!-- ITURBE -->
+          <g>
+            <circle cx="412" cy="176" r="25" fill="#b2653c" opacity=".14"/>
+            <circle cx="412" cy="176" r="13" fill="#b2653c"/>
+            <path d="M406 178v-5l6-5 6 5v5z" fill="#fffdf8"/>
+            <text x="412" y="142" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#1d241f">Iturbe</text>
+            <text x="412" y="218" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#6b5a44">San Bartolomé, 20B</text>
+          </g>
+          <!-- norte -->
+          <g transform="translate(508 54)">
+            <path d="M0 -22L7 6 0 1 -7 6z" fill="#44584a"/>
+            <text x="0" y="24" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#44584a">N</text>
+          </g>
+        </svg>
+        <div class="pie-mapa">
+          <span class="leyenda"><i style="background:#b2653c"></i> Iturbe</span>
+          <span class="leyenda"><i style="background:#7e9b85"></i> Busturia</span>
+          <span class="leyenda"><i style="background:#cfe0dd"></i> Ría de Urdaibai</span>
+          <span>Mapa esquemático, no a escala.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PIE -->
+<footer>
+  <div class="wrap">
+    <div class="pie-top">
+      <div>
+        <h4>Iturbe</h4>
+        <p>Agroturismo en Busturia (Bizkaia), en la Reserva de la Biosfera de Urdaibai.</p>
+        <p style="margin-top:14px"><a href="tel:+34636328135">636 328 135</a> · <a href="mailto:agroiturbe@outlook.es">agroiturbe@outlook.es</a></p>
+      </div>
+      <div>
+        <p class="pie-t">Dónde estamos</p>
+        <ul class="pie-lista">
+          <li>Barrio San Bartolomé, 20B</li>
+          <li>48350 Busturia (Bizkaia)</li>
+          <li>Consultar horario</li>
+        </ul>
+      </div>
+      <div>
+        <p class="pie-t">Secciones</p>
+        <ul class="pie-lista">
+          <li><a href="#casa">La casa</a></li>
+          <li><a href="#estancia">Tu estancia</a></li>
+          <li><a href="#entorno">Entorno</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie-bot">
+      <span class="firma">Propuesta de rediseño presentada por FFFFFFstudio — Ángel Rubio, diseñador web · Alicante</span>
+      <span>Maqueta no oficial · contenido pendiente de validación con la propiedad</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

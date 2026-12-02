@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restaurante El Alfar · Consuegra (Toledo)</title>
+<meta name="description" content="Restaurante El Alfar — cocina manchega en un antiguo taller de alfarería, en Consuegra (Toledo). Carta, celebraciones y grupos, catas y eventos.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    --barro-900:#2b1812;
+    --barro-800:#3a2017;
+    --barro-700:#5c2f1f;
+    --terracota:#b4532c;
+    --terracota-claro:#cf7249;
+    --ocre:#c9954a;
+    --arena:#f4ece2;
+    --arena-2:#e9dccd;
+    --arena-3:#dbc9b4;
+    --tinta:#231913;
+    --tinta-suave:#5d4c41;
+    --blanco:#fffdfa;
+    --barra-h:44px;
+    --radio:18px;
+    --sombra:0 18px 44px -24px rgba(43,24,18,.45);
+    --fuente: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --fuente-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{max-width:100%;overflow-x:hidden}
+  body{
+    margin:0;
+    background:var(--arena);
+    color:var(--tinta);
+    font-family:var(--fuente);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--fuente-display);font-weight:600;line-height:1.12;letter-spacing:-.01em;margin:0}
+  p{margin:0}
+  ul,ol{margin:0;padding:0;list-style:none}
+
+  /* ---------- Barra fija ---------- */
+  .barra{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    min-height:var(--barra-h);
+    display:flex;align-items:center;justify-content:center;
+    gap:.5em;
+    padding:8px 14px;
+    background:var(--barro-900);
+    color:#f0e3d7;
+    font-size:12.5px;
+    line-height:1.35;
+    letter-spacing:.02em;
+    text-align:center;
+    border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .barra span{display:inline-block;max-width:100%}
+  .espaciador-barra{height:var(--barra-h)}
+
+  /* ---------- Layout ---------- */
+  .contenedor{width:100%;max-width:1120px;margin:0 auto;padding:0 clamp(18px,5vw,40px)}
+  section{padding:clamp(56px,8vw,104px) 0}
+  .etiqueta{
+    display:inline-block;
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:650;
+    color:var(--terracota);
+    margin-bottom:16px;
+  }
+  .etiqueta.clara{color:var(--ocre)}
+  .titulo-seccion{font-size:clamp(28px,4.4vw,42px);max-width:22ch}
+  .entradilla{margin-top:16px;max-width:60ch;color:var(--tinta-suave);font-size:clamp(16px,1.6vw,18.5px)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 85% 8%, rgba(201,149,74,.30) 0%, rgba(201,149,74,0) 58%),
+      radial-gradient(100% 80% at 5% 95%, rgba(180,83,44,.38) 0%, rgba(180,83,44,0) 60%),
+      linear-gradient(165deg, #341d15 0%, #4a2518 45%, #2b1812 100%);
+    color:#f7eee5;
+    padding-top:clamp(52px,9vw,92px);
+    padding-bottom:clamp(52px,9vw,92px);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 46px),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.05) 0 1px, transparent 1px 46px);
+    mask-image:radial-gradient(130% 100% at 50% 0%, #000 20%, transparent 85%);
+    -webkit-mask-image:radial-gradient(130% 100% at 50% 0%, #000 20%, transparent 85%);
+  }
+  .hero .contenedor{position:relative;z-index:1}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center}
+  .hero h1{font-size:clamp(38px,6.6vw,70px);letter-spacing:-.025em}
+  .hero h1 .linea2{display:block;color:var(--ocre)}
+  .hero-sub{margin-top:20px;max-width:46ch;color:#e4d2c2;font-size:clamp(16px,1.8vw,19px)}
+  .kicker{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:650;
+    color:#e9cfa6;
+    padding:7px 14px 7px 11px;
+    border:1px solid rgba(233,207,166,.32);
+    border-radius:999px;
+    margin-bottom:22px;
+  }
+  .kicker .punto{width:7px;height:7px;border-radius:50%;background:var(--ocre);flex:none}
+  .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 24px;
+    border-radius:999px;
+    font-weight:650;font-size:16px;
+    text-decoration:none;
+    border:1px solid transparent;
+    transition:transform .15s ease, background-color .15s ease, border-color .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn:focus-visible{outline:3px solid var(--ocre);outline-offset:3px}
+  .btn-primario{background:var(--blanco);color:var(--barro-800)}
+  .btn-primario:hover{background:#fff}
+  .btn-secundario{border-color:rgba(247,238,229,.4);color:#f7eee5}
+  .btn-secundario:hover{border-color:#f7eee5;background:rgba(255,255,255,.07)}
+  .hero-nota{margin-top:18px;font-size:14px;color:#c9b3a2}
+
+  .hero-arte{position:relative}
+  .hero-arte svg{width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
+
+  /* ---------- Servicios ---------- */
+  .servicios{background:var(--blanco)}
+  .tarjetas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,24px);margin-top:clamp(32px,4vw,48px)}
+  .tarjeta{
+    background:var(--arena);
+    border:1px solid var(--arena-3);
+    border-radius:var(--radio);
+    padding:clamp(22px,2.6vw,30px);
+    display:flex;flex-direction:column;
+    min-width:0;
+  }
+  .tarjeta .icono{
+    width:52px;height:52px;flex:none;
+    border-radius:14px;
+    background:linear-gradient(145deg,var(--terracota-claro),var(--terracota));
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:20px;
+  }
+  .tarjeta .icono svg{width:27px;height:27px}
+  .tarjeta h3{font-size:21px;margin-bottom:10px}
+  .tarjeta p{color:var(--tinta-suave);font-size:16px}
+  .tarjeta ul{margin-top:16px;display:grid;gap:8px}
+  .tarjeta li{position:relative;padding-left:18px;font-size:15px;color:var(--tinta-suave)}
+  .tarjeta li::before{
+    content:"";position:absolute;left:0;top:.62em;
+    width:7px;height:7px;border-radius:50%;background:var(--ocre);
+  }
+
+  /* ---------- Pasos ---------- */
+  .pasos{background:var(--arena-2)}
+  .lista-pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,24px);margin-top:clamp(32px,4vw,48px);counter-reset:p}
+  .paso{
+    background:var(--blanco);
+    border:1px solid var(--arena-3);
+    border-radius:var(--radio);
+    padding:clamp(22px,2.6vw,30px);
+    min-width:0;
+  }
+  .paso .num{
+    font-family:var(--fuente-display);
+    font-size:34px;line-height:1;
+    color:var(--terracota);
+    display:block;margin-bottom:14px;
+  }
+  .paso h3{font-size:20px;margin-bottom:9px}
+  .paso p{color:var(--tinta-suave);font-size:15.5px}
+
+  /* ---------- Contacto ---------- */
+  .contacto{background:var(--barro-900);color:#f3e7dc}
+  .contacto .titulo-seccion{color:#fdf6ef}
+  .contacto .entradilla{color:#d6c2b2}
+  .contacto-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,56px);margin-top:clamp(32px,4vw,48px);align-items:start}
+  .datos{display:grid;gap:14px}
+  .dato{
+    display:flex;gap:15px;align-items:flex-start;
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:16px;
+    padding:18px 20px;
+    min-width:0;
+  }
+  .dato .ico{width:22px;height:22px;flex:none;margin-top:3px;color:var(--ocre)}
+  .dato .ico svg{width:22px;height:22px}
+  .dato .cuerpo{min-width:0}
+  .dato .rotulo{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#bfa58f;font-weight:650;margin-bottom:5px}
+  .dato .valor{font-size:18px;font-weight:600;color:#fdf6ef;overflow-wrap:break-word}
+  .dato a.valor{text-decoration:none;border-bottom:1px solid rgba(201,149,74,.5);padding-bottom:1px}
+  .dato a.valor:hover{color:var(--ocre)}
+  .telefonos{display:flex;flex-wrap:wrap;gap:8px 20px}
+  .aviso-horario{
+    display:inline-flex;align-items:center;gap:9px;
+    margin-top:4px;
+    font-size:15px;color:#e6d4c3;
+  }
+
+  .mapa{
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:var(--radio);
+    padding:16px;
+  }
+  .mapa svg{width:100%;height:auto;border-radius:10px;display:block}
+  .mapa .pie-mapa{margin-top:12px;font-size:13px;color:#bfa58f;line-height:1.45}
+
+  /* ---------- Pie ---------- */
+  .pie{background:#1f110c;color:#cbb4a2;padding:clamp(40px,5vw,56px) 0}
+  .pie-grid{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-between;align-items:flex-start}
+  .pie .marca{font-family:var(--fuente-display);font-size:22px;color:#f3e7dc}
+  .pie .lineas{display:grid;gap:7px;font-size:15px;min-width:0}
+  .pie a{color:#f0ddcc;text-decoration:none;border-bottom:1px solid rgba(201,149,74,.45);overflow-wrap:break-word}
+  .pie a:hover{color:var(--ocre)}
+  .pie-credito{
+    margin-top:30px;padding-top:22px;
+    border-top:1px solid rgba(255,255,255,.1);
+    font-size:13.5px;color:#a68d7b;line-height:1.55;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-arte{order:-1;max-width:360px;margin:0 auto 6px}
+    .tarjetas,.lista-pasos{grid-template-columns:1fr}
+    .contacto-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    :root{--barra-h:58px}
+    body{font-size:16.5px}
+    .barra{font-size:11.5px;padding:8px 12px}
+    .hero h1{font-size:clamp(32px,10vw,44px)}
+    .btn{width:100%;justify-content:center}
+    .acciones{gap:10px}
+    .dato{padding:16px 16px}
+    .dato .valor{font-size:17px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="barra" role="note">
+  <span>Propuesta de diseño · maqueta no oficial · FFFFFFstudio · Ángel Rubio</span>
+</div>
+<div class="espaciador-barra" aria-hidden="true"></div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="contenedor">
+    <div class="hero-grid">
+      <div>
+        <span class="kicker"><span class="punto"></span>Consuegra · Toledo</span>
+        <h1>Restaurante<span class="linea2">El Alfar</span></h1>
+        <p class="hero-sub">Cocina manchega en un antiguo taller de alfarería. Comidas, celebraciones y grupos, catas y eventos en el centro de Consuegra.</p>
+        <div class="acciones">
+          <a class="btn btn-primario" href="tel:+34925481817">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 3.5h3.2l1.5 3.8-2 1.4a12.5 12.5 0 0 0 6.1 6.1l1.4-2 3.8 1.5v3.2a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3 5.1a1.5 1.5 0 0 1 1.5-1.6Z"/></svg>
+            Llamar al 925 48 18 17
+          </a>
+          <a class="btn btn-secundario" href="#contacto">Ver contacto y ubicación</a>
+        </div>
+        <p class="hero-nota">También atendemos reservas y presupuestos de grupo por teléfono y correo.</p>
+      </div>
+
+      <div class="hero-arte" aria-hidden="true">
+        <svg viewBox="0 0 420 420" role="presentation">
+          <defs>
+            <linearGradient id="gBarro" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#d98a5c"/>
+              <stop offset="0.55" stop-color="#b4532c"/>
+              <stop offset="1" stop-color="#6d3119"/>
+            </linearGradient>
+            <linearGradient id="gTorno" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e9cfa6" stop-opacity=".9"/>
+              <stop offset="1" stop-color="#c9954a" stop-opacity=".35"/>
+            </linearGradient>
+            <radialGradient id="gHalo" cx="50%" cy="42%" r="55%">
+              <stop offset="0" stop-color="#c9954a" stop-opacity=".40"/>
+              <stop offset="1" stop-color="#c9954a" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <circle cx="210" cy="190" r="175" fill="url(#gHalo)"/>
+          <circle cx="210" cy="190" r="143" fill="none" stroke="#e9cfa6" stroke-opacity=".22" stroke-width="1.5"/>
+          <circle cx="210" cy="190" r="118" fill="none" stroke="#e9cfa6" stroke-opacity=".14" stroke-width="1.5"/>
+
+          <!-- cántaro -->
+          <path d="M210 70c-16 0-27 7-27 15 0 5 4 9 10 11-20 10-38 33-38 66 0 48 25 76 55 76s55-28 55-76c0-33-18-56-38-66 6-2 10-6 10-11 0-8-11-15-27-15Z" fill="url(#gBarro)"/>
+          <!-- asas -->
+          <path d="M163 124c-20 4-31 18-29 34 2 14 13 22 24 23" fill="none" stroke="#8d3f20" stroke-width="9" stroke-linecap="round"/>
+          <path d="M257 124c20 4 31 18 29 34-2 14-13 22-24 23" fill="none" stroke="#8d3f20" stroke-width="9" stroke-linecap="round"/>
+          <!-- vetas del torno -->
+          <path d="M166 170c28 10 60 10 88 0" fill="none" stroke="#f1c7a5" stroke-opacity=".32" stroke-width="3" stroke-linecap="round"/>
+          <path d="M160 196c32 12 68 12 100 0" fill="none" stroke="#f1c7a5" stroke-opacity=".26" stroke-width="3" stroke-linecap="round"/>
+          <path d="M164 222c30 11 62 11 92 0" fill="none" stroke="#f1c7a5" stroke-opacity=".2" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="210" cy="85" rx="27" ry="8" fill="#5c2f1f"/>
+
+          <!-- plato / torno -->
+          <ellipse cx="210" cy="312" rx="118" ry="26" fill="url(#gTorno)"/>
+          <ellipse cx="210" cy="306" rx="118" ry="26" fill="#2b1812" fill-opacity=".55"/>
+          <ellipse cx="210" cy="306" rx="78" ry="17" fill="none" stroke="#e9cfa6" stroke-opacity=".3" stroke-width="1.5"/>
+          <ellipse cx="210" cy="306" rx="44" ry="10" fill="none" stroke="#e9cfa6" stroke-opacity=".22" stroke-width="1.5"/>
+
+          <!-- espigas de trigo esquematicas -->
+          <g stroke="#c9954a" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round" fill="none">
+            <path d="M58 300v-66"/><path d="M58 248l-13-11M58 248l13-11M58 264l-13-11M58 264l13-11M58 280l-13-11M58 280l13-11"/>
+            <path d="M362 300v-54"/><path d="M362 258l-12-10M362 258l12-10M362 274l-12-10M362 274l12-10"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= SERVICIOS ================= -->
+<section class="servicios" id="servicios">
+  <div class="contenedor">
+    <span class="etiqueta">Qué ofrecemos</span>
+    <h2 class="titulo-seccion">Mesa, celebración y eventos en un alfar</h2>
+    <p class="entradilla">Un restaurante de cocina manchega en un antiguo taller de alfarería de Consuegra, con espacio para comidas del día a día, para grupos y para actividades alrededor de la mesa.</p>
+
+    <div class="tarjetas">
+      <article class="tarjeta">
+        <div class="icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v7a2.5 2.5 0 0 0 5 0V3M8.5 12.5V21"/><path d="M16.5 3c-1.4 1.6-2 3.4-2 5.4 0 1.7.7 2.9 2 3.5V21"/></svg>
+        </div>
+        <h3>Carta y cocina manchega</h3>
+        <p>Cocina tradicional de la zona, elaborada en casa y servida en el comedor del alfar.</p>
+        <ul>
+          <li>Comidas y cenas en sala</li>
+          <li>Carta disponible en el propio restaurante</li>
+          <li>Sugerencias según temporada y mercado</li>
+        </ul>
+      </article>
+
+      <article class="tarjeta">
+        <div class="icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20c0-3.4 2.8-5.6 6.2-5.6s6.2 2.2 6.2 5.6"/><path d="M16.2 5.2a3 3 0 0 1 0 5.8M17.6 14.8c2.1.7 3.6 2.4 3.6 5.2"/></svg>
+        </div>
+        <h3>Celebraciones y grupos</h3>
+        <p>Comidas familiares, de empresa y de grupo organizadas con antelación y presupuesto a medida.</p>
+        <ul>
+          <li>Reuniones familiares y de empresa</li>
+          <li>Propuesta cerrada según el grupo</li>
+          <li>Presupuesto previo sin compromiso</li>
+        </ul>
+      </article>
+
+      <article class="tarjeta">
+        <div class="icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-1 6a4 4 0 0 1-8 0L7 3Z"/><path d="M12 15v5M8.5 20.5h7"/></svg>
+        </div>
+        <h3>Catas y eventos</h3>
+        <p>Actividades y eventos en el espacio del antiguo taller, adaptados a cada ocasión.</p>
+        <ul>
+          <li>Catas y actividades alrededor de la mesa</li>
+          <li>Eventos privados y de grupo</li>
+          <li>Organización consultada por teléfono</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CÓMO TRABAJAMOS ================= -->
+<section class="pasos" id="como-trabajamos">
+  <div class="contenedor">
+    <span class="etiqueta">Cómo trabajamos</span>
+    <h2 class="titulo-seccion">Reservar mesa o pedir presupuesto, en tres pasos</h2>
+    <p class="entradilla">Tanto para una mesa como para un grupo, el proceso es el mismo: una llamada, una propuesta y la confirmación.</p>
+
+    <ol class="lista-pasos">
+      <li class="paso">
+        <span class="num">01</span>
+        <h3>Nos cuentas qué necesitas</h3>
+        <p>Llámanos o escríbenos indicando la fecha, el número de personas y si es una comida normal, una celebración o una cata.</p>
+      </li>
+      <li class="paso">
+        <span class="num">02</span>
+        <h3>Te proponemos una opción</h3>
+        <p>Revisamos la disponibilidad y te planteamos la propuesta que mejor encaje con el grupo y la ocasión, con su presupuesto.</p>
+      </li>
+      <li class="paso">
+        <span class="num">03</span>
+        <h3>Confirmamos y te esperamos</h3>
+        <p>Cuando das el visto bueno dejamos la reserva anotada con los detalles acordados y preparamos el comedor para ese día.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section class="contacto" id="contacto">
+  <div class="contenedor">
+    <span class="etiqueta clara">Contacto</span>
+    <h2 class="titulo-seccion">Dónde estamos y cómo localizarnos</h2>
+    <p class="entradilla">Estamos en el centro de Consuegra. Para reservas, grupos y catas, lo más rápido es una llamada.</p>
+
+    <div class="contacto-grid">
+      <div class="datos">
+        <div class="dato">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3.5h3.2l1.5 3.8-2 1.4a12.5 12.5 0 0 0 6.1 6.1l1.4-2 3.8 1.5v3.2a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3 5.1a1.5 1.5 0 0 1 1.5-1.6Z"/></svg></span>
+          <div class="cuerpo">
+            <div class="rotulo">Teléfonos</div>
+            <div class="telefonos">
+              <a class="valor" href="tel:+34925481817">925 48 18 17</a>
+              <a class="valor" href="tel:+34615594294">615 59 42 94</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="dato">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <div class="cuerpo">
+            <div class="rotulo">Dirección</div>
+            <div class="valor">C/ Rosa del Azafrán, 8<br>45700 Consuegra (Toledo)</div>
+          </div>
+        </div>
+
+        <div class="dato">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2V12l3.4 2.1"/></svg></span>
+          <div class="cuerpo">
+            <div class="rotulo">Horario</div>
+            <div class="valor">Consultar horario</div>
+            <span class="aviso-horario">Llámanos para confirmar el horario del día.</span>
+          </div>
+        </div>
+
+        <div class="dato">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.6 6.5 12 13l8.4-6.5"/></svg></span>
+          <div class="cuerpo">
+            <div class="rotulo">Correo</div>
+            <a class="valor" href="mailto:ceeconsaburum@gmail.com">ceeconsaburum@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mapa">
+        <svg viewBox="0 0 520 400" role="img" aria-label="Plano esquemático de la zona: el restaurante se encuentra en la calle Rosa del Azafrán, número 8, en Consuegra.">
+          <defs>
+            <linearGradient id="gMapa" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3b2219"/>
+              <stop offset="1" stop-color="#28150f"/>
+            </linearGradient>
+          </defs>
+          <rect width="520" height="400" rx="12" fill="url(#gMapa)"/>
+
+          <!-- manzanas -->
+          <g fill="#4d2d20" stroke="#67402e" stroke-width="1.5">
+            <rect x="34" y="34" width="150" height="104" rx="7"/>
+            <rect x="216" y="34" width="118" height="104" rx="7"/>
+            <rect x="366" y="34" width="120" height="76" rx="7"/>
+            <rect x="34" y="176" width="150" height="86" rx="7"/>
+            <rect x="366" y="146" width="120" height="116" rx="7"/>
+            <rect x="34" y="300" width="112" height="66" rx="7"/>
+            <rect x="178" y="300" width="156" height="66" rx="7"/>
+            <rect x="366" y="300" width="120" height="66" rx="7"/>
+          </g>
+
+          <!-- manzana del restaurante, destacada -->
+          <rect x="216" y="176" width="118" height="86" rx="7" fill="#7a3c22" stroke="#c9954a" stroke-width="2"/>
+
+          <!-- calles -->
+          <g stroke="#1f110c" stroke-width="16" stroke-linecap="square">
+            <path d="M0 158h520"/>
+            <path d="M0 282h520"/>
+            <path d="M200 0v400"/>
+            <path d="M350 0v400"/>
+          </g>
+          <g stroke="#8a6a52" stroke-width="1.6" stroke-dasharray="9 11" opacity=".75">
+            <path d="M0 158h520"/><path d="M0 282h520"/><path d="M200 0v400"/><path d="M350 0v400"/>
+          </g>
+
+          <!-- rotulos de calle -->
+          <text x="22" y="163" fill="#f0dcc8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing=".04em">C/ Rosa del Azafrán</text>
+          <text x="22" y="287" fill="#c2a894" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" letter-spacing=".04em">Calle contigua</text>
+          <text x="214" y="22" fill="#9e7f68" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" letter-spacing=".04em">Travesía</text>
+
+          <!-- marcador -->
+          <g>
+            <circle cx="275" cy="196" r="26" fill="#c9954a" fill-opacity=".2"/>
+            <path d="M275 174c-9.4 0-17 7.6-17 17 0 11.8 17 27 17 27s17-15.2 17-27c0-9.4-7.6-17-17-17Z" fill="#b4532c" stroke="#f1d4b2" stroke-width="2.2"/>
+            <circle cx="275" cy="191" r="6" fill="#f4ece2"/>
+          </g>
+          <text x="275" y="246" text-anchor="middle" fill="#fdf6ef" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">El Alfar · nº 8</text>
+
+          <!-- norte -->
+          <g transform="translate(466,352)">
+            <circle r="20" fill="#1f110c" stroke="#67402e" stroke-width="1.5"/>
+            <path d="M0 -12 4.5 3 0 0.2 -4.5 3Z" fill="#c9954a"/>
+            <text x="0" y="14" text-anchor="middle" fill="#9e7f68" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="700">N</text>
+          </g>
+        </svg>
+        <p class="pie-mapa">Plano esquemático, solo orientativo: no representa el trazado real de las calles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= PIE ================= -->
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie-grid">
+      <div>
+        <div class="marca">Restaurante El Alfar</div>
+        <p style="margin-top:8px;font-size:15px;max-width:34ch">Cocina manchega en un antiguo taller de alfarería · Consuegra (Toledo)</p>
+      </div>
+      <div class="lineas">
+        <div>C/ Rosa del Azafrán, 8 · 45700 Consuegra (Toledo)</div>
+        <div><a href="tel:+34925481817">925 48 18 17</a> · <a href="tel:+34615594294">615 59 42 94</a></div>
+        <div><a href="mailto:ceeconsaburum@gmail.com">ceeconsaburum@gmail.com</a></div>
+        <div>Consultar horario</div>
+      </div>
+    </div>
+    <p class="pie-credito">Propuesta de rediseño presentada por FFFFFFstudio — Ángel Rubio, diseñador web · Alicante</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Desplazamiento suave compensando la barra fija
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var destino = document.querySelector(a.getAttribute('href'));
+      if(!destino) return;
+      e.preventDefault();
+      var barra = document.querySelector('.barra');
+      var alto = barra ? barra.getBoundingClientRect().height : 0;
+      var y = destino.getBoundingClientRect().top + window.pageYOffset - alto - 8;
+      window.scrollTo({top: y < 0 ? 0 : y, behavior: 'smooth'});
+    });
+  });
+  // El espaciador siempre iguala la altura real de la barra
+  function ajustar(){
+    var barra = document.querySelector('.barra');
+    var esp = document.querySelector('.espaciador-barra');
+    if(barra && esp) esp.style.height = barra.getBoundingClientRect().height + 'px';
+  }
+  window.addEventListener('resize', ajustar);
+  window.addEventListener('load', ajustar);
+  ajustar();
+})();
+</script>
+</body>
+</html>
