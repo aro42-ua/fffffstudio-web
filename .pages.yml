@@ -1,0 +1,109 @@
+# Panel de edición (Pages CMS: https://app.pagescms.org)
+# Cada apartado de "content" es una pantalla del panel. Textos y ayudas en español para la clienta.
+
+media:
+  - name: fotos
+    label: Fotos
+    input: clientes/peluqueria-eva/fotos
+    output: /fotos
+    categories: [image]
+    rename: safe
+
+content:
+  - name: peluqueria-eva
+    label: Mi web (Peluquería Eva)
+    type: file
+    path: clientes/peluqueria-eva/contenido.json
+    fields:
+      - name: aviso
+        label: Aviso arriba del todo
+        description: "Para avisos cortos: vacaciones, cierres, ofertas. Activa «Mostrar» para que salga en la web."
+        type: object
+        fields:
+          - { name: mostrar, label: Mostrar el aviso, type: boolean }
+          - { name: texto, label: Texto del aviso, type: text }
+
+      - name: portada
+        label: Portada (lo primero que se ve)
+        type: object
+        fields:
+          - { name: titulo, label: Nombre del salón, type: string }
+          - { name: subtitulo, label: Frase de presentación, type: text }
+          - name: foto
+            label: Foto grande de portada
+            description: "Mejor en vertical. Si la dejas vacía, la portada sale solo con texto."
+            type: image
+            options: { media: fotos }
+
+      - name: servicios
+        label: Servicios
+        type: object
+        fields:
+          - { name: titulo, label: Título del apartado, type: string }
+          - { name: texto, label: Texto de introducción, type: text }
+          - name: lista
+            label: Lista de servicios
+            description: "Pulsa «Añadir» para un servicio nuevo. Arrastra para cambiar el orden."
+            type: object
+            list: true
+            fields:
+              - { name: nombre, label: Nombre del servicio, type: string, required: true }
+              - { name: descripcion, label: Descripción, type: text }
+              - { name: precio, label: "Precio (opcional, p. ej. «desde 15 €»)", type: string }
+              - { name: destacado, label: Destacarlo (sale más grande), type: boolean }
+
+      - name: galeria
+        label: Fotos de la web
+        type: object
+        fields:
+          - { name: titulo, label: Título del apartado, type: string }
+          - { name: texto, label: Texto de introducción, type: text }
+          - name: fotos
+            label: Fotos
+            description: "Pulsa «Añadir» y sube una foto desde el móvil. Para quitar una, bórrala de la lista."
+            type: object
+            list: true
+            fields:
+              - { name: foto, label: Foto, type: image, options: { media: fotos } }
+              - { name: pie, label: "Texto debajo de la foto (opcional)", type: string }
+
+      - name: sobre
+        label: Sobre el salón
+        type: object
+        fields:
+          - { name: mostrar, label: Mostrar este apartado, type: boolean }
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+          - { name: foto, label: Foto, type: image, options: { media: fotos } }
+
+      - name: pasos
+        label: Tu primera visita (pasos)
+        type: object
+        fields:
+          - { name: titulo, label: Título del apartado, type: string }
+          - name: lista
+            label: Pasos
+            type: object
+            list: true
+            fields:
+              - { name: titulo, label: Título del paso, type: string }
+              - { name: texto, label: Texto, type: text }
+
+      - name: contacto
+        label: Contacto y horario
+        type: object
+        fields:
+          - { name: telefono, label: Teléfono, type: string }
+          - { name: whatsapp, label: "WhatsApp (déjalo vacío si no quieres que salga)", type: string }
+          - { name: email, label: Email, type: string }
+          - { name: direccion, label: Dirección (también mueve el mapa), type: string }
+          - { name: instagram, label: "Enlace de Instagram (opcional)", type: string }
+          - { name: facebook, label: "Enlace de Facebook (opcional)", type: string }
+          - name: horario
+            label: Horario
+            description: "Una línea por cada grupo de días, p. ej. «Lunes a viernes» · «9:00-13:00 y 15:30-19:30»."
+            type: object
+            list: true
+            fields:
+              - { name: dias, label: Días, type: string }
+              - { name: horas, label: Horas, type: string }
