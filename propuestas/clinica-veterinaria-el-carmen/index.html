@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica Veterinaria El Carmen · Consuegra (Toledo)</title>
+<meta name="description" content="Propuesta de diseño web para Clínica Veterinaria El Carmen, Consuegra (Toledo). Maqueta no oficial de FFFFFFstudio.">
+<style>
+  :root{
+    --verde:#0C5F54;
+    --verde-osc:#07403A;
+    --verde-cla:#17897A;
+    --menta:#E3F3EF;
+    --crema:#FBF8F3;
+    --coral:#E8613C;
+    --coral-cla:#FDEDE7;
+    --tinta:#132220;
+    --gris:#5B6B68;
+    --linea:#E0E6E4;
+    --blanco:#fff;
+    --r:18px;
+    --barra:42px;
+    --max:1180px;
+    --sans:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;padding-top:var(--barra);
+    font-family:var(--sans);color:var(--tinta);background:var(--crema);
+    line-height:1.6;overflow-x:clip;
+  }
+  img,svg{max-width:100%}
+  h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* ---------- barra de propuesta ---------- */
+  .barra{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    min-height:var(--barra);display:flex;flex-wrap:wrap;gap:0 5px;align-items:center;justify-content:center;
+    background:var(--verde-osc);color:#CFE8E2;
+    font-size:12.5px;letter-spacing:.04em;text-align:center;
+    padding:8px 16px;
+  }
+  .barra b{color:#fff;font-weight:600}
+  .barra span{white-space:nowrap}
+
+  /* ---------- cabecera ---------- */
+  .nav{
+    position:relative;z-index:5;display:flex;align-items:center;gap:16px;
+    justify-content:space-between;padding:18px 0 6px;
+  }
+  .marca{display:flex;align-items:center;gap:12px;min-width:0}
+  .marca .txt{min-width:0}
+  .marca .n{font-weight:700;font-size:16.5px;letter-spacing:-.01em;white-space:nowrap}
+  .marca .s{font-size:11.5px;color:var(--gris);letter-spacing:.09em;text-transform:uppercase}
+  .nav-tel{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+    background:var(--blanco);border:1px solid var(--linea);border-radius:999px;
+    padding:9px 16px;font-weight:650;font-size:14.5px;white-space:nowrap;
+    box-shadow:0 2px 10px rgba(12,95,84,.07);
+  }
+  .nav-tel svg{flex:0 0 auto}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:34px 0 64px;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+  .hero-bg svg{width:100%;height:100%;display:block}
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;background:var(--menta);
+    color:var(--verde);border-radius:999px;padding:7px 14px;font-size:12.5px;
+    font-weight:650;letter-spacing:.03em;margin-bottom:20px;
+  }
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--coral);display:block}
+  h1{font-size:clamp(32px,4.6vw,56px);font-weight:750}
+  h1 em{font-style:normal;color:var(--verde);display:block}
+  .hero p.lead{margin-top:18px;font-size:17.5px;color:var(--gris);max-width:33em}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+    border-radius:999px;padding:14px 24px;font-weight:700;font-size:16px;border:1px solid transparent;
+  }
+  .btn-pri{background:var(--coral);color:#fff;box-shadow:0 10px 24px rgba(232,97,60,.28)}
+  .btn-sec{background:var(--blanco);color:var(--verde);border-color:var(--linea)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:28px;font-size:13.5px;color:var(--gris)}
+  .hero-meta span{display:inline-flex;align-items:center;gap:8px}
+  .hero-art{position:relative}
+  .hero-art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 48px rgba(7,64,58,.16))}
+
+  /* ---------- secciones ---------- */
+  section{position:relative}
+  .sec{padding:72px 0}
+  .sec-head{max-width:36em;margin-bottom:38px}
+  .kicker{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--verde-cla)}
+  .sec-head h2{font-size:clamp(26px,3.2vw,38px);margin-top:12px;font-weight:720}
+  .sec-head p{margin-top:14px;color:var(--gris);font-size:16.5px}
+
+  .serv{background:var(--blanco);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .card{
+    background:var(--crema);border:1px solid var(--linea);border-radius:var(--r);
+    padding:24px 22px 26px;
+  }
+  .ico{
+    width:46px;height:46px;border-radius:14px;background:var(--menta);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  }
+  .card.urg{background:var(--coral-cla);border-color:#F6D3C7}
+  .card.urg .ico{background:#FBDDD2}
+  .card h3{font-size:18px;font-weight:700}
+  .card p{margin-top:9px;color:var(--gris);font-size:14.8px}
+
+  /* ---------- pasos ---------- */
+  .pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .paso{
+    background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r);
+    padding:26px 22px;position:relative;
+  }
+  .num{
+    width:38px;height:38px;border-radius:12px;background:var(--verde);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:750;font-size:17px;margin-bottom:16px;
+  }
+  .paso h3{font-size:18px}
+  .paso p{margin-top:9px;color:var(--gris);font-size:14.8px}
+
+  /* ---------- contacto ---------- */
+  .contacto{background:var(--verde);color:#EAF5F2;border-top:1px solid var(--verde-osc)}
+  .contacto .kicker{color:#8FD3C6}
+  .contacto .sec-head p{color:#C6E2DC}
+  .cont-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  .datos{display:grid;gap:14px}
+  .dato{
+    display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px 20px;
+  }
+  .dato .di{flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center}
+  .dato .dl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9ED8CB}
+  .dato .dv{font-size:17px;font-weight:700;color:#fff;margin-top:3px;word-break:break-word}
+  .dato .dv a{text-decoration:none}
+  .dato small{display:block;color:#BCDED7;font-size:13.5px;margin-top:4px}
+  .tel-cta{margin-top:4px}
+  .mapa{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px}
+  .mapa svg{width:100%;height:auto;display:block;border-radius:12px}
+  .mapa .pie{font-size:13px;color:#BCDED7;margin-top:12px;text-align:center}
+
+  /* ---------- pie ---------- */
+  footer{background:var(--verde-osc);color:#B9D7D1;padding:44px 0 36px}
+  .pie-grid{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start}
+  .pie-grid .n{color:#fff;font-weight:700;font-size:17px}
+  .pie-grid a{color:#fff;text-decoration:none;word-break:break-word}
+  .pie-dato{font-size:14.5px;margin-top:6px}
+  .credito{
+    margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);
+    font-size:13px;color:#9CC4BD;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:34px}
+    .cards,.pasos{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cont-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:620px){
+    :root{--barra:66px}
+    .barra{font-size:11px;line-height:1.35}
+    .wrap{padding:0 18px}
+    .sec{padding:52px 0}
+    .hero{padding:24px 0 46px}
+    .nav{flex-wrap:wrap;gap:12px}
+    .nav-tel{font-size:13.5px;padding:8px 14px}
+    .marca .n{font-size:15.5px;white-space:normal}
+    .cards,.pasos{grid-template-columns:1fr}
+    .hero p.lead{font-size:16.5px}
+    .btn{width:100%;justify-content:center}
+    h1{font-size:33px}
+  }
+</style>
+</head>
+<body>
+
+<div class="barra"><span>Propuesta de diseño · maqueta no oficial · </span><span><b>FFFFFFstudio</b> · Ángel Rubio</span></div>
+
+<header class="wrap nav">
+  <div class="marca">
+    <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true">
+      <defs>
+        <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#17897A"/><stop offset="1" stop-color="#07403A"/>
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" width="48" height="48" rx="14" fill="url(#gl)"/>
+      <path d="M24 36c-6-4.2-10-8.1-10-12.6A5.4 5.4 0 0 1 24 20.3a5.4 5.4 0 0 1 10 3.1C34 27.9 30 31.8 24 36Z" fill="#fff" opacity=".95"/>
+      <circle cx="15" cy="15.5" r="3.1" fill="#9FE0D2"/>
+      <circle cx="22.4" cy="12.4" r="3.1" fill="#9FE0D2"/>
+      <circle cx="29.9" cy="12.9" r="3.1" fill="#9FE0D2"/>
+      <circle cx="36.2" cy="17.4" r="3.1" fill="#9FE0D2"/>
+    </svg>
+    <div class="txt">
+      <div class="n">Clínica Veterinaria El Carmen</div>
+      <div class="s">Consuegra · Toledo</div>
+    </div>
+  </div>
+  <a class="nav-tel" href="tel:+34622718318">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0C5F54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6.6 3h3l1.5 4-2 1.4a12 12 0 0 0 5.5 5.5l1.4-2 4 1.5v3A2 2 0 0 1 18 18.4C10.8 18.4 5.6 13.2 5.6 6A2 2 0 0 1 6.6 3Z"/>
+    </svg>
+    622 718 318
+  </a>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <svg viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#E3F3EF"/><stop offset="1" stop-color="#FBF8F3"/>
+        </linearGradient>
+        <radialGradient id="g2" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#17897A" stop-opacity=".22"/>
+          <stop offset="1" stop-color="#17897A" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="g3" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#E8613C" stop-opacity=".18"/>
+          <stop offset="1" stop-color="#E8613C" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="1200" height="620" fill="url(#g1)"/>
+      <circle cx="930" cy="170" r="330" fill="url(#g2)"/>
+      <circle cx="170" cy="520" r="280" fill="url(#g3)"/>
+      <path d="M0 560c160-40 280 30 430-10S740 440 900 470s220 70 300 50v100H0Z" fill="#fff" opacity=".55"/>
+    </svg>
+  </div>
+
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><i></i> Atención veterinaria en Consuegra</span>
+      <h1>Cuidamos de tu animal <em>como de la familia</em></h1>
+      <p class="lead">Consulta, prevención y seguimiento para perros, gatos y otros animales de compañía en el centro de Consuegra. Si tienes dudas sobre tu animal, lo más rápido es una llamada.</p>
+      <div class="ctas">
+        <a class="btn btn-pri" href="tel:+34622718318">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6.6 3h3l1.5 4-2 1.4a12 12 0 0 0 5.5 5.5l1.4-2 4 1.5v3A2 2 0 0 1 18 18.4C10.8 18.4 5.6 13.2 5.6 6A2 2 0 0 1 6.6 3Z"/>
+          </svg>
+          Llamar al 622 718 318
+        </a>
+        <a class="btn btn-sec" href="#servicios">Ver servicios</a>
+      </div>
+      <div class="hero-meta">
+        <span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#17897A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          C/ General Primo de Rivera, 52 · Consuegra
+        </span>
+        <span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#17897A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>
+          Consultar horario
+        </span>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 520 420">
+        <defs>
+          <linearGradient id="h1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#EFF8F6"/>
+          </linearGradient>
+          <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#17897A"/><stop offset="1" stop-color="#0C5F54"/>
+          </linearGradient>
+        </defs>
+        <rect x="14" y="18" width="492" height="384" rx="30" fill="url(#h1)" stroke="#E0E6E4"/>
+        <!-- perro -->
+        <g transform="translate(300 215)">
+          <ellipse cx="-78" cy="-22" rx="26" ry="44" transform="rotate(-18 -78 -22)" fill="#0C5F54"/>
+          <ellipse cx="78" cy="-22" rx="26" ry="44" transform="rotate(18 78 -22)" fill="#0C5F54"/>
+          <ellipse cx="0" cy="0" rx="82" ry="74" fill="url(#h2)"/>
+          <ellipse cx="0" cy="34" rx="40" ry="31" fill="#E6F4F0"/>
+          <ellipse cx="0" cy="18" rx="13" ry="9.5" fill="#0C5F54"/>
+          <path d="M0 27v10M0 37c-6 6-16 3-17-4M0 37c6 6 16 3 17-4" stroke="#0C5F54" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+          <circle cx="-31" cy="-14" r="8" fill="#fff"/><circle cx="31" cy="-14" r="8" fill="#fff"/>
+          <circle cx="-29" cy="-12" r="3.6" fill="#07403A"/><circle cx="33" cy="-12" r="3.6" fill="#07403A"/>
+        </g>
+        <!-- gato -->
+        <g transform="translate(135 268)">
+          <path d="M-42-36 -30-6l-12 2Z" fill="#E8613C"/>
+          <path d="M42-36 30-6l12 2Z" fill="#E8613C"/>
+          <ellipse cx="0" cy="8" rx="48" ry="43" fill="#E8613C"/>
+          <circle cx="-17" cy="0" r="6.4" fill="#fff"/><circle cx="17" cy="0" r="6.4" fill="#fff"/>
+          <circle cx="-16" cy="1" r="2.9" fill="#8C2E13"/><circle cx="18" cy="1" r="2.9" fill="#8C2E13"/>
+          <path d="M0 16l-5-5h10Z" fill="#8C2E13"/>
+          <path d="M0 16v5M0 21c-5 5-12 2-13-3M0 21c5 5 12 2 13-3" stroke="#8C2E13" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <g stroke="#FBDDD2" stroke-width="2.4" stroke-linecap="round">
+            <path d="M-24 14h-24M-24 21l-22 7M24 14h24M24 21l22 7"/>
+          </g>
+        </g>
+        <!-- cruz veterinaria -->
+        <g transform="translate(398 56)">
+          <rect x="0" y="0" width="74" height="74" rx="22" fill="#E3F3EF"/>
+          <path d="M37 18v38M18 37h38" stroke="#0C5F54" stroke-width="8" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICIOS ================= -->
+<section class="sec serv" id="servicios">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Servicios</div>
+      <h2>Todo lo que tu animal necesita, en un mismo sitio</h2>
+      <p>Servicios habituales de clínica veterinaria. Para saber si lo que necesitas se realiza en la clínica, lo mejor es preguntar por teléfono.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0C5F54" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 5h4l2 5 2-9 2 7 1.5 3H20"/><path d="M4 16h16"/>
+          </svg>
+        </div>
+        <h3>Consulta general</h3>
+        <p>Revisión del animal, exploración y diagnóstico, con explicación clara de qué le pasa y qué toca hacer.</p>
+      </div>
+      <div class="card">
+        <div class="ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0C5F54" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 3l7 7"/><path d="M17.5 6.5 9 15l-4 1 1-4 8.5-8.5"/><path d="M4 20h7"/>
+          </svg>
+        </div>
+        <h3>Vacunación y desparasitación</h3>
+        <p>Calendario de vacunas y tratamientos antiparasitarios internos y externos, con recordatorio de la siguiente dosis.</p>
+      </div>
+      <div class="card">
+        <div class="ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0C5F54" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><path d="M16.2 16.2 21 21"/><path d="M11 8v6M8 11h6"/>
+          </svg>
+        </div>
+        <h3>Diagnóstico</h3>
+        <p>Pruebas de apoyo al diagnóstico para concretar el problema antes de empezar cualquier tratamiento.</p>
+      </div>
+      <div class="card">
+        <div class="ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0C5F54" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21s7-6.1 7-11a7 7 0 0 0-14 0c0 4.9 7 11 7 11Z"/><path d="M9.5 10h5M12 7.5v5"/>
+          </svg>
+        </div>
+        <h3>Cirugía y esterilización</h3>
+        <p>Intervenciones programadas con revisión previa y seguimiento posterior hasta que el animal se recupera.</p>
+      </div>
+      <div class="card">
+        <div class="ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0C5F54" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20c-5-3.4-8-6.6-8-10a4.4 4.4 0 0 1 8-2.6A4.4 4.4 0 0 1 20 10c0 3.4-3 6.6-8 10Z"/>
+          </svg>
+        </div>
+        <h3>Identificación y cartilla</h3>
+        <p>Microchip, cartilla sanitaria y documentación del animal al día para viajes y trámites.</p>
+      </div>
+      <div class="card urg">
+        <div class="ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8613C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/>
+          </svg>
+        </div>
+        <h3>Urgencias</h3>
+        <p>Si tu animal ha tenido un accidente o se ha puesto malo de golpe, llama al <a href="tel:+34622718318"><strong>622 718 318</strong></a> y te indicamos qué hacer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRIMERA VISITA ================= -->
+<section class="sec" id="primera-visita">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Tu primera visita</div>
+      <h2>Tres pasos y ya está</h2>
+      <p>Si es la primera vez que vienes a la clínica, así funciona.</p>
+    </div>
+    <div class="pasos">
+      <div class="paso">
+        <div class="num">1</div>
+        <h3>Llama y cuéntanos</h3>
+        <p>Marca el 622 718 318 y explica qué le pasa a tu animal. Te decimos si hace falta traerlo y qué conviene preparar.</p>
+      </div>
+      <div class="paso">
+        <div class="num">2</div>
+        <h3>Ven a la clínica</h3>
+        <p>Estamos en C/ General Primo de Rivera, 52, en Consuegra. Trae la cartilla del animal si la tienes a mano.</p>
+      </div>
+      <div class="paso">
+        <div class="num">3</div>
+        <h3>Revisión y plan</h3>
+        <p>Exploramos al animal, te explicamos el diagnóstico y acordamos el tratamiento y las revisiones que haga falta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section class="sec contacto" id="contacto">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Contacto</div>
+      <h2>Estamos en el centro de Consuegra</h2>
+      <p>Para pedir cita, preguntar por un servicio o consultar el horario de atención, llámanos.</p>
+    </div>
+    <div class="cont-grid">
+      <div class="datos">
+        <div class="dato">
+          <div class="di">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6.6 3h3l1.5 4-2 1.4a12 12 0 0 0 5.5 5.5l1.4-2 4 1.5v3A2 2 0 0 1 18 18.4C10.8 18.4 5.6 13.2 5.6 6A2 2 0 0 1 6.6 3Z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="dl">Teléfono</div>
+            <div class="dv"><a href="tel:+34622718318">622 718 318</a></div>
+            <small>Llamadas y consultas sobre tu animal.</small>
+            <div class="tel-cta"><a class="btn btn-pri" href="tel:+34622718318" style="margin-top:12px;font-size:15px;padding:12px 20px">Llamar ahora</a></div>
+          </div>
+        </div>
+        <div class="dato">
+          <div class="di">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="dl">Dirección</div>
+            <div class="dv">C/ General Primo de Rivera, 52</div>
+            <small>45700 Consuegra (Toledo)</small>
+          </div>
+        </div>
+        <div class="dato">
+          <div class="di">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="dl">Horario</div>
+            <div class="dv">Consultar horario</div>
+            <small>Llama al 622 718 318 para confirmar la hora de atención.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="mapa">
+        <svg viewBox="0 0 520 380" role="img" aria-label="Mapa esquemático de la zona de la clínica en Consuegra">
+          <defs>
+            <linearGradient id="m1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#0A4F47"/><stop offset="1" stop-color="#073E38"/>
+            </linearGradient>
+          </defs>
+          <rect width="520" height="380" rx="12" fill="url(#m1)"/>
+          <g stroke="#1C6A5F" stroke-width="22" stroke-linecap="round">
+            <path d="M-10 120H530"/><path d="M-10 268H530"/><path d="M120 -10V390"/><path d="M360 -10V390"/>
+          </g>
+          <g stroke="#2E8576" stroke-width="8" stroke-linecap="round" opacity=".8">
+            <path d="M-10 196H530"/><path d="M240 -10V390"/>
+          </g>
+          <g stroke="#17897A" stroke-width="2" stroke-dasharray="7 9" opacity=".55">
+            <path d="M-10 60H530"/><path d="M-10 330H530"/><path d="M450 -10V390"/><path d="M46 -10V390"/>
+          </g>
+          <!-- manzanas -->
+          <g fill="#0E5A51" opacity=".85">
+            <rect x="140" y="140" width="80" height="38" rx="6"/>
+            <rect x="260" y="140" width="80" height="38" rx="6"/>
+            <rect x="140" y="214" width="80" height="38" rx="6"/>
+            <rect x="380" y="214" width="56" height="38" rx="6"/>
+            <rect x="60" y="290" width="46" height="30" rx="6"/>
+            <rect x="380" y="60" width="56" height="42" rx="6"/>
+          </g>
+          <!-- calle principal etiquetada -->
+          <text x="18" y="262" fill="#9FE0D2" font-family="Segoe UI, system-ui, sans-serif" font-size="13" letter-spacing=".06em">C/ GENERAL PRIMO DE RIVERA</text>
+          <!-- chincheta -->
+          <g transform="translate(336 230)">
+            <circle cx="12" cy="40" r="22" fill="#E8613C" opacity=".22"/>
+            <path d="M12 56C12 56 0 40.5 0 30a12 12 0 0 1 24 0c0 10.5-12 26-12 26Z" fill="#E8613C"/>
+            <circle cx="12" cy="29" r="4.6" fill="#fff"/>
+            <rect x="-62" y="-20" width="148" height="40" rx="12" fill="#fff"/>
+            <text x="12" y="0" text-anchor="middle" fill="#0C5F54" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700">Clínica Veterinaria</text>
+            <text x="12" y="15" text-anchor="middle" fill="#0C5F54" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700">El Carmen · nº 52</text>
+          </g>
+          <!-- rosa de los vientos -->
+          <g transform="translate(466 332)" opacity=".9">
+            <circle r="20" fill="#0A4A43" stroke="#2E8576"/>
+            <path d="M0 -13 4 0 0 13 -4 0Z" fill="#9FE0D2"/>
+            <text x="0" y="-22" text-anchor="middle" fill="#9FE0D2" font-family="Segoe UI, system-ui, sans-serif" font-size="9">N</text>
+          </g>
+        </svg>
+        <div class="pie">Mapa esquemático: ubicación aproximada en la calle. Consultar la dirección exacta al llamar.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PIE ================= -->
+<footer>
+  <div class="wrap">
+    <div class="pie-grid">
+      <div>
+        <div class="n">Clínica Veterinaria El Carmen</div>
+        <div class="pie-dato">C/ General Primo de Rivera, 52 · 45700 Consuegra (Toledo)</div>
+      </div>
+      <div>
+        <div class="n">Contacto</div>
+        <div class="pie-dato">Teléfono: <a href="tel:+34622718318">622 718 318</a></div>
+        <div class="pie-dato">Email: <a href="mailto:luisplazamorales@gmail.com">luisplazamorales@gmail.com</a></div>
+        <div class="pie-dato">Horario: consultar horario</div>
+      </div>
+    </div>
+    <div class="credito">Propuesta de rediseño presentada por FFFFFFstudio — Ángel Rubio, diseñador web · Alicante</div>
+  </div>
+</footer>
+
+</body>
+</html>

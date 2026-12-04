@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Énfely · Peluquería y estética en Consuegra</title>
+<style>
+:root{
+  --ink:#241a22;
+  --ink-soft:#5d4e58;
+  --cream:#fbf7f4;
+  --cream-2:#f3ebe5;
+  --plum:#5b2b45;
+  --plum-dark:#3d1b2e;
+  --rose:#c98b86;
+  --gold:#c7a26b;
+  --line:rgba(91,43,69,.14);
+  --maxw:1140px;
+  --r:20px;
+  --shadow:0 18px 44px -24px rgba(61,27,46,.38);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+body{padding-top:56px}
+@media(min-width:560px){body{padding-top:36px}}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 22px}
+
+/* ---------- barra fija propuesta ---------- */
+.bar{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  background:var(--plum-dark);color:#f6e9ef;
+  font-size:12px;letter-spacing:.055em;text-transform:uppercase;
+  padding:9px 14px;text-align:center;line-height:1.35;
+  border-bottom:1px solid rgba(199,162,107,.35);
+}
+.bar b{font-weight:700;color:var(--gold)}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:40;
+  background:rgba(251,247,244,.93);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(8px);
+}
+.nav-in{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:12px 22px;max-width:var(--maxw);margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;min-width:0}
+.logo .mark{flex:0 0 auto}
+.logo-t{font-size:19px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--plum)}
+.logo-s{display:block;font-size:10px;letter-spacing:.2em;color:var(--ink-soft);text-transform:uppercase;font-weight:400}
+.nav-links{display:none;gap:22px;font-size:13.5px;letter-spacing:.04em}
+.nav-links a{text-decoration:none;color:var(--ink-soft)}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:12px 20px;border-radius:999px;text-decoration:none;
+  font-size:14.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap;
+}
+.btn-main{background:var(--plum);color:#fff;box-shadow:var(--shadow)}
+.btn-ghost{background:transparent;color:var(--plum);border:1.5px solid var(--plum)}
+.btn-light{background:#fff;color:var(--plum)}
+.btn-nav{padding:10px 16px;font-size:13.5px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding:54px 0 48px;
+  background:
+   radial-gradient(900px 520px at 88% -10%,#f6dfe3 0%,rgba(246,223,227,0) 62%),
+   radial-gradient(700px 480px at 2% 104%,#efe4d6 0%,rgba(239,228,214,0) 60%),
+   linear-gradient(180deg,#fbf7f4 0%,#f7eff0 100%);
+}
+.hero-deco{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero-in{position:relative;display:grid;grid-template-columns:1fr;gap:34px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--plum);
+  background:rgba(255,255,255,.75);border:1px solid var(--line);padding:7px 14px;border-radius:999px}
+h1{font-size:clamp(34px,8.2vw,62px);line-height:1.04;margin:18px 0 0;letter-spacing:-.015em;font-weight:700;color:var(--plum-dark)}
+h1 em{font-style:italic;color:var(--rose)}
+.lead{font-size:clamp(15.5px,2.4vw,19px);color:var(--ink-soft);margin:16px 0 0;max-width:30em}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-note{margin-top:16px;font-size:13px;color:var(--ink-soft)}
+.hero-art{width:100%}
+
+/* ---------- secciones ---------- */
+section{padding:62px 0}
+.sec-head{max-width:34em}
+.kicker{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);font-weight:700}
+h2{font-size:clamp(26px,4.6vw,40px);line-height:1.12;margin:12px 0 0;letter-spacing:-.01em;color:var(--plum-dark)}
+.sub{color:var(--ink-soft);margin:12px 0 0}
+h3{margin:0;font-size:19px;letter-spacing:-.005em;color:var(--plum-dark)}
+
+/* ---------- servicios ---------- */
+.serv{background:#fff}
+.grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:34px}
+.card{
+  border:1px solid var(--line);border-radius:var(--r);padding:24px;
+  background:linear-gradient(180deg,#fff 0%,var(--cream) 100%);
+}
+.card ul{margin:14px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--ink-soft)}
+.card li{padding:6px 0 6px 18px;position:relative;border-top:1px solid rgba(91,43,69,.07)}
+.card li:first-child{border-top:0}
+.card li:before{content:"";position:absolute;left:0;top:15px;width:7px;height:7px;border-radius:50%;background:var(--rose)}
+.ic{width:46px;height:46px;border-radius:14px;background:var(--cream-2);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.card-feat{background:linear-gradient(145deg,var(--plum) 0%,var(--plum-dark) 100%);color:#fff;border-color:transparent}
+.card-feat h3{color:#fff}
+.card-feat ul{color:#eddde4}
+.card-feat li{border-top-color:rgba(255,255,255,.14)}
+.card-feat li:before{background:var(--gold)}
+.card-feat .ic{background:rgba(255,255,255,.12)}
+.card-feat .ftag{display:inline-block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+
+/* ---------- pasos ---------- */
+.steps{display:grid;grid-template-columns:1fr;gap:16px;margin-top:34px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;position:relative}
+.step .n{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--rose);display:block;margin-bottom:10px}
+.step p{margin:10px 0 0;color:var(--ink-soft);font-size:14.5px}
+.step .btn{margin-top:16px}
+
+/* ---------- galería ---------- */
+.gal{background:#fff}
+.frames{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px}
+.frame{
+  position:relative;border-radius:16px;overflow:hidden;
+  border:1.5px dashed rgba(91,43,69,.3);
+  background:repeating-linear-gradient(135deg,var(--cream) 0 12px,#f6efe9 12px 24px);
+  aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;
+}
+.frame.w{grid-column:span 2;aspect-ratio:16/9}
+.frame span{
+  position:absolute;bottom:10px;left:10px;right:10px;text-align:center;
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--plum);
+  background:rgba(255,255,255,.82);border-radius:999px;padding:5px 8px;
+}
+.gal-note{margin-top:18px;font-size:13.5px;color:var(--ink-soft);border-left:3px solid var(--gold);padding-left:14px;max-width:46em}
+
+/* ---------- contacto ---------- */
+.contact{background:linear-gradient(170deg,var(--plum-dark) 0%,var(--plum) 100%);color:#fff}
+.contact h2,.contact h3{color:#fff}
+.contact .kicker{color:var(--gold)}
+.contact .sub{color:#e9d6de}
+.c-grid{display:grid;grid-template-columns:1fr;gap:22px;margin-top:32px}
+.c-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:var(--r);padding:24px}
+.c-row{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid rgba(255,255,255,.14)}
+.c-row:first-of-type{border-top:0}
+.c-row .ci{flex:0 0 auto;margin-top:2px}
+.c-row b{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.c-row p{margin:3px 0 0;color:#f3e4ea;font-size:15px;word-break:break-word}
+.tels{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.tels .btn{justify-content:center}
+.map{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.18);background:#2d1424}
+.map svg{width:100%;height:auto}
+.map-cap{font-size:12px;color:#dcc6d0;padding:10px 14px;background:rgba(0,0,0,.16)}
+
+/* ---------- pie ---------- */
+footer{background:#1f1219;color:#e3d4db;padding:44px 0 34px;font-size:14px}
+.f-grid{display:grid;grid-template-columns:1fr;gap:20px}
+footer a{color:#fff}
+.f-mail{font-size:16px;font-weight:700;word-break:break-all}
+.f-sig{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;color:#b9a3ad;line-height:1.6}
+.f-sig strong{color:var(--gold);font-weight:700}
+
+@media(min-width:720px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .frames{grid-template-columns:repeat(3,1fr)}
+  .c-grid{grid-template-columns:1.05fr .95fr}
+  .f-grid{grid-template-columns:1.4fr 1fr}
+  .tels{flex-direction:row}
+  .tels .btn{flex:1}
+}
+@media(min-width:1000px){
+  .nav-links{display:flex}
+  .hero{padding:78px 0 72px}
+  .hero-in{grid-template-columns:1.06fr .94fr;gap:48px}
+  .grid{grid-template-columns:repeat(6,1fr)}
+  .grid>.card{grid-column:span 2}
+  .grid>.card:nth-child(4),.grid>.card:nth-child(5){grid-column:span 3}
+  .card-feat{grid-column:span 6 !important}
+  .frames{grid-template-columns:repeat(4,1fr);gap:16px}
+  .card-feat .in{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;align-items:start}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">Propuesta de diseño · maqueta no oficial · FFFFFFstudio · Ángel Rubio</div>
+
+<nav class="nav" style="top:0">
+  <div class="nav-in">
+    <div class="logo">
+      <svg class="mark" width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#5b2b45"/><stop offset="1" stop-color="#c98b86"/></linearGradient></defs>
+        <circle cx="19" cy="19" r="18" fill="url(#lg)"/>
+        <path d="M11 27c3-10 8-14 16-18-5 6-6 9-6 13 0 3-3 5-10 5z" fill="#fbf7f4" opacity=".92"/>
+        <circle cx="25.5" cy="24" r="2.4" fill="#c7a26b"/>
+      </svg>
+      <span>
+        <span class="logo-t">Énfely</span>
+        <span class="logo-s">Peluquería y estética</span>
+      </span>
+    </div>
+    <div class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#cita">Cómo pedir cita</a>
+      <a href="#galeria">Galería</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <a class="btn btn-main btn-nav" href="tel:+34607832882">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A18 18 0 013 5a2 2 0 012-2z" fill="#fff"/></svg>
+      Llamar
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <svg class="hero-deco" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#c98b86" stop-opacity=".30"/><stop offset="1" stop-color="#c7a26b" stop-opacity="0"/></linearGradient>
+    </defs>
+    <path d="M0 470c150-70 260 30 420-40s300-150 460-90 320 10 320 10V600H0z" fill="url(#hg1)"/>
+    <circle cx="1080" cy="120" r="150" fill="#5b2b45" opacity=".06"/>
+  </svg>
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow">
+        <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#c98b86"/></svg>
+        Consuegra · Toledo
+      </span>
+      <h1>Tu pelo y tu piel,<br><em>en buenas manos</em></h1>
+      <p class="lead">Peluquería y centro de estética en el centro de Consuegra. Corte, color, tratamientos capilares y estética facial y corporal, con cita previa por teléfono.</p>
+      <div class="cta-row">
+        <a class="btn btn-main" href="tel:+34607832882">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A18 18 0 013 5a2 2 0 012-2z" fill="#fff"/></svg>
+          Pedir cita · 607 832 882
+        </a>
+        <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+      </div>
+      <p class="hero-note">C/ Perros, 19, bajo · 45700 Consuegra (Toledo) · Consultar horario</p>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 520 440" role="img" aria-label="Ilustración de salón de peluquería y estética">
+        <defs>
+          <linearGradient id="a1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b2b45"/><stop offset="1" stop-color="#8d4762"/></linearGradient>
+          <linearGradient id="a2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e2e3"/><stop offset="1" stop-color="#e8d2c3"/></linearGradient>
+          <linearGradient id="a3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c7a26b"/><stop offset="1" stop-color="#e3c694"/></linearGradient>
+        </defs>
+        <rect x="18" y="18" width="484" height="404" rx="28" fill="url(#a2)"/>
+        <circle cx="150" cy="150" r="96" fill="url(#a1)" opacity=".1"/>
+        <!-- silueta -->
+        <path d="M168 300c-6-62 10-116 60-130 52-15 86 20 90 70 4 44-14 64-14 94" fill="none" stroke="url(#a1)" stroke-width="16" stroke-linecap="round"/>
+        <circle cx="228" cy="184" r="44" fill="#fff" opacity=".85"/>
+        <path d="M196 182c0-28 16-46 40-46s38 18 38 44c0 8-4 10-8 6-10-10-44-14-56 2-6 8-14 4-14-6z" fill="url(#a1)"/>
+        <path d="M186 330h96c10 0 16 8 14 18l-6 42h-112l-6-42c-2-10 4-18 14-18z" fill="url(#a1)" opacity=".9"/>
+        <!-- tijeras -->
+        <g transform="translate(336 86) rotate(14)">
+          <circle cx="12" cy="12" r="13" fill="none" stroke="url(#a3)" stroke-width="7"/>
+          <circle cx="52" cy="12" r="13" fill="none" stroke="url(#a3)" stroke-width="7"/>
+          <path d="M20 22l56 76M44 22l-56 76" stroke="url(#a3)" stroke-width="7" stroke-linecap="round"/>
+        </g>
+        <!-- frascos estética -->
+        <g transform="translate(348 268)">
+          <rect x="0" y="26" width="42" height="74" rx="12" fill="#fff" opacity=".92"/>
+          <rect x="12" y="10" width="18" height="20" rx="6" fill="url(#a3)"/>
+          <rect x="8" y="58" width="26" height="6" rx="3" fill="#c98b86"/>
+          <rect x="58" y="44" width="52" height="56" rx="14" fill="url(#a1)" opacity=".85"/>
+          <circle cx="84" cy="34" r="11" fill="url(#a3)"/>
+        </g>
+        <!-- gotas -->
+        <circle cx="96" cy="356" r="9" fill="#c98b86" opacity=".6"/>
+        <circle cx="124" cy="378" r="6" fill="#c7a26b" opacity=".7"/>
+        <circle cx="440" cy="150" r="8" fill="#c98b86" opacity=".5"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- SERVICIOS -->
+<section class="serv" id="servicios">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Servicios</span>
+      <h2>Peluquería y estética, en un mismo sitio</h2>
+      <p class="sub">Estos son los bloques de servicio habituales del sector; el salón confirma por teléfono qué incluye cada uno y su precio.</p>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="6" cy="18" r="3" fill="none" stroke="#5b2b45" stroke-width="2"/>
+          <circle cx="18" cy="18" r="3" fill="none" stroke="#5b2b45" stroke-width="2"/>
+          <path d="M8 16L19 3M16 16L5 3" stroke="#5b2b45" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Peluquería</h3>
+        <ul>
+          <li>Corte de señora, caballero y niños</li>
+          <li>Lavado, secado y peinado</li>
+          <li>Recogidos y peinados de fiesta</li>
+          <li>Asesoramiento de forma y visagismo</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3c4 5 6 7.5 6 10.5A6 6 0 016 13.5C6 10.5 8 8 12 3z" fill="none" stroke="#5b2b45" stroke-width="2"/>
+          <circle cx="12" cy="14" r="2.4" fill="#c98b86"/></svg></div>
+        <h3>Color</h3>
+        <ul>
+          <li>Tinte y retoque de raíz</li>
+          <li>Mechas, balayage y babylights</li>
+          <li>Decoloración y matices</li>
+          <li>Cobertura de canas</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 20c2-9 7-14 16-17-3 7-4 10-4 13 0 2.5-3 4-12 4z" fill="none" stroke="#5b2b45" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M8 17c2-4 5-6 9-8" stroke="#c98b86" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Tratamientos capilares</h3>
+        <ul>
+          <li>Hidratación y nutrición</li>
+          <li>Tratamientos anticaída y cuero cabelludo</li>
+          <li>Alisados y tratamientos de keratina</li>
+          <li>Reparación de puntas</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8" fill="none" stroke="#5b2b45" stroke-width="2"/>
+          <path d="M9 10.5c1-1 2-1 3 0M15 10.5c-.6-.6-1.2-.8-1.8-.5" stroke="#5b2b45" stroke-width="2" stroke-linecap="round"/>
+          <path d="M9.5 15c1.6 1.2 3.4 1.2 5 0" stroke="#c98b86" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Estética facial</h3>
+        <ul>
+          <li>Limpieza de cutis e higiene facial</li>
+          <li>Tratamientos hidratantes</li>
+          <li>Diseño y tinte de cejas y pestañas</li>
+          <li>Depilación facial</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 3c0 5-3 6-3 10a5 5 0 0010 0c0-4-4-6-4-10" fill="none" stroke="#5b2b45" stroke-width="2" stroke-linecap="round"/>
+          <path d="M16 12c3 1 4 3 4 5a3 3 0 11-6 0" fill="none" stroke="#c98b86" stroke-width="2"/></svg></div>
+        <h3>Estética corporal</h3>
+        <ul>
+          <li>Depilación corporal</li>
+          <li>Manicura y pedicura</li>
+          <li>Esmaltado semipermanente</li>
+          <li>Tratamientos corporales</li>
+        </ul>
+      </div>
+
+      <div class="card card-feat">
+        <div class="in">
+          <div>
+            <span class="ftag">Se reserva con antelación</span>
+            <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2l2.3 6.2L21 9l-5 4 1.6 7L12 16.6 6.4 20 8 13 3 9l6.7-.8z" fill="none" stroke="#c7a26b" stroke-width="2" stroke-linejoin="round"/></svg></div>
+            <h3>Novias y eventos</h3>
+          </div>
+          <ul>
+            <li>Prueba de peinado y maquillaje</li>
+            <li>Recogidos de novia e invitadas</li>
+            <li>Preparación de piel antes del día</li>
+          </ul>
+          <ul>
+            <li>Madrinas, comuniones y bautizos</li>
+            <li>Grupos y reservas por horas</li>
+            <li>Planificación de la fecha por teléfono</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CITA -->
+<section id="cita">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Cómo pedir cita</span>
+      <h2>Tres pasos y listo</h2>
+      <p class="sub">La cita se gestiona por teléfono. Para novias y eventos conviene llamar con tiempo, porque hay prueba previa.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="n">PASO 1</span>
+        <h3>Llama al salón</h3>
+        <p>Marca cualquiera de los dos teléfonos de Énfely. Si no hay respuesta en ese momento, prueba con el otro número.</p>
+        <a class="btn btn-main" href="tel:+34607832882">
+          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A18 18 0 013 5a2 2 0 012-2z" fill="#fff"/></svg>
+          607 832 882
+        </a>
+      </div>
+      <div class="step">
+        <span class="n">PASO 2</span>
+        <h3>Cuenta qué necesitas</h3>
+        <p>Indica el servicio (corte, color, tratamiento, estética, novia o evento) y el día que te viene bien. Así se reserva el tiempo necesario.</p>
+      </div>
+      <div class="step">
+        <span class="n">PASO 3</span>
+        <h3>Confirma y ven</h3>
+        <p>Te confirman día y hora. El salón está en C/ Perros, 19, bajo, en Consuegra. Para el horario de atención, consultar por teléfono.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="gal" id="galeria">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Galería</span>
+      <h2>Espacio reservado para los trabajos del salón</h2>
+      <p class="sub">Estos marcos están preparados para las fotos reales de Énfely. En esta maqueta aparecen vacíos a propósito: las imágenes las aporta el negocio.</p>
+    </div>
+    <div class="frames">
+      <div class="frame w"><span>Marco libre · foto del salón</span></div>
+      <div class="frame"><span>Marco libre · color</span></div>
+      <div class="frame"><span>Marco libre · corte</span></div>
+      <div class="frame"><span>Marco libre · recogido</span></div>
+      <div class="frame"><span>Marco libre · estética</span></div>
+      <div class="frame w"><span>Marco libre · novia o evento</span></div>
+    </div>
+    <p class="gal-note">Para la web definitiva bastan entre 8 y 12 fotos hechas con el móvil en el propio salón, con buena luz. No se ha añadido ninguna imagen de archivo ni simulación de trabajos.</p>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Contacto</span>
+      <h2>Énfely, en el centro de Consuegra</h2>
+      <p class="sub">Dos teléfonos para pedir cita y una dirección a pie de calle.</p>
+    </div>
+    <div class="c-grid">
+      <div class="c-box">
+        <div class="c-row">
+          <span class="ci"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.1 7-12A7 7 0 005 10c0 4.9 7 12 7 12z" fill="none" stroke="#c7a26b" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="#c7a26b"/></svg></span>
+          <div><b>Dirección</b><p>C/ Perros, 19, bajo<br>45700 Consuegra (Toledo)</p></div>
+        </div>
+        <div class="c-row">
+          <span class="ci"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#c7a26b" stroke-width="2"/><path d="M12 7v5l4 2" stroke="#c7a26b" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <div><b>Horario</b><p>Consultar horario</p></div>
+        </div>
+        <div class="c-row">
+          <span class="ci"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="#c7a26b" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="#c7a26b" stroke-width="2"/></svg></span>
+          <div><b>Email</b><p><a href="mailto:enfely.perros19@hotmail.com" style="color:#fff">enfely.perros19@hotmail.com</a></p></div>
+        </div>
+        <div class="tels">
+          <a class="btn btn-light" href="tel:+34607832882">
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A18 18 0 013 5a2 2 0 012-2z" fill="#5b2b45"/></svg>
+            607 832 882
+          </a>
+          <a class="btn btn-light" href="tel:+34678429413">
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A18 18 0 013 5a2 2 0 012-2z" fill="#5b2b45"/></svg>
+            678 429 413
+          </a>
+        </div>
+      </div>
+
+      <div class="c-box" style="padding:18px">
+        <div class="map">
+          <svg viewBox="0 0 420 300" role="img" aria-label="Mapa esquemático de la ubicación en C/ Perros, 19, Consuegra">
+            <rect width="420" height="300" fill="#36182a"/>
+            <g stroke="#5b2b45" stroke-width="18" stroke-linecap="square">
+              <path d="M-10 90h440"/><path d="M-10 215h440"/><path d="M110 -10v320"/><path d="M300 -10v320"/>
+            </g>
+            <g stroke="#c98b86" stroke-width="5" stroke-dasharray="12 10" opacity=".8">
+              <path d="M110 152h190"/>
+            </g>
+            <g fill="#4a2338">
+              <rect x="20" y="110" width="72" height="88" rx="6"/>
+              <rect x="212" y="160" width="72" height="38" rx="6"/>
+              <rect x="318" y="106" width="84" height="92" rx="6"/>
+            </g>
+            <text x="16" y="66" fill="#d9bfcb" font-family="Helvetica,Arial" font-size="13">Casco urbano</text>
+            <text x="316" y="236" fill="#d9bfcb" font-family="Helvetica,Arial" font-size="13">Consuegra</text>
+            <text x="124" y="136" fill="#eedbe4" font-family="Helvetica,Arial" font-size="13">C/ Perros</text>
+            <g transform="translate(190 112)">
+              <circle cx="14" cy="14" r="22" fill="#c7a26b" opacity=".25"/>
+              <path d="M14 36s13-13.5 13-22A13 13 0 101 14c0 8.5 13 22 13 22z" fill="#c7a26b"/>
+              <circle cx="14" cy="14" r="5" fill="#36182a"/>
+            </g>
+            <text x="138" y="192" fill="#fff" font-family="Helvetica,Arial" font-size="14" font-weight="bold">Énfely · nº 19, bajo</text>
+          </svg>
+          <p class="map-cap">Esquema orientativo dibujado para la maqueta, no es un mapa a escala.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="logo" style="margin-bottom:12px">
+          <span>
+            <span class="logo-t" style="color:#fff">Énfely</span>
+            <span class="logo-s" style="color:#b9a3ad">Peluquería y estética · Consuegra</span>
+          </span>
+        </div>
+        <p style="margin:0;color:#c9b5bf">C/ Perros, 19, bajo · 45700 Consuegra (Toledo)<br>Consultar horario</p>
+      </div>
+      <div>
+        <p style="margin:0 0 4px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)">Email</p>
+        <p class="f-mail" style="margin:0 0 14px"><a href="mailto:enfely.perros19@hotmail.com">enfely.perros19@hotmail.com</a></p>
+        <p style="margin:0"><a href="tel:+34607832882">607 832 882</a> · <a href="tel:+34678429413">678 429 413</a></p>
+      </div>
+    </div>
+    <p class="f-sig"><strong>Propuesta de rediseño presentada por FFFFFFstudio — Ángel Rubio, diseñador web · Alicante</strong><br>
+    Maqueta no oficial, sin vinculación con el negocio. Datos de contacto tomados del Directorio de Empresas Locales del Ayuntamiento de Consuegra. Sin fotografías, horarios, precios ni reseñas: los aporta el negocio.</p>
+  </div>
+</footer>
+
+</body>
+</html>

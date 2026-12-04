@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica Dental Romacho · Guadix</title>
+<style>
+  :root{
+    --azul-900:#0b2a3d;
+    --azul-700:#124866;
+    --azul-500:#1b6b94;
+    --azul-300:#8ec6df;
+    --azul-50:#eef7fb;
+    --menta:#2fa89b;
+    --menta-50:#e7f6f4;
+    --texto:#17313f;
+    --texto-sv:#4d6c7c;
+    --blanco:#ffffff;
+    --borde:#dbe8ef;
+    --radio:16px;
+    --barra:42px;
+    --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--texto);
+    background:var(--blanco);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding-top:var(--barra);
+  }
+  img,svg{max-width:100%;display:block}
+  a{color:inherit}
+
+  /* ---------- barra de propuesta ---------- */
+  .aviso{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    min-height:var(--barra);
+    display:flex;align-items:center;justify-content:center;
+    background:var(--azul-900);color:#dceaf3;
+    font-size:12.5px;letter-spacing:.02em;
+    padding:9px 16px;text-align:center;
+    border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .aviso span{display:inline-block;max-width:100%}
+
+  /* ---------- cabecera ---------- */
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+  header.nav{
+    position:relative;z-index:90;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:saturate(140%) blur(8px);
+    border-bottom:1px solid var(--borde);
+  }
+  .nav-in{display:flex;align-items:center;gap:20px;min-height:72px;flex-wrap:wrap;padding-block:14px}
+  .marca{display:flex;align-items:center;gap:11px;text-decoration:none;flex:0 0 auto}
+  .marca .logo{width:38px;height:38px;flex:0 0 38px}
+  .marca b{display:block;font-size:16px;letter-spacing:.01em;line-height:1.15}
+  .marca small{display:block;font-size:11.5px;color:var(--texto-sv);letter-spacing:.14em;text-transform:uppercase}
+  nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+  nav a{text-decoration:none;font-size:14.5px;color:var(--texto-sv);padding:4px 0;border-bottom:2px solid transparent}
+  nav a:hover{color:var(--azul-700);border-bottom-color:var(--menta)}
+  .nav-cta{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    text-decoration:none;font-size:15px;font-weight:600;
+    padding:12px 20px;border-radius:999px;border:1px solid transparent;
+    white-space:nowrap;
+  }
+  .btn-pri{background:var(--azul-700);color:#fff}
+  .btn-pri:hover{background:var(--azul-900)}
+  .btn-sec{background:#fff;color:var(--azul-700);border-color:var(--borde)}
+  .btn-sec:hover{border-color:var(--azul-300)}
+  .btn-menta{background:var(--menta);color:#fff}
+  .btn-menta:hover{background:#25897e}
+  .btn svg{flex:0 0 17px;width:17px;height:17px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 520px at 85% -10%, #d9eef6 0%, rgba(217,238,246,0) 70%),
+      linear-gradient(170deg,var(--azul-50) 0%,#ffffff 62%);
+    border-bottom:1px solid var(--borde);
+  }
+  .hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-block:72px 76px}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--menta-50);color:#1d7a70;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    padding:7px 14px;border-radius:999px;margin-bottom:22px;
+  }
+  h1{
+    font-size:46px;line-height:1.1;margin:0 0 18px;letter-spacing:-.02em;
+    color:var(--azul-900);font-weight:700;
+  }
+  h1 em{font-style:normal;color:var(--azul-500)}
+  .hero p.lead{font-size:18px;color:var(--texto-sv);margin:0 0 30px;max-width:30em}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-datos{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;padding-top:26px;border-top:1px solid var(--borde)}
+  .hero-datos div{font-size:14px;color:var(--texto-sv)}
+  .hero-datos strong{display:block;color:var(--azul-900);font-size:15.5px}
+
+  .hero-art{position:relative}
+  .hero-art .card{
+    background:#fff;border:1px solid var(--borde);border-radius:24px;
+    padding:18px;box-shadow:0 24px 60px -32px rgba(11,42,61,.35);
+  }
+
+  /* ---------- secciones ---------- */
+  section{padding:76px 0}
+  .sec-head{max-width:40em;margin-bottom:40px}
+  .kicker{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--menta);margin:0 0 12px}
+  h2{font-size:33px;line-height:1.2;margin:0 0 14px;letter-spacing:-.015em;color:var(--azul-900)}
+  h2+p{margin:0;color:var(--texto-sv);font-size:16.5px}
+
+  .grid-serv{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .serv{
+    background:#fff;border:1px solid var(--borde);border-radius:var(--radio);
+    padding:26px 24px 28px;
+  }
+  .serv:hover{border-color:var(--azul-300);box-shadow:0 18px 40px -30px rgba(11,42,61,.4)}
+  .serv .ico{
+    width:50px;height:50px;border-radius:14px;background:var(--azul-50);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  }
+  .serv .ico svg{width:26px;height:26px}
+  .serv h3{margin:0 0 8px;font-size:18px;color:var(--azul-900)}
+  .serv p{margin:0;font-size:14.8px;color:var(--texto-sv)}
+
+  .pasos-sec{background:var(--azul-50);border-top:1px solid var(--borde);border-bottom:1px solid var(--borde)}
+  .grid-pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .paso{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:28px 24px}
+  .paso .num{
+    width:40px;height:40px;border-radius:50%;background:var(--azul-700);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;margin-bottom:16px;
+  }
+  .paso h3{margin:0 0 8px;font-size:18px;color:var(--azul-900)}
+  .paso p{margin:0;font-size:14.8px;color:var(--texto-sv)}
+
+  /* ---------- contacto ---------- */
+  .grid-cont{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:start}
+  .bloque{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:28px}
+  .dato{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--borde)}
+  .dato:last-child{border-bottom:0;padding-bottom:0}
+  .dato:first-child{padding-top:0}
+  .dato .ico{width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:var(--menta-50);display:flex;align-items:center;justify-content:center}
+  .dato .ico svg{width:19px;height:19px}
+  .dato h4{margin:0 0 4px;font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--texto-sv);font-weight:700}
+  .dato p{margin:0;font-size:16px;color:var(--azul-900)}
+  .dato a{color:var(--azul-700);text-decoration:none;font-weight:600}
+  .dato a:hover{text-decoration:underline}
+  .dato .btn-pri,.dato .btn-menta{color:#fff}
+  .dato .btn:hover{text-decoration:none}
+  .tel-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .mapa{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:14px}
+  .mapa-pie{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--texto-sv);padding:12px 8px 4px}
+
+  /* ---------- pie ---------- */
+  footer{background:var(--azul-900);color:#c7dceb;padding:56px 0 30px;margin-top:0}
+  .pie-in{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:34px}
+  footer h5{margin:0 0 14px;font-size:12.5px;letter-spacing:.15em;text-transform:uppercase;color:#7fb3cf}
+  footer p{margin:0 0 10px;font-size:14.8px}
+  footer a{color:#eaf4fa;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .pie-marca{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+  .pie-marca b{color:#fff;font-size:17px}
+  .credito{
+    margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);
+    display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;
+    font-size:13px;color:#8fb6cd;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .hero-in{grid-template-columns:1fr;gap:38px;padding-block:52px 56px}
+    .grid-serv{grid-template-columns:repeat(2,1fr)}
+    .grid-cont{grid-template-columns:1fr}
+    .pie-in{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:720px){
+    :root{--barra:58px}
+    .wrap{padding:0 16px}
+    .nav-in{min-height:0;gap:14px;padding-block:16px}
+    .hero-in{padding-block:44px 52px}
+    .nav-cta{margin-left:0;width:100%}
+    .nav-cta .btn{flex:1 1 auto;justify-content:center}
+    nav{width:100%}
+    nav ul{gap:14px 18px}
+    section{padding:52px 0}
+    h1{font-size:31px}
+    .hero p.lead{font-size:16.5px}
+    h2{font-size:25px}
+    .grid-serv,.grid-pasos{grid-template-columns:1fr}
+    .pie-in{grid-template-columns:1fr;gap:26px}
+    .hero-btns .btn{flex:1 1 100%;justify-content:center}
+    .hero-datos{gap:18px}
+    .aviso{font-size:11.5px;line-height:1.35;padding:8px 14px}
+  }
+  @media (max-width:420px){
+    h1{font-size:28px}
+    .marca small{letter-spacing:.1em;font-size:10.5px}
+  }
+</style>
+</head>
+<body>
+
+<div class="aviso"><span>Propuesta de diseño · maqueta no oficial · FFFFFFstudio · Ángel Rubio</span></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="marca" href="#inicio">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#1b6b94"/><stop offset="1" stop-color="#2fa89b"/>
+        </linearGradient></defs>
+        <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#lg)"/>
+        <path d="M24 13c-4.6 0-7.5 2-7.5 6.4 0 4 1.1 6.4 1.9 9.6.6 2.4.6 5 2.4 5 1.6 0 1.6-2.4 3.2-2.4s1.6 2.4 3.2 2.4c1.8 0 1.8-2.6 2.4-5 .8-3.2 1.9-5.6 1.9-9.6C31.5 15 28.6 13 24 13z" fill="#fff" opacity=".95"/>
+      </svg>
+      <span>
+        <b>Clínica Dental Romacho</b>
+        <small>Guadix · Granada</small>
+      </span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#primera-visita">Tu primera visita</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-pri" href="tel:958044314">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        958 044 314
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0">
+    <div class="wrap hero-in">
+      <div>
+        <span class="pill">Clínica dental en Guadix</span>
+        <h1>Tu salud dental, <em>cerca de casa</em> y en buenas manos.</h1>
+        <p class="lead">Atención dental para toda la familia en el centro de Guadix: revisiones, tratamientos y seguimiento, explicados con claridad y sin prisas.</p>
+        <div class="hero-btns">
+          <a class="btn btn-pri" href="tel:958044314">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+            Pedir cita: 958 044 314
+          </a>
+          <a class="btn btn-sec" href="#servicios">Ver servicios</a>
+        </div>
+        <div class="hero-datos">
+          <div><strong>Avda. Medina Olmos 45, bajo</strong>18500 Guadix (Granada)</div>
+          <div><strong>958 044 314 · 675 737 788</strong>Consultar horario</div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="card">
+          <svg viewBox="0 0 520 400" role="img" aria-label="Ilustración de una consulta dental limpia y luminosa">
+            <defs>
+              <linearGradient id="fondo" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#eaf6fb"/><stop offset="1" stop-color="#ffffff"/>
+              </linearGradient>
+              <linearGradient id="gmenta" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2fa89b"/><stop offset="1" stop-color="#8ec6df"/>
+              </linearGradient>
+              <linearGradient id="gazul" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#1b6b94"/><stop offset="1" stop-color="#124866"/>
+              </linearGradient>
+            </defs>
+            <rect width="520" height="400" rx="16" fill="url(#fondo)"/>
+            <circle cx="430" cy="78" r="92" fill="#d7edf6" opacity=".7"/>
+            <circle cx="92" cy="330" r="70" fill="#e7f6f4" opacity=".9"/>
+            <!-- diente grande -->
+            <path d="M258 96c-36 0-58 16-58 50 0 31 9 50 15 75 5 19 4 40 19 40 13 0 13-19 25-19s12 19 25 19c15 0 14-21 19-40 6-25 15-44 15-75 0-34-24-50-60-50z" fill="url(#gazul)"/>
+            <path d="M258 118c-23 0-37 10-37 31 0 9 2 17 5 25 9-13 20-19 32-19 13 0 24 6 33 19 3-8 4-16 4-25 0-21-14-31-37-31z" fill="#fff" opacity=".22"/>
+            <!-- escudo / check -->
+            <g transform="translate(336 230)">
+              <path d="M44 0 88 16v34c0 28-18 48-44 58C18 98 0 78 0 50V16L44 0z" fill="url(#gmenta)"/>
+              <path d="M26 50l14 14 24-28" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <!-- destellos -->
+            <g stroke="#2fa89b" stroke-width="5" stroke-linecap="round" opacity=".75">
+              <path d="M120 120h24"/><path d="M132 108v24"/>
+              <path d="M396 162h18"/><path d="M405 153v18"/>
+            </g>
+            <rect x="40" y="248" width="150" height="14" rx="7" fill="#cfe6f0"/>
+            <rect x="40" y="274" width="104" height="14" rx="7" fill="#dfeef5"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Servicios</p>
+        <h2>Tratamientos dentales para toda la familia</h2>
+        <p>Un mismo equipo para el cuidado del día a día y para los tratamientos que necesitan más seguimiento.</p>
+      </div>
+      <div class="grid-serv">
+
+        <article class="serv">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1b6b94" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/><path d="M9 11h2l1-2 1.5 4 1-2h1.5"/></svg></div>
+          <h3>Revisión y limpieza</h3>
+          <p>Exploración de la boca y limpieza profesional para prevenir caries y problemas de encías antes de que molesten.</p>
+        </article>
+
+        <article class="serv">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1b6b94" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 0-6.5 1.8-6.5 5.5 0 3.3 1 5.4 1.6 8.1.6 2.1.5 4.4 2.1 4.4 1.4 0 1.4-2.1 2.8-2.1s1.4 2.1 2.8 2.1c1.6 0 1.5-2.3 2.1-4.4.6-2.7 1.6-4.8 1.6-8.1C18.5 4.8 16 3 12 3z"/></svg></div>
+          <h3>Odontología general</h3>
+          <p>Caries, empastes, endodoncia y extracciones. El cuidado básico que resuelve la mayoría de las consultas.</p>
+        </article>
+
+        <article class="serv">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1b6b94" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18"/><path d="M3 15h18"/><rect x="5" y="5" width="4" height="4" rx="1"/><rect x="15" y="5" width="4" height="4" rx="1"/><rect x="10" y="15" width="4" height="4" rx="1"/></svg></div>
+          <h3>Ortodoncia</h3>
+          <p>Corrección de la posición de los dientes y de la mordida, con estudio previo y revisiones de seguimiento.</p>
+        </article>
+
+        <article class="serv">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1b6b94" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v6"/><path d="M9 5h6"/><path d="M9 9h6l-1 4h-4z"/><path d="M11 13v9"/><path d="M13 13v9"/></svg></div>
+          <h3>Implantes</h3>
+          <p>Sustitución de dientes ausentes para recuperar la masticación y el aspecto natural de la sonrisa.</p>
+        </article>
+
+        <article class="serv">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1b6b94" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18 16l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></div>
+          <h3>Estética dental</h3>
+          <p>Blanqueamiento, carillas y reconstrucciones para mejorar el color y la forma de los dientes.</p>
+        </article>
+
+        <article class="serv">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1b6b94" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/><path d="M10 8h4"/></svg></div>
+          <h3>Odontopediatría</h3>
+          <p>Atención dental infantil, con revisiones adaptadas a cada edad y acompañamiento para que la visita sea tranquila.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIMERA VISITA -->
+  <section id="primera-visita" class="pasos-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Tu primera visita</p>
+        <h2>Así es tu primera cita, en tres pasos</h2>
+        <p>Sin sorpresas: sabes qué va a pasar antes de entrar por la puerta.</p>
+      </div>
+      <div class="grid-pasos">
+        <article class="paso">
+          <div class="num">1</div>
+          <h3>Pides cita por teléfono</h3>
+          <p>Llamas al 958 044 314 o al 675 737 788, cuentas brevemente qué te ocurre y buscamos un hueco que te encaje.</p>
+        </article>
+        <article class="paso">
+          <div class="num">2</div>
+          <h3>Revisión y diagnóstico</h3>
+          <p>En la consulta exploramos la boca, valoramos el estado de dientes y encías y te explicamos lo que vemos en palabras claras.</p>
+        </article>
+        <article class="paso">
+          <div class="num">3</div>
+          <h3>Plan de tratamiento</h3>
+          <p>Te proponemos las opciones disponibles, resolvemos tus dudas y decides con calma cómo quieres continuar.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Contacto</p>
+        <h2>Estamos en el centro de Guadix</h2>
+        <p>La forma más rápida de conseguir cita es llamando por teléfono.</p>
+      </div>
+      <div class="grid-cont">
+
+        <div class="bloque">
+          <div class="dato">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1d7a70" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
+            <div>
+              <h4>Teléfonos</h4>
+              <p><a href="tel:958044314">958 044 314</a></p>
+              <p><a href="tel:675737788">675 737 788</a></p>
+              <div class="tel-row">
+                <a class="btn btn-pri" href="tel:958044314">Llamar al fijo</a>
+                <a class="btn btn-menta" href="tel:675737788">Llamar al móvil</a>
+              </div>
+            </div>
+          </div>
+          <div class="dato">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1d7a70" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div>
+              <h4>Dirección</h4>
+              <p>Avda. Medina Olmos 45, bajo<br>18500 Guadix (Granada)</p>
+            </div>
+          </div>
+          <div class="dato">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1d7a70" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+            <div>
+              <h4>Horario</h4>
+              <p>Consultar horario</p>
+            </div>
+          </div>
+          <div class="dato">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1d7a70" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></div>
+            <div>
+              <h4>Correo electrónico</h4>
+              <p><a href="mailto:info@clinicaromacho.com">info@clinicaromacho.com</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mapa">
+          <svg viewBox="0 0 640 420" role="img" aria-label="Plano esquemático dibujado a mano de la zona de la clínica en Guadix">
+            <rect width="640" height="420" rx="12" fill="#f3f8fb"/>
+            <!-- manzanas -->
+            <g fill="#e4eff5">
+              <rect x="34" y="34" width="190" height="120" rx="8"/>
+              <rect x="268" y="34" width="150" height="120" rx="8"/>
+              <rect x="462" y="34" width="144" height="120" rx="8"/>
+              <rect x="34" y="258" width="190" height="128" rx="8"/>
+              <rect x="268" y="258" width="150" height="128" rx="8"/>
+              <rect x="462" y="258" width="144" height="128" rx="8"/>
+            </g>
+            <!-- calles -->
+            <g stroke="#c2dbe8" stroke-width="22" stroke-linecap="round" fill="none">
+              <path d="M24 205 Q 320 190 616 208"/>
+              <path d="M246 20 Q 252 210 244 400"/>
+              <path d="M440 20 Q 446 210 438 400"/>
+            </g>
+            <g stroke="#ffffff" stroke-width="3" stroke-dasharray="14 12" fill="none">
+              <path d="M24 205 Q 320 190 616 208"/>
+              <path d="M246 20 Q 252 210 244 400"/>
+              <path d="M440 20 Q 446 210 438 400"/>
+            </g>
+            <!-- etiquetas de calle -->
+            <text x="60" y="198" font-family="-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="15" font-weight="700" fill="#4d6c7c">Avda. Medina Olmos</text>
+            <text x="300" y="330" font-family="-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" fill="#7c99a8">Calle del entorno</text>
+            <text x="68" y="104" font-family="-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" fill="#7c99a8">Centro de Guadix</text>
+            <!-- marcador -->
+            <g transform="translate(300 148)">
+              <ellipse cx="0" cy="62" rx="22" ry="7" fill="#0b2a3d" opacity=".16"/>
+              <path d="M0 58C0 58 -26 30 -26 14A26 26 0 0 1 26 14C26 30 0 58 0 58z" fill="#1b6b94"/>
+              <circle cx="0" cy="14" r="9" fill="#fff"/>
+            </g>
+            <g transform="translate(336 120)">
+              <rect x="0" y="0" width="236" height="60" rx="12" fill="#ffffff" stroke="#dbe8ef"/>
+              <text x="16" y="25" font-family="-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="700" fill="#0b2a3d">Clínica Dental Romacho</text>
+              <text x="16" y="45" font-family="-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" fill="#4d6c7c">Avda. Medina Olmos 45, bajo</text>
+            </g>
+          </svg>
+          <div class="mapa-pie">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#7c99a8" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 17px;margin-top:3px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>
+            <span>Plano esquemático orientativo, dibujado para esta propuesta. No sustituye a un mapa real.</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pie-in">
+      <div>
+        <div class="pie-marca">
+          <svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="1" y="1" width="46" height="46" rx="13" fill="#1b6b94"/>
+            <path d="M24 13c-4.6 0-7.5 2-7.5 6.4 0 4 1.1 6.4 1.9 9.6.6 2.4.6 5 2.4 5 1.6 0 1.6-2.4 3.2-2.4s1.6 2.4 3.2 2.4c1.8 0 1.8-2.6 2.4-5 .8-3.2 1.9-5.6 1.9-9.6C31.5 15 28.6 13 24 13z" fill="#fff" opacity=".95"/>
+          </svg>
+          <b>Clínica Dental Romacho</b>
+        </div>
+        <p>Avda. Medina Olmos 45, bajo<br>18500 Guadix (Granada)</p>
+      </div>
+      <div>
+        <h5>Contacto</h5>
+        <p><a href="tel:958044314">958 044 314</a></p>
+        <p><a href="tel:675737788">675 737 788</a></p>
+        <p><a href="mailto:info@clinicaromacho.com">info@clinicaromacho.com</a></p>
+      </div>
+      <div>
+        <h5>Secciones</h5>
+        <p><a href="#servicios">Servicios</a></p>
+        <p><a href="#primera-visita">Tu primera visita</a></p>
+        <p><a href="#contacto">Contacto</a></p>
+        <p>Consultar horario</p>
+      </div>
+    </div>
+    <div class="credito">
+      <span>Propuesta de rediseño presentada por FFFFFFstudio — Ángel Rubio, diseñador web · Alicante</span>
+      <span>Maqueta de demostración, sin vinculación oficial con la clínica.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

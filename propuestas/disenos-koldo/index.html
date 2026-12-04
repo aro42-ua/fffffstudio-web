@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diseños Koldo · Reformas de cocinas y baños en Bermeo</title>
+<meta name="description" content="Diseños Koldo, Bermeo (Bizkaia): reformas de cocinas y baños, mueblería y tapicería, y venta de materiales de construcción.">
+<style>
+  :root{
+    --tinta:#1b1f23;
+    --tinta-2:#3c454d;
+    --papel:#f6f3ef;
+    --papel-2:#fffdfb;
+    --linea:#e2dbd2;
+    --nogal:#7a4a2b;
+    --nogal-2:#9c6239;
+    --verde:#2f4f45;
+    --verde-2:#426b5e;
+    --arena:#d9cbb8;
+    --radio:16px;
+    --max:1120px;
+    --barra:46px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    color:var(--tinta);
+    background:var(--papel);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%;display:block}
+  a{color:inherit}
+
+  /* Barra fija de propuesta */
+  .aviso{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    min-height:var(--barra);
+    display:flex;align-items:center;justify-content:center;
+    background:var(--tinta);color:#f3eee8;
+    font-size:12.5px;letter-spacing:.02em;
+    padding:9px 16px;text-align:center;
+    border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .aviso span{display:inline-block;max-width:100%}
+
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* Cabecera */
+  header.sitio{
+    margin-top:var(--barra);
+    background:var(--papel-2);
+    border-bottom:1px solid var(--linea);
+  }
+  .cab{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;flex-wrap:wrap}
+  .marca{display:flex;align-items:center;gap:12px;min-width:0}
+  .marca .logo{flex:0 0 auto}
+  .marca b{display:block;font-size:19px;letter-spacing:-.01em;line-height:1.2}
+  .marca small{display:block;font-size:12px;color:var(--tinta-2);letter-spacing:.06em;text-transform:uppercase}
+  nav.menu{display:flex;gap:22px;flex-wrap:wrap}
+  nav.menu a{font-size:14px;color:var(--tinta-2);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+  nav.menu a:hover{color:var(--nogal);border-bottom-color:var(--nogal)}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:14px 22px;border-radius:999px;text-decoration:none;
+    font-size:15px;font-weight:600;line-height:1;
+    transition:transform .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-pri{background:var(--nogal);color:#fff;box-shadow:0 6px 18px rgba(122,74,43,.22)}
+  .btn-sec{background:transparent;color:var(--tinta);border:1px solid var(--tinta);}
+
+  /* Hero */
+  .hero{
+    background:
+      radial-gradient(1200px 500px at 85% -10%, rgba(156,98,57,.20), transparent 60%),
+      linear-gradient(160deg,#fffdfb 0%,#f3ece3 55%,#e8ded1 100%);
+    border-bottom:1px solid var(--linea);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:72px 0 76px}
+  .eyebrow{
+    display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--verde);background:rgba(47,79,69,.08);
+    padding:7px 14px;border-radius:999px;margin-bottom:22px;
+  }
+  h1{font-size:clamp(30px,4.4vw,52px);line-height:1.08;letter-spacing:-.025em;margin:0 0 18px;font-weight:700}
+  .hero p.lead{font-size:clamp(16px,1.4vw,19px);color:var(--tinta-2);margin:0 0 30px;max-width:34em}
+  .acciones{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .acciones .nota{font-size:13px;color:var(--tinta-2)}
+  .hero-art{border-radius:var(--radio);overflow:hidden;box-shadow:0 18px 50px rgba(27,31,35,.14)}
+
+  /* Secciones */
+  section{padding:76px 0}
+  .sec-cab{max-width:46em;margin:0 0 42px}
+  .sec-cab h2{font-size:clamp(24px,2.8vw,34px);line-height:1.18;letter-spacing:-.02em;margin:0 0 12px}
+  .sec-cab p{color:var(--tinta-2);margin:0;font-size:16.5px}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--nogal);display:block;margin-bottom:12px;font-weight:600}
+
+  /* Servicios */
+  #servicios{background:var(--papel-2);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{
+    background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio);
+    padding:26px 24px 28px;display:flex;flex-direction:column;gap:12px;
+  }
+  .card .ico{width:46px;height:46px;border-radius:12px;background:linear-gradient(145deg,var(--verde),var(--verde-2));display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .card:nth-child(2) .ico,.card:nth-child(4) .ico{background:linear-gradient(145deg,var(--nogal),var(--nogal-2))}
+  .card h3{margin:4px 0 0;font-size:18px;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--tinta-2);font-size:15px}
+
+  /* Pasos */
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:p}
+  .paso{
+    background:var(--papel-2);border:1px solid var(--linea);border-radius:var(--radio);padding:28px 24px;
+    position:relative;
+  }
+  .paso .num{
+    width:40px;height:40px;border-radius:50%;background:var(--tinta);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;margin-bottom:16px;
+  }
+  .paso h3{margin:0 0 8px;font-size:17.5px}
+  .paso p{margin:0;color:var(--tinta-2);font-size:15px}
+
+  /* Contacto */
+  #contacto{background:linear-gradient(175deg,#2a3137 0%,#1b1f23 100%);color:#efe9e2}
+  #contacto .sec-cab h2{color:#fff}
+  #contacto .sec-cab p{color:#c5bdb4}
+  #contacto .kicker{color:var(--arena)}
+  .cont-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
+  .datos{display:grid;gap:16px}
+  .dato{
+    display:flex;gap:14px;align-items:flex-start;
+    background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;padding:18px 20px;
+  }
+  .dato .ico{flex:0 0 auto;margin-top:2px}
+  .dato .et{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--arena);display:block;margin-bottom:5px}
+  .dato strong{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;word-break:break-word}
+  .dato a{text-decoration:none;color:#fff}
+  .dato a:hover{text-decoration:underline}
+  .dato p{margin:4px 0 0;font-size:14.5px;color:#c5bdb4}
+  .tels{display:flex;flex-direction:column;gap:4px}
+  .mapa{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px;overflow:hidden}
+  .mapa figcaption{font-size:13px;color:#c5bdb4;margin-top:12px}
+  .mapa svg{border-radius:10px;width:100%;height:auto}
+
+  /* Pie */
+  footer{background:#14181b;color:#b9b1a8;padding:40px 0 48px}
+  footer .fgrid{display:flex;gap:28px;justify-content:space-between;flex-wrap:wrap;align-items:flex-start}
+  footer a{color:#efe9e2;text-decoration:none;word-break:break-word}
+  footer a:hover{text-decoration:underline}
+  footer .fcol p{margin:0 0 6px;font-size:14.5px}
+  footer .credito{
+    margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);
+    font-size:13.5px;color:#cdc5bc;
+  }
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:34px;padding:52px 0 56px}
+    .cards{grid-template-columns:1fr 1fr}
+    .pasos{grid-template-columns:1fr}
+    .cont-grid{grid-template-columns:1fr;gap:28px}
+  }
+  @media (max-width:620px){
+    :root{--barra:62px}
+    .wrap{padding:0 18px}
+    .aviso{font-size:12px;line-height:1.35}
+    section{padding:52px 0}
+    .cab{padding-block:16px}
+    nav.menu{gap:16px;width:100%}
+    nav.menu a{font-size:13.5px}
+    .cards{grid-template-columns:1fr}
+    .acciones .btn{width:100%}
+    .sec-cab{margin-bottom:30px}
+  }
+</style>
+</head>
+<body>
+
+<div class="aviso"><span>Propuesta de diseño · maqueta no oficial · FFFFFFstudio · Ángel Rubio</span></div>
+
+<header class="sitio">
+  <div class="wrap cab">
+    <div class="marca">
+      <svg class="logo" width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+        <rect width="42" height="42" rx="11" fill="#7a4a2b"/>
+        <path d="M10 27.5 21 12l11 15.5z" fill="none" stroke="#f6f3ef" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M14.5 27.5h13" stroke="#d9cbb8" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <b>Diseños Koldo</b>
+        <small>Bermeo · Bizkaia</small>
+      </div>
+    </div>
+    <nav class="menu">
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Reformas · Mueble · Tapicería</span>
+      <h1>Reformas de cocinas y baños en Bermeo</h1>
+      <p class="lead">Mueblería y tapicería a medida y venta de materiales de construcción. Trabajo artesanal y acompañamiento desde la primera visita hasta el último remate.</p>
+      <div class="acciones">
+        <a class="btn btn-pri" href="tel:652771064">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 3h3l1.4 4-2 1.4a12 12 0 0 0 6.6 6.6L17 13l4 1.4v3A2.6 2.6 0 0 1 18.4 20C10.4 19.4 4.6 13.6 4 5.6A2.6 2.6 0 0 1 6.6 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          Llamar 652 77 10 64
+        </a>
+        <a class="btn btn-sec" href="#servicios">Ver servicios</a>
+      </div>
+      <p class="nota" style="margin-top:18px">Bizkaiko Jaurerria, 11 · 48370 Bermeo (Bizkaia)</p>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 560 420" role="img" aria-label="Ilustración de una cocina y mobiliario a medida">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2f4f45"/><stop offset="1" stop-color="#1b2a26"/>
+          </linearGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c58d5d"/><stop offset="1" stop-color="#8a5530"/>
+          </linearGradient>
+          <linearGradient id="g3" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#efe6da"/><stop offset="1" stop-color="#ddd0bd"/>
+          </linearGradient>
+        </defs>
+        <rect width="560" height="420" fill="url(#g1)"/>
+        <rect x="0" y="286" width="560" height="134" fill="url(#g2)" opacity=".92"/>
+        <!-- muebles altos -->
+        <rect x="44" y="54" width="150" height="104" rx="7" fill="url(#g3)"/>
+        <line x1="119" y1="54" x2="119" y2="158" stroke="#b9a991" stroke-width="2"/>
+        <rect x="104" y="100" width="30" height="5" rx="2.5" fill="#8a5530"/>
+        <rect x="214" y="54" width="104" height="104" rx="7" fill="#efe6da" opacity=".55"/>
+        <!-- ventana -->
+        <rect x="372" y="60" width="148" height="112" rx="8" fill="#f7f2ea" opacity=".2" stroke="#efe6da" stroke-width="2.5"/>
+        <line x1="446" y1="60" x2="446" y2="172" stroke="#efe6da" stroke-width="2.5"/>
+        <line x1="372" y1="116" x2="520" y2="116" stroke="#efe6da" stroke-width="2.5"/>
+        <!-- encimera -->
+        <rect x="36" y="226" width="488" height="18" rx="6" fill="#efe6da"/>
+        <rect x="44" y="244" width="200" height="86" rx="7" fill="#d9cbb8"/>
+        <rect x="252" y="244" width="130" height="86" rx="7" fill="#cdbda6"/>
+        <rect x="390" y="244" width="134" height="86" rx="7" fill="#d9cbb8"/>
+        <line x1="144" y1="244" x2="144" y2="330" stroke="#b9a991" stroke-width="2"/>
+        <rect x="124" y="282" width="34" height="5" rx="2.5" fill="#7a4a2b"/>
+        <rect x="300" y="282" width="34" height="5" rx="2.5" fill="#7a4a2b"/>
+        <rect x="438" y="282" width="34" height="5" rx="2.5" fill="#7a4a2b"/>
+        <!-- grifo y fregadero -->
+        <rect x="282" y="212" width="74" height="14" rx="5" fill="#b9c4bf"/>
+        <path d="M318 212v-34a16 16 0 0 1 32 0" fill="none" stroke="#b9c4bf" stroke-width="5" stroke-linecap="round"/>
+        <!-- silla tapizada -->
+        <rect x="414" y="186" width="74" height="44" rx="10" fill="#7a4a2b"/>
+        <rect x="424" y="196" width="54" height="24" rx="7" fill="#9c6239"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="sec-cab">
+      <span class="kicker">Servicios</span>
+      <h2>Lo que hacemos</h2>
+      <p>Reforma integral, mobiliario y tapizado, y suministro de material para la obra. Cada trabajo se valora en visita, sin compromiso.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" stroke="#f6f3ef" stroke-width="1.8"/><path d="M3 11h18M9 4v7M9 15h6" stroke="#f6f3ef" stroke-width="1.8"/></svg></div>
+        <h3>Reformas de cocina</h3>
+        <p>Distribución, muebles, encimera, revestimientos e instalaciones. Coordinamos los oficios para que la obra avance ordenada.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4h10v6H7z" stroke="#f6f3ef" stroke-width="1.8"/><path d="M5 10h14l-1.5 10h-11z" stroke="#f6f3ef" stroke-width="1.8"/><path d="M12 14v3" stroke="#f6f3ef" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Reformas de baño</h3>
+        <p>Cambio de bañera por plato de ducha, alicatado, sanitarios y mobiliario. Soluciones adaptadas al espacio disponible.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M6 7v13M18 7v13M4 13h16" stroke="#f6f3ef" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Mueble a medida</h3>
+        <p>Armarios, vestidores, estanterías y muebles de cocina y baño fabricados a la medida exacta de cada hueco.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16v-5a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v5" stroke="#f6f3ef" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="15" width="18" height="5" rx="2" stroke="#f6f3ef" stroke-width="1.8"/></svg></div>
+        <h3>Tapicería</h3>
+        <p>Tapizado y retapizado de sofás, sillas, butacas y cabeceros. Renovamos tapizados y espumas de muebles que merecen seguir en casa.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 9h7v5H3zM10 6h7v8h-7zM14 14h7v5h-7z" stroke="#f6f3ef" stroke-width="1.8"/></svg></div>
+        <h3>Materiales de construcción</h3>
+        <p>Venta de material para obra y reforma. Consúltanos qué necesitas y te indicamos la opción disponible.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18" stroke="#f6f3ef" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="8.5" stroke="#f6f3ef" stroke-width="1.8"/></svg></div>
+        <h3>Asesoramiento en obra</h3>
+        <p>Te ayudamos a decidir materiales, acabados y distribución antes de empezar, con los datos tomados en tu propia vivienda.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="proceso">
+  <div class="wrap">
+    <div class="sec-cab">
+      <span class="kicker">Cómo trabajamos</span>
+      <h2>Tres pasos, sin sorpresas</h2>
+      <p>Un recorrido sencillo para que sepas en todo momento en qué punto está tu reforma.</p>
+    </div>
+    <div class="pasos">
+      <div class="paso">
+        <div class="num">1</div>
+        <h3>Visita y medición</h3>
+        <p>Vamos a tu casa o local, tomamos medidas y escuchamos qué necesitas y qué uso le vas a dar al espacio.</p>
+      </div>
+      <div class="paso">
+        <div class="num">2</div>
+        <h3>Presupuesto</h3>
+        <p>Preparamos una propuesta detallada por partidas, con los materiales y acabados elegidos, para que la revises con calma.</p>
+      </div>
+      <div class="paso">
+        <div class="num">3</div>
+        <h3>Ejecución</h3>
+        <p>Ejecutamos el trabajo coordinando los oficios y te mantenemos informado hasta la entrega y los remates finales.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <div class="sec-cab">
+      <span class="kicker">Contacto</span>
+      <h2>Hablemos de tu reforma</h2>
+      <p>Llámanos y te contamos cómo lo haríamos. También puedes acercarte al local en Bermeo.</p>
+    </div>
+    <div class="cont-grid">
+      <div class="datos">
+        <div class="dato">
+          <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 3h3l1.4 4-2 1.4a12 12 0 0 0 6.6 6.6L17 13l4 1.4v3A2.6 2.6 0 0 1 18.4 20C10.4 19.4 4.6 13.6 4 5.6A2.6 2.6 0 0 1 6.6 3z" stroke="#d9cbb8" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+          <div>
+            <span class="et">Teléfonos</span>
+            <div class="tels">
+              <strong><a href="tel:652771064">652 77 10 64</a></strong>
+              <strong><a href="tel:946883654">94 688 36 54</a></strong>
+            </div>
+          </div>
+        </div>
+        <div class="dato">
+          <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z" stroke="#d9cbb8" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" stroke="#d9cbb8" stroke-width="1.8"/></svg></span>
+          <div>
+            <span class="et">Dirección</span>
+            <strong>Bizkaiko Jaurerria, 11</strong>
+            <p>48370 Bermeo (Bizkaia)</p>
+          </div>
+        </div>
+        <div class="dato">
+          <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="#d9cbb8" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="#d9cbb8" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <div>
+            <span class="et">Horario</span>
+            <strong>Consultar horario</strong>
+          </div>
+        </div>
+        <div class="dato">
+          <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="#d9cbb8" stroke-width="1.8"/><path d="m3.8 6.6 8.2 6 8.2-6" stroke="#d9cbb8" stroke-width="1.8"/></svg></span>
+          <div>
+            <span class="et">Email</span>
+            <strong><a href="mailto:disenoskoldo@gmail.com">disenoskoldo@gmail.com</a></strong>
+          </div>
+        </div>
+      </div>
+
+      <figure class="mapa" style="margin:0">
+        <svg viewBox="0 0 540 340" role="img" aria-label="Plano esquemático de la ubicación en Bizkaiko Jaurerria, 11, Bermeo">
+          <rect width="540" height="340" fill="#232a2e"/>
+          <g stroke="#3f4a50" stroke-width="1" opacity=".7">
+            <path d="M0 60h540M0 150h540M0 250h540M110 0v340M260 0v340M410 0v340"/>
+          </g>
+          <!-- agua esquemática -->
+          <path d="M0 0h540v46c-90 18-170-6-266 10C178 70 86 60 0 76z" fill="#2f4f45" opacity=".85"/>
+          <text x="22" y="30" fill="#9fb7ae" font-family="inherit" font-size="13" letter-spacing="1.6">PUERTO</text>
+          <!-- calles dibujadas a mano -->
+          <path d="M-10 120c120 14 220-10 330 6s150 2 230-10" stroke="#cdbda6" stroke-width="13" fill="none" stroke-linecap="round" opacity=".9"/>
+          <path d="M-10 236c130 -8 210 16 320 4s160 -14 230 -4" stroke="#8c9399" stroke-width="9" fill="none" stroke-linecap="round" opacity=".75"/>
+          <path d="M150 340c10-90-14-150 8-230" stroke="#8c9399" stroke-width="9" fill="none" stroke-linecap="round" opacity=".75"/>
+          <path d="M392 340c-14-80 10-140-4-212" stroke="#8c9399" stroke-width="9" fill="none" stroke-linecap="round" opacity=".75"/>
+          <!-- manzanas -->
+          <g fill="#2c3438" stroke="#3f4a50" stroke-width="1.4">
+            <rect x="34" y="140" width="92" height="76" rx="5"/>
+            <rect x="178" y="146" width="182" height="72" rx="5"/>
+            <rect x="416" y="140" width="96" height="78" rx="5"/>
+            <rect x="40" y="258" width="88" height="58" rx="5"/>
+            <rect x="200" y="256" width="160" height="62" rx="5"/>
+            <rect x="420" y="258" width="92" height="58" rx="5"/>
+          </g>
+          <text x="196" y="110" fill="#cdbda6" font-family="inherit" font-size="12.5" letter-spacing="1.2">BIZKAIKO JAURERRIA</text>
+          <!-- marcador -->
+          <g transform="translate(262,176)">
+            <circle r="26" fill="#9c6239" opacity=".25"/>
+            <circle r="15" fill="#9c6239"/>
+            <path d="M0 -6v12M-6 0h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+          <text x="292" y="182" fill="#f0e8de" font-family="inherit" font-size="14" font-weight="600">Diseños Koldo · nº 11</text>
+        </svg>
+        <figcaption>Plano esquemático orientativo, no es un mapa a escala.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fcol">
+        <p><strong style="color:#efe9e2">Diseños Koldo</strong></p>
+        <p>Reformas de cocinas y baños · Mueblería y tapicería</p>
+        <p>Venta de materiales de construcción</p>
+      </div>
+      <div class="fcol">
+        <p>Bizkaiko Jaurerria, 11 · 48370 Bermeo (Bizkaia)</p>
+        <p><a href="tel:652771064">652 77 10 64</a> · <a href="tel:946883654">94 688 36 54</a></p>
+        <p><a href="mailto:disenoskoldo@gmail.com">disenoskoldo@gmail.com</a></p>
+      </div>
+    </div>
+    <p class="credito">Propuesta de rediseño presentada por FFFFFFstudio — Ángel Rubio, diseñador web · Alicante</p>
+  </div>
+</footer>
+
+</body>
+</html>

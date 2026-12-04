@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Federópticos Herrero · Óptica y audiología en Consuegra</title>
+<meta name="description" content="Federópticos Herrero, óptica y centro de salud visual y auditiva en Plaza España, 16, Consuegra (Toledo). Maqueta de propuesta de diseño.">
+<style>
+  :root{
+    --ink:#0C1724;
+    --ink-2:#17293D;
+    --paper:#F6F3EE;
+    --paper-2:#FFFFFF;
+    --line:rgba(12,23,36,.12);
+    --teal:#0E6E73;
+    --teal-2:#15A0A4;
+    --amber:#D98C2B;
+    --amber-soft:#F3DDBC;
+    --muted:#4C5B6B;
+    --radius:22px;
+    --maxw:1140px;
+    --bar:44px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,"Segoe UI",system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3,h4{margin:0;line-height:1.12;letter-spacing:-.02em;font-weight:700}
+  p{margin:0}
+  ul{margin:0;padding:0;list-style:none}
+
+  /* ---------- barra fija de propuesta ---------- */
+  .propbar{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    min-height:var(--bar);
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(90deg,#0C1724 0%,#15303F 50%,#0C1724 100%);
+    color:#EDE7DC;
+    padding:8px 14px;
+    font-size:12.5px;letter-spacing:.04em;
+    text-align:center;
+    border-bottom:1px solid rgba(255,255,255,.14);
+  }
+  .propbar span{display:inline-block;max-width:100%}
+
+  @media (max-width:640px){ :root{--bar:62px} }
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  main{padding-top:var(--bar)}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--teal);font-weight:700;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);flex:0 0 auto}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 520px at 88% -10%, rgba(21,160,164,.30), transparent 62%),
+      radial-gradient(700px 480px at 4% 108%, rgba(217,140,43,.22), transparent 64%),
+      linear-gradient(170deg,#0C1724 0%,#12283A 58%,#0D1B2A 100%);
+    color:#F2EEE6;
+    padding:clamp(48px,7vw,86px) 0 clamp(44px,6vw,76px);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1fr;gap:clamp(30px,4vw,54px);align-items:center;
+  }
+  .brandline{display:flex;align-items:center;gap:13px;margin-bottom:26px}
+  .brandline .mark{flex:0 0 auto}
+  .brandline b{display:block;font-size:17px;letter-spacing:.02em}
+  .brandline small{display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,238,230,.62)}
+  .hero h1{
+    font-size:clamp(34px,6.2vw,60px);
+    margin:16px 0 18px;
+  }
+  .hero h1 em{font-style:normal;color:#8FD9D6}
+  .hero p.lead{font-size:clamp(16px,2vw,19px);color:rgba(242,238,230,.82);max-width:34em}
+  .cta-row{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
+  .btn{
+    display:inline-flex;align-items:center;gap:11px;
+    padding:15px 24px;border-radius:999px;text-decoration:none;
+    font-weight:700;font-size:16px;letter-spacing:.01em;
+    border:1px solid transparent;
+  }
+  .btn-primary{background:linear-gradient(135deg,#17B3B2,#0E6E73);color:#06201F;box-shadow:0 14px 34px rgba(14,110,115,.4)}
+  .btn-ghost{border-color:rgba(242,238,230,.34);color:#F2EEE6}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+  .tag{
+    font-size:12.5px;padding:7px 13px;border-radius:999px;
+    border:1px solid rgba(242,238,230,.26);color:rgba(242,238,230,.8);
+    background:rgba(255,255,255,.04);
+  }
+  .hero-art{
+    border-radius:26px;overflow:hidden;
+    background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.16);
+    padding:18px;
+  }
+  .hero-art svg{width:100%;height:auto}
+
+  /* ---------- franja ---------- */
+  .strip{background:var(--ink-2);color:#E7E1D7;padding:16px 0}
+  .strip ul{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;font-size:14px}
+  .strip li{display:flex;align-items:center;gap:9px;color:rgba(231,225,215,.86)}
+  .strip svg{flex:0 0 auto}
+
+  /* ---------- secciones ---------- */
+  section{padding:clamp(52px,7vw,92px) 0}
+  .sec-head{max-width:46em;margin-bottom:clamp(28px,4vw,44px)}
+  .sec-head h2{font-size:clamp(27px,4.2vw,40px);margin:14px 0 14px}
+  .sec-head p{color:var(--muted);font-size:clamp(15.5px,1.7vw,18px)}
+
+  .cards{display:grid;grid-template-columns:1fr;gap:16px}
+  .card{
+    background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 24px;display:flex;flex-direction:column;gap:13px;
+  }
+  .card .ico{
+    width:54px;height:54px;border-radius:16px;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(140deg,#E6F2F1,#CFE6E5);
+  }
+  .card.alt .ico{background:linear-gradient(140deg,#FBEEDB,#F3DDBC)}
+  .card h3{font-size:19.5px}
+  .card p{color:var(--muted);font-size:15.5px}
+  .card ul.mini{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+  .card ul.mini li{
+    position:relative;padding-left:18px;font-size:14.5px;color:var(--muted);
+  }
+  .card ul.mini li::before{
+    content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;
+    background:var(--teal-2);
+  }
+
+  .audio-band{background:linear-gradient(135deg,#FFFDF9,#F1EADF)}
+
+  /* ---------- pasos ---------- */
+  .steps{display:grid;grid-template-columns:1fr;gap:16px;counter-reset:s}
+  .step{
+    position:relative;background:var(--paper-2);border:1px solid var(--line);
+    border-radius:var(--radius);padding:28px 24px 26px;
+  }
+  .step .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:42px;height:42px;border-radius:13px;margin-bottom:16px;
+    background:var(--ink);color:#F3EFE7;font-weight:700;font-size:17px;
+  }
+  .step h3{font-size:19px;margin-bottom:9px}
+  .step p{color:var(--muted);font-size:15.5px}
+  .step-line{display:none}
+
+  /* ---------- contacto ---------- */
+  .contact{background:var(--ink);color:#EFEAE1}
+  .contact .sec-head h2{color:#fff}
+  .contact .sec-head p{color:rgba(239,234,225,.72)}
+  .contact .eyebrow{color:#8FD9D6}
+  .contact-grid{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+  .info{
+    background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);
+    border-radius:var(--radius);padding:26px 22px;
+  }
+  .info-row{display:flex;gap:15px;padding:16px 0;border-top:1px solid rgba(255,255,255,.12)}
+  .info-row:first-of-type{border-top:0;padding-top:4px}
+  .info-row .ic{
+    width:42px;height:42px;border-radius:12px;flex:0 0 auto;
+    background:rgba(143,217,214,.14);display:flex;align-items:center;justify-content:center;
+  }
+  .info-row h4{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(239,234,225,.56);margin-bottom:5px;font-weight:700}
+  .info-row p,.info-row a{font-size:17px;color:#fff;text-decoration:none;font-weight:600;word-break:break-word}
+  .info-row span.note{display:block;font-size:14px;color:rgba(239,234,225,.62);font-weight:400;margin-top:3px}
+  .info .btn{margin-top:20px;width:100%;justify-content:center}
+  .map{
+    background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);
+    border-radius:var(--radius);padding:16px;
+  }
+  .map svg{width:100%;height:auto;border-radius:14px;display:block}
+  .map .cap{font-size:13px;color:rgba(239,234,225,.6);padding:12px 6px 2px;text-align:center}
+
+  /* ---------- pie ---------- */
+  footer{background:#07111B;color:rgba(234,228,219,.78);padding:46px 0 38px}
+  .foot-grid{display:grid;grid-template-columns:1fr;gap:26px}
+  footer b.name{display:block;color:#fff;font-size:18px;margin-bottom:8px}
+  footer p{font-size:15px}
+  footer a{color:#8FD9D6;text-decoration:none;word-break:break-word}
+  .foot-note{
+    margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);
+    font-size:13.5px;color:rgba(234,228,219,.62);
+  }
+  .foot-note strong{color:rgba(234,228,219,.9);font-weight:600}
+
+  /* ---------- responsive ---------- */
+  @media (min-width:760px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(3,1fr)}
+    .foot-grid{grid-template-columns:1.3fr 1fr}
+  }
+  @media (min-width:1000px){
+    .hero-grid{grid-template-columns:1.08fr .92fr}
+    .contact-grid{grid-template-columns:1fr 1.05fr}
+    .cards{grid-template-columns:repeat(3,1fr)}
+    .card.wide{grid-column:span 1}
+  }
+</style>
+</head>
+<body>
+
+<div class="propbar"><span>Propuesta de diseño · maqueta no oficial · FFFFFFstudio · Ángel Rubio</span></div>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="brandline">
+            <span class="mark" aria-hidden="true">
+              <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+                <rect x="1" y="1" width="50" height="50" rx="15" fill="url(#mg)" stroke="rgba(255,255,255,.22)"/>
+                <circle cx="19" cy="27" r="8.4" stroke="#0C1724" stroke-width="2.4"/>
+                <circle cx="35.5" cy="27" r="8.4" stroke="#0C1724" stroke-width="2.4"/>
+                <path d="M27.4 25.6c-.9-1.1-2.6-1.1-3.5 0" stroke="#0C1724" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M10.6 24.4C9 23 8.2 20.6 8.6 18.4" stroke="#0C1724" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M44 24.4c1.6-1.4 2.4-3.8 2-6" stroke="#0C1724" stroke-width="2.2" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="mg" x1="0" y1="0" x2="52" y2="52">
+                    <stop stop-color="#8FD9D6"/><stop offset="1" stop-color="#E8B86B"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span>
+              <b>Federópticos Herrero</b>
+              <small>Consuegra · Toledo</small>
+            </span>
+          </div>
+
+          <span class="eyebrow"><span class="dot"></span>Salud visual y auditiva</span>
+          <h1>Ver bien y oír bien, <em>atendido en Consuegra</em></h1>
+          <p class="lead">Óptica y centro de salud visual y auditiva en plena Plaza España. Graduación de la vista, lentes de contacto, gafas y revisiones auditivas, con atención directa y de cerca.</p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="tel:+34925482352">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6.2 3.5h3l1.6 4-2.1 1.6a12.2 12.2 0 0 0 5.6 5.6l1.6-2.1 4 1.6v3a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+              </svg>
+              Llamar al 925 482 352
+            </a>
+            <a class="btn btn-ghost" href="#contacto">Cómo llegar</a>
+          </div>
+
+          <ul class="hero-tags">
+            <li class="tag">Graduación de la vista</li>
+            <li class="tag">Lentes de contacto</li>
+            <li class="tag">Gafas graduadas y de sol</li>
+            <li class="tag">Revisión auditiva</li>
+            <li class="tag">Revisión infantil</li>
+          </ul>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 480 380" fill="none">
+            <defs>
+              <linearGradient id="h1" x1="40" y1="40" x2="440" y2="340">
+                <stop stop-color="#15A0A4" stop-opacity=".55"/><stop offset="1" stop-color="#0C1724" stop-opacity=".1"/>
+              </linearGradient>
+              <linearGradient id="h2" x1="0" y1="0" x2="480" y2="380">
+                <stop stop-color="#F3DDBC" stop-opacity=".85"/><stop offset="1" stop-color="#D98C2B" stop-opacity=".55"/>
+              </linearGradient>
+              <radialGradient id="h3" cx=".5" cy=".5" r=".5">
+                <stop stop-color="#8FD9D6" stop-opacity=".9"/><stop offset="1" stop-color="#8FD9D6" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <rect width="480" height="380" rx="18" fill="url(#h1)"/>
+            <circle cx="372" cy="86" r="96" fill="url(#h3)" opacity=".5"/>
+
+            <!-- gafas -->
+            <g transform="translate(48 118)">
+              <circle cx="92" cy="72" r="66" fill="rgba(255,255,255,.1)" stroke="url(#h2)" stroke-width="7"/>
+              <circle cx="246" cy="72" r="66" fill="rgba(255,255,255,.1)" stroke="url(#h2)" stroke-width="7"/>
+              <path d="M158 66c12-14 34-14 46 0" stroke="url(#h2)" stroke-width="7" stroke-linecap="round"/>
+              <path d="M26 54C8 44 0 22 6 2" stroke="url(#h2)" stroke-width="7" stroke-linecap="round"/>
+              <path d="M312 54c18-10 26-32 20-52" stroke="url(#h2)" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="92" cy="72" r="30" stroke="#8FD9D6" stroke-width="3" stroke-dasharray="7 9" opacity=".8"/>
+              <circle cx="246" cy="72" r="30" stroke="#8FD9D6" stroke-width="3" stroke-dasharray="7 9" opacity=".8"/>
+            </g>
+
+            <!-- ondas de sonido -->
+            <g transform="translate(386 268)" stroke="#8FD9D6" stroke-linecap="round" fill="none" opacity=".95">
+              <circle cx="0" cy="0" r="6" fill="#8FD9D6" stroke="none"/>
+              <path d="M12 -16a22 22 0 0 1 0 32" stroke-width="4"/>
+              <path d="M26 -30a42 42 0 0 1 0 60" stroke-width="4" opacity=".7"/>
+              <path d="M40 -44a62 62 0 0 1 0 88" stroke-width="4" opacity=".42"/>
+            </g>
+
+            <!-- letras de optotipo -->
+            <g fill="#F2EEE6" opacity=".9" font-family="Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+              <text x="60" y="326" font-size="34">E</text>
+              <text x="112" y="326" font-size="25">F</text>
+              <text x="156" y="326" font-size="18">P</text>
+              <text x="192" y="326" font-size="13">T</text>
+              <text x="222" y="326" font-size="10">O Z</text>
+            </g>
+            <rect x="40" y="340" width="212" height="2" rx="1" fill="#F2EEE6" opacity=".3"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= FRANJA ================= -->
+  <div class="strip">
+    <div class="wrap">
+      <ul>
+        <li>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" stroke="#8FD9D6" stroke-width="1.8"/><circle cx="12" cy="12" r="3" stroke="#8FD9D6" stroke-width="1.8"/></svg>
+          Óptica y audiología
+        </li>
+        <li>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-5-7-10.5A5 5 0 0 1 12 7a5 5 0 0 1 7 3.5C19 16 12 21 12 21Z" stroke="#E8B86B" stroke-width="1.8"/></svg>
+          Plaza España, 16 · Consuegra
+        </li>
+        <li>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.2 3.5h3l1.6 4-2.1 1.6a12.2 12.2 0 0 0 5.6 5.6l1.6-2.1 4 1.6v3a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2Z" stroke="#8FD9D6" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          925 482 352
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ================= SERVICIOS ================= -->
+  <section id="servicios">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><span class="dot"></span>Servicios</span>
+        <h2>Lo que puedes resolver en la óptica</h2>
+        <p>Servicios propios de una óptica y centro auditivo, explicados sin tecnicismos para que sepas con qué puedes venir y qué se hace en cada caso.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <span class="ico" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M2.5 12s3.6-6.2 9.5-6.2S21.5 12 21.5 12s-3.6 6.2-9.5 6.2S2.5 12 2.5 12Z" stroke="#0E6E73" stroke-width="1.7"/><circle cx="12" cy="12" r="3.2" stroke="#0E6E73" stroke-width="1.7"/><path d="M12 2.6v1.6M12 19.8v1.6" stroke="#0E6E73" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <h3>Graduación de la vista</h3>
+          <p>Examen visual completo para saber cuánto ves y qué corrección necesitas, con explicación del resultado antes de elegir nada.</p>
+          <ul class="mini">
+            <li>Medida de agudeza visual</li>
+            <li>Control de la graduación anterior</li>
+            <li>Recomendación de lente según tu uso</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="ico" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 3.6c4 0 7 3.4 7 7.4s-3 6.4-7 6.4-7-2.4-7-6.4 3-7.4 7-7.4Z" stroke="#0E6E73" stroke-width="1.7"/><path d="M8.4 8.6c1.2-1.4 3-2 4.6-1.6" stroke="#0E6E73" stroke-width="1.7" stroke-linecap="round"/><path d="M4.5 19.6h15" stroke="#0E6E73" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <h3>Lentes de contacto</h3>
+          <p>Adaptación y seguimiento de lentillas, con las pautas de uso, limpieza y descanso para que las lleves cómodo cada día.</p>
+          <ul class="mini">
+            <li>Primera adaptación guiada</li>
+            <li>Revisión de la adaptación</li>
+            <li>Productos de mantenimiento</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="ico" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 32 24" fill="none"><circle cx="9" cy="13" r="6.4" stroke="#0E6E73" stroke-width="1.7"/><circle cx="23" cy="13" r="6.4" stroke="#0E6E73" stroke-width="1.7"/><path d="M15.4 11.6c.7-.9 1.9-.9 2.6 0" stroke="#0E6E73" stroke-width="1.7" stroke-linecap="round"/><path d="M2.6 10.4C1.4 9.2 1 7.2 1.4 5.6" stroke="#0E6E73" stroke-width="1.7" stroke-linecap="round"/><path d="M29.4 10.4c1.2-1.2 1.6-3.2 1.2-4.8" stroke="#0E6E73" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <h3>Gafas graduadas y de sol</h3>
+          <p>Montaje de tus lentes, ajuste de la montura a tu cara y pequeños arreglos. Elección de forma y material según cómo las vayas a usar.</p>
+          <ul class="mini">
+            <li>Montaje y centrado de lentes</li>
+            <li>Ajuste y reparación de monturas</li>
+            <li>Gafas de sol con y sin graduación</li>
+          </ul>
+        </article>
+
+        <article class="card alt">
+          <span class="ico" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M7 9.6a5 5 0 0 1 10 0c0 2.6-2.2 3.4-2.8 5.4-.5 1.7-.2 4.2-2.6 4.2-1.6 0-2.3-1.2-2.3-2.6" stroke="#B9731B" stroke-width="1.7" stroke-linecap="round"/><path d="M10.4 9.8a1.8 1.8 0 0 1 3.4.8" stroke="#B9731B" stroke-width="1.7" stroke-linecap="round"/><path d="M19.6 4.6a9 9 0 0 1 0 14.8" stroke="#B9731B" stroke-width="1.7" stroke-linecap="round" opacity=".55"/></svg>
+          </span>
+          <h3>Revisión auditiva</h3>
+          <p>Comprobación de cómo oyes cuando notas que subes el volumen, pierdes palabras o te cuesta seguir una conversación con ruido.</p>
+          <ul class="mini">
+            <li>Prueba de audición</li>
+            <li>Explicación del resultado</li>
+            <li>Orientación sobre los siguientes pasos</li>
+          </ul>
+        </article>
+
+        <article class="card alt">
+          <span class="ico" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="7" r="3.6" stroke="#B9731B" stroke-width="1.7"/><path d="M5 20.4c.6-3.6 3.4-5.8 7-5.8s6.4 2.2 7 5.8" stroke="#B9731B" stroke-width="1.7" stroke-linecap="round"/><path d="M9.6 6.6h.8M13.6 6.6h.8" stroke="#B9731B" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <h3>Revisión infantil</h3>
+          <p>Revisión pensada para niños y niñas, con pruebas adaptadas a su edad y tiempo para que se sientan cómodos durante el examen.</p>
+          <ul class="mini">
+            <li>Pruebas adaptadas por edad</li>
+            <li>Control de la evolución</li>
+            <li>Gafas con ajuste a medida</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="ico" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3.4" y="4.4" width="17.2" height="15.2" rx="3" stroke="#0E6E73" stroke-width="1.7"/><path d="M3.4 9.4h17.2" stroke="#0E6E73" stroke-width="1.7"/><path d="M8.6 2.8v3M15.4 2.8v3" stroke="#0E6E73" stroke-width="1.7" stroke-linecap="round"/><path d="M8.4 14.2l2.2 2.2 4.8-4.8" stroke="#0E6E73" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Visita sin cita y con cita</h3>
+          <p>Puedes pasar por la tienda en Plaza España o llamar antes para que te reserven un hueco de revisión y no esperes.</p>
+          <ul class="mini">
+            <li>Atención en el establecimiento</li>
+            <li>Reserva de revisión por teléfono</li>
+            <li>Consultar horario antes de venir</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRIMERA VISITA ================= -->
+  <section class="audio-band" id="primera-visita">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><span class="dot"></span>Tu primera visita</span>
+        <h2>Tres pasos, sin sorpresas</h2>
+        <p>Así funciona una revisión desde que llamas hasta que sales con tus gafas o con el resultado de tu prueba de audición.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <span class="num">1</span>
+          <h3>Llamas o te pasas</h3>
+          <p>Marca el 925 482 352 o entra en la óptica de Plaza España, 16. Cuentas qué notas: que ves borroso de lejos, que te cansa leer o que subes el volumen de la televisión.</p>
+        </article>
+        <article class="step">
+          <span class="num">2</span>
+          <h3>Revisión y explicación</h3>
+          <p>Se hace la prueba que corresponda, visual o auditiva, y se te explica el resultado en palabras claras: qué se ha medido y qué significa en tu día a día.</p>
+        </article>
+        <article class="step">
+          <span class="num">3</span>
+          <h3>Solución y seguimiento</h3>
+          <p>Eliges la opción que mejor encaja con tu uso y tu presupuesto. Se prepara el encargo y queda abierta la puerta para ajustes y revisiones posteriores.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACTO ================= -->
+  <section class="contact" id="contacto">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><span class="dot"></span>Contacto</span>
+        <h2>Estamos en la Plaza España de Consuegra</h2>
+        <p>En el centro del pueblo, a pie de plaza. Lo más rápido para cualquier duda o para reservar una revisión es una llamada.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="info">
+          <div class="info-row">
+            <span class="ic" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6.2 3.5h3l1.6 4-2.1 1.6a12.2 12.2 0 0 0 5.6 5.6l1.6-2.1 4 1.6v3a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2Z" stroke="#8FD9D6" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <h4>Teléfono</h4>
+              <a href="tel:+34925482352">925 482 352</a>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <span class="ic" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5-7-10.5A5 5 0 0 1 12 7a5 5 0 0 1 7 3.5C19 16 12 21 12 21Z" stroke="#8FD9D6" stroke-width="1.8"/><circle cx="12" cy="10.4" r="2.2" stroke="#8FD9D6" stroke-width="1.8"/></svg>
+            </span>
+            <div>
+              <h4>Dirección</h4>
+              <p>Plaza España, 16</p>
+              <span class="note">45700 Consuegra (Toledo)</span>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <span class="ic" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.6" stroke="#8FD9D6" stroke-width="1.8"/><path d="M12 7.4V12l3.2 2" stroke="#8FD9D6" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <h4>Horario</h4>
+              <p>Consultar horario</p>
+              <span class="note">Llama al 925 482 352 antes de venir.</span>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <span class="ic" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3.4" y="5.4" width="17.2" height="13.2" rx="2.6" stroke="#8FD9D6" stroke-width="1.8"/><path d="M4.4 7.2 12 12.6l7.6-5.4" stroke="#8FD9D6" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <h4>Correo</h4>
+              <a href="mailto:opticaherrero@yahoo.es">opticaherrero@yahoo.es</a>
+            </div>
+          </div>
+
+          <a class="btn btn-primary" href="tel:+34925482352">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.2 3.5h3l1.6 4-2.1 1.6a12.2 12.2 0 0 0 5.6 5.6l1.6-2.1 4 1.6v3a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+            Llamar ahora
+          </a>
+        </div>
+
+        <div class="map">
+          <svg viewBox="0 0 560 400" role="img" aria-label="Mapa esquemático de la Plaza España de Consuegra con la ubicación de la óptica en el número 16">
+            <defs>
+              <linearGradient id="mapbg" x1="0" y1="0" x2="560" y2="400">
+                <stop stop-color="#102232"/><stop offset="1" stop-color="#0A1724"/>
+              </linearGradient>
+              <linearGradient id="plaza" x1="150" y1="120" x2="420" y2="300">
+                <stop stop-color="#1C3A49"/><stop offset="1" stop-color="#16303E"/>
+              </linearGradient>
+            </defs>
+
+            <rect width="560" height="400" rx="14" fill="url(#mapbg)"/>
+
+            <!-- manzanas -->
+            <g fill="rgba(255,255,255,.045)" stroke="rgba(143,217,214,.16)">
+              <rect x="24" y="24" width="118" height="92" rx="8"/>
+              <rect x="24" y="140" width="118" height="110" rx="8"/>
+              <rect x="24" y="274" width="118" height="102" rx="8"/>
+              <rect x="418" y="24" width="118" height="92" rx="8"/>
+              <rect x="418" y="140" width="118" height="110" rx="8"/>
+              <rect x="418" y="274" width="118" height="102" rx="8"/>
+              <rect x="166" y="24" width="228" height="68" rx="8"/>
+              <rect x="166" y="320" width="228" height="56" rx="8"/>
+            </g>
+
+            <!-- calles -->
+            <g stroke="rgba(255,255,255,.1)" stroke-width="18" stroke-linecap="round">
+              <path d="M154 10v380"/>
+              <path d="M406 10v380"/>
+              <path d="M10 128h540"/>
+              <path d="M10 306h540"/>
+            </g>
+
+            <!-- plaza -->
+            <rect x="172" y="146" width="216" height="150" rx="12" fill="url(#plaza)" stroke="rgba(143,217,214,.3)"/>
+            <circle cx="280" cy="221" r="30" fill="none" stroke="rgba(143,217,214,.28)" stroke-dasharray="6 8"/>
+            <text x="280" y="226" text-anchor="middle" fill="rgba(239,234,225,.62)" font-family="Helvetica, Arial, sans-serif" font-size="15" letter-spacing="1.5">PLAZA ESPAÑA</text>
+
+            <!-- marcador -->
+            <g transform="translate(362 112)">
+              <path d="M22 0C9.8 0 0 9.8 0 22c0 15.4 22 34 22 34s22-18.6 22-34C44 9.8 34.2 0 22 0Z" fill="#17B3B2"/>
+              <circle cx="22" cy="21" r="9" fill="#07202A"/>
+              <path d="M18.4 21a3.6 3.6 0 0 1 7.2 0" stroke="#8FD9D6" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(300 68)">
+              <rect x="0" y="0" width="236" height="44" rx="12" fill="#F6F3EE"/>
+              <text x="18" y="20" fill="#0C1724" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700">Federópticos Herrero</text>
+              <text x="18" y="35" fill="#4C5B6B" font-family="Helvetica, Arial, sans-serif" font-size="13">Plaza España, 16</text>
+            </g>
+
+            <!-- rotulos de orientacion -->
+            <g fill="rgba(239,234,225,.4)" font-family="Helvetica, Arial, sans-serif" font-size="12" letter-spacing="1.2">
+              <text x="40" y="196">CASCO</text>
+              <text x="40" y="212">ANTIGUO</text>
+              <text x="440" y="340">CONSUEGRA</text>
+            </g>
+          </svg>
+          <p class="cap">Mapa esquemático, no a escala. Referencia: la plaza principal del pueblo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= PIE ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <b class="name">Federópticos Herrero</b>
+        <p>Óptica · Salud visual y auditiva<br>Plaza España, 16 · 45700 Consuegra (Toledo)</p>
+      </div>
+      <div>
+        <p>
+          Teléfono: <a href="tel:+34925482352">925 482 352</a><br>
+          Correo: <a href="mailto:opticaherrero@yahoo.es">opticaherrero@yahoo.es</a><br>
+          Horario: consultar horario
+        </p>
+      </div>
+    </div>
+    <p class="foot-note"><strong>Propuesta de rediseño presentada por FFFFFFstudio — Ángel Rubio, diseñador web · Alicante</strong></p>
+  </div>
+</footer>
+
+</body>
+</html>
