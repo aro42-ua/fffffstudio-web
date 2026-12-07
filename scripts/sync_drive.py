@@ -31,6 +31,16 @@ def list_folder():
         if not token:
             return files
 
+# Marca única de cara al cliente: moderniza (decisión de Ángel, 7 dic 2026).
+# Las maquetas antiguas de Drive dicen FFFFFFstudio: se cambian al publicarlas.
+MODERNIZA = "https://aro42-ua.github.io/moderniza-web/"
+
+def rebrand(body):
+    body = body.replace(b"FFFFFFstudio", b"moderniza")
+    body = body.replace(b'href="https://aro42-ua.github.io/fffffstudio-web/"',
+                        b'href="' + MODERNIZA.encode() + b'"')
+    return body
+
 def main():
     files = list_folder()
     print(f"{len(files)} archivo(s) HTML en la carpeta de Drive")
@@ -45,6 +55,7 @@ def main():
         body = get(f"{BASE}/{f['id']}?alt=media&key={API_KEY}")
         if len(body) < 500 or b"<html" not in body[:2000].lower():
             ignored.append(f"{f['name']} (no parece HTML completo)"); continue
+        body = rebrand(body)
         if os.path.exists(dest) and open(dest, "rb").read() == body:
             skipped.append(slug); continue
         os.makedirs(dest_dir, exist_ok=True)
