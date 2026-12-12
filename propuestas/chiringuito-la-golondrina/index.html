@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chiringuito La Golondrina · Playa de Vera (Almería) — propuesta de diseño</title>
+<meta name="description" content="Maqueta no oficial de web para Chiringuito La Golondrina, bar-restaurante de playa en Vera (Almería). Propuesta de rediseño de moderniza (https://moderniza.es/?o=correo) — Ángel Rubio, diseñador web.">
+<meta name="author" content="moderniza — Ángel Rubio">
+<link rel="author" href="https://moderniza.es/?o=correo">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#063c44">
+<style>
+  :root{
+    --deep:#042c33; --sea:#0a5560; --sea2:#117a85; --aqua:#49b7b7;
+    --sand:#f6ece0; --cream:#fffbf5; --ink:#132225; --muted:#5d7276;
+    --coral:#df6240; --sun:#f3b63f; --line:rgba(4,44,51,.14);
+    --r:18px; --maxw:1180px;
+    --bar:46px;
+    --fs:clamp(15px,.55vw + 13.6px,17px);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;max-width:100%}
+  body{
+    background:var(--cream); color:var(--ink);
+    font:var(--fs)/1.65 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; padding-top:var(--bar);
+    overflow-wrap:break-word;
+  }
+  img,svg{max-width:100%;display:block}
+  h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em;font-weight:700}
+  h1{font-size:clamp(2.1rem,6.2vw,4rem)}
+  h2{font-size:clamp(1.55rem,3.4vw,2.5rem)}
+  h3{font-size:clamp(1.05rem,1.5vw,1.25rem);letter-spacing:-.01em}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .eyebrow{
+    font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+    font-weight:700;color:var(--sea2)
+  }
+  /* ---------- barra fija ---------- */
+  .topbar{
+    position:fixed;inset:0 0 auto 0;z-index:50;min-height:var(--bar);
+    display:flex;align-items:center;justify-content:center;
+    background:#041f24;color:#eaf6f4;
+    border-bottom:1px solid rgba(255,255,255,.12);
+    font-size:clamp(10.5px,2.5vw,13px);line-height:1.35;
+    padding:7px 14px;text-align:center
+  }
+  .topbar span{
+    display:inline-block;letter-spacing:.04em;
+    text-wrap:balance
+  }
+  .topbar a{
+    color:#ffd58a;font-weight:700;text-decoration:none;
+    border-bottom:1px solid rgba(255,213,138,.5)
+  }
+  .topbar a:hover{color:#fff;border-color:#fff}
+  /* ---------- botones ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:.6em;
+    padding:15px 24px;border-radius:999px;text-decoration:none;
+    font-weight:700;font-size:1rem;border:1.5px solid transparent;
+    transition:transform .15s ease, box-shadow .15s ease
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-call{
+    background:linear-gradient(135deg,var(--coral),#f08c4a);
+    color:#fff;box-shadow:0 12px 26px -12px rgba(223,98,64,.85)
+  }
+  .btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  .btn-dark{background:var(--sea);color:#fff;box-shadow:0 12px 26px -14px rgba(10,85,96,.9)}
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:#fff;
+    background:
+      radial-gradient(120% 80% at 82% 6%,rgba(243,182,63,.42) 0%,rgba(243,182,63,0) 55%),
+      linear-gradient(180deg,#0d6f78 0%,#0a5560 42%,#063c44 72%,#042c33 100%);
+  }
+  .hero .wrap{position:relative;z-index:3;padding-top:clamp(56px,9vw,96px);padding-bottom:clamp(112px,18vw,210px)}
+  .sun{
+    position:absolute;z-index:1;top:clamp(26px,5vw,60px);right:clamp(-40px,-2vw,0px);
+    width:clamp(150px,26vw,300px);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 50% 50%,rgba(255,226,160,.95),rgba(243,182,63,.55) 55%,rgba(243,182,63,0) 72%);
+    filter:blur(.4px)
+  }
+  .waves{position:absolute;z-index:2;left:0;right:0;bottom:-2px;width:100%;height:auto}
+  .hero h1{margin:14px 0 0;text-wrap:balance;max-width:16ch}
+  .hero .lede{margin-top:18px;max-width:46ch;font-size:clamp(1.02rem,1.3vw,1.22rem);color:#d9efee}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .hero-note{margin-top:18px;font-size:.88rem;color:#a9cfcf}
+  .hero-note b{color:#fff;font-weight:700}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .badge{
+    font-size:.78rem;font-weight:600;letter-spacing:.02em;
+    padding:7px 13px;border-radius:999px;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#e7f6f4
+  }
+  /* ---------- secciones ---------- */
+  section{padding:clamp(54px,7vw,92px) 0;scroll-margin-top:calc(var(--bar) + 8px)}
+  .sec-head{max-width:62ch}
+  .sec-head h2{margin-top:10px}
+  .sec-head p{margin-top:14px;color:var(--muted)}
+  .grid{display:grid;gap:16px;margin-top:clamp(26px,4vw,42px)}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width:940px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.g2{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:560px){.g4{grid-template-columns:minmax(0,1fr)}}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--r);
+    padding:24px 22px;box-shadow:0 18px 36px -30px rgba(4,44,51,.5)
+  }
+  .card .ico{
+    width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+    background:linear-gradient(140deg,#e9f6f4,#d2ebe8);margin-bottom:16px
+  }
+  .card h3{margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.95rem}
+  .sand{background:var(--sand)}
+  /* ---------- carta ---------- */
+  .menu-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px 22px
+  }
+  .menu-card h3{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .tag{
+    font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--sea2);background:#e9f6f4;border-radius:999px;padding:5px 10px
+  }
+  .slots{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+  .slots li{
+    display:flex;align-items:center;gap:12px;color:#9aa9ab;font-size:.9rem
+  }
+  .slots .ln{flex:1;height:0;border-bottom:1.5px dashed rgba(4,44,51,.22)}
+  .slots .pz{width:46px;height:12px;border-radius:4px;background:rgba(4,44,51,.07)}
+  .note{
+    margin-top:22px;font-size:.9rem;color:var(--muted);
+    border-left:3px solid var(--sun);padding-left:14px
+  }
+  /* ---------- pasos ---------- */
+  .step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px 22px}
+  .step .num{
+    width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+    background:var(--deep);color:#fff;font-weight:700;font-size:1rem;margin-bottom:14px
+  }
+  .step p{color:var(--muted);font-size:.95rem;margin-top:8px}
+  /* ---------- contacto ---------- */
+  .contact{background:linear-gradient(170deg,#063c44,#042c33);color:#fff}
+  .contact h2{color:#fff}
+  .contact .sub{color:#aed3d2;margin-top:14px}
+  .infobox{
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+    border-radius:var(--r);padding:24px 22px
+  }
+  .infolist{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+  .infolist li{display:flex;gap:14px;align-items:flex-start;min-width:0}
+  .infolist li>span:last-child{min-width:0}
+  .infolist .k{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#8fc2c0;font-weight:700}
+  .infolist .v{display:block;font-size:1.02rem;font-weight:600;color:#fff;margin-top:3px;overflow-wrap:anywhere}
+  .infolist a.v{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+  .pin{
+    flex:0 0 auto;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+    background:rgba(73,183,183,.18);border:1px solid rgba(73,183,183,.35)
+  }
+  .mapbox{
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+    border-radius:var(--r);padding:14px;overflow:hidden
+  }
+  .mapbox svg{width:100%;height:auto;border-radius:12px}
+  .maplegend{
+    display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:.78rem;color:#a9cfcf
+  }
+  .maplegend span{display:inline-flex;align-items:center;gap:7px;min-width:0}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .contact .cta{margin-top:26px}
+  /* ---------- pie ---------- */
+  footer{background:#031f24;color:#bcd6d5;padding:42px 0 50px;font-size:.92rem}
+  footer .cols{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+  footer a{color:#ffd58a;text-decoration:none;border-bottom:1px solid rgba(255,213,138,.45)}
+  footer a:hover{color:#fff;border-color:#fff}
+  footer .name{color:#fff;font-weight:700;font-size:1.02rem;letter-spacing:-.01em}
+  .credit{
+    margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);
+    color:#9ebfbe;font-size:.86rem
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>Propuesta de diseño · maqueta no oficial · <a href="https://moderniza.es/?o=correo">moderniza</a> · Ángel Rubio</span>
+</div>
+
+<header class="hero">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow" style="color:#8fd4d0">Playa de Vera · Almería</p>
+    <h1>Chiringuito La&nbsp;Golondrina</h1>
+    <p class="lede">Bar-restaurante de playa. Tapas, arroces y pescado, a pie de la playa de Vera.</p>
+    <div class="cta">
+      <a class="btn btn-call" href="tel:+34689115312">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M6.6 3.5 9 8l-2.2 1.8a12.5 12.5 0 0 0 5.9 5.9L14.5 13l4.5 2.4v3.3c0 1-.8 1.8-1.8 1.7C9.4 20 4 14.6 3.3 6.8 3.2 5.8 4 5 5 5h1.6Z"/></svg>
+        Llamar · 689 115 312
+      </a>
+      <a class="btn btn-ghost" href="#carta">Ver la carta</a>
+    </div>
+    <p class="hero-note">Reservas y mesa para hoy por teléfono. <b>Consultar horario.</b></p>
+    <div class="badges">
+      <span class="badge">Tapas</span>
+      <span class="badge">Arroces</span>
+      <span class="badge">Pescado del día</span>
+      <span class="badge">Terraza</span>
+    </div>
+  </div>
+  <svg class="waves" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 96c180-34 300 22 480 14s300-50 480-36 300 50 480 24v52H0Z" fill="#f6ece0" opacity=".25"/>
+    <path d="M0 112c200-28 320 20 500 12s280-44 460-30 300 46 480 20v36H0Z" fill="#f6ece0" opacity=".55"/>
+    <path d="M0 128c210-22 330 16 520 10s270-36 450-24 290 36 470 14v22H0Z" fill="#fffbf5"/>
+  </svg>
+</header>
+
+<main>
+
+<section id="chiringuito">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">El chiringuito</p>
+      <h2>Comer en la playa, sin complicaciones</h2>
+      <p>Cuatro cosas que la gente quiere saber antes de bajar a la arena. Lo demás, una llamada y listo.</p>
+    </div>
+    <div class="grid g4">
+      <article class="card">
+        <div class="ico" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a5560" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6"/></svg>
+        </div>
+        <h3>Tapas</h3>
+        <p>Cocina para compartir en mesa.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a5560" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0Z"/><path d="M2.5 19.5h19"/><path d="M12 7.5V5"/></svg>
+        </div>
+        <h3>Arroces</h3>
+        <p>Arroz, uno de los apartados de la casa.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a5560" stroke-width="1.8" stroke-linecap="round"><path d="M2.5 12c3-4.5 6.5-6 10-6s6.5 2.5 9 6c-2.5 3.5-5.5 6-9 6s-7-1.5-10-6Z"/><circle cx="9" cy="11" r="1"/></svg>
+        </div>
+        <h3>Pescado del día</h3>
+        <p>Según lo que haya ese día.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a5560" stroke-width="1.8" stroke-linecap="round"><path d="M12 4a9 9 0 0 1 9 8H3a9 9 0 0 1 9-8Z"/><path d="M12 12v8"/></svg>
+        </div>
+        <h3>Terraza</h3>
+        <p>A pie de la playa de Vera.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="carta" class="sand">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">La carta</p>
+      <h2>Apartados listos para rellenar</h2>
+      <p>La estructura de la carta ya está montada por categorías. Los platos y los precios los pone el chiringuito: se escriben una vez y se cambian desde el móvil cuando haga falta.</p>
+    </div>
+    <div class="grid g3">
+      <article class="menu-card">
+        <h3>Tapas <span class="tag">Por completar</span></h3>
+        <ul class="slots">
+          <li><span class="ln"></span><span class="pz"></span></li>
+          <li><span class="ln"></span><span class="pz"></span></li>
+          <li><span class="ln"></span><span class="pz"></span></li>
+          <li><span class="ln"></span><span class="pz"></span></li>
+        </ul>
+      </article>
+      <article class="menu-card">
+        <h3>Arroces <span class="tag">Por completar</span></h3>
+        <ul class="slots">
+          <li><span class="ln"></span><span class="pz"></span></li>
+          <li><span class="ln"></span><span class="pz"></span></li>
+          <li><span class="ln"></span><span class="pz"></span></li>
+          <li><span class="ln"></span><span class="pz"></span></li>
+        </ul>
+      </article>
+      <article class="menu-card">
+        <h3>Pescado del día <span class="tag">Por completar</span></h3>
+        <ul class="slots">
+          <li><span class="ln"></span><span class="pz"></span></li>
+          <li><span class="ln"></span><span class="pz"></span></li>
+          <li><span class="ln"></span><span class="pz"></span></li>
+          <li><span class="ln"></span><span class="pz"></span></li>
+        </ul>
+      </article>
+    </div>
+    <p class="note">Esta maqueta no incluye platos ni precios inventados: los huecos se dejan vacíos a propósito, para completarlos con el chiringuito.</p>
+  </div>
+</section>
+
+<section id="reservar">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Cómo reservar</p>
+      <h2>Tres pasos, una llamada</h2>
+      <p>Sin formularios ni esperas: el teléfono es el canal del chiringuito y la web lo pone a un toque.</p>
+    </div>
+    <div class="grid g3">
+      <article class="step">
+        <div class="num">1</div>
+        <h3>Llama al chiringuito</h3>
+        <p>Pulsa el botón de llamada: marca directamente el 689 115 312 desde el móvil.</p>
+      </article>
+      <article class="step">
+        <div class="num">2</div>
+        <h3>Di día, hora y personas</h3>
+        <p>Indica cuántos sois y a qué hora queréis la mesa, dentro o en la terraza.</p>
+      </article>
+      <article class="step">
+        <div class="num">3</div>
+        <h3>Confirma y baja a la playa</h3>
+        <p>El chiringuito confirma la mesa y el horario en la misma llamada. Consultar horario.</p>
+      </article>
+    </div>
+    <div class="cta">
+      <a class="btn btn-dark" href="tel:+34689115312">Llamar ahora · 689 115 312</a>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" style="color:#8fd4d0">Contacto</p>
+      <h2>Dónde estamos</h2>
+      <p class="sub">Avenida Ciudad de Castellón, en la playa de Vera.</p>
+    </div>
+    <div class="grid g2">
+      <div class="infobox">
+        <ul class="infolist">
+          <li>
+            <span class="pin" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9fe0dd" stroke-width="2" stroke-linecap="round"><path d="M6.6 3.5 9 8l-2.2 1.8a12.5 12.5 0 0 0 5.9 5.9L14.5 13l4.5 2.4v3.3c0 1-.8 1.8-1.8 1.7C9.4 20 4 14.6 3.3 6.8 3.2 5.8 4 5 5 5h1.6Z"/></svg></span>
+            <span><span class="k">Teléfono</span><a class="v" href="tel:+34689115312">689 115 312</a></span>
+          </li>
+          <li>
+            <span class="pin" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9fe0dd" stroke-width="2" stroke-linecap="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+            <span><span class="k">Dirección</span><span class="v">Avenida Ciudad de Castellón, 9<br>04621 Vera (Almería)</span></span>
+          </li>
+          <li>
+            <span class="pin" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9fe0dd" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+            <span><span class="k">Horario</span><span class="v">Consultar horario</span></span>
+          </li>
+          <li>
+            <span class="pin" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9fe0dd" stroke-width="2" stroke-linecap="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+            <span><span class="k">Email</span><a class="v" href="mailto:moisesymarga77@gmail.com">moisesymarga77@gmail.com</a></span>
+          </li>
+        </ul>
+        <div class="cta">
+          <a class="btn btn-call" href="tel:+34689115312">Llamar · 689 115 312</a>
+        </div>
+      </div>
+
+      <div class="mapbox">
+        <svg viewBox="0 0 560 360" role="img" aria-label="Mapa esquemático: el chiringuito está en la Avenida Ciudad de Castellón, 9, junto a la playa de Vera.">
+          <defs>
+            <linearGradient id="gsea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1d8c92"/><stop offset="1" stop-color="#0b5f6b"/>
+            </linearGradient>
+            <linearGradient id="gsand" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f3e3cc"/><stop offset="1" stop-color="#e6d2b6"/>
+            </linearGradient>
+          </defs>
+          <rect width="560" height="360" fill="#0b2f36"/>
+          <path d="M0 0h560v96c-120 22-190-4-300 8S80 134 0 116Z" fill="url(#gsea)"/>
+          <path d="M0 116c80 18 150-6 260-18s180 14 300-8v86H0Z" fill="url(#gsand)"/>
+          <g stroke="#fff" stroke-opacity=".4" stroke-width="2" fill="none">
+            <path d="M34 82c24-7 48-7 72 0M418 70c24-7 48-7 72 0M196 96c24-7 48-7 72 0"/>
+          </g>
+          <text x="22" y="168" fill="#8a6a44" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">Playa de Vera</text>
+          <rect x="0" y="196" width="560" height="42" fill="#15454d"/>
+          <path d="M0 217h560" stroke="#f3b63f" stroke-width="3" stroke-dasharray="22 18" stroke-opacity=".85"/>
+          <text x="22" y="260" fill="#9fd3d1" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600">Avenida Ciudad de Castellón</text>
+          <g fill="#0f3b43" stroke="#ffffff20">
+            <rect x="22" y="276" width="110" height="62" rx="8"/>
+            <rect x="150" y="276" width="86" height="62" rx="8"/>
+            <rect x="412" y="276" width="126" height="62" rx="8"/>
+          </g>
+          <g transform="translate(276 118)">
+            <ellipse cx="24" cy="78" rx="15" ry="5" fill="#00000040"/>
+            <path d="M24 0a24 24 0 0 1 24 24c0 18-24 52-24 52S0 42 0 24A24 24 0 0 1 24 0Z" fill="#df6240"/>
+            <circle cx="24" cy="24" r="9" fill="#fffbf5"/>
+          </g>
+          <g transform="translate(254 276)">
+            <rect width="146" height="62" rx="10" fill="#fffbf5"/>
+            <text x="14" y="26" fill="#132225" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700">Chiringuito</text>
+            <text x="14" y="42" fill="#132225" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700">La Golondrina</text>
+          </g>
+        </svg>
+        <div class="maplegend">
+          <span><i class="dot" style="background:#1d8c92"></i>Mar</span>
+          <span><i class="dot" style="background:#e6d2b6"></i>Playa</span>
+          <span><i class="dot" style="background:#f3b63f"></i>Avenida Ciudad de Castellón</span>
+          <span><i class="dot" style="background:#df6240"></i>El chiringuito</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <p class="name">Chiringuito La Golondrina</p>
+        <p>Avenida Ciudad de Castellón, 9 · 04621 Vera (Almería)</p>
+        <p>Consultar horario</p>
+      </div>
+      <div>
+        <p class="name">Contacto</p>
+        <p><a href="tel:+34689115312">689 115 312</a></p>
+        <p><a href="mailto:moisesymarga77@gmail.com">moisesymarga77@gmail.com</a></p>
+      </div>
+    </div>
+    <p class="credit">Propuesta de rediseño presentada por <a href="https://moderniza.es/?o=correo">moderniza</a> — Ángel Rubio, diseñador web · Alicante</p>
+  </div>
+</footer>
+
+</body>
+</html>

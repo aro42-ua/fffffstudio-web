@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abrasador Bodegas Triana · Antequera — Propuesta de rediseño</title>
+<meta name="description" content="Maqueta de propuesta de rediseño web para Restaurante Abrasador Bodegas Triana, asador de carnes en el centro monumental de Antequera (Málaga).">
+<style>
+  :root{
+    --coal:#17120f;
+    --coal-2:#201915;
+    --ink:#2a211c;
+    --slate:#4a3d36;
+    --muted:#7b6b62;
+    --line:#e3dad2;
+    --line-dark:rgba(255,255,255,.14);
+    --cream:#faf6f1;
+    --cream-2:#f3ece4;
+    --white:#ffffff;
+    --ember:#b4341d;
+    --ember-dark:#8e2714;
+    --ember-soft:#fbeae5;
+    --gold:#c2873c;
+    --radius:14px;
+    --radius-s:9px;
+    --maxw:1140px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    --serif:ui-serif,Georgia,"Times New Roman",Times,serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.62;
+    font-size:17px;
+    overflow-x:hidden;
+  }
+  img,svg{max-width:100%}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;margin:0}
+
+  /* ---------- barra fija de propuesta ---------- */
+  .proposal-bar{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:var(--coal);color:#e6ddd5;
+    font-size:12.5px;letter-spacing:.045em;text-align:center;
+    padding:11px 16px;line-height:1.35;
+    border-bottom:1px solid var(--line-dark);
+  }
+  .proposal-bar strong{color:#fff;font-weight:600}
+  .page{padding-top:42px}
+
+  .container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  /* ---------- cabecera ---------- */
+  .site-head{background:var(--coal);color:#efe7e0;border-bottom:1px solid var(--line-dark)}
+  .head-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand-mark{flex:0 0 auto}
+  .brand-name{font-family:var(--serif);font-size:18px;line-height:1.15;color:#fff}
+  .brand-sub{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#b9a79b}
+  .nav{display:flex;align-items:center;gap:26px}
+  .nav a{font-size:14.5px;color:#d9ccc3;text-decoration:none}
+  .nav a:hover{color:#fff}
+  .nav-links{display:flex;gap:26px}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    font:inherit;font-size:15.5px;font-weight:600;text-decoration:none;
+    padding:13px 22px;border-radius:999px;border:1px solid transparent;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .btn-primary{background:var(--ember);color:#fff}
+  .btn-primary:hover{background:var(--ember-dark)}
+  .btn-sm{padding:9px 17px;font-size:14.5px}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{background:var(--cream-2)}
+  .btn-ghost-light{background:transparent;color:#efe7e0;border-color:var(--line-dark)}
+  .btn-ghost-light:hover{background:rgba(255,255,255,.08)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(900px 480px at 82% 12%,rgba(180,52,29,.34),transparent 62%),
+      radial-gradient(620px 420px at 6% 92%,rgba(194,135,60,.2),transparent 65%),
+      linear-gradient(170deg,var(--coal-2) 0%,var(--coal) 58%,#120e0c 100%);
+    color:#f4ece5;padding:70px 0 76px;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:52px;align-items:center}
+  .eyebrow{
+    display:inline-block;font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;
+    color:var(--gold);border:1px solid rgba(194,135,60,.45);border-radius:999px;padding:6px 14px;margin-bottom:22px;
+  }
+  .hero h1{font-size:clamp(34px,4.6vw,56px);line-height:1.08;color:#fff}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .lead{font-size:18.5px;color:#d7c9c0;margin:20px 0 0;max-width:33em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .hero-note{margin-top:18px;font-size:14px;color:#ab9a90}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;padding:0;list-style:none}
+  .hero-tags li{
+    font-size:13.5px;color:#e3d6cd;background:rgba(255,255,255,.07);
+    border:1px solid var(--line-dark);border-radius:999px;padding:6px 13px;
+  }
+  .hero-art{display:flex;justify-content:center}
+
+  /* ---------- secciones ---------- */
+  .sec{padding:74px 0}
+  .sec-cream{background:var(--cream)}
+  .sec-head{max-width:40em}
+  .kicker{font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--ember);margin:0 0 12px}
+  .sec h2{font-size:clamp(26px,3vw,36px);line-height:1.17}
+  .sec-head p{color:var(--slate);font-size:17.5px;margin:14px 0 0}
+
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px}
+  .sec-cream .card{background:var(--white)}
+  .card-ico{width:40px;height:40px;margin-bottom:16px}
+  .card h3{font-size:19px;margin-bottom:8px}
+  .card p{margin:0;color:var(--slate);font-size:15.5px}
+
+  /* ---------- pasos ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+  .step{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;position:relative}
+  .step-num{
+    font-family:var(--serif);font-size:15px;font-weight:600;color:#fff;background:var(--ember);
+    width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  }
+  .step h3{font-size:19px;margin-bottom:8px}
+  .step p{margin:0;color:var(--slate);font-size:15.5px}
+
+  /* ---------- carta (hueco) ---------- */
+  .menu-slot{
+    margin-top:38px;border:2px dashed #d8c7b6;border-radius:var(--radius);
+    background:linear-gradient(180deg,#fffdfa,#f7efe6);
+    padding:40px 28px;text-align:center;
+  }
+  .menu-slot .slot-tag{
+    display:inline-block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);background:var(--white);border:1px solid var(--line);
+    border-radius:999px;padding:5px 13px;margin-bottom:18px;
+  }
+  .menu-slot h3{font-size:24px}
+  .menu-slot p{color:var(--slate);max-width:42em;margin:12px auto 0;font-size:16px}
+  .menu-rules{display:flex;flex-direction:column;gap:9px;max-width:420px;margin:26px auto 0}
+  .menu-rules span{height:11px;border-radius:6px;background:#e9dbcc}
+  .menu-rules span:nth-child(2){width:78%}
+  .menu-rules span:nth-child(3){width:88%}
+  .menu-rules span:nth-child(4){width:62%}
+
+  /* ---------- contacto ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:40px;align-items:start}
+  .phone-card{
+    background:var(--coal);color:#f1e9e2;border-radius:var(--radius);
+    padding:28px;display:flex;gap:18px;align-items:flex-start;
+  }
+  .phone-ico{flex:0 0 auto;margin-top:2px}
+  .phone-for{display:block;font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+  .phone-num{
+    font-family:var(--serif);font-size:clamp(26px,3.4vw,34px);color:#fff;text-decoration:none;
+    display:inline-block;margin:4px 0 6px;line-height:1.15;
+  }
+  .phone-num:hover{color:var(--gold)}
+  .phone-desc{margin:0;font-size:15px;color:#bcaba0}
+  .info-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:16px}
+  .info-list li{display:flex;gap:14px;align-items:flex-start}
+  .info-ico{flex:0 0 auto;margin-top:3px}
+  .info-k{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block}
+  .info-v{font-size:16.5px;color:var(--ink)}
+  .info-v a{text-decoration:none;border-bottom:1px solid var(--line)}
+  .map-wrap{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+  .map-wrap svg{display:block;width:100%;height:auto;border-radius:var(--radius-s)}
+  .map-cap{font-size:13px;color:var(--muted);margin:12px 4px 2px}
+
+  /* ---------- banda CTA ---------- */
+  .cta-band{background:var(--ember);color:#fff;padding:52px 0}
+  .cta-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+  .cta-band h2{font-size:clamp(23px,2.6vw,31px);color:#fff;max-width:22em}
+  .cta-band p{margin:10px 0 0;color:#fbded6;font-size:16px}
+  .cta-band .btn-primary{background:#fff;color:var(--ember-dark)}
+  .cta-band .btn-primary:hover{background:#fdeae5}
+
+  /* ---------- pie ---------- */
+  .site-foot{background:var(--coal);color:#c8b9ae;padding:56px 0 30px;font-size:15px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+  .foot-grid h4{font-family:var(--serif);font-size:16px;color:#fff;margin:0 0 12px;font-weight:600}
+  .foot-grid p{margin:0 0 8px}
+  .foot-grid a{text-decoration:none;color:#e2d5cb}
+  .foot-grid a:hover{color:#fff}
+  .foot-bottom{
+    margin-top:38px;padding-top:20px;border-top:1px solid var(--line-dark);
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
+    font-size:13px;color:#9c8d83;
+  }
+  .foot-studio{color:#cbbcb1}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1000px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .hero-grid{grid-template-columns:1fr;gap:38px}
+    .hero-art{order:-1;justify-content:flex-start}
+    .hero-art svg{max-width:340px}
+    .contact-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:760px){
+    body{font-size:16px}
+    .page{padding-top:58px}
+    .nav-links{display:none}
+    .container{padding:0 18px}
+    .hero{padding:48px 0 54px}
+    .sec{padding:54px 0}
+    .cards,.steps{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr;gap:26px}
+    .phone-card{flex-direction:column;gap:12px}
+    .menu-slot{padding:30px 20px}
+    .cta-inner{flex-direction:column;align-items:flex-start}
+  }
+  @media (max-width:420px){
+    .head-inner{gap:12px}
+    .brand-name{font-size:16px}
+    .btn{padding:12px 18px}
+    .hero-actions .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<div class="proposal-bar">Propuesta de diseño · maqueta no oficial · moderniza · Ángel Rubio</div>
+
+<div class="page">
+
+  <header class="site-head">
+    <div class="container head-inner">
+      <div class="brand">
+        <svg class="brand-mark" width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+          <circle cx="19" cy="19" r="18" fill="none" stroke="#c2873c" stroke-width="1.4"/>
+          <path d="M19 9c3.6 2.6 5.2 5.2 5.2 8 0 3.3-2.3 5.6-5.2 8-2.9-2.4-5.2-4.7-5.2-8 0-2.8 1.6-5.4 5.2-8z" fill="#b4341d"/>
+          <path d="M19 14.5c1.7 1.4 2.4 2.6 2.4 4 0 1.7-1.1 2.9-2.4 4.1-1.3-1.2-2.4-2.4-2.4-4.1 0-1.4.7-2.6 2.4-4z" fill="#f0c58a"/>
+          <path d="M11 29.5h16" stroke="#c2873c" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <div class="brand-name">Abrasador Bodegas Triana</div>
+          <div class="brand-sub">Asador · Antequera</div>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Navegación principal">
+        <div class="nav-links">
+          <a href="#asador">El asador</a>
+          <a href="#reserva">Reservar</a>
+          <a href="#carta">Carta</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+        <a class="btn btn-primary btn-sm" href="tel:+34951466720">Llamar</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Centro monumental de Antequera</span>
+        <h1>Carne a la brasa en el <em>corazón</em> de Antequera</h1>
+        <p class="lead">Restaurante Abrasador Bodegas Triana. Asador de carnes en la Calle Infante Don Fernando, a pocos pasos del centro monumental. Reserva tu mesa por teléfono y te confirmamos al momento.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="tel:+34951466720">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6.5 3h3l1.5 4-2 1.4a12 12 0 0 0 6.6 6.6L17 13l4 1.5v3a2.5 2.5 0 0 1-2.8 2.5C10.4 19.2 4.8 13.6 4 5.8A2.5 2.5 0 0 1 6.5 3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            </svg>
+            Reservar: 951 46 67 20
+          </a>
+          <a class="btn btn-ghost-light" href="#asador">Ver qué ofrecemos</a>
+        </div>
+        <p class="hero-note">Llamada directa al restaurante. Para el horario de cada día, consúltanos al llamar.</p>
+        <ul class="hero-tags">
+          <li>Carnes a la brasa</li>
+          <li>Cocina de temporada</li>
+          <li>Comidas de grupo</li>
+          <li>A pie de calle en el centro</li>
+        </ul>
+      </div>
+      <div class="hero-art">
+        <svg width="420" height="360" viewBox="0 0 420 360" role="img" aria-label="Ilustración de brasas y parrilla">
+          <defs>
+            <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2e241e"/><stop offset="1" stop-color="#1b1512"/>
+            </linearGradient>
+            <radialGradient id="gGlow" cx="50%" cy="62%" r="52%">
+              <stop offset="0" stop-color="#ffb347" stop-opacity=".95"/>
+              <stop offset="45%" stop-color="#e2561f" stop-opacity=".65"/>
+              <stop offset="100%" stop-color="#b4341d" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="gBar" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#6b5a50"/><stop offset=".5" stop-color="#cbb6a7"/><stop offset="1" stop-color="#6b5a50"/>
+            </linearGradient>
+          </defs>
+          <circle cx="210" cy="200" r="150" fill="url(#gGlow)"/>
+          <ellipse cx="210" cy="232" rx="146" ry="54" fill="url(#gPlate)" stroke="#4a3b33" stroke-width="2"/>
+          <g opacity=".95">
+            <ellipse cx="160" cy="236" rx="22" ry="10" fill="#8e2714"/>
+            <ellipse cx="204" cy="244" rx="26" ry="11" fill="#b4341d"/>
+            <ellipse cx="252" cy="234" rx="21" ry="9" fill="#8e2714"/>
+            <ellipse cx="182" cy="226" rx="16" ry="7" fill="#e2561f" opacity=".85"/>
+            <ellipse cx="232" cy="251" rx="15" ry="6" fill="#e2561f" opacity=".7"/>
+          </g>
+          <g stroke="url(#gBar)" stroke-width="7" stroke-linecap="round">
+            <path d="M92 206h236"/><path d="M86 224h248"/><path d="M92 242h236"/>
+          </g>
+          <g opacity=".85">
+            <path d="M150 170c0-18 16-24 14-42 14 10 20 24 14 40 10-4 14-12 13-22 12 14 12 32 2 44-14 16-44 14-50-4-3-9 0-16 7-16z" fill="#e2561f"/>
+            <path d="M246 164c0-14 12-19 11-33 11 8 16 19 11 32 8-3 11-10 10-18 10 11 10 25 2 35-11 13-35 11-40-3-2-7 0-13 6-13z" fill="#ffb347" opacity=".9"/>
+          </g>
+          <g fill="none" stroke="#c2873c" stroke-width="1.5" opacity=".55">
+            <path d="M40 300h340"/>
+            <path d="M74 300v-26M118 300v-18M346 300v-26M302 300v-18"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUÉ OFRECE ============ -->
+  <section class="sec" id="asador">
+    <div class="container">
+      <div class="sec-head">
+        <p class="kicker">El asador</p>
+        <h2>Un asador de centro histórico, con la brasa como punto de partida</h2>
+        <p>Cocina de asador en el casco de Antequera: carnes al fuego, producto de temporada y sala preparada para comidas de grupo. Lo que entra cada semana depende del mercado, así que lo mejor es que te lo contemos al reservar.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <svg class="card-ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 6c5 4 7.5 7.5 7.5 11.5 0 4.6-3.3 7.8-7.5 11.5-4.2-3.7-7.5-6.9-7.5-11.5C12.5 13.5 15 10 20 6z" fill="#b4341d"/>
+            <path d="M20 14c2.3 2 3.3 3.5 3.3 5.4 0 2.2-1.6 3.8-3.3 5.4-1.7-1.6-3.3-3.2-3.3-5.4 0-1.9 1-3.4 3.3-5.4z" fill="#f0c58a"/>
+            <path d="M10 34h20" stroke="#4a3d36" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <h3>Brasa</h3>
+          <p>El fuego manda: elaboraciones a la brasa como eje de la casa.</p>
+        </article>
+        <article class="card">
+          <svg class="card-ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="13" stroke="#b4341d" stroke-width="2.2"/>
+            <path d="M14 24c3-5 9-5 12 0" stroke="#4a3d36" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M20 7v4M20 29v4M7 20h4M29 20h4" stroke="#c2873c" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <h3>Carnes</h3>
+          <p>Asador de carnes: el corte y el punto, tratados con tiempo.</p>
+        </article>
+        <article class="card">
+          <svg class="card-ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 33c0-9 5-15 13-16-1 9-6 15-13 16z" fill="#8a9a5b"/>
+            <path d="M20 33c0-9-5-15-13-16 1 9 6 15 13 16z" fill="#6f8048"/>
+            <path d="M20 33V17" stroke="#4a3d36" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <h3>Temporada</h3>
+          <p>Cocina de temporada: la carta se mueve con lo que da el año.</p>
+        </article>
+        <article class="card">
+          <svg class="card-ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="14" cy="15" r="5" stroke="#b4341d" stroke-width="2.2"/>
+            <circle cx="27" cy="16" r="4" stroke="#c2873c" stroke-width="2.2"/>
+            <path d="M6 32c0-5 3.6-8 8-8s8 3 8 8" stroke="#4a3d36" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M23 32c0-4 2.4-6.5 6-6.5S35 28 35 32" stroke="#4a3d36" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <h3>Grupos</h3>
+          <p>Comidas de grupo y celebraciones: lo organizamos por teléfono.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESERVA EN 3 PASOS ============ -->
+  <section class="sec sec-cream" id="reserva">
+    <div class="container">
+      <div class="sec-head">
+        <p class="kicker">Reservas</p>
+        <h2>Tu reserva en 3 pasos</h2>
+        <p>Sin formularios ni esperas: una llamada y la mesa queda hablada con quien está en el restaurante.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="step-num">1</div>
+          <h3>Llámanos</h3>
+          <p>Marca el <a href="tel:+34951466720">951 46 67 20</a>. Te atendemos desde el propio restaurante.</p>
+        </article>
+        <article class="step">
+          <div class="step-num">2</div>
+          <h3>Cuéntanos tu mesa</h3>
+          <p>Día, número de personas y si es una comida de grupo. Te indicamos el horario disponible.</p>
+        </article>
+        <article class="step">
+          <div class="step-num">3</div>
+          <h3>Te esperamos</h3>
+          <p>Calle Infante Don Fernando 20, en pleno centro de Antequera. Llegas andando desde el casco monumental.</p>
+        </article>
+      </div>
+
+      <!-- hueco para la carta -->
+      <div class="menu-slot" id="carta">
+        <span class="slot-tag">Espacio reservado · carta</span>
+        <h3>Carta</h3>
+        <p>Aquí se publicará la carta actualizada del asador, tal y como esté vigente en el restaurante. Este bloque queda preparado para recibirla: en esta maqueta no se muestra ningún plato ni precio, porque se publicará únicamente con la información que facilite el restaurante.</p>
+        <div class="menu-rules" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACTO ============ -->
+  <section class="sec" id="contacto">
+    <div class="container">
+      <div class="sec-head">
+        <p class="kicker">Contacto</p>
+        <h2>Dónde estamos y cómo reservar</h2>
+        <p>En la Calle Infante Don Fernando, una de las vías principales del centro de Antequera.</p>
+      </div>
+      <div class="contact-grid">
+        <div>
+          <div class="phone-card">
+            <svg class="phone-ico" width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6.5 3h3l1.5 4-2 1.4a12 12 0 0 0 6.6 6.6L17 13l4 1.5v3a2.5 2.5 0 0 1-2.8 2.5C10.4 19.2 4.8 13.6 4 5.8A2.5 2.5 0 0 1 6.5 3z" stroke="#c2873c" stroke-width="1.7" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <span class="phone-for">Reservas por teléfono</span>
+              <a class="phone-num" href="tel:+34951466720">951 46 67 20</a>
+              <p class="phone-desc">Pulsa el número para llamar directamente al restaurante.</p>
+            </div>
+          </div>
+          <ul class="info-list">
+            <li>
+              <svg class="info-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z" stroke="#b4341d" stroke-width="1.8" stroke-linejoin="round"/>
+                <circle cx="12" cy="10" r="2.6" stroke="#b4341d" stroke-width="1.8"/>
+              </svg>
+              <div>
+                <span class="info-k">Dirección</span>
+                <span class="info-v">Calle Infante Don Fernando 20, 29200 Antequera (Málaga)</span>
+              </div>
+            </li>
+            <li>
+              <svg class="info-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="#b4341d" stroke-width="1.8"/>
+                <path d="M12 7.5V12l3.2 2" stroke="#b4341d" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <span class="info-k">Horario</span>
+                <span class="info-v">Consultar horario</span>
+              </div>
+            </li>
+            <li>
+              <svg class="info-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="5.5" width="18" height="13" rx="2.2" stroke="#b4341d" stroke-width="1.8"/>
+                <path d="M4 7l8 6 8-6" stroke="#b4341d" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <span class="info-k">Email</span>
+                <span class="info-v"><a href="mailto:bodegastriana@gmail.com">bodegastriana@gmail.com</a></span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="map-wrap">
+          <svg viewBox="0 0 560 400" role="img" aria-label="Plano esquemático del entorno del restaurante en el centro de Antequera">
+            <rect width="560" height="400" rx="10" fill="#f6f1ea"/>
+            <g fill="#ece3d8">
+              <rect x="24" y="24" width="150" height="104" rx="6"/>
+              <rect x="206" y="24" width="124" height="86" rx="6"/>
+              <rect x="368" y="24" width="168" height="104" rx="6"/>
+              <rect x="24" y="252" width="132" height="124" rx="6"/>
+              <rect x="190" y="276" width="156" height="100" rx="6"/>
+              <rect x="382" y="240" width="154" height="136" rx="6"/>
+              <rect x="368" y="160" width="76" height="50" rx="6"/>
+            </g>
+            <g stroke="#ddd0c0" stroke-width="2" fill="none">
+              <rect x="24" y="24" width="150" height="104" rx="6"/>
+              <rect x="206" y="24" width="124" height="86" rx="6"/>
+              <rect x="368" y="24" width="168" height="104" rx="6"/>
+              <rect x="24" y="252" width="132" height="124" rx="6"/>
+              <rect x="190" y="276" width="156" height="100" rx="6"/>
+              <rect x="382" y="240" width="154" height="136" rx="6"/>
+            </g>
+            <!-- calle principal -->
+            <path d="M0 196h560" stroke="#ffffff" stroke-width="40"/>
+            <path d="M0 196h560" stroke="#e3d5c4" stroke-width="42" stroke-opacity=".5" fill="none"/>
+            <path d="M0 196h560" stroke="#ffffff" stroke-width="36"/>
+            <path d="M0 196h560" stroke="#cbb9a4" stroke-width="2" stroke-dasharray="14 12"/>
+            <!-- calles secundarias -->
+            <g stroke="#ffffff" stroke-width="22">
+              <path d="M186 0v400"/><path d="M352 0v196"/><path d="M110 196v204"/>
+            </g>
+            <g stroke="#e0d2c1" stroke-width="1.6" fill="none">
+              <path d="M175 0v400M197 0v400"/>
+              <path d="M341 0v186M363 0v186"/>
+              <path d="M99 206v194M121 206v194"/>
+            </g>
+            <!-- plaza abstracta -->
+            <circle cx="446" cy="300" r="34" fill="#e7eddc" stroke="#d2dcc0" stroke-width="2"/>
+            <circle cx="446" cy="300" r="9" fill="#cbd8b2"/>
+            <!-- marcador -->
+            <g transform="translate(258 196)">
+              <ellipse cx="0" cy="6" rx="18" ry="6" fill="#b4341d" opacity=".18"/>
+              <path d="M0 2c-12-13-18-20-18-29A18 18 0 0 1 18-27c0 9-6 16-18 29z" fill="#b4341d"/>
+              <circle cx="0" cy="-28" r="6.4" fill="#fff"/>
+            </g>
+            <text x="258" y="236" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#2a211c">Bodegas Triana</text>
+            <text x="30" y="188" font-family="-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" fill="#7b6b62">Calle Infante Don Fernando</text>
+          </svg>
+          <p class="map-cap">Esquema orientativo de la ubicación en la Calle Infante Don Fernando. No sustituye a un mapa: el enlace definitivo se añadirá apuntando a la ficha real del restaurante.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <div>
+        <h2>¿Mesa para hoy o para una comida de grupo?</h2>
+        <p>Una llamada y lo dejamos resuelto.</p>
+      </div>
+      <a class="btn btn-primary" href="tel:+34951466720">Llamar al 951 46 67 20</a>
+    </div>
+  </section>
+
+  <!-- ============ PIE ============ -->
+  <footer class="site-foot">
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <h4>Restaurante Abrasador Bodegas Triana</h4>
+          <p>Asador de carnes en el centro monumental de Antequera.</p>
+          <p>Calle Infante Don Fernando 20<br>29200 Antequera (Málaga)</p>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <p><a href="tel:+34951466720">951 46 67 20</a></p>
+          <p><a href="mailto:bodegastriana@gmail.com">bodegastriana@gmail.com</a></p>
+          <p>Horario: consultar horario</p>
+        </div>
+        <div>
+          <h4>Secciones</h4>
+          <p><a href="#asador">El asador</a></p>
+          <p><a href="#reserva">Reservar</a></p>
+          <p><a href="#carta">Carta</a></p>
+          <p><a href="#contacto">Contacto</a></p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>Restaurante Abrasador Bodegas Triana · Antequera (Málaga)</span>
+        <span class="foot-studio">Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

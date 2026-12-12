@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfil Estilistas · Yecla — Propuesta de web</title>
+<meta name="description" content="Propuesta de diseño web para Perfil Estilistas, salón de peluquería y estilismo en Yecla. Maqueta no oficial preparada por moderniza.">
+<meta name="author" content="moderniza — Ángel Rubio">
+<meta name="generator" content="moderniza">
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --ink:#17131a;
+    --ink-soft:#413a47;
+    --paper:#fbf8f6;
+    --paper-2:#f3ecE8;
+    --plum:#2d1f33;
+    --plum-2:#4a3353;
+    --gold:#b9894f;
+    --gold-soft:#e4c79c;
+    --line:rgba(45,31,51,.14);
+    --sys: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --serif: ui-serif, Georgia, "Times New Roman", serif;
+    --bar-h:44px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--sys);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.14;letter-spacing:-.01em;margin:0}
+  p{margin:0}
+
+  /* ---------- barra fija ---------- */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:#15101a;
+    color:#efe6dd;
+    border-bottom:1px solid rgba(233,201,158,.22);
+    min-height:var(--bar-h);
+    display:flex;align-items:center;justify-content:center;
+    padding:7px 14px;
+  }
+  .topbar p{
+    margin:0;font-size:12.5px;letter-spacing:.015em;text-align:center;
+    text-transform:none;line-height:1.35;
+  }
+  .topbar a{
+    color:var(--gold-soft);text-decoration:none;
+    border-bottom:1px solid rgba(228,199,156,.45);
+    text-transform:none;white-space:nowrap;
+  }
+  .topbar a:hover{color:#fff;border-bottom-color:#fff}
+  .topbar .nw{white-space:nowrap}
+
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
+
+  .eyebrow{
+    font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;
+    font-weight:700;color:var(--gold);margin:0 0 14px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:calc(var(--bar-h) + 76px) 0 84px;
+    background:
+      radial-gradient(1000px 520px at 82% -10%, rgba(185,137,79,.30), transparent 62%),
+      radial-gradient(760px 480px at 6% 108%, rgba(120,78,138,.28), transparent 60%),
+      linear-gradient(165deg,#241a2b 0%, #2d1f33 45%, #1a1420 100%);
+    color:#f6efe9;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(115deg, rgba(255,255,255,.028) 0 1px, transparent 1px 7px);
+  }
+  .hero-grid{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center;
+  }
+  .hero h1{font-size:clamp(2.3rem,5.4vw,4.05rem);color:#fff}
+  .hero h1 em{font-style:normal;display:block;color:var(--gold-soft)}
+  .hero-sub{margin-top:20px;font-size:clamp(1rem,1.25vw,1.12rem);color:rgba(246,239,233,.82);max-width:46ch}
+  .hero-meta{
+    margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 18px;
+    font-size:13.5px;color:rgba(246,239,233,.7);
+  }
+  .hero-meta span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:5px;height:5px;border-radius:50%;background:var(--gold-soft);flex:0 0 auto}
+
+  .cta-row{margin-top:32px;display:flex;flex-wrap:wrap;gap:14px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 24px;border-radius:999px;
+    font-size:15.5px;font-weight:650;text-decoration:none;
+    border:1px solid transparent;transition:transform .16s ease, background .16s ease, color .16s ease;
+  }
+  .btn-main{background:var(--gold);color:#1b1118;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+  .btn-main:hover{background:var(--gold-soft);transform:translateY(-2px)}
+  .btn-ghost{border-color:rgba(246,239,233,.4);color:#f6efe9}
+  .btn-ghost:hover{background:rgba(246,239,233,.1);transform:translateY(-2px)}
+
+  /* figura hero: espacio para foto */
+  .hero-figure{
+    position:relative;border-radius:18px;overflow:hidden;
+    aspect-ratio:4/5;
+    border:1px solid rgba(228,199,156,.3);
+    background:
+      radial-gradient(420px 300px at 70% 20%, rgba(228,199,156,.22), transparent 65%),
+      linear-gradient(145deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+    display:flex;align-items:flex-end;
+  }
+  .hero-figure svg{position:absolute;inset:0;width:100%;height:100%}
+  .ph-label{
+    position:relative;z-index:2;margin:16px;padding:9px 13px;border-radius:999px;
+    background:rgba(20,14,24,.68);color:rgba(246,239,233,.9);
+    font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;
+    border:1px solid rgba(228,199,156,.3);
+  }
+
+  /* ---------- secciones ---------- */
+  section{padding:76px 0}
+  .sec-head{max-width:62ch;margin-bottom:40px}
+  .sec-head h2{font-size:clamp(1.65rem,3.1vw,2.5rem)}
+  .sec-head p{margin-top:14px;color:var(--ink-soft);font-size:1.03rem}
+
+  .alt{background:var(--paper-2)}
+
+  /* servicios */
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:26px 22px 28px;
+    box-shadow:0 1px 2px rgba(45,31,51,.04);
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(45,31,51,.1)}
+  .card-ico{width:46px;height:46px;margin-bottom:18px}
+  .card h3{font-size:1.18rem;margin-bottom:9px}
+  .card p{color:var(--ink-soft);font-size:.95rem}
+
+  /* pasos */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+  .step{
+    position:relative;padding:30px 24px 28px;border-radius:16px;
+    background:#fff;border:1px solid var(--line);
+  }
+  .step::before{
+    counter-increment:s;content:counter(s);
+    display:flex;align-items:center;justify-content:center;
+    width:40px;height:40px;border-radius:50%;
+    background:var(--plum);color:var(--gold-soft);
+    font-family:var(--serif);font-size:1.1rem;font-weight:600;
+    margin-bottom:16px;
+  }
+  .step h3{font-size:1.1rem;margin-bottom:8px}
+  .step p{color:var(--ink-soft);font-size:.95rem}
+  .step-note{margin-top:26px;font-size:.92rem;color:var(--ink-soft)}
+
+  /* galeria */
+  .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .frame{
+    position:relative;border-radius:14px;overflow:hidden;
+    border:1px dashed rgba(45,31,51,.26);
+    background:linear-gradient(140deg,#efe6e0,#e3d6ce 60%,#eadfd6);
+    aspect-ratio:3/4;
+    display:flex;align-items:flex-end;
+  }
+  .frame.wide{aspect-ratio:3/4}
+  .frame svg{position:absolute;inset:0;width:100%;height:100%}
+  .frame-label{
+    position:relative;z-index:2;margin:14px;padding:8px 12px;border-radius:999px;
+    background:rgba(255,255,255,.86);border:1px solid var(--line);
+    font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--plum-2);
+  }
+  .gal-note{margin-top:22px;font-size:.92rem;color:var(--ink-soft)}
+
+  /* contacto */
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  .info-list{list-style:none;margin:0;padding:0}
+  .info-list li{
+    display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--line);
+  }
+  .info-list li:first-child{border-top:0;padding-top:0}
+  .info-ico{flex:0 0 auto;width:22px;height:22px;margin-top:3px}
+  .info-k{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold);margin-bottom:4px}
+  .info-v{font-size:1.06rem;font-weight:600;word-break:break-word}
+  .info-v a{text-decoration:none;border-bottom:1px solid var(--gold-soft)}
+  .info-v a:hover{color:var(--gold)}
+  .info-s{font-size:.9rem;color:var(--ink-soft);margin-top:3px}
+
+  .map{
+    border-radius:16px;overflow:hidden;border:1px solid var(--line);
+    background:#f0e9e4;
+  }
+  .map svg{width:100%;height:auto;display:block}
+  .map-cap{
+    padding:12px 16px;font-size:.85rem;color:var(--ink-soft);
+    background:#fff;border-top:1px solid var(--line);
+  }
+
+  /* pie */
+  footer{
+    background:#15101a;color:rgba(239,230,221,.84);
+    padding:54px 0 44px;
+  }
+  footer .f-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:start}
+  footer h3{font-size:1.3rem;color:#fff;margin-bottom:10px}
+  footer a{color:var(--gold-soft);text-decoration:none;border-bottom:1px solid rgba(228,199,156,.35);word-break:break-word}
+  footer a:hover{color:#fff}
+  .f-sep{height:1px;background:rgba(239,230,221,.16);margin:34px 0 20px}
+  .f-sign{font-size:13px;color:rgba(239,230,221,.68);line-height:1.6}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:38px}
+    .hero-figure{aspect-ratio:16/11;max-width:520px}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:1fr}
+    .contact{grid-template-columns:1fr;gap:34px}
+    footer .f-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:620px){
+    body{font-size:16px}
+    :root{--bar-h:58px}
+    .wrap{padding:0 18px}
+    .hero{padding:calc(var(--bar-h) + 48px) 0 60px}
+    section{padding:58px 0}
+    .cards{grid-template-columns:1fr}
+    .gal{grid-template-columns:repeat(2,1fr)}
+    .gal .frame:last-child{grid-column:span 2;aspect-ratio:4/3}
+    .btn{width:100%;justify-content:center}
+    .cta-row{gap:11px}
+    .topbar p{font-size:11.5px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <p>Propuesta de diseño · maqueta no oficial · <a href="https://aro42-ua.github.io/moderniza-web/">moderniza</a> · <span class="nw">Ángel Rubio</span></p>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Peluquería y estilismo · Yecla</p>
+      <h1>Perfil Estilistas<em>tu estilo, con criterio</em></h1>
+      <p class="hero-sub">Corte, color, peinado y tratamientos en el centro de Yecla. Una web propia para que quien os busque os encuentre y pueda llamaros en un toque.</p>
+      <div class="hero-meta">
+        <span><i class="dot"></i>C/ San José, 10 bajo · Yecla</span>
+        <span><i class="dot"></i>Consultar horario</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-main" href="tel:669858984">
+          <svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2Z"/></svg>
+          Llamar al 669 858 984
+        </a>
+        <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+      </div>
+    </div>
+
+    <div class="hero-figure">
+      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e4c79c" stop-opacity=".38"/>
+            <stop offset="1" stop-color="#784e8a" stop-opacity=".18"/>
+          </linearGradient>
+        </defs>
+        <circle cx="300" cy="130" r="118" fill="url(#hg1)"/>
+        <circle cx="300" cy="130" r="118" fill="none" stroke="#e4c79c" stroke-opacity=".3"/>
+        <circle cx="120" cy="330" r="150" fill="none" stroke="#e4c79c" stroke-opacity=".2"/>
+        <path d="M-20 400 C 90 330, 150 470, 420 380" fill="none" stroke="#e4c79c" stroke-opacity=".3" stroke-width="1.5"/>
+        <path d="M-20 440 C 110 380, 170 500, 420 420" fill="none" stroke="#e4c79c" stroke-opacity=".18" stroke-width="1.5"/>
+      </svg>
+      <span class="ph-label">Espacio para vuestras fotos</span>
+    </div>
+  </div>
+</header>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Servicios</p>
+      <h2>Lo que se hace en el salón</h2>
+      <p>Una descripción breve de cada servicio, escrita para que se entienda de un vistazo. Los textos definitivos los ponéis vosotros.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <svg class="card-ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="23" fill="#f3ecE8"/>
+          <path d="M14 15l20 18M34 15L14 33" stroke="#b9894f" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="14" cy="36" r="4" stroke="#2d1f33" stroke-width="2"/>
+          <circle cx="34" cy="36" r="4" stroke="#2d1f33" stroke-width="2"/>
+        </svg>
+        <h3>Corte</h3>
+        <p>Corte de pelo para mujer y hombre, adaptado al tipo de cabello y al estilo que busca cada persona.</p>
+      </article>
+      <article class="card">
+        <svg class="card-ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="23" fill="#f3ecE8"/>
+          <path d="M24 10c6 7 10 11 10 16a10 10 0 0 1-20 0c0-5 4-9 10-16Z" stroke="#2d1f33" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M24 30c3.3 0 6-2.2 6-5" stroke="#b9894f" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h3>Color</h3>
+        <p>Coloración, mechas y matices. Se valora antes el estado del cabello para decidir el tono y la técnica.</p>
+      </article>
+      <article class="card">
+        <svg class="card-ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="23" fill="#f3ecE8"/>
+          <path d="M16 34c0-9 3-16 8-20" stroke="#2d1f33" stroke-width="2" stroke-linecap="round"/>
+          <path d="M22 34c0-7 3-12 7-15" stroke="#b9894f" stroke-width="2" stroke-linecap="round"/>
+          <path d="M28 34c0-5 2-9 5-11" stroke="#2d1f33" stroke-width="2" stroke-linecap="round"/>
+          <path d="M14 36h20" stroke="#2d1f33" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h3>Peinado y recogidos</h3>
+        <p>Peinados de diario y recogidos para bodas, comuniones y celebraciones. Se habla antes el resultado que queréis.</p>
+      </article>
+      <article class="card">
+        <svg class="card-ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="23" fill="#f3ecE8"/>
+          <path d="M18 14h12l-1.5 20a4.5 4.5 0 0 1-9 0L18 14Z" stroke="#2d1f33" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M18.6 24h10.8" stroke="#b9894f" stroke-width="2"/>
+          <path d="M20 11h8" stroke="#2d1f33" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h3>Tratamientos</h3>
+        <p>Tratamientos de hidratación y cuidado del cabello, elegidos según lo que necesite cada melena.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Cita</p>
+      <h2>Cómo pedir cita</h2>
+      <p>Tres pasos, sin formularios raros ni esperas. El teléfono es el camino más directo.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <h3>Llamáis al salón</h3>
+        <p>Un toque al 669 858 984 y comentáis qué queréis hacer: corte, color, peinado o tratamiento.</p>
+      </article>
+      <article class="step">
+        <h3>Se acuerda el día y la hora</h3>
+        <p>Se busca el hueco que mejor os venga dentro del horario del salón.</p>
+      </article>
+      <article class="step">
+        <h3>Venís al salón</h3>
+        <p>C/ San José, 10 bajo, en Yecla. Antes de empezar se habla el resultado que buscáis.</p>
+      </article>
+    </div>
+    <p class="step-note">En la web definitiva este bloque puede llevar también un botón de WhatsApp o un enlace a vuestro Instagram, si os interesa.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Galería</p>
+      <h2>Vuestro trabajo, en grande</h2>
+      <p>Aquí irían fotos reales del salón y de trabajos hechos por vosotras. Dejo los marcos preparados: no pongo ninguna foto inventada.</p>
+    </div>
+    <div class="gal">
+      <figure class="frame" style="margin:0">
+        <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <circle cx="210" cy="110" r="90" fill="#2d1f33" fill-opacity=".07"/>
+          <path d="M-10 300 C 80 250, 150 350, 320 280" fill="none" stroke="#2d1f33" stroke-opacity=".14" stroke-width="1.5"/>
+        </svg>
+        <figcaption class="frame-label">Foto del salón</figcaption>
+      </figure>
+      <figure class="frame" style="margin:0">
+        <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect x="60" y="80" width="180" height="240" rx="90" fill="#b9894f" fill-opacity=".12"/>
+          <circle cx="150" cy="150" r="52" fill="none" stroke="#2d1f33" stroke-opacity=".16"/>
+        </svg>
+        <figcaption class="frame-label">Trabajo de color</figcaption>
+      </figure>
+      <figure class="frame" style="margin:0">
+        <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <circle cx="90" cy="300" r="120" fill="#784e8a" fill-opacity=".1"/>
+          <path d="M40 60 C 140 120, 170 240, 110 380" fill="none" stroke="#b9894f" stroke-opacity=".35" stroke-width="1.5"/>
+        </svg>
+        <figcaption class="frame-label">Recogido o peinado</figcaption>
+      </figure>
+    </div>
+    <p class="gal-note">Si tenéis fotos en Instagram, se pueden reutilizar aquí sin repetir el trabajo.</p>
+  </div>
+</section>
+
+<section class="alt" id="contacto">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Contacto</p>
+      <h2>Dónde estamos</h2>
+      <p>Los datos siempre visibles y el teléfono pulsable desde el móvil.</p>
+    </div>
+    <div class="contact">
+      <ul class="info-list">
+        <li>
+          <svg class="info-ico" viewBox="0 0 24 24" fill="none" stroke="#b9894f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2Z"/></svg>
+          <div>
+            <div class="info-k">Teléfono</div>
+            <div class="info-v"><a href="tel:669858984">669 858 984</a></div>
+          </div>
+        </li>
+        <li>
+          <svg class="info-ico" viewBox="0 0 24 24" fill="none" stroke="#b9894f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>
+            <div class="info-k">Dirección</div>
+            <div class="info-v">C/ San José, 10 bajo</div>
+            <div class="info-s">30510 Yecla (Murcia)</div>
+          </div>
+        </li>
+        <li>
+          <svg class="info-ico" viewBox="0 0 24 24" fill="none" stroke="#b9894f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <div>
+            <div class="info-k">Horario</div>
+            <div class="info-v">Consultar horario</div>
+          </div>
+        </li>
+        <li>
+          <svg class="info-ico" viewBox="0 0 24 24" fill="none" stroke="#b9894f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
+          <div>
+            <div class="info-k">Correo</div>
+            <div class="info-v"><a href="mailto:elisayalmayecla@gmail.com">elisayalmayecla@gmail.com</a></div>
+          </div>
+        </li>
+      </ul>
+
+      <div class="map">
+        <svg viewBox="0 0 520 360" role="img" aria-label="Plano esquemático de la ubicación del salón en la calle San José de Yecla">
+          <rect width="520" height="360" fill="#efe7e1"/>
+          <g stroke="#d9cbc1" stroke-width="12" stroke-linecap="round">
+            <path d="M-10 70 H530"/>
+            <path d="M-10 290 H530"/>
+            <path d="M90 -10 V370"/>
+            <path d="M400 -10 V370"/>
+          </g>
+          <path d="M-10 180 H530" stroke="#c9b6a8" stroke-width="22" stroke-linecap="round"/>
+          <path d="M-10 180 H530" stroke="#efe7e1" stroke-width="2" stroke-dasharray="14 12"/>
+          <g fill="#e3d8cf">
+            <rect x="120" y="92" width="110" height="64" rx="6"/>
+            <rect x="250" y="92" width="120" height="64" rx="6"/>
+            <rect x="120" y="206" width="90" height="62" rx="6"/>
+            <rect x="300" y="206" width="130" height="62" rx="6"/>
+          </g>
+          <text x="20" y="168" font-family="-apple-system, Segoe UI, Roboto, sans-serif" font-size="15" font-weight="700" fill="#8a7668" letter-spacing="1.2">C/ SAN JOSÉ</text>
+          <g transform="translate(236,150)">
+            <circle r="30" fill="#b9894f" fill-opacity=".18"/>
+            <path d="M0 26 C 0 26, 15 8, 15 -3 A 15 15 0 1 0 -15 -3 C -15 8, 0 26, 0 26 Z" fill="#2d1f33"/>
+            <circle cy="-3" r="5.5" fill="#e4c79c"/>
+          </g>
+          <text x="236" y="212" text-anchor="middle" font-family="-apple-system, Segoe UI, Roboto, sans-serif" font-size="15" font-weight="700" fill="#2d1f33">Perfil Estilistas</text>
+          <text x="236" y="232" text-anchor="middle" font-family="-apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#6d5e52">C/ San José, 10 bajo</text>
+        </svg>
+        <p class="map-cap">Plano esquemático, solo orientativo. En la web definitiva puede ir el mapa real enlazado a la ficha del salón.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <h3>Perfil Estilistas</h3>
+        <p>C/ San José, 10 bajo · 30510 Yecla (Murcia)<br>
+        Teléfono: <a href="tel:669858984">669 858 984</a><br>
+        Correo: <a href="mailto:elisayalmayecla@gmail.com">elisayalmayecla@gmail.com</a><br>
+        Consultar horario</p>
+      </div>
+      <div>
+        <p class="info-k">Esta página</p>
+        <p>Es una maqueta de propuesta, no la web oficial del salón. Los textos y las fotos definitivas los decidís vosotras.</p>
+        <p style="margin-top:12px"><a href="https://aro42-ua.github.io/moderniza-web/">moderniza</a></p>
+      </div>
+    </div>
+    <div class="f-sep"></div>
+    <p class="f-sign">Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</p>
+  </div>
+</footer>
+
+</body>
+</html>

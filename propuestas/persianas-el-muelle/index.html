@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persianas El Muelle · Antequera — Propuesta de rediseño</title>
+<meta name="description" content="Maqueta de propuesta de rediseño web para Persianas El Muelle (Antequera, Málaga): persianas, aluminio, PVC y cerramientos.">
+<style>
+  :root{
+    --ink:#12161b;
+    --ink-soft:#1c232b;
+    --slate:#3c4654;
+    --muted:#6b7684;
+    --line:#dfe3e8;
+    --mist:#eef0f3;
+    --paper:#f7f8f9;
+    --white:#ffffff;
+    --accent:#d9701a;
+    --accent-dark:#b05711;
+    --accent-soft:#fdf1e6;
+    --radius:16px;
+    --radius-s:10px;
+    --maxw:1160px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.6;
+    font-size:17px;
+    overflow-x:hidden;
+  }
+  img,svg{max-width:100%}
+  a{color:inherit}
+
+  /* ---------- barra fija de propuesta ---------- */
+  .proposal-bar{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+    background:var(--ink);
+    color:#e9ecef;
+    font-size:12.5px;
+    letter-spacing:.04em;
+    text-align:center;
+    padding:11px 16px;
+    line-height:1.35;
+    border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .proposal-bar strong{color:var(--white);font-weight:600}
+  .page{padding-top:42px}
+
+  /* ---------- cabecera ---------- */
+  .container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .site-head{
+    border-bottom:1px solid var(--line);
+    background:var(--white);
+  }
+  .site-head .inner{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:18px;padding:18px 0;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand-mark{width:40px;height:40px;flex:0 0 40px}
+  .brand-text{display:flex;flex-direction:column;line-height:1.15}
+  .brand-name{font-size:17px;font-weight:700;letter-spacing:-.01em}
+  .brand-sub{font-size:11.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+  .nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .nav a{font-size:14.5px;color:var(--slate);text-decoration:none;font-weight:500}
+  .nav a:hover{color:var(--accent-dark)}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    font-weight:650;text-decoration:none;border-radius:999px;
+    padding:13px 22px;font-size:16px;border:1px solid transparent;
+    transition:background .15s ease,color .15s ease;
+  }
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-dark)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--slate)}
+  .btn-sm{padding:10px 17px;font-size:14.5px}
+  .btn svg{flex:0 0 auto}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(1100px 520px at 88% -10%, #223040 0%, rgba(34,48,64,0) 62%),
+      linear-gradient(170deg,#161c23 0%,#1f2833 58%,#171d25 100%);
+    color:#f2f4f6;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,.055) 0 2px,
+      rgba(255,255,255,0) 2px 13px);
+    opacity:.75;
+  }
+  .hero .container{position:relative;z-index:2}
+  .hero-grid{
+    display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center;
+    padding:76px 0 84px;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:#f0c79c;background:rgba(217,112,26,.14);
+    border:1px solid rgba(217,112,26,.35);
+    padding:7px 14px;border-radius:999px;font-weight:600;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem,4.4vw,3.45rem);
+    line-height:1.06;margin:22px 0 0;letter-spacing:-.025em;font-weight:760;
+  }
+  .hero h1 em{font-style:normal;color:#f3a964}
+  .hero p.lead{
+    font-size:clamp(1.02rem,1.3vw,1.17rem);
+    color:#c3cbd4;max-width:52ch;margin:20px 0 0;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+  .hero-actions .btn-ghost{color:#eef1f4;border-color:rgba(255,255,255,.28)}
+  .hero-actions .btn-ghost:hover{border-color:rgba(255,255,255,.6)}
+  .hero-note{margin-top:18px;font-size:14px;color:#98a3ae}
+  .hero-tags{
+    display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;
+    padding-top:26px;border-top:1px solid rgba(255,255,255,.12);
+  }
+  .tag{
+    font-size:13px;color:#cfd6dd;background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:6px 13px;
+  }
+  .hero-art{
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:22px;padding:18px;
+  }
+  .hero-art svg{display:block;width:100%;height:auto}
+
+  /* ---------- secciones ---------- */
+  section{scroll-margin-top:70px}
+  .sec{padding:84px 0}
+  .sec-alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{max-width:62ch;margin-bottom:44px}
+  .kicker{
+    font-size:12px;letter-spacing:.17em;text-transform:uppercase;
+    color:var(--accent-dark);font-weight:700;margin:0 0 14px;
+  }
+  h2{font-size:clamp(1.7rem,2.9vw,2.45rem);line-height:1.12;letter-spacing:-.02em;margin:0;font-weight:740}
+  .sec-head p{color:var(--slate);margin:16px 0 0;font-size:1.03rem}
+
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 24px 28px;display:flex;flex-direction:column;gap:12px;
+  }
+  .sec-alt .card{background:var(--white)}
+  .card-ico{
+    width:48px;height:48px;border-radius:12px;
+    background:var(--accent-soft);border:1px solid #f2dcc6;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .card h3{margin:4px 0 0;font-size:1.12rem;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--slate);font-size:15.5px}
+
+  /* ---------- pasos ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:s}
+  .step{
+    position:relative;background:var(--white);border:1px solid var(--line);
+    border-radius:var(--radius);padding:30px 26px 28px;
+  }
+  .step-num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:38px;height:38px;border-radius:10px;
+    background:var(--ink);color:#fff;font-weight:700;font-size:16px;
+    margin-bottom:16px;
+  }
+  .step h3{margin:0 0 8px;font-size:1.1rem}
+  .step p{margin:0;color:var(--slate);font-size:15.5px}
+  .step-rule{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--accent),#f0b074);margin-top:22px;width:54px}
+
+  /* ---------- contacto ---------- */
+  .contact-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:30px;align-items:start}
+  .phone-card{
+    border:1px solid var(--line);border-radius:var(--radius);background:var(--white);
+    padding:24px;display:flex;gap:16px;align-items:flex-start;
+    text-decoration:none;margin-bottom:16px;
+    transition:border-color .15s ease,box-shadow .15s ease;
+  }
+  .phone-card>span:last-child{min-width:0}
+  .phone-card:hover{border-color:var(--accent);box-shadow:0 6px 22px rgba(18,22,27,.07)}
+  .phone-ico{
+    width:46px;height:46px;flex:0 0 46px;border-radius:12px;
+    background:var(--ink);display:flex;align-items:center;justify-content:center;
+  }
+  .phone-for{
+    display:block;
+    font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent-dark);font-weight:700;
+  }
+  .phone-num{display:block;font-size:clamp(1.35rem,2.6vw,1.72rem);font-weight:740;letter-spacing:-.02em;margin:3px 0 4px;line-height:1.1;word-break:break-word}
+  .phone-desc{display:block;font-size:14.5px;color:var(--muted);margin:0}
+  .info-block{
+    border:1px solid var(--line);border-radius:var(--radius);background:var(--white);
+    padding:24px;margin-bottom:16px;
+  }
+  .info-block h3{margin:0 0 10px;font-size:1.02rem;display:flex;align-items:center;gap:10px}
+  .info-block p{margin:0;color:var(--slate);font-size:15.5px}
+  .info-block a{color:var(--accent-dark);text-decoration:none;font-weight:600;word-break:break-word}
+  .info-block a:hover{text-decoration:underline}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;margin-top:12px;
+    font-size:13.5px;font-weight:600;color:var(--ink);
+    background:var(--mist);border-radius:999px;padding:7px 14px;
+  }
+  .where{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 20px 16px;
+  }
+  .where svg{display:block;width:100%;height:auto;border-radius:var(--radius-s)}
+  .where-cap{font-size:13px;color:var(--muted);margin:14px 0 0}
+
+  /* ---------- cierre ---------- */
+  .cta-band{
+    background:linear-gradient(160deg,#1a222b 0%,#263141 100%);
+    color:#f1f4f6;border-radius:0;
+  }
+  .cta-inner{
+    padding:62px 0;display:flex;gap:30px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  }
+  .cta-inner h2{max-width:22ch}
+  .cta-inner p{color:#b9c2cc;margin:12px 0 0;max-width:46ch}
+
+  /* ---------- pie ---------- */
+  footer{background:var(--ink);color:#aeb7c1;padding:52px 0 38px;font-size:15px}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:34px}
+  footer h4{color:#fff;font-size:12px;letter-spacing:.15em;text-transform:uppercase;margin:0 0 14px;font-weight:700}
+  footer a{color:#dfe5ea;text-decoration:none;word-break:break-word}
+  footer a:hover{text-decoration:underline}
+  footer p{margin:0 0 8px}
+  .foot-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .foot-brand .brand-name{color:#fff}
+  .foot-bottom{
+    margin-top:38px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);
+    display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;
+    font-size:13.5px;color:#8c96a1;
+  }
+  .foot-bottom .studio{color:#cdd4db}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;gap:38px;padding:58px 0 64px}
+    .cards,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .contact-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:26px}
+  }
+  @media (max-width:640px){
+    body{font-size:16.5px}
+    .page{padding-top:68px}
+    .container{padding:0 18px}
+    .site-head .inner{padding:14px 0}
+    .nav{display:none}
+    .sec{padding:60px 0}
+    .cards,.steps{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .hero-actions .btn{width:100%;justify-content:center}
+    .cta-inner{padding:48px 0}
+    .cta-inner .btn{width:100%;justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<div class="proposal-bar">Propuesta de diseño · maqueta no oficial · <strong>moderniza</strong> · Ángel Rubio</div>
+
+<div class="page">
+
+  <header class="site-head">
+    <div class="container inner">
+      <a class="brand" href="#inicio">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" rx="9" fill="#12161b"/>
+          <g fill="#d9701a">
+            <rect x="8" y="9" width="24" height="3.4" rx="1.7"/>
+            <rect x="8" y="15" width="24" height="3.4" rx="1.7" opacity=".82"/>
+            <rect x="8" y="21" width="24" height="3.4" rx="1.7" opacity=".6"/>
+          </g>
+          <rect x="8" y="27.4" width="24" height="3.4" rx="1.7" fill="#eef0f3" opacity=".9"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Persianas El Muelle</span>
+          <span class="brand-sub">Antequera · Málaga</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Secciones">
+        <a href="#servicios">Servicios</a>
+        <a href="#como-trabajamos">Cómo trabajamos</a>
+        <a href="#contacto">Contacto</a>
+        <a class="btn btn-primary btn-sm" href="tel:+34665309872">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.6a2 2 0 0 1-2.2 2 19 19 0 0 1-8.3-2.9 18.6 18.6 0 0 1-5.7-5.7A19 19 0 0 1 1.9 4.6 2 2 0 0 1 3.9 2.4h2.6a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1l-1 1a15 15 0 0 0 5.4 5.4l1-1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2z"/></svg>
+          665 30 98 72
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f0c79c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            Antequera (Málaga)
+          </span>
+          <h1>Persianas, aluminio y <em>cerramientos</em> en Antequera</h1>
+          <p class="lead">Instalación y reparación de persianas, carpintería de aluminio y PVC y cerramientos. Taller en la Carretera de Sevilla, km 5, Antequera.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="tel:+34665309872">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.6a2 2 0 0 1-2.2 2 19 19 0 0 1-8.3-2.9 18.6 18.6 0 0 1-5.7-5.7A19 19 0 0 1 1.9 4.6 2 2 0 0 1 3.9 2.4h2.6a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1l-1 1a15 15 0 0 0 5.4 5.4l1-1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2z"/></svg>
+              Llamar: 665 30 98 72
+            </a>
+            <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+          </div>
+          <p class="hero-note">Para persianas, llama al 665 30 98 72. Para aluminio, PVC y cerramientos, al 722 14 20 77.</p>
+          <div class="hero-tags">
+            <span class="tag">Persianas</span>
+            <span class="tag">Reparación</span>
+            <span class="tag">Aluminio</span>
+            <span class="tag">PVC</span>
+            <span class="tag">Cerramientos</span>
+            <span class="tag">Mosquiteras</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 420 340" role="presentation">
+            <defs>
+              <linearGradient id="gWall" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2b3744"/><stop offset="1" stop-color="#1d242d"/>
+              </linearGradient>
+              <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f6ddc0"/><stop offset=".55" stop-color="#e8cdb2"/><stop offset="1" stop-color="#c8d4dd"/>
+              </linearGradient>
+              <linearGradient id="gSlat" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#eceef1"/><stop offset=".5" stop-color="#cfd5db"/><stop offset="1" stop-color="#e6e9ed"/>
+              </linearGradient>
+              <linearGradient id="gFrame" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#b9c0c7"/><stop offset="1" stop-color="#8d959d"/>
+              </linearGradient>
+            </defs>
+            <rect width="420" height="340" rx="14" fill="url(#gWall)"/>
+            <!-- hueco de ventana -->
+            <rect x="52" y="40" width="316" height="260" rx="8" fill="url(#gSky)"/>
+            <!-- sol esquemático -->
+            <circle cx="300" cy="238" r="38" fill="#f6c184" opacity=".6"/>
+            <path d="M60 300 L160 196 L246 300 Z" fill="#aebecb" opacity=".55"/>
+            <path d="M196 300 L286 214 L368 300 Z" fill="#9fb0bf" opacity=".45"/>
+            <!-- lamas de persiana a media altura -->
+            <g>
+              <rect x="52" y="40" width="316" height="22" rx="4" fill="#9aa2aa"/>
+              <g fill="url(#gSlat)">
+                <rect x="58" y="66" width="304" height="13" rx="3"/>
+                <rect x="58" y="83" width="304" height="13" rx="3"/>
+                <rect x="58" y="100" width="304" height="13" rx="3"/>
+                <rect x="58" y="117" width="304" height="13" rx="3"/>
+                <rect x="58" y="134" width="304" height="13" rx="3"/>
+                <rect x="58" y="151" width="304" height="13" rx="3"/>
+                <rect x="58" y="168" width="304" height="13" rx="3"/>
+              </g>
+              <g fill="#0f141a" opacity=".16">
+                <rect x="58" y="79" width="304" height="4"/>
+                <rect x="58" y="96" width="304" height="4"/>
+                <rect x="58" y="113" width="304" height="4"/>
+                <rect x="58" y="130" width="304" height="4"/>
+                <rect x="58" y="147" width="304" height="4"/>
+                <rect x="58" y="164" width="304" height="4"/>
+              </g>
+            </g>
+            <!-- marco de aluminio -->
+            <g fill="none" stroke="url(#gFrame)" stroke-width="9">
+              <rect x="52" y="40" width="316" height="260" rx="8"/>
+              <line x1="210" y1="185" x2="210" y2="300"/>
+            </g>
+            <!-- travesaño -->
+            <rect x="52" y="181" width="316" height="9" fill="#a7aeb5"/>
+            <!-- tirador -->
+            <rect x="196" y="236" width="9" height="30" rx="4.5" fill="#6f777f"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICIOS ============ -->
+  <section class="sec sec-alt" id="servicios">
+    <div class="container">
+      <div class="sec-head">
+        <p class="kicker">Servicios</p>
+        <h2>Lo que hacemos</h2>
+        <p>Trabajos de persianas, carpintería de aluminio y PVC y cerramientos para viviendas y locales. Si no sabes qué necesitas, cuéntanoslo por teléfono y lo vemos.</p>
+      </div>
+      <div class="cards">
+
+        <article class="card">
+          <div class="card-ico">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b05711" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="16" x2="21" y2="16"/></svg>
+          </div>
+          <h3>Persianas</h3>
+          <p>Instalación de persianas en ventanas y puertas, con su cajón, guías y sistema de accionamiento.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-ico">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b05711" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5a3.5 3.5 0 0 0 4.7 4.7l-8.6 8.6a2.4 2.4 0 1 1-3.4-3.4z"/><path d="M4 4l3.5 3.5"/><path d="M4.2 8.3 8.4 4.1"/></svg>
+          </div>
+          <h3>Reparación de persianas</h3>
+          <p>Cambio de cintas y poleas, lamas rotas, recogedores y persianas que se atascan o no suben.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-ico">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b05711" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+          </div>
+          <h3>Aluminio</h3>
+          <p>Ventanas, puertas y carpintería de aluminio hechas a medida del hueco de tu vivienda o local.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-ico">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b05711" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><rect x="7.5" y="6.5" width="9" height="8" rx="1"/><line x1="7.5" y1="18" x2="16.5" y2="18"/></svg>
+          </div>
+          <h3>PVC</h3>
+          <p>Carpintería de PVC para ventanas y puertas, con el mismo trabajo de medición e instalación.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-ico">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b05711" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V9l9-5 9 5v11"/><path d="M3 14h18"/><path d="M9 20V9"/><path d="M15 20V9"/></svg>
+          </div>
+          <h3>Cerramientos</h3>
+          <p>Cierre de terrazas, porches y patios con perfilería y vidrio, ajustado a la medida del espacio.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-ico">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b05711" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><line x1="8" y1="3.5" x2="8" y2="20.5"/><line x1="13" y1="3.5" x2="13" y2="20.5"/><line x1="18" y1="3.5" x2="18" y2="20.5"/><line x1="3.5" y1="8" x2="20.5" y2="8"/><line x1="3.5" y1="13" x2="20.5" y2="13"/><line x1="3.5" y1="18" x2="20.5" y2="18"/></svg>
+          </div>
+          <h3>Mosquiteras</h3>
+          <p>Mosquiteras fijas, enrollables o correderas para ventanas y puertas, instaladas a medida.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CÓMO TRABAJAMOS ============ -->
+  <section class="sec" id="como-trabajamos">
+    <div class="container">
+      <div class="sec-head">
+        <p class="kicker">Cómo trabajamos</p>
+        <h2>Tres pasos, sin vueltas</h2>
+        <p>Del primer teléfono al trabajo terminado, siempre con las medidas tomadas en tu casa o local.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="step-num">1</div>
+          <h3>Nos llamas y nos cuentas</h3>
+          <p>Nos dices qué necesitas: una persiana que no sube, una ventana nueva, cerrar una terraza. Según el trabajo, te atendemos en el teléfono de persianas o en el de aluminio, PVC y cerramientos.</p>
+          <div class="step-rule"></div>
+        </article>
+        <article class="step">
+          <div class="step-num">2</div>
+          <h3>Vemos el hueco y medimos</h3>
+          <p>Pasamos a ver el trabajo, tomamos las medidas y te explicamos las opciones y los materiales antes de encargar nada.</p>
+          <div class="step-rule"></div>
+        </article>
+        <article class="step">
+          <div class="step-num">3</div>
+          <h3>Instalamos o reparamos</h3>
+          <p>Hacemos el trabajo en la fecha acordada, lo probamos contigo y dejamos la zona recogida antes de marcharnos.</p>
+          <div class="step-rule"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACTO ============ -->
+  <section class="sec sec-alt" id="contacto">
+    <div class="container">
+      <div class="sec-head">
+        <p class="kicker">Contacto</p>
+        <h2>Dos teléfonos, cada uno para lo suyo</h2>
+        <p>Para que no tengas que adivinar a cuál llamar: el primero es el de persianas; el segundo, el de aluminio, PVC y cerramientos.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <a class="phone-card" href="tel:+34665309872">
+            <span class="phone-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.6a2 2 0 0 1-2.2 2 19 19 0 0 1-8.3-2.9 18.6 18.6 0 0 1-5.7-5.7A19 19 0 0 1 1.9 4.6 2 2 0 0 1 3.9 2.4h2.6a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1l-1 1a15 15 0 0 0 5.4 5.4l1-1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2z"/></svg>
+            </span>
+            <span>
+              <span class="phone-for">Persianas</span>
+              <span class="phone-num">665 30 98 72</span>
+              <span class="phone-desc">Instalación y reparación de persianas: cintas, lamas, recogedores, cajones y guías.</span>
+            </span>
+          </a>
+
+          <a class="phone-card" href="tel:+34722142077">
+            <span class="phone-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.6a2 2 0 0 1-2.2 2 19 19 0 0 1-8.3-2.9 18.6 18.6 0 0 1-5.7-5.7A19 19 0 0 1 1.9 4.6 2 2 0 0 1 3.9 2.4h2.6a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1l-1 1a15 15 0 0 0 5.4 5.4l1-1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2z"/></svg>
+            </span>
+            <span>
+              <span class="phone-for">Aluminio, PVC y cerramientos</span>
+              <span class="phone-num">722 14 20 77</span>
+              <span class="phone-desc">Ventanas y puertas de aluminio y PVC, cerramientos de terrazas y mosquiteras.</span>
+            </span>
+          </a>
+
+          <div class="info-block">
+            <h3>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b05711" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              Dónde estamos
+            </h3>
+            <p><strong>Antequera (Málaga)</strong><br>
+            Carretera de Sevilla, detrás de Anazul, km 5<br>
+            29200 Antequera (Málaga)</p>
+            <span class="pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#12161b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></svg>
+              Consultar horario
+            </span>
+          </div>
+
+          <div class="info-block">
+            <h3>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b05711" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 6.5L21 6"/></svg>
+              Correo
+            </h3>
+            <p><a href="mailto:persianaselmuelle@gmail.com">persianaselmuelle@gmail.com</a></p>
+          </div>
+        </div>
+
+        <div class="where">
+          <svg viewBox="0 0 520 400" role="img" aria-label="Esquema orientativo de la ubicación: taller junto a la Carretera de Sevilla, a la altura del km 5, en Antequera.">
+            <defs>
+              <linearGradient id="gMap" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#eef1f4"/><stop offset="1" stop-color="#e3e8ec"/>
+              </linearGradient>
+            </defs>
+            <rect width="520" height="400" rx="10" fill="url(#gMap)"/>
+            <!-- retícula sutil -->
+            <g stroke="#d3d9df" stroke-width="1">
+              <path d="M0 50H520M0 100H520M0 150H520M0 200H520M0 250H520M0 300H520M0 350H520"/>
+              <path d="M60 0V400M120 0V400M180 0V400M240 0V400M300 0V400M360 0V400M420 0V400M480 0V400"/>
+            </g>
+            <!-- carretera abstracta -->
+            <path d="M-20 300 C 120 300, 180 150, 330 140 C 420 134, 470 110, 540 96"
+                  fill="none" stroke="#454f5b" stroke-width="40" stroke-linecap="round"/>
+            <path d="M-20 300 C 120 300, 180 150, 330 140 C 420 134, 470 110, 540 96"
+                  fill="none" stroke="#f3f5f7" stroke-width="3" stroke-dasharray="16 16"/>
+            <!-- etiqueta de la carretera -->
+            <g>
+              <rect x="22" y="330" width="214" height="34" rx="8" fill="#12161b"/>
+              <text x="38" y="352" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-size="15" font-weight="600" fill="#ffffff">Carretera de Sevilla</text>
+            </g>
+            <!-- hito km 5 -->
+            <g>
+              <rect x="268" y="188" width="56" height="40" rx="7" fill="#ffffff" stroke="#454f5b" stroke-width="3"/>
+              <text x="296" y="214" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-size="16" font-weight="700" fill="#12161b">km 5</text>
+              <path d="M296 228V252" stroke="#454f5b" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <line x1="296" y1="188" x2="296" y2="152" stroke="#454f5b" stroke-width="3" stroke-dasharray="6 7"/>
+            <!-- marcador del taller -->
+            <g>
+              <path d="M330 56c-19 0-34 15-34 34 0 24 34 52 34 52s34-28 34-52c0-19-15-34-34-34z" fill="#d9701a"/>
+              <circle cx="330" cy="89" r="12.5" fill="#ffffff"/>
+              <g fill="#d9701a">
+                <rect x="322" y="83" width="16" height="2.6" rx="1.3"/>
+                <rect x="322" y="87.5" width="16" height="2.6" rx="1.3"/>
+                <rect x="322" y="92" width="16" height="2.6" rx="1.3"/>
+              </g>
+              <rect x="372" y="70" width="128" height="38" rx="8" fill="#ffffff" stroke="#d9701a" stroke-width="2.5"/>
+              <text x="386" y="94" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#12161b">El Muelle</text>
+            </g>
+            <!-- rótulo Antequera -->
+            <text x="40" y="60" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-size="13" letter-spacing="2.4" font-weight="700" fill="#8b949e">ANTEQUERA</text>
+          </svg>
+          <p class="where-cap">Esquema orientativo, no es un mapa a escala: el taller está junto a la Carretera de Sevilla, a la altura del km 5, en Antequera (Málaga).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CIERRE ============ -->
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <div>
+        <h2>¿Una persiana que no sube o una terraza por cerrar?</h2>
+        <p>Llámanos y lo vemos. Persianas: 665 30 98 72. Aluminio, PVC y cerramientos: 722 14 20 77.</p>
+      </div>
+      <a class="btn btn-primary" href="tel:+34665309872">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.6a2 2 0 0 1-2.2 2 19 19 0 0 1-8.3-2.9 18.6 18.6 0 0 1-5.7-5.7A19 19 0 0 1 1.9 4.6 2 2 0 0 1 3.9 2.4h2.6a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1l-1 1a15 15 0 0 0 5.4 5.4l1-1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2z"/></svg>
+        Llamar ahora
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ PIE ============ -->
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <div class="foot-brand">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <rect x="1" y="1" width="38" height="38" rx="9" fill="#1d242c"/>
+              <g fill="#d9701a">
+                <rect x="8" y="9" width="24" height="3.4" rx="1.7"/>
+                <rect x="8" y="15" width="24" height="3.4" rx="1.7" opacity=".82"/>
+                <rect x="8" y="21" width="24" height="3.4" rx="1.7" opacity=".6"/>
+              </g>
+              <rect x="8" y="27.4" width="24" height="3.4" rx="1.7" fill="#eef0f3" opacity=".9"/>
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name">Persianas El Muelle</span>
+              <span class="brand-sub">Antequera · Málaga</span>
+            </span>
+          </div>
+          <p>Instalación y reparación de persianas, aluminio, PVC y cerramientos.</p>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <p>Persianas: <a href="tel:+34665309872">665 30 98 72</a></p>
+          <p>Aluminio, PVC y cerramientos: <a href="tel:+34722142077">722 14 20 77</a></p>
+          <p><a href="mailto:persianaselmuelle@gmail.com">persianaselmuelle@gmail.com</a></p>
+        </div>
+        <div>
+          <h4>Taller</h4>
+          <p>Carretera de Sevilla, detrás de Anazul, km 5</p>
+          <p>29200 Antequera (Málaga)</p>
+          <p>Consultar horario</p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>Persianas El Muelle · Antequera (Málaga)</span>
+        <span class="studio">Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

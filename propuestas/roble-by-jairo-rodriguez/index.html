@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roble by Jairo Rodríguez — Cocina de autor en Pola de Lena</title>
+<meta name="description" content="Propuesta de rediseño web para Roble by Jairo Rodríguez, restaurante de cocina de autor en Pola de Lena (Asturias). Maqueta no oficial presentada por moderniza.">
+<meta name="author" content="Ángel Rubio — moderniza (https://moderniza.es/?o=correo)">
+<meta name="robots" content="noindex, nofollow">
+<link rel="author" href="https://moderniza.es/?o=correo">
+<style>
+  :root{
+    --ink:#0e0f0d;
+    --ink-2:#151714;
+    --ink-3:#1d201c;
+    --line:rgba(226,214,196,.16);
+    --line-2:rgba(226,214,196,.32);
+    --cream:#f2ece1;
+    --cream-dim:#c9c1b4;
+    --muted:#9a9488;
+    --oak:#c09a63;
+    --oak-soft:#e0c395;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --pad:clamp(20px,5vw,64px);
+    --maxw:1180px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{max-width:100%;overflow-x:hidden}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--cream);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.01em;line-height:1.1}
+  p{margin:0}
+
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+
+  /* ---------- barra superior fija ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:#07080699;
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar__inner{
+    display:flex;flex-wrap:wrap;gap:4px 10px;
+    align-items:center;justify-content:center;
+    padding:9px var(--pad);
+    max-width:var(--maxw);margin:0 auto;
+    font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--cream-dim);text-align:center;
+  }
+  .topbar__inner span{white-space:nowrap}
+  .topbar a{color:var(--oak-soft);text-decoration:none;border-bottom:1px solid rgba(192,154,99,.45);padding-bottom:1px}
+  .topbar a:hover{color:#fff;border-color:#fff}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero__bg{position:absolute;inset:0;
+    background:
+      radial-gradient(120% 90% at 78% 8%,rgba(192,154,99,.26),transparent 60%),
+      radial-gradient(90% 70% at 8% 100%,rgba(84,106,88,.22),transparent 65%),
+      linear-gradient(170deg,#121310 0%,#0e0f0d 48%,#0a0b09 100%);
+  }
+  .hero__grain{position:absolute;inset:0;opacity:.5;
+    background-image:
+      linear-gradient(to right,rgba(242,236,225,.045) 1px,transparent 1px);
+    background-size:68px 100%;
+  }
+  .hero__inner{position:relative;max-width:var(--maxw);margin:0 auto;
+    padding:clamp(56px,10vw,118px) var(--pad) clamp(44px,7vw,92px);
+    display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+    gap:clamp(32px,5vw,64px);align-items:center;
+  }
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;
+    font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--oak);margin-bottom:22px}
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--oak);display:block;flex:0 0 34px}
+  .hero h1{font-size:clamp(38px,7.2vw,70px);letter-spacing:-.025em}
+  .hero h1 em{font-style:italic;color:var(--oak-soft)}
+  .hero__lead{margin-top:20px;max-width:46ch;color:var(--cream-dim);font-size:clamp(15px,1.3vw,18px)}
+  .hero__actions{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;
+    padding:14px 24px;border-radius:999px;text-decoration:none;
+    font-size:14px;letter-spacing:.02em;border:1px solid transparent;transition:.2s ease}
+  .btn--primary{background:var(--oak);color:#17150f;font-weight:600;border-color:var(--oak)}
+  .btn--primary:hover{background:var(--oak-soft)}
+  .btn--ghost{border-color:var(--line-2);color:var(--cream)}
+  .btn--ghost:hover{border-color:var(--cream);background:rgba(242,236,225,.06)}
+  .btn svg{flex:0 0 auto}
+
+  .hero__card{
+    border:1px solid var(--line);border-radius:4px;
+    background:linear-gradient(160deg,rgba(242,236,225,.065),rgba(242,236,225,.015));
+    padding:clamp(22px,2.6vw,32px);
+  }
+  .hero__card h3{font-size:19px;margin-bottom:4px}
+  .hero__card .mini{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--oak);margin-bottom:16px}
+  .dl{margin:0;display:grid;gap:14px}
+  .hero__card .dl{margin-top:18px}
+  .dl > div{display:grid;gap:3px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+  .dl > div:last-child{border-bottom:0;padding-bottom:0}
+  .dl dt{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0}
+  .dl dd{margin:0;font-family:var(--serif);font-size:17px;word-break:break-word}
+  .dl dd a{text-decoration:none;border-bottom:1px solid var(--line-2)}
+  .dl dd a:hover{border-color:var(--oak)}
+
+  /* ---------- secciones ---------- */
+  section{border-bottom:1px solid var(--line)}
+  .sec{padding-top:clamp(56px,7.5vw,104px);padding-bottom:clamp(56px,7.5vw,104px)}
+  .sec__head{max-width:62ch;margin-bottom:clamp(32px,4vw,56px)}
+  .sec__head h2{font-size:clamp(27px,3.8vw,44px)}
+  .sec__head p{margin-top:16px;color:var(--cream-dim)}
+  .num{font-family:var(--serif);font-size:12px;letter-spacing:.2em;color:var(--oak);display:block;margin-bottom:14px}
+
+  .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,30px)}
+  .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,44px);align-items:center}
+
+  .card{border:1px solid var(--line);border-radius:4px;padding:clamp(22px,2.4vw,30px);
+    background:linear-gradient(170deg,rgba(242,236,225,.05),rgba(242,236,225,.012))}
+  .card h3{font-size:21px;margin-bottom:10px}
+  .card p{color:var(--cream-dim);font-size:15px}
+  .card__ico{width:40px;height:40px;margin-bottom:18px;color:var(--oak)}
+
+  /* huecos de contenido pendiente */
+  .slot{
+    border:1px dashed var(--line-2);border-radius:4px;
+    padding:clamp(20px,2.4vw,28px);
+    background:rgba(242,236,225,.016);
+    display:grid;gap:12px;min-height:150px;align-content:start;
+  }
+  .slot__tag{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--oak)}
+  .slot h3{font-size:18px}
+  .slot__lines{display:grid;gap:9px;margin-top:4px}
+  .slot__lines i{display:block;height:1px;background:var(--line);border-radius:1px}
+  .slot__lines i:nth-child(2){width:86%}
+  .slot__lines i:nth-child(3){width:64%}
+  .slot__note{font-size:12.5px;color:var(--muted);line-height:1.5}
+
+  /* sala */
+  .room{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#0b0c0a}
+  .room svg{display:block;width:100%;height:auto}
+
+  /* reservar */
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,30px);counter-reset:s}
+  .step{border-top:1px solid var(--line-2);padding-top:22px}
+  .step b{font-family:var(--serif);display:block;font-size:34px;color:var(--oak);line-height:1;margin-bottom:14px;font-weight:400}
+  .step h3{font-size:19px;margin-bottom:8px}
+  .step p{color:var(--cream-dim);font-size:15px}
+  .step a{color:var(--oak-soft);text-decoration:none;border-bottom:1px solid rgba(192,154,99,.4);white-space:nowrap}
+
+  /* contacto */
+  .contact{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(26px,3.4vw,52px);align-items:start}
+  .map{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#0b0c0a}
+  .map svg{display:block;width:100%;height:auto}
+  .map__cap{padding:12px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-2);border-radius:999px;
+    padding:7px 15px;font-size:12.5px;letter-spacing:.06em;color:var(--cream-dim)}
+
+  /* pie */
+  footer{background:#080907}
+  .foot{padding-top:clamp(44px,6vw,76px);padding-bottom:36px;display:grid;gap:34px}
+  .foot__top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:26px;align-items:end}
+  .foot h2{font-size:clamp(24px,3.2vw,34px)}
+  .foot__mail{margin-top:14px;font-family:var(--serif);font-size:clamp(16px,2vw,22px);word-break:break-word}
+  .foot__mail a{text-decoration:none;border-bottom:1px solid var(--line-2)}
+  .foot__mail a:hover{border-color:var(--oak)}
+  .foot__note{border-top:1px solid var(--line);padding-top:26px;
+    display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;
+    font-size:12.5px;color:var(--muted);line-height:1.6}
+  .foot__note a{color:var(--oak-soft);text-decoration:none;border-bottom:1px solid rgba(192,154,99,.4)}
+  .foot__note p{max-width:62ch}
+
+  @media (max-width:980px){
+    .hero__inner{grid-template-columns:minmax(0,1fr);gap:36px}
+    .grid-3,.steps{grid-template-columns:minmax(0,1fr)}
+    .grid-2,.contact{grid-template-columns:minmax(0,1fr)}
+    .foot__top{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:430px){
+    .topbar__inner{font-size:10px;letter-spacing:.1em}
+    .btn{width:100%;justify-content:center}
+    .hero__actions{gap:10px}
+  }
+</style>
+</head>
+<body>
+
+<!-- BARRA FIJA -->
+<div class="topbar" role="note" aria-label="Aviso de maqueta">
+  <div class="topbar__inner">
+    <span>Propuesta de diseño</span><span>&nbsp;·&nbsp;</span>
+    <span>maqueta no oficial</span><span>&nbsp;·&nbsp;</span>
+    <span><a href="https://moderniza.es/?o=correo" target="_blank" rel="noopener">moderniza</a></span><span>&nbsp;·&nbsp;</span>
+    <span>Ángel Rubio</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__grain" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <div>
+      <span class="eyebrow">Cocina de autor · Pola de Lena</span>
+      <h1>Roble<br><em>by Jairo Rodríguez</em></h1>
+      <p class="hero__lead">Un restaurante de cocina de autor en el centro de Pola de Lena. Aquí, en un solo sitio: qué es Roble, cómo es la sala y cómo reservar mesa.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="tel:+34637528940">
+          <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2.1z"/></svg>
+          Llamar al 637 528 940
+        </a>
+        <a class="btn btn--ghost" href="#reservar">Cómo reservar</a>
+      </div>
+    </div>
+
+    <aside class="hero__card">
+      <span class="mini">Lo esencial</span>
+      <h3>Roble by Jairo Rodríguez</h3>
+      <dl class="dl">
+        <div>
+          <dt>Teléfono</dt>
+          <dd><a href="tel:+34637528940">637 528 940</a></dd>
+        </div>
+        <div>
+          <dt>Dirección</dt>
+          <dd>C/ Robledo, 21 B — Bajo<br>33630 Pola de Lena (Asturias)</dd>
+        </div>
+        <div>
+          <dt>Horario</dt>
+          <dd>Consultar horario</dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+</header>
+
+<!-- LA COCINA -->
+<section id="cocina">
+  <div class="wrap sec">
+    <div class="sec__head">
+      <span class="num">01 — La cocina</span>
+      <h2>Cocina de autor, con criterio propio</h2>
+      <p>Una cocina de autor se explica por su manera de trabajar: el producto que elige, la técnica con la que lo cocina y el orden en que lo sirve. Este apartado está pensado para contarlo con las palabras del propio restaurante.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <svg class="card__ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M24 42V26"/><path d="M24 26c-7 0-12-5-12-12 0 0 6 1 9 5"/><path d="M24 26c7 0 12-5 12-12 0 0-6 1-9 5"/><path d="M24 26c0-6 2-11 5-14"/>
+        </svg>
+        <h3>Producto</h3>
+        <p>El punto de partida: de dónde viene lo que se cocina y por qué se elige así.</p>
+      </article>
+      <article class="card">
+        <svg class="card__ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 6v14a4 4 0 0 0 8 0V6"/><path d="M18 20v22"/><path d="M34 6c-3 6-3 12 0 18v18"/><path d="M34 6v12"/>
+        </svg>
+        <h3>Técnica</h3>
+        <p>El trabajo de cocina detrás de cada pase, contado sin tecnicismos.</p>
+      </article>
+      <article class="card">
+        <svg class="card__ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="8"/><path d="M24 9v6M24 33v6M9 24h6M33 24h6"/>
+        </svg>
+        <h3>Temporada</h3>
+        <p>Cómo cambia la propuesta a lo largo del año y qué se mantiene fijo.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MENÚ Y CARTA -->
+<section id="menu">
+  <div class="wrap sec">
+    <div class="sec__head">
+      <span class="num">02 — Menú degustación y carta</span>
+      <h2>Menú degustación y carta</h2>
+      <p>Este bloque es el que más buscan quienes llegan al restaurante desde una reseña. Los huecos están preparados y vacíos a propósito: se rellenan con los pases, la carta y los precios que facilite el restaurante.</p>
+    </div>
+    <div class="grid-2" style="align-items:stretch">
+      <div class="slot">
+        <span class="slot__tag">Hueco por completar</span>
+        <h3>Menú degustación</h3>
+        <div class="slot__lines" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="slot__note">Espacio reservado para los pases del menú, su número y su precio. Sin contenido hasta que lo facilite el restaurante.</p>
+      </div>
+      <div class="slot">
+        <span class="slot__tag">Hueco por completar</span>
+        <h3>Carta</h3>
+        <div class="slot__lines" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="slot__note">Espacio reservado para los apartados de la carta y sus precios. Sin contenido hasta que lo facilite el restaurante.</p>
+      </div>
+    </div>
+    <div class="grid-3" style="margin-top:clamp(18px,2.4vw,30px)">
+      <div class="slot">
+        <span class="slot__tag">Hueco por completar</span>
+        <h3>Opciones y alergias</h3>
+        <div class="slot__lines" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <div class="slot">
+        <span class="slot__tag">Hueco por completar</span>
+        <h3>Bodega</h3>
+        <div class="slot__lines" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <div class="slot">
+        <span class="slot__tag">Hueco por completar</span>
+        <h3>Grupos y celebraciones</h3>
+        <div class="slot__lines" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SALA -->
+<section id="sala">
+  <div class="wrap sec">
+    <div class="grid-2">
+      <div>
+        <span class="num">03 — La sala</span>
+        <h2 style="font-size:clamp(27px,3.8vw,44px)">La sala</h2>
+        <p style="margin-top:16px;color:var(--cream-dim)">El sitio donde se come cuenta tanto como lo que se come: el número de mesas, la luz, el ritmo del servicio y la distancia entre quien cocina y quien está sentado. Este apartado queda abierto para describir la sala y, más adelante, acompañarla con fotografía propia.</p>
+        <p style="margin-top:20px"><span class="pill">Aforo y mesas · por confirmar</span></p>
+      </div>
+      <div class="room" role="img" aria-label="Ilustración esquemática de una sala con mesas">
+        <svg viewBox="0 0 520 340" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="rg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1a1c18"/><stop offset="1" stop-color="#0b0c0a"/>
+            </linearGradient>
+            <radialGradient id="lamp" cx="50%" cy="0%" r="70%">
+              <stop offset="0" stop-color="#c09a63" stop-opacity=".30"/>
+              <stop offset="1" stop-color="#c09a63" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="520" height="340" fill="url(#rg)"/>
+          <path d="M0 236h520" stroke="#e2d6c4" stroke-opacity=".10"/>
+          <g stroke="#e2d6c4" stroke-opacity=".10">
+            <path d="M40 236 100 92M160 236l24-144M360 236l-24-144M480 236 420 92"/>
+          </g>
+          <!-- lámparas -->
+          <g>
+            <path d="M130 20v44M260 20v62M390 20v44" stroke="#e2d6c4" stroke-opacity=".22"/>
+            <path d="M112 64h36l-6 14h-24z" fill="#c09a63" fill-opacity=".55"/>
+            <path d="M240 82h40l-7 16h-26z" fill="#c09a63" fill-opacity=".7"/>
+            <path d="M372 64h36l-6 14h-24z" fill="#c09a63" fill-opacity=".55"/>
+            <ellipse cx="130" cy="150" rx="78" ry="80" fill="url(#lamp)"/>
+            <ellipse cx="260" cy="168" rx="92" ry="92" fill="url(#lamp)"/>
+            <ellipse cx="390" cy="150" rx="78" ry="80" fill="url(#lamp)"/>
+          </g>
+          <!-- mesas -->
+          <g stroke="#e2d6c4" stroke-opacity=".40" stroke-width="1.2">
+            <ellipse cx="130" cy="214" rx="46" ry="13" fill="#e2d6c4" fill-opacity=".07"/>
+            <ellipse cx="390" cy="214" rx="46" ry="13" fill="#e2d6c4" fill-opacity=".07"/>
+            <ellipse cx="260" cy="250" rx="64" ry="17" fill="#e2d6c4" fill-opacity=".09"/>
+          </g>
+          <g stroke="#e2d6c4" stroke-opacity=".28">
+            <path d="M130 227v22M390 227v22M260 267v26"/>
+            <path d="M104 249h52M364 249h52M232 293h56"/>
+          </g>
+          <!-- sillas -->
+          <g stroke="#e2d6c4" stroke-opacity=".22">
+            <path d="M74 206v30M186 206v30M334 206v30M446 206v30M196 246v32M324 246v32"/>
+            <path d="M64 206h20M176 206h20M324 206h20M436 206h20M186 246h20M314 246h20"/>
+          </g>
+          <!-- vajilla -->
+          <g fill="#e2d6c4" fill-opacity=".18">
+            <circle cx="118" cy="211" r="7"/><circle cx="144" cy="214" r="5"/>
+            <circle cx="378" cy="211" r="7"/><circle cx="404" cy="214" r="5"/>
+            <circle cx="242" cy="246" r="8"/><circle cx="276" cy="250" r="6"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVAR -->
+<section id="reservar">
+  <div class="wrap sec">
+    <div class="sec__head">
+      <span class="num">04 — Cómo reservar</span>
+      <h2>Reservar mesa, en tres pasos</h2>
+      <p>Sin formularios ni intermediarios: una llamada y la mesa queda confirmada.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <b>1</b>
+        <h3>Llama al restaurante</h3>
+        <p>Marca el <a href="tel:+34637528940">637 528 940</a> desde el móvil o pulsa el botón de llamada de esta página.</p>
+      </article>
+      <article class="step">
+        <b>2</b>
+        <h3>Indica día, hora y comensales</h3>
+        <p>Di cuántos sois y qué día os interesa. Si hay alergias o intolerancias, es el momento de comentarlo.</p>
+      </article>
+      <article class="step">
+        <b>3</b>
+        <h3>Confirma y ven</h3>
+        <p>La reserva queda hecha por teléfono. La dirección es C/ Robledo, 21 B — Bajo, en Pola de Lena.</p>
+      </article>
+    </div>
+    <div style="margin-top:clamp(28px,3.4vw,44px)">
+      <a class="btn btn--primary" href="tel:+34637528940">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2.1z"/></svg>
+        Llamar al 637 528 940
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="wrap sec">
+    <div class="sec__head">
+      <span class="num">05 — Contacto</span>
+      <h2>Dónde estamos</h2>
+    </div>
+    <div class="contact">
+      <div>
+        <dl class="dl">
+          <div>
+            <dt>Teléfono</dt>
+            <dd><a href="tel:+34637528940">637 528 940</a></dd>
+          </div>
+          <div>
+            <dt>Dirección</dt>
+            <dd>C/ Robledo, 21 B — Bajo<br>33630 Pola de Lena (Asturias)</dd>
+          </div>
+          <div>
+            <dt>Horario</dt>
+            <dd>Consultar horario</dd>
+          </div>
+          <div>
+            <dt>Correo</dt>
+            <dd><a href="mailto:roblebyjairorodriguez@gmail.com">roblebyjairorodriguez@gmail.com</a></dd>
+          </div>
+        </dl>
+      </div>
+      <div class="map">
+        <svg viewBox="0 0 560 400" fill="none" role="img" aria-label="Mapa esquemático de la ubicación en la calle Robledo, Pola de Lena">
+          <defs>
+            <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#14160f"/><stop offset="1" stop-color="#0a0b09"/>
+            </linearGradient>
+          </defs>
+          <rect width="560" height="400" fill="url(#mg)"/>
+          <!-- manzanas -->
+          <g fill="#e2d6c4" fill-opacity=".045" stroke="#e2d6c4" stroke-opacity=".10">
+            <rect x="34" y="40" width="168" height="112" rx="3"/>
+            <rect x="34" y="214" width="168" height="146" rx="3"/>
+            <rect x="256" y="40" width="130" height="112" rx="3"/>
+            <rect x="256" y="214" width="130" height="146" rx="3"/>
+            <rect x="440" y="40" width="90" height="112" rx="3"/>
+            <rect x="440" y="214" width="90" height="146" rx="3"/>
+          </g>
+          <!-- viales secundarios -->
+          <g stroke="#e2d6c4" stroke-opacity=".16" stroke-width="10" stroke-linecap="square">
+            <path d="M229 0v400"/><path d="M413 0v400"/><path d="M0 183h560"/>
+          </g>
+          <!-- vial principal: C/ Robledo -->
+          <g>
+            <path d="M0 306h560" stroke="#c09a63" stroke-opacity=".30" stroke-width="18" stroke-linecap="square"/>
+            <path d="M0 306h560" stroke="#c09a63" stroke-opacity=".75" stroke-width="2" stroke-dasharray="16 14"/>
+          </g>
+          <text x="26" y="296" fill="#e0c395" fill-opacity=".9" font-family="Georgia,serif" font-size="15" letter-spacing="1.5">C/ Robledo</text>
+          <text x="238" y="172" fill="#f2ece1" fill-opacity=".38" font-family="Georgia,serif" font-size="12.5" letter-spacing="1.2">Pola de Lena</text>
+          <!-- marcador -->
+          <g>
+            <circle cx="300" cy="306" r="34" fill="#c09a63" fill-opacity=".10"/>
+            <circle cx="300" cy="306" r="20" fill="#c09a63" fill-opacity=".16"/>
+            <path d="M300 268c-11 0-20 9-20 20 0 14 20 32 20 32s20-18 20-32c0-11-9-20-20-20z" fill="#c09a63"/>
+            <circle cx="300" cy="288" r="7" fill="#14160f"/>
+          </g>
+          <text x="332" y="258" fill="#f2ece1" fill-opacity=".92" font-family="Georgia,serif" font-size="16">Roble</text>
+          <text x="332" y="278" fill="#f2ece1" fill-opacity=".5" font-family="Georgia,serif" font-size="12.5">21 B — Bajo</text>
+          <!-- norte -->
+          <g stroke="#e2d6c4" stroke-opacity=".35">
+            <path d="M512 372v-34"/><path d="M506 346l6-8 6 8"/>
+          </g>
+          <text x="505" y="390" fill="#f2ece1" fill-opacity=".45" font-family="Georgia,serif" font-size="11">N</text>
+        </svg>
+        <p class="map__cap">Esquema orientativo de la ubicación. No sustituye a un mapa de navegación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PIE -->
+<footer>
+  <div class="wrap foot">
+    <div class="foot__top">
+      <div>
+        <h2>Roble by Jairo Rodríguez</h2>
+        <p style="margin-top:12px;color:var(--cream-dim);max-width:52ch">Cocina de autor en C/ Robledo, 21 B — Bajo, 33630 Pola de Lena (Asturias). Reservas por teléfono.</p>
+        <p class="foot__mail"><a href="mailto:roblebyjairorodriguez@gmail.com">roblebyjairorodriguez@gmail.com</a></p>
+      </div>
+      <div>
+        <a class="btn btn--ghost" href="tel:+34637528940">637 528 940</a>
+      </div>
+    </div>
+    <div class="foot__note">
+      <p>Propuesta de rediseño presentada por <a href="https://moderniza.es/?o=correo" target="_blank" rel="noopener">moderniza</a> — Ángel Rubio, diseñador web · Alicante</p>
+      <p>Maqueta no oficial, sin vinculación con el restaurante.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

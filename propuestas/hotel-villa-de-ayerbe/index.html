@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Villa de Ayerbe · Propuesta de diseño · moderniza</title>
+<meta name="description" content="Propuesta de diseño web para Hotel Villa de Ayerbe, hotel de 3 estrellas con restaurante en Ayerbe (Huesca). Maqueta no oficial preparada por moderniza.">
+<meta name="author" content="moderniza — Ángel Rubio">
+<style>
+  :root{
+    --tinta:#1d1a16;
+    --tinta-suave:#4b443c;
+    --crema:#f7f3ec;
+    --crema-2:#efe8dd;
+    --linea:#ddd3c4;
+    --terracota:#9c5636;
+    --terracota-osc:#7d4228;
+    --verde:#3f5245;
+    --blanco:#fffdfa;
+    --radio:14px;
+    --max:1120px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;max-width:100%;}
+  body{overflow-x:clip;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--tinta);
+    background:var(--crema);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%;}
+  a{color:inherit;}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px;}
+
+  /* ---- barra fija ---- */
+  .aviso{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:var(--tinta);color:#f3ece2;
+    font-size:12.5px;letter-spacing:.01em;
+    text-transform:none;
+    padding:9px 16px;text-align:center;
+    height:38px;display:flex;align-items:center;justify-content:center;
+  }
+  @media (max-width:560px){
+    .aviso{height:52px;font-size:11.5px;line-height:1.45;padding:6px 14px;}
+    body .cabecera{top:52px;}
+    section{scroll-margin-top:140px;}
+  }
+  .aviso span{display:inline-block;}
+  .aviso a{color:#f3ece2;text-decoration:underline;text-underline-offset:2px;}
+  .aviso .sep{opacity:.5;padding:0 4px;}
+
+  /* ---- cabecera ---- */
+  .cabecera{
+    position:sticky;top:38px;z-index:40;
+    background:rgba(247,243,236,.94);
+    border-bottom:1px solid var(--linea);
+    backdrop-filter:saturate(140%) blur(8px);
+  }
+  .cabecera .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;}
+  .marca{display:flex;align-items:center;gap:11px;min-width:0;}
+  .marca .sello{width:34px;height:34px;flex:0 0 34px;border-radius:9px;background:linear-gradient(145deg,var(--terracota),var(--terracota-osc));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;letter-spacing:.02em;}
+  .marca b{display:block;font-size:15.5px;font-weight:650;letter-spacing:-.01em;line-height:1.2;}
+  .marca small{display:block;font-size:11.5px;color:var(--tinta-suave);letter-spacing:.06em;}
+  .nav{display:flex;align-items:center;gap:22px;font-size:14px;}
+  .nav a{color:var(--tinta-suave);text-decoration:none;}
+  .nav a:hover{color:var(--terracota);}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--terracota);color:#fff;text-decoration:none;
+    padding:12px 20px;border-radius:999px;font-weight:600;font-size:14.5px;
+    border:1px solid var(--terracota-osc);
+  }
+  .btn:hover{background:var(--terracota-osc);}
+  .btn.fantasma{background:transparent;color:var(--tinta);border:1px solid var(--linea);}
+  .btn.fantasma:hover{background:var(--crema-2);}
+  @media (max-width:900px){ .nav{display:none;} }
+
+  /* ---- hero ---- */
+  .hero{position:relative;padding:62px 0 64px;overflow:hidden;}
+  .hero .fondo{position:absolute;inset:0;z-index:0;}
+  .hero .cielo{position:absolute;inset:0;background:linear-gradient(180deg,#e8ddcd 0%,#f4eee4 58%,var(--crema) 100%);}
+  .hero .montes{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;display:block;}
+  .hero .wrap{position:relative;z-index:1;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;}
+  .etiqueta{display:inline-block;font-size:12px;letter-spacing:.1em;color:var(--terracota-osc);background:rgba(156,86,54,.1);border:1px solid rgba(156,86,54,.22);padding:6px 12px;border-radius:999px;margin-bottom:18px;}
+  h1{font-size:clamp(30px,5.2vw,52px);line-height:1.06;margin:0 0 18px;letter-spacing:-.025em;font-weight:680;}
+  .entradilla{font-size:17.5px;color:var(--tinta-suave);max-width:33em;margin:0 0 26px;}
+  .acciones{display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+  .tel-nota{font-size:13.5px;color:var(--tinta-suave);margin-top:14px;}
+  .tarjeta-hero{
+    background:var(--blanco);border:1px solid var(--linea);border-radius:18px;
+    padding:22px;box-shadow:0 18px 40px -28px rgba(29,26,22,.45);
+  }
+  .tarjeta-hero .ilustra{border-radius:12px;overflow:hidden;background:var(--crema-2);line-height:0;aspect-ratio:520/300;}
+  .tarjeta-hero .ilustra svg{width:100%;height:100%;display:block;}
+  .datos{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px;}
+  .datos li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;}
+  .datos .ico{flex:0 0 20px;line-height:0;margin-top:3px;}
+  .datos b{font-weight:620;}
+  .datos span{color:var(--tinta-suave);}
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr;gap:30px;} }
+
+  /* ---- secciones ---- */
+  section{scroll-margin-top:120px;}
+  .bloque{padding:62px 0;}
+  .bloque.claro{background:var(--blanco);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);}
+  .titulin{font-size:12px;letter-spacing:.12em;color:var(--terracota-osc);margin:0 0 10px;}
+  h2{font-size:clamp(23px,3.2vw,33px);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em;font-weight:660;}
+  .sub{color:var(--tinta-suave);max-width:46em;margin:0 0 34px;font-size:16px;}
+
+  .rejilla{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  @media (max-width:980px){ .rejilla{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .rejilla{grid-template-columns:1fr;} }
+  .carta{background:var(--crema);border:1px solid var(--linea);border-radius:var(--radio);padding:20px;display:flex;flex-direction:column;gap:10px;}
+  .bloque.claro .carta{background:var(--crema);}
+  .carta .marco{height:92px;border-radius:10px;overflow:hidden;line-height:0;background:var(--crema-2);}
+  .carta .marco svg{width:100%;height:100%;display:block;}
+  .carta h3{margin:4px 0 0;font-size:17px;font-weight:640;letter-spacing:-.01em;}
+  .carta p{margin:0;font-size:14.5px;color:var(--tinta-suave);}
+
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:p;}
+  @media (max-width:780px){ .pasos{grid-template-columns:1fr;} }
+  .paso{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);padding:24px;position:relative;}
+  .bloque.claro .paso{background:var(--crema);}
+  .paso .num{width:36px;height:36px;border-radius:50%;background:var(--verde);color:#f3ece2;display:flex;align-items:center;justify-content:center;font-weight:680;font-size:15px;margin-bottom:14px;}
+  .paso h3{margin:0 0 6px;font-size:17.5px;font-weight:640;}
+  .paso p{margin:0;font-size:14.5px;color:var(--tinta-suave);}
+
+  /* ---- contacto ---- */
+  .contacto-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:34px;align-items:start;}
+  @media (max-width:860px){ .contacto-grid{grid-template-columns:1fr;} }
+  .ficha{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:16px;}
+  .ficha li{display:flex;gap:13px;align-items:flex-start;}
+  .ficha .ico{flex:0 0 22px;line-height:0;margin-top:3px;}
+  .ficha .et{display:block;font-size:12px;letter-spacing:.08em;color:var(--tinta-suave);margin-bottom:2px;}
+  .ficha .vl{font-size:16.5px;font-weight:600;text-decoration:none;word-break:break-word;}
+  .ficha .vl:hover{color:var(--terracota);}
+  .mapa{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);padding:14px;}
+  .mapa .lienzo{border-radius:10px;overflow:hidden;line-height:0;background:#eee6d9;}
+  .mapa .lienzo svg{width:100%;height:auto;display:block;}
+  .mapa .pie{font-size:12.5px;color:var(--tinta-suave);margin:11px 2px 0;}
+
+  /* ---- pie ---- */
+  footer{background:var(--tinta);color:#e9e1d5;padding:44px 0 36px;}
+  footer .filas{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start;}
+  @media (max-width:780px){ footer .filas{grid-template-columns:1fr;} }
+  footer b{color:#fffdf9;font-size:17px;font-weight:640;display:block;margin-bottom:6px;}
+  footer p{margin:0 0 8px;font-size:14.5px;color:#c6bcad;}
+  footer a{color:#f0e8db;}
+  .credito{border-top:1px solid rgba(255,255,255,.14);margin-top:28px;padding-top:18px;font-size:13.5px;color:#bdb2a2;}
+  .credito a{color:#f0e8db;text-decoration:underline;text-underline-offset:2px;}
+</style>
+</head>
+<body>
+
+<div class="aviso">
+  <span>Propuesta de diseño<span class="sep">·</span>maqueta no oficial<span class="sep">·</span><a href="https://aro42-ua.github.io/moderniza-web/">moderniza</a><span class="sep">·</span>Ángel Rubio</span>
+</div>
+
+<header class="cabecera">
+  <div class="wrap">
+    <div class="marca">
+      <div class="sello">VA</div>
+      <div>
+        <b>Hotel Villa de Ayerbe</b>
+        <small>Ayerbe · Huesca</small>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#apartados">El hotel</a>
+      <a href="#reservar">Cómo reservar</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn" href="tel:974380080">Llamar 974 380 080</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="fondo" aria-hidden="true">
+    <div class="cielo"></div>
+    <svg class="montes" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,205 L130,140 L245,195 L360,110 L470,180 L600,96 L735,178 L860,130 L985,192 L1105,142 L1200,196 L1200,320 L0,320 Z" fill="#cfc2ad" opacity=".75"/>
+      <path d="M0,246 L120,200 L260,245 L400,188 L545,238 L690,186 L835,240 L975,198 L1120,244 L1200,214 L1200,320 L0,320 Z" fill="#b9ab94" opacity=".6"/>
+      <path d="M0,288 L160,262 L330,286 L500,258 L680,284 L860,260 L1040,286 L1200,264 L1200,320 L0,320 Z" fill="#9a8f79" opacity=".45"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="etiqueta">HOTEL DE 3 ESTRELLAS CON RESTAURANTE</span>
+        <h1>Hotel Villa de Ayerbe</h1>
+        <p class="entradilla">Alojamiento y restaurante en el centro de Ayerbe, a las puertas del Prepirineo oscense. Habitaciones, comedor y reserva directa, sin intermediarios.</p>
+        <div class="acciones">
+          <a class="btn" href="tel:974380080">Reservar por teléfono: 974 380 080</a>
+          <a class="btn fantasma" href="#apartados">Ver el hotel</a>
+        </div>
+        <p class="tel-nota">También podéis escribirnos a <a href="mailto:contacto@hotelayerbe.com">contacto@hotelayerbe.com</a>.</p>
+      </div>
+      <div class="tarjeta-hero">
+        <div class="ilustra">
+          <svg viewBox="0 0 520 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración de un edificio de piedra con montañas al fondo">
+            <defs>
+              <linearGradient id="g-cielo" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#dcccb4"/><stop offset="100%" stop-color="#f3ece1"/>
+              </linearGradient>
+              <linearGradient id="g-fachada" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e4d9c6"/><stop offset="100%" stop-color="#cbbda5"/>
+              </linearGradient>
+              <linearGradient id="g-tejado" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#9c5636"/><stop offset="100%" stop-color="#7d4228"/>
+              </linearGradient>
+            </defs>
+            <rect width="520" height="300" fill="url(#g-cielo)"/>
+            <circle cx="420" cy="66" r="26" fill="#efe0c6" opacity=".9"/>
+            <path d="M0,176 L92,120 L170,168 L250,104 L330,160 L420,116 L520,170 L520,300 L0,300 Z" fill="#b8a98f" opacity=".55"/>
+            <path d="M0,206 L110,170 L220,206 L330,172 L440,208 L520,186 L520,300 L0,300 Z" fill="#8f8468" opacity=".4"/>
+            <rect x="0" y="236" width="520" height="64" fill="#3f5245" opacity=".2"/>
+            <g>
+              <rect x="128" y="146" width="268" height="112" fill="url(#g-fachada)"/>
+              <path d="M118,148 L262,86 L406,148 Z" fill="url(#g-tejado)"/>
+              <rect x="150" y="170" width="34" height="42" rx="3" fill="#3f5245" opacity=".78"/>
+              <rect x="200" y="170" width="34" height="42" rx="3" fill="#3f5245" opacity=".78"/>
+              <rect x="290" y="170" width="34" height="42" rx="3" fill="#3f5245" opacity=".78"/>
+              <rect x="340" y="170" width="34" height="42" rx="3" fill="#3f5245" opacity=".78"/>
+              <rect x="244" y="202" width="38" height="56" rx="4" fill="#7d4228"/>
+              <rect x="150" y="226" width="60" height="32" rx="3" fill="#3f5245" opacity=".55"/>
+              <rect x="314" y="226" width="60" height="32" rx="3" fill="#3f5245" opacity=".55"/>
+            </g>
+            <rect x="0" y="256" width="520" height="44" fill="#7a6f5c" opacity=".28"/>
+          </svg>
+        </div>
+        <ul class="datos">
+          <li><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9c5636" stroke-width="1.8"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b>C/ Duque de Bivona, 15</b><br>22800 Ayerbe (Huesca)</span></li>
+          <li><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9c5636" stroke-width="1.8"><path d="M4.5 4.5h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14.5 13.5l5 2v4a1.5 1.5 0 0 1-1.7 1.5A16.5 16.5 0 0 1 3 6.2 1.5 1.5 0 0 1 4.5 4.5z"/></svg></span><span><b>974 380 080</b><br>Reserva directa</span></li>
+          <li><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9c5636" stroke-width="1.8"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 6.6 12 13l8.4-6.4"/></svg></span><span><b>contacto@hotelayerbe.com</b><br>Consultas y grupos</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloque claro" id="apartados">
+  <div class="wrap">
+    <p class="titulin">EL HOTEL</p>
+    <h2>Alojamiento y mesa en un mismo sitio</h2>
+    <p class="sub">Un hotel de 3 estrellas con restaurante en Ayerbe. Esta maqueta deja preparados los apartados que el hotel puede completar con sus propios textos y fotografías.</p>
+    <div class="rejilla">
+      <article class="carta">
+        <div class="marco"><svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><rect width="300" height="120" fill="#efe8dd"/><rect x="40" y="52" width="220" height="48" rx="6" fill="#cbbda5"/><rect x="56" y="30" width="78" height="26" rx="6" fill="#e4d9c6"/><rect x="166" y="30" width="78" height="26" rx="6" fill="#e4d9c6"/><rect x="40" y="96" width="220" height="8" fill="#9c5636" opacity=".55"/></svg></div>
+        <h3>Habitaciones</h3>
+        <p>Espacio para describir los tipos de habitación, las camas y los servicios de cada una, con fotos reales del hotel.</p>
+      </article>
+      <article class="carta">
+        <div class="marco"><svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><rect width="300" height="120" fill="#efe8dd"/><circle cx="150" cy="62" r="34" fill="#e4d9c6"/><circle cx="150" cy="62" r="18" fill="#cbbda5"/><rect x="74" y="44" width="6" height="40" rx="3" fill="#9c5636"/><rect x="88" y="44" width="6" height="40" rx="3" fill="#9c5636"/><rect x="212" y="44" width="8" height="40" rx="4" fill="#3f5245" opacity=".6"/></svg></div>
+        <h3>Restaurante</h3>
+        <p>Apartado para la carta, el menú del día y las comidas de grupo, tal y como el hotel quiera presentarlos.</p>
+      </article>
+      <article class="carta">
+        <div class="marco"><svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><rect width="300" height="120" fill="#efe8dd"/><rect x="92" y="26" width="116" height="68" rx="8" fill="#e4d9c6"/><rect x="108" y="44" width="84" height="8" rx="4" fill="#cbbda5"/><rect x="108" y="60" width="60" height="8" rx="4" fill="#cbbda5"/><rect x="108" y="76" width="44" height="10" rx="5" fill="#9c5636" opacity=".75"/></svg></div>
+        <h3>Reserva directa</h3>
+        <p>Teléfono y correo bien visibles en todas las pantallas, para que quien busque el hotel reserve con el hotel.</p>
+      </article>
+      <article class="carta">
+        <div class="marco"><svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><rect width="300" height="120" fill="#efe8dd"/><path d="M0,86 L62,50 L112,80 L166,40 L222,76 L300,44 L300,120 L0,120 Z" fill="#cbbda5"/><path d="M0,104 L80,80 L160,104 L240,78 L300,100 L300,120 L0,120 Z" fill="#3f5245" opacity=".35"/><circle cx="246" cy="34" r="13" fill="#9c5636" opacity=".6"/></svg></div>
+        <h3>El entorno</h3>
+        <p>Un sitio donde contar qué se puede ver y hacer alrededor de Ayerbe, con los enlaces que el hotel considere.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="bloque" id="reservar">
+  <div class="wrap">
+    <p class="titulin">CÓMO RESERVAR</p>
+    <h2>Tu reserva en 3 pasos</h2>
+    <p class="sub">Sin formularios largos ni comisiones de portales: el huésped habla directamente con el hotel.</p>
+    <div class="pasos">
+      <div class="paso">
+        <div class="num">1</div>
+        <h3>Contad qué buscáis</h3>
+        <p>Fechas, número de personas y si necesitáis mesa en el restaurante. Una llamada o un correo bastan.</p>
+      </div>
+      <div class="paso">
+        <div class="num">2</div>
+        <h3>El hotel confirma</h3>
+        <p>Desde recepción se confirma la disponibilidad y se resuelven las dudas antes de cerrar nada.</p>
+      </div>
+      <div class="paso">
+        <div class="num">3</div>
+        <h3>Reserva hecha</h3>
+        <p>Queda reservada directamente con el hotel, con la dirección y el teléfono a mano para cualquier cambio.</p>
+      </div>
+    </div>
+    <p style="margin-top:28px;"><a class="btn" href="tel:974380080">Llamar al 974 380 080</a></p>
+  </div>
+</section>
+
+<section class="bloque claro" id="contacto">
+  <div class="wrap">
+    <p class="titulin">CONTACTO</p>
+    <h2>Dónde estamos</h2>
+    <p class="sub">En el centro de Ayerbe, en la provincia de Huesca.</p>
+    <div class="contacto-grid">
+      <div>
+        <ul class="ficha">
+          <li>
+            <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9c5636" stroke-width="1.8"><path d="M4.5 4.5h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14.5 13.5l5 2v4a1.5 1.5 0 0 1-1.7 1.5A16.5 16.5 0 0 1 3 6.2 1.5 1.5 0 0 1 4.5 4.5z"/></svg></span>
+            <span><span class="et">TELÉFONO</span><a class="vl" href="tel:974380080">974 380 080</a></span>
+          </li>
+          <li>
+            <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9c5636" stroke-width="1.8"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span><span class="et">DIRECCIÓN</span><span class="vl">C/ Duque de Bivona, 15 — 22800 Ayerbe (Huesca)</span></span>
+          </li>
+          <li>
+            <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9c5636" stroke-width="1.8"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 6.6 12 13l8.4-6.4"/></svg></span>
+            <span><span class="et">CORREO</span><a class="vl" href="mailto:contacto@hotelayerbe.com">contacto@hotelayerbe.com</a></span>
+          </li>
+          <li>
+            <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9c5636" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+            <span><span class="et">HORARIO</span><span class="vl">Consultar horario</span></span>
+          </li>
+        </ul>
+        <a class="btn" href="tel:974380080">Llamar ahora</a>
+      </div>
+      <div class="mapa">
+        <div class="lienzo">
+          <svg viewBox="0 0 560 330" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa esquemático de la ubicación del hotel en Ayerbe">
+            <rect width="560" height="330" fill="#f1e9db"/>
+            <g stroke="#ded2bd" stroke-width="1">
+              <path d="M0 40H560M0 90H560M0 140H560M0 190H560M0 240H560M0 290H560"/>
+              <path d="M60 0V330M130 0V330M210 0V330M300 0V330M390 0V330M470 0V330"/>
+            </g>
+            <g fill="#e3d8c3">
+              <rect x="70" y="52" width="52" height="34" rx="3"/>
+              <rect x="140" y="52" width="60" height="34" rx="3"/>
+              <rect x="310" y="100" width="70" height="30" rx="3"/>
+              <rect x="400" y="200" width="58" height="32" rx="3"/>
+              <rect x="80" y="200" width="44" height="32" rx="3"/>
+              <rect x="140" y="252" width="62" height="28" rx="3"/>
+            </g>
+            <path d="M0 165H560" stroke="#cbbda5" stroke-width="20" stroke-linecap="round"/>
+            <path d="M0 165H560" stroke="#f4eee3" stroke-width="2" stroke-dasharray="16 14"/>
+            <path d="M250 0V330" stroke="#cbbda5" stroke-width="14"/>
+            <path d="M250 0V330" stroke="#f4eee3" stroke-width="1.6" stroke-dasharray="12 12"/>
+            <path d="M430 330 L430 165" stroke="#d6c9b2" stroke-width="10"/>
+            <g>
+              <circle cx="250" cy="165" r="26" fill="#9c5636" opacity=".16"/>
+              <path d="M250 134c-9.9 0-18 8-18 17.9 0 12.8 18 30.1 18 30.1s18-17.3 18-30.1c0-9.9-8.1-17.9-18-17.9z" fill="#9c5636"/>
+              <circle cx="250" cy="152" r="6.2" fill="#f7f3ec"/>
+            </g>
+            <text x="262" y="206" font-family="-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#4b443c">Hotel Villa de Ayerbe</text>
+            <text x="262" y="224" font-family="-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="12.5" fill="#6d6457">C/ Duque de Bivona, 15</text>
+            <text x="16" y="152" font-family="-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="11.5" fill="#8a8072">AYERBE (HUESCA)</text>
+          </svg>
+        </div>
+        <p class="pie">Mapa esquemático, solo orientativo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="filas">
+      <div>
+        <b>Hotel Villa de Ayerbe</b>
+        <p>C/ Duque de Bivona, 15 — 22800 Ayerbe (Huesca)</p>
+        <p><a href="tel:974380080">974 380 080</a> · <a href="mailto:contacto@hotelayerbe.com">contacto@hotelayerbe.com</a></p>
+        <p>Consultar horario</p>
+      </div>
+      <div>
+        <b>Sobre esta página</b>
+        <p>Propuesta de diseño sin carácter oficial, preparada para el hotel como ejemplo de web propia.</p>
+        <p><a href="https://aro42-ua.github.io/moderniza-web/">aro42-ua.github.io/moderniza-web</a></p>
+      </div>
+    </div>
+    <p class="credito">Propuesta de rediseño presentada por <a href="https://aro42-ua.github.io/moderniza-web/">moderniza</a> — Ángel Rubio, diseñador web · Alicante</p>
+  </div>
+</footer>
+
+</body>
+</html>

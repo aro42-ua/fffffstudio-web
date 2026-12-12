@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CH Inmobiliaria Reinosa · propuesta de diseño por moderniza</title>
+<meta name="description" content="Propuesta de diseño web para CH Inmobiliaria Reinosa: compraventa y alquiler de vivienda en Reinosa, Cantabria. Maqueta no oficial presentada por moderniza.">
+<meta name="author" content="moderniza — Ángel Rubio">
+<meta name="robots" content="noindex">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --azul-900:#0b1f33;
+  --azul-800:#112d49;
+  --azul-700:#173c60;
+  --azul-600:#1f5080;
+  --azul-500:#2c6ca6;
+  --azul-300:#8fb4d4;
+  --azul-100:#e4edf5;
+  --azul-50:#f2f7fb;
+  --arena:#f6f4f0;
+  --cobre:#b5743c;
+  --cobre-claro:#e8d3bd;
+  --gris-900:#182430;
+  --gris-600:#53606d;
+  --gris-400:#8b96a2;
+  --gris-200:#dfe4ea;
+  --blanco:#ffffff;
+  --radio:14px;
+  --radio-s:8px;
+  --sombra:0 1px 2px rgba(11,31,51,.05),0 10px 30px rgba(11,31,51,.07);
+  --sombra-alta:0 2px 4px rgba(11,31,51,.06),0 22px 50px rgba(11,31,51,.13);
+  --barra:46px;
+  --maxw:1120px;
+}
+html{-webkit-text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:hidden}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--gris-900);
+  background:var(--blanco);
+  line-height:1.6;
+  font-size:17px;
+}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.18;letter-spacing:-.015em;font-weight:650}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+
+/* ---------- barra fija ---------- */
+.cabecera-fija{
+  position:sticky;top:0;z-index:100;
+}
+.aviso{
+  min-height:var(--barra);
+  display:flex;align-items:center;justify-content:center;
+  background:var(--azul-900);
+  color:#dbe7f2;
+  font-size:12.5px;letter-spacing:.02em;
+  padding:8px 16px;text-align:center;
+  border-bottom:1px solid rgba(255,255,255,.09);
+}
+.aviso span{display:inline-block}
+.aviso a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);font-weight:600}
+.aviso a:hover{border-bottom-color:#fff}
+
+/* ---------- utilidades ---------- */
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.eyebrow{
+  font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--azul-600);margin-bottom:14px;
+}
+.eyebrow.claro{color:var(--azul-300)}
+.seccion{padding:84px 0}
+.seccion--arena{background:var(--arena)}
+.seccion--azul{background:var(--azul-50)}
+.titulo{font-size:clamp(26px,3.3vw,38px)}
+.bajada{margin-top:14px;color:var(--gris-600);max-width:62ch;font-size:17px}
+.cabecera-seccion{margin-bottom:44px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:14px 22px;border-radius:999px;text-decoration:none;
+  font-weight:650;font-size:16px;border:1.5px solid transparent;
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+  max-width:100%;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn--primario{background:var(--cobre);color:#fff;box-shadow:0 8px 22px rgba(181,116,60,.3)}
+.btn--primario:hover{background:#a2652f}
+.btn--fantasma{border-color:rgba(255,255,255,.4);color:#fff}
+.btn--fantasma:hover{background:rgba(255,255,255,.1)}
+.btn--borde{border-color:var(--azul-600);color:var(--azul-700)}
+.btn--borde:hover{background:var(--azul-100)}
+.btn svg{flex:0 0 auto}
+
+/* ---------- navegación ---------- */
+.nav{
+  background:rgba(255,255,255,.93);
+  backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--gris-200);
+}
+.nav__in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.marca{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
+.marca__sigla{
+  width:40px;height:40px;flex:0 0 auto;border-radius:10px;
+  background:linear-gradient(145deg,var(--azul-700),var(--azul-500));
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:15px;letter-spacing:.04em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+}
+.marca__txt{min-width:0}
+.marca__nombre{display:block;font-weight:700;font-size:16px;letter-spacing:-.01em;white-space:nowrap}
+.marca__sub{display:block;font-size:11.5px;color:var(--gris-400);letter-spacing:.08em;text-transform:uppercase}
+.nav__links{display:flex;align-items:center;gap:26px}
+.nav__links a{text-decoration:none;font-size:15px;color:var(--gris-600);font-weight:550}
+.nav__links a:hover{color:var(--azul-700)}
+.nav__tel{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--azul-800);color:#fff;text-decoration:none;
+  padding:10px 17px;border-radius:999px;font-weight:650;font-size:15px;white-space:nowrap;
+}
+.nav__tel:hover{background:var(--azul-700)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(900px 520px at 88% -8%,rgba(44,108,166,.55),transparent 62%),
+    radial-gradient(700px 480px at -5% 108%,rgba(181,116,60,.33),transparent 60%),
+    linear-gradient(160deg,var(--azul-900) 0%,var(--azul-800) 52%,#0d2740 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:68px 68px;
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),transparent 78%);
+  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),transparent 78%);
+}
+.hero__in{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center;padding:86px 0 92px}
+.hero h1{font-size:clamp(31px,4.4vw,53px);letter-spacing:-.025em}
+.hero h1 em{font-style:normal;color:var(--cobre-claro)}
+.hero__p{margin-top:20px;font-size:clamp(16.5px,1.5vw,19px);color:#c9dbeb;max-width:54ch}
+.hero__cta{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px}
+.hero__pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13.5px;color:#cfe0ee;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.055);
+  padding:7px 14px;border-radius:999px;
+}
+.pill b{color:#fff;font-weight:650}
+
+/* tarjeta visual del hero (sin fotos) */
+.tarjeta-hero{
+  border-radius:20px;padding:26px;
+  background:linear-gradient(170deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 26px 60px rgba(4,15,26,.45);
+  backdrop-filter:blur(3px);
+}
+.tarjeta-hero__t{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--azul-300);font-weight:700}
+.silueta{margin:18px 0 20px;border-radius:14px;overflow:hidden;background:rgba(6,20,34,.4);border:1px solid rgba(255,255,255,.12)}
+.silueta svg{display:block;width:100%;height:auto}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mini div{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);
+  border-radius:10px;padding:11px 10px;text-align:center;
+}
+.mini span{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#a9c4da}
+.mini strong{display:block;font-size:14.5px;margin-top:3px;color:#fff;font-weight:650}
+
+/* ---------- problema ---------- */
+.problema{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.caja-aviso{
+  background:#fff;border:1px solid var(--gris-200);border-left:4px solid var(--cobre);
+  border-radius:var(--radio);padding:26px;box-shadow:var(--sombra);
+}
+.caja-aviso h3{font-size:19px;margin-bottom:10px}
+.caja-aviso p{color:var(--gris-600);font-size:16px}
+.dominio{
+  margin-top:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;
+  background:var(--azul-50);border:1px dashed var(--azul-300);border-radius:var(--radio-s);
+  padding:11px 13px;color:var(--azul-800);word-break:break-all;
+}
+.dominio b{color:#9a4b2c;font-weight:700;white-space:nowrap}
+.lista-check li{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--gris-200);align-items:flex-start}
+.lista-check li:last-child{border-bottom:0}
+.lista-check svg{flex:0 0 auto;margin-top:3px}
+.lista-check strong{display:block;font-size:16.5px}
+.lista-check span{color:var(--gris-600);font-size:15.5px}
+
+/* ---------- servicios ---------- */
+.rejilla-serv{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.serv{
+  background:#fff;border:1px solid var(--gris-200);border-radius:var(--radio);
+  padding:26px 22px;box-shadow:var(--sombra);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.serv:hover{transform:translateY(-3px);box-shadow:var(--sombra-alta);border-color:var(--azul-300)}
+.serv__ico{
+  width:48px;height:48px;border-radius:12px;margin-bottom:17px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,var(--azul-100),#d3e3f0);color:var(--azul-700);
+}
+.serv h3{font-size:17.5px;margin-bottom:9px}
+.serv p{color:var(--gris-600);font-size:15.5px}
+
+/* ---------- escaparate ---------- */
+.rejilla-inm{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ficha{
+  background:#fff;border:1px solid var(--gris-200);border-radius:var(--radio);
+  overflow:hidden;box-shadow:var(--sombra);display:flex;flex-direction:column;
+}
+.marco{
+  position:relative;aspect-ratio:4/3;width:100%;
+  background:
+    repeating-linear-gradient(45deg,rgba(143,180,212,.14) 0 10px,transparent 10px 20px),
+    linear-gradient(150deg,var(--azul-100),#eef4f9);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;
+  border-bottom:1px solid var(--gris-200);
+}
+.marco::before{
+  content:"";position:absolute;inset:12px;border:2px dashed var(--azul-300);border-radius:10px;
+}
+.marco__ico{position:relative;color:var(--azul-600);opacity:.85}
+.marco__txt{
+  position:relative;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--azul-700);background:rgba(255,255,255,.88);
+  padding:6px 12px;border-radius:999px;border:1px solid var(--azul-300);
+  text-align:center;max-width:90%;
+}
+.ficha__cuerpo{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.ficha__linea{height:11px;border-radius:999px;background:var(--gris-200)}
+.ficha__linea--t{height:15px;width:72%;background:var(--azul-100)}
+.ficha__linea--c{width:48%}
+.ficha__datos{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.ficha__datos span{
+  font-size:12px;color:var(--gris-400);border:1px dashed var(--gris-200);
+  border-radius:999px;padding:5px 11px;background:var(--arena);
+}
+.nota-escaparate{
+  margin-top:26px;text-align:center;font-size:14.5px;color:var(--gris-600);
+  background:#fff;border:1px solid var(--gris-200);border-radius:999px;
+  padding:13px 22px;display:inline-block;box-shadow:var(--sombra);
+}
+.centrar{text-align:center}
+
+/* ---------- pasos ---------- */
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:p}
+.paso{
+  position:relative;background:#fff;border:1px solid var(--gris-200);
+  border-radius:var(--radio);padding:30px 24px 26px;box-shadow:var(--sombra);
+}
+.paso__n{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--azul-800);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:17px;margin-bottom:16px;
+}
+.paso h3{font-size:18px;margin-bottom:9px}
+.paso p{color:var(--gris-600);font-size:15.5px}
+
+/* ---------- formulario ---------- */
+.bloque-form{display:grid;grid-template-columns:.95fr 1.05fr;gap:44px;align-items:start}
+.form{
+  background:#fff;border:1px solid var(--gris-200);border-radius:18px;
+  padding:30px;box-shadow:var(--sombra-alta);
+}
+.campo{margin-bottom:17px}
+.campo label{display:block;font-size:13.5px;font-weight:650;margin-bottom:7px;color:var(--azul-800)}
+.campo input,.campo select,.campo textarea{
+  width:100%;padding:13px 14px;font:inherit;font-size:15.5px;color:var(--gris-900);
+  border:1.5px solid var(--gris-200);border-radius:10px;background:var(--azul-50);
+  transition:border-color .15s ease,background .15s ease;
+}
+.campo textarea{min-height:104px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{
+  outline:none;border-color:var(--azul-500);background:#fff;
+  box-shadow:0 0 0 4px rgba(44,108,166,.13);
+}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form .btn{width:100%;margin-top:4px}
+.form__nota{margin-top:13px;font-size:13px;color:var(--gris-400);text-align:center}
+.aviso-form{
+  margin-top:14px;font-size:13px;color:var(--azul-800);background:var(--azul-100);
+  border-radius:var(--radio-s);padding:11px 13px;
+}
+.ventajas li{display:flex;gap:13px;align-items:flex-start;padding:12px 0}
+.ventajas svg{flex:0 0 auto;margin-top:3px}
+.ventajas strong{display:block;font-size:16.5px}
+.ventajas span{color:var(--gris-600);font-size:15.5px}
+
+/* ---------- contacto ---------- */
+.contacto{background:var(--azul-900);color:#fff}
+.contacto__in{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+.datos li{
+  display:flex;gap:15px;align-items:flex-start;
+  padding:17px 0;border-bottom:1px solid rgba(255,255,255,.12);
+}
+.datos li:last-child{border-bottom:0}
+.datos__ico{
+  width:42px;height:42px;flex:0 0 auto;border-radius:11px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);
+  display:flex;align-items:center;justify-content:center;color:#bfd6e8;
+}
+.datos__t{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--azul-300);font-weight:700}
+.datos__v{display:block;font-size:17px;font-weight:600;margin-top:3px;word-break:break-word}
+.datos__v a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+.datos__v a:hover{border-bottom-color:#fff}
+.datos__x{display:block;font-size:14px;color:#9fb9cd;font-weight:400;margin-top:2px}
+.mapa{
+  border-radius:18px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.17);
+  background:#0e2438;box-shadow:0 22px 52px rgba(3,12,20,.45);
+}
+.mapa svg{display:block;width:100%;height:auto}
+.mapa__pie{
+  padding:13px 17px;font-size:13px;color:#9fb9cd;
+  border-top:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);
+}
+
+/* ---------- pie ---------- */
+.pie{background:#071826;color:#9fb9cd;padding:46px 0 34px;font-size:15px}
+.pie__top{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:34px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.1)}
+.pie h4{color:#fff;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+.pie a{text-decoration:none}
+.pie a:hover{color:#fff}
+.pie__enl li{padding:5px 0}
+.pie__mail{color:#fff;font-weight:600;word-break:break-all}
+.pie__marca{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.pie__marca .marca__sigla{box-shadow:none}
+.pie__marca strong{color:#fff;font-size:16px}
+.pie__legal{
+  margin-top:26px;display:flex;flex-wrap:wrap;gap:12px 26px;
+  justify-content:space-between;align-items:center;font-size:13.5px;color:#7e97ab;
+}
+.pie__credito{
+  width:100%;margin-top:18px;padding-top:18px;
+  border-top:1px solid rgba(255,255,255,.1);
+  font-size:13.5px;color:#9fb9cd;
+}
+.pie__credito a{color:#fff;font-weight:650;border-bottom:1px solid rgba(255,255,255,.35)}
+
+/* barra de llamada móvil */
+.llamada-movil{display:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .hero__in{grid-template-columns:1fr;gap:40px;padding:62px 0 70px}
+  .rejilla-serv{grid-template-columns:1fr 1fr}
+  .rejilla-inm{grid-template-columns:1fr 1fr}
+  .problema,.bloque-form,.contacto__in{grid-template-columns:1fr;gap:32px}
+  .pie__top{grid-template-columns:1fr 1fr}
+  .nav__links{display:none}
+}
+@media (max-width:640px){
+  body{font-size:16.5px;padding-bottom:70px}
+  .wrap{padding:0 16px}
+  .seccion{padding:56px 0}
+  .aviso{font-size:11.5px;line-height:1.35;padding:7px 12px}
+  :root{--barra:52px}
+  .nav__in{min-height:60px}
+  .marca__sub{font-size:10.5px}
+  .rejilla-serv,.rejilla-inm,.pasos,.pie__top,.dos,.mini{grid-template-columns:1fr}
+  .mini{gap:8px}
+  .hero__cta .btn{width:100%}
+  .nav__tel span{display:none}
+  .nav__tel{padding:10px 13px}
+  .tarjeta-hero{padding:19px}
+  .form{padding:22px 18px}
+  .pie__legal{flex-direction:column;align-items:flex-start}
+  .llamada-movil{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:95;
+    gap:10px;padding:10px 14px;
+    background:rgba(11,31,51,.97);border-top:1px solid rgba(255,255,255,.14);
+  }
+  .llamada-movil a{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 8px;border-radius:999px;text-decoration:none;
+    font-weight:650;font-size:15px;
+  }
+  .llamada-movil .uno{background:var(--cobre);color:#fff}
+  .llamada-movil .dos2{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+  .btn:hover,.serv:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="cabecera-fija">
+<div class="aviso">
+  <span>Propuesta de diseño · maqueta no oficial · <a href="https://aro42-ua.github.io/moderniza-web/" target="_blank" rel="noopener">moderniza</a> · Ángel Rubio</span>
+</div>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="marca" href="#inicio">
+      <span class="marca__sigla">CH</span>
+      <span class="marca__txt">
+        <span class="marca__nombre">CH Inmobiliaria</span>
+        <span class="marca__sub">Reinosa · Cantabria</span>
+      </span>
+    </a>
+    <nav class="nav__links">
+      <a href="#servicios">Servicios</a>
+      <a href="#inmuebles">Inmuebles</a>
+      <a href="#vender">Vender con nosotros</a>
+      <a href="#valoracion">Valoración</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="nav__tel" href="tel:+34942755675">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
+      <span>942 755 675</span>
+    </a>
+  </div>
+</header>
+</div>
+
+<main id="inicio">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero__in">
+      <div>
+        <p class="eyebrow claro">Compraventa y alquiler en Reinosa</p>
+        <h1>Vuestra vivienda en Reinosa, <em>con quien conoce la comarca</em></h1>
+        <p class="hero__p">CH Inmobiliaria Reinosa acompaña a quien compra, vende o alquila en Reinosa y su entorno: desde la valoración inicial hasta la firma, con la gestión documental resuelta.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primario" href="tel:+34942755675">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
+            Llamar al 942 755 675
+          </a>
+          <a class="btn btn--fantasma" href="#valoracion">Pedir valoración</a>
+        </div>
+        <div class="hero__pills">
+          <span class="pill"><b>Compraventa</b> de vivienda</span>
+          <span class="pill"><b>Alquiler</b> residencial</span>
+          <span class="pill"><b>Valoración</b> sin compromiso</span>
+          <span class="pill"><b>Gestión</b> documental</span>
+        </div>
+      </div>
+
+      <aside class="tarjeta-hero">
+        <p class="tarjeta-hero__t">Oficina en Reinosa</p>
+        <div class="silueta" role="img" aria-label="Ilustración esquemática de edificios de Reinosa">
+          <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gCielo" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#153a5c"/><stop offset="1" stop-color="#0c2437"/>
+              </linearGradient>
+              <linearGradient id="gEdif" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2d6ba3"/><stop offset="1" stop-color="#163a59"/>
+              </linearGradient>
+              <linearGradient id="gE2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#3b7cb5"/><stop offset="1" stop-color="#194966"/>
+              </linearGradient>
+            </defs>
+            <rect width="420" height="220" fill="url(#gCielo)"/>
+            <path d="M0 148 L58 112 L116 142 L178 104 L246 140 L306 116 L366 146 L420 126 L420 220 L0 220 Z" fill="#0f2c45" opacity=".85"/>
+            <g fill="#245f91" opacity=".95">
+              <rect x="34" y="126" width="56" height="94" rx="3"/>
+              <rect x="100" y="104" width="44" height="116" rx="3"/>
+              <rect x="154" y="138" width="38" height="82" rx="3"/>
+              <rect x="246" y="118" width="50" height="102" rx="3"/>
+              <rect x="306" y="140" width="42" height="80" rx="3"/>
+              <rect x="358" y="124" width="46" height="96" rx="3"/>
+            </g>
+            <g fill="#2f74ad">
+              <polygon points="196,142 220,120 244,142"/>
+              <rect x="200" y="142" width="40" height="78" rx="3"/>
+            </g>
+            <g fill="#b5743c" opacity=".9">
+              <rect x="212" y="186" width="16" height="34" rx="2"/>
+            </g>
+            <g fill="#8fb4d4" opacity=".55">
+              <rect x="44" y="138" width="9" height="11" rx="1.5"/><rect x="60" y="138" width="9" height="11" rx="1.5"/><rect x="76" y="138" width="9" height="11" rx="1.5"/>
+              <rect x="44" y="158" width="9" height="11" rx="1.5"/><rect x="60" y="158" width="9" height="11" rx="1.5"/><rect x="76" y="158" width="9" height="11" rx="1.5"/>
+              <rect x="44" y="178" width="9" height="11" rx="1.5"/><rect x="60" y="178" width="9" height="11" rx="1.5"/>
+              <rect x="110" y="118" width="9" height="11" rx="1.5"/><rect x="126" y="118" width="9" height="11" rx="1.5"/>
+              <rect x="110" y="138" width="9" height="11" rx="1.5"/><rect x="126" y="138" width="9" height="11" rx="1.5"/>
+              <rect x="110" y="158" width="9" height="11" rx="1.5"/><rect x="126" y="158" width="9" height="11" rx="1.5"/>
+              <rect x="163" y="152" width="9" height="11" rx="1.5"/><rect x="176" y="152" width="9" height="11" rx="1.5"/>
+              <rect x="163" y="172" width="9" height="11" rx="1.5"/><rect x="176" y="172" width="9" height="11" rx="1.5"/>
+              <rect x="207" y="154" width="10" height="12" rx="1.5"/><rect x="223" y="154" width="10" height="12" rx="1.5"/>
+              <rect x="256" y="132" width="9" height="11" rx="1.5"/><rect x="272" y="132" width="9" height="11" rx="1.5"/>
+              <rect x="256" y="152" width="9" height="11" rx="1.5"/><rect x="272" y="152" width="9" height="11" rx="1.5"/>
+              <rect x="256" y="172" width="9" height="11" rx="1.5"/><rect x="272" y="172" width="9" height="11" rx="1.5"/>
+              <rect x="315" y="154" width="9" height="11" rx="1.5"/><rect x="330" y="154" width="9" height="11" rx="1.5"/>
+              <rect x="315" y="176" width="9" height="11" rx="1.5"/><rect x="330" y="176" width="9" height="11" rx="1.5"/>
+              <rect x="368" y="138" width="9" height="11" rx="1.5"/><rect x="384" y="138" width="9" height="11" rx="1.5"/>
+              <rect x="368" y="160" width="9" height="11" rx="1.5"/><rect x="384" y="160" width="9" height="11" rx="1.5"/>
+            </g>
+            <rect y="212" width="420" height="8" fill="#0a1f31"/>
+          </svg>
+        </div>
+        <div class="mini">
+          <div><span>Teléfono</span><strong>942 755 675</strong></div>
+          <div><span>Móvil</span><strong>645 933 425</strong></div>
+          <div><span>Horario</span><strong>Consultar horario</strong></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PROBLEMA / POR QUÉ UNA WEB -->
+  <section class="seccion seccion--arena">
+    <div class="wrap">
+      <div class="problema">
+        <div>
+          <p class="eyebrow">El punto de partida</p>
+          <h2 class="titulo">Ahora mismo no hay escaparate propio</h2>
+          <p class="bajada">La dirección que figura en el directorio comercial del Ayuntamiento de Reinosa ya no carga, y la única presencia viva de la inmobiliaria es un perfil dentro de un portal de terceros. Quien busca piso en Reinosa acaba en una lista con el resto de agencias, y quien quiere vender no encuentra a quién llamar.</p>
+          <div class="caja-aviso" style="margin-top:26px">
+            <h3>El dominio del directorio no responde</h3>
+            <p>Tanto el dominio que aparece publicado como el dominio base devuelven error de nombre no encontrado (NXDOMAIN): el navegador no llega a ninguna página.</p>
+            <div class="dominio"><span>ch.inmobiliariareinosa.com</span><b>NXDOMAIN</b></div>
+          </div>
+        </div>
+        <div>
+          <ul class="lista-check">
+            <li>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b5743c" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v5.5M12 16.4h.01"/></svg>
+              <div><strong>Captación de vendedores perdida</strong><span>Quien quiere poner su vivienda en venta busca la web de la agencia antes de llamar. Sin web, esa llamada se va a otra puerta.</span></div>
+            </li>
+            <li>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b5743c" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v5.5M12 16.4h.01"/></svg>
+              <div><strong>Dependencia de un portal ajeno</strong><span>El perfil en el portal muestra los inmuebles junto a los de la competencia y no permite contar cómo trabaja CH Inmobiliaria.</span></div>
+            </li>
+            <li>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2c6ca6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <div><strong>Lo que arregla esta propuesta</strong><span>Una página propia, rápida y clara, con los dos teléfonos a un toque, el escaparate de inmuebles y un formulario de valoración para captar directamente.</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="seccion" id="servicios">
+    <div class="wrap">
+      <div class="cabecera-seccion">
+        <p class="eyebrow">Servicios</p>
+        <h2 class="titulo">De la valoración a la firma</h2>
+        <p class="bajada">Los servicios habituales de una inmobiliaria de proximidad, explicados en la propia web para que el cliente sepa qué puede pedir antes de descolgar el teléfono.</p>
+      </div>
+      <div class="rejilla-serv">
+        <article class="serv">
+          <div class="serv__ico"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3.5l9 7"/><path d="M5 9.8V20h14V9.8"/><path d="M9.5 20v-5.5h5V20"/></svg></div>
+          <h3>Compraventa de vivienda</h3>
+          <p>Publicación del inmueble, filtrado de interesados, visitas acompañadas y acompañamiento hasta la firma.</p>
+        </article>
+        <article class="serv">
+          <div class="serv__ico"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4.8h8V7"/><path d="M11 13.5h2"/></svg></div>
+          <h3>Alquiler</h3>
+          <p>Búsqueda de inquilino, comprobación de solvencia, redacción del contrato y entrega de llaves.</p>
+        </article>
+        <article class="serv">
+          <div class="serv__ico"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V9l5-3 5 3v10.5"/><path d="M14 12.5h6v7h-6"/><path d="M2.5 19.5h19"/><path d="M8.2 12.6h1.6"/></svg></div>
+          <h3>Valoración de vivienda</h3>
+          <p>Estimación del precio de salida a partir de la vivienda, su estado y lo que se está moviendo en la zona.</p>
+        </article>
+        <article class="serv">
+          <div class="serv__ico"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 16.5h4"/></svg></div>
+          <h3>Gestión documental</h3>
+          <p>Nota simple, certificados, contratos y la documentación que pide cada operación, ordenada y al día.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCAPARATE -->
+  <section class="seccion seccion--azul" id="inmuebles">
+    <div class="wrap">
+      <div class="cabecera-seccion">
+        <p class="eyebrow">Escaparate</p>
+        <h2 class="titulo">Vuestros inmuebles, en vuestra propia web</h2>
+        <p class="bajada">Así quedaría el escaparate. Las tres fichas están montadas y vacías a propósito: cada una espera la foto, el título, la zona y los datos reales del inmueble que decidáis publicar.</p>
+      </div>
+      <div class="rejilla-inm">
+        <article class="ficha">
+          <div class="marco">
+            <span class="marco__ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3.6 17.6 9 12.6l3.4 3.1 3-2.6 5 4.4"/></svg></span>
+            <span class="marco__txt">Espacio para vuestros inmuebles</span>
+          </div>
+          <div class="ficha__cuerpo">
+            <div class="ficha__linea ficha__linea--t"></div>
+            <div class="ficha__linea"></div>
+            <div class="ficha__linea ficha__linea--c"></div>
+            <div class="ficha__datos"><span>Zona</span><span>Superficie</span><span>Precio</span></div>
+          </div>
+        </article>
+        <article class="ficha">
+          <div class="marco">
+            <span class="marco__ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3.6 17.6 9 12.6l3.4 3.1 3-2.6 5 4.4"/></svg></span>
+            <span class="marco__txt">Espacio para vuestros inmuebles</span>
+          </div>
+          <div class="ficha__cuerpo">
+            <div class="ficha__linea ficha__linea--t"></div>
+            <div class="ficha__linea"></div>
+            <div class="ficha__linea ficha__linea--c"></div>
+            <div class="ficha__datos"><span>Zona</span><span>Superficie</span><span>Precio</span></div>
+          </div>
+        </article>
+        <article class="ficha">
+          <div class="marco">
+            <span class="marco__ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3.6 17.6 9 12.6l3.4 3.1 3-2.6 5 4.4"/></svg></span>
+            <span class="marco__txt">Espacio para vuestros inmuebles</span>
+          </div>
+          <div class="ficha__cuerpo">
+            <div class="ficha__linea ficha__linea--t"></div>
+            <div class="ficha__linea"></div>
+            <div class="ficha__linea ficha__linea--c"></div>
+            <div class="ficha__datos"><span>Zona</span><span>Superficie</span><span>Precio</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="centrar">
+        <p class="nota-escaparate">Ni un dato inventado: no hay pisos, precios ni metros de ejemplo. Los pondríais vosotros.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASOS -->
+  <section class="seccion" id="vender">
+    <div class="wrap">
+      <div class="cabecera-seccion">
+        <p class="eyebrow">Vender con nosotros</p>
+        <h2 class="titulo">Tres pasos, sin sorpresas</h2>
+        <p class="bajada">La web explica el proceso para que el propietario sepa exactamente qué pasa después de la primera llamada.</p>
+      </div>
+      <div class="pasos">
+        <article class="paso">
+          <div class="paso__n">1</div>
+          <h3>Valoramos la vivienda</h3>
+          <p>Visitamos el inmueble, vemos su estado y proponemos un precio de salida realista para el mercado de Reinosa y la comarca.</p>
+        </article>
+        <article class="paso">
+          <div class="paso__n">2</div>
+          <h3>La publicamos y la movemos</h3>
+          <p>Preparamos las fotos y la descripción, la publicamos en el escaparate y filtramos a los interesados antes de organizar visitas.</p>
+        </article>
+        <article class="paso">
+          <div class="paso__n">3</div>
+          <h3>Cerramos la operación</h3>
+          <p>Negociamos la oferta, reunimos la documentación necesaria y os acompañamos hasta la firma.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULARIO -->
+  <section class="seccion seccion--arena" id="valoracion">
+    <div class="wrap">
+      <div class="bloque-form">
+        <div>
+          <p class="eyebrow">Valoración</p>
+          <h2 class="titulo">¿Cuánto vale vuestra vivienda?</h2>
+          <p class="bajada">Un formulario como este convierte a quien entra por curiosidad en una llamada concreta. En la web publicada llegaría al correo de la inmobiliaria con todos los datos ya rellenos.</p>
+          <ul class="ventajas" style="margin-top:22px">
+            <li>
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#2c6ca6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <div><strong>Captación directa</strong><span>Los propietarios os escriben a vosotros, no a un portal que después reparte el contacto.</span></div>
+            </li>
+            <li>
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#2c6ca6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <div><strong>Menos llamadas en frío</strong><span>Llegan con la dirección, el tipo de vivienda y lo que quieren hacer ya indicado.</span></div>
+            </li>
+            <li>
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#2c6ca6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <div><strong>Y siempre el teléfono a la vista</strong><span>Quien prefiera llamar tiene los dos números a un toque desde el móvil.</span></div>
+            </li>
+          </ul>
+        </div>
+
+        <form class="form" id="formValoracion" novalidate>
+          <div class="dos">
+            <div class="campo">
+              <label for="nombre">Nombre y apellidos</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Vuestro nombre">
+            </div>
+            <div class="campo">
+              <label for="tel">Teléfono</label>
+              <input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="Para poder llamaros">
+            </div>
+          </div>
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" name="correo" type="email" autocomplete="email" placeholder="nombre@correo.com">
+          </div>
+          <div class="dos">
+            <div class="campo">
+              <label for="operacion">Qué queréis hacer</label>
+              <select id="operacion" name="operacion">
+                <option>Vender una vivienda</option>
+                <option>Alquilar una vivienda</option>
+                <option>Comprar una vivienda</option>
+                <option>Solo quiero una valoración</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="zona">Zona del inmueble</label>
+              <input id="zona" name="zona" type="text" placeholder="Reinosa o alrededores">
+            </div>
+          </div>
+          <div class="campo">
+            <label for="detalle">Contadnos un poco más</label>
+            <textarea id="detalle" name="detalle" placeholder="Tipo de vivienda, estado, planta, si tiene ascensor..."></textarea>
+          </div>
+          <button class="btn btn--primario" type="submit">Enviar solicitud</button>
+          <p class="form__nota">O llamad al 942 755 675 · 645 933 425</p>
+          <p class="aviso-form" id="avisoForm">Maqueta de demostración: el formulario está montado pero todavía no envía nada. En la web publicada iría conectado al correo de la inmobiliaria.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="seccion contacto" id="contacto">
+    <div class="wrap contacto__in">
+      <div>
+        <p class="eyebrow claro">Contacto</p>
+        <h2 class="titulo" style="color:#fff">Estamos en el centro de Reinosa</h2>
+        <ul class="datos" style="margin-top:22px">
+          <li>
+            <span class="datos__ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.5c0 6-8 11.5-8 11.5s-8-5.5-8-11.5a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10.2" r="2.8"/></svg></span>
+            <div>
+              <span class="datos__t">Dirección</span>
+              <span class="datos__v">Avda. Puente de Carlos III, 17<span class="datos__x">39200 Reinosa (Cantabria)</span></span>
+            </div>
+          </li>
+          <li>
+            <span class="datos__ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg></span>
+            <div>
+              <span class="datos__t">Teléfonos</span>
+              <span class="datos__v"><a href="tel:+34942755675">942 755 675</a> · <a href="tel:+34645933425">645 933 425</a></span>
+            </div>
+          </li>
+          <li>
+            <span class="datos__ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><path d="M12 7.2V12l3.4 2"/></svg></span>
+            <div>
+              <span class="datos__t">Horario</span>
+              <span class="datos__v">Consultar horario</span>
+            </div>
+          </li>
+        </ul>
+        <div class="hero__cta" style="margin-top:26px">
+          <a class="btn btn--primario" href="tel:+34942755675">Llamar ahora</a>
+          <a class="btn btn--fantasma" href="#valoracion">Pedir valoración</a>
+        </div>
+      </div>
+
+      <div class="mapa">
+        <svg viewBox="0 0 440 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa esquemático de la ubicación en la Avenida Puente de Carlos III, 17, Reinosa">
+          <rect width="440" height="320" fill="#0e2438"/>
+          <g stroke="#17405f" stroke-width="1" opacity=".6">
+            <path d="M0 40H440M0 80H440M0 120H440M0 160H440M0 200H440M0 240H440M0 280H440"/>
+            <path d="M40 0V320M80 0V320M120 0V320M160 0V320M200 0V320M240 0V320M280 0V320M320 0V320M360 0V320M400 0V320"/>
+          </g>
+          <path d="M-10 236 C 90 226, 180 196, 300 182 C 360 175, 410 168, 450 164" stroke="#1c4f78" stroke-width="26" fill="none" stroke-linecap="round"/>
+          <path d="M-10 236 C 90 226, 180 196, 300 182 C 360 175, 410 168, 450 164" stroke="#2c6ca6" stroke-width="3" fill="none" stroke-dasharray="12 11" stroke-linecap="round"/>
+          <path d="M150 -10 C 158 70, 170 140, 196 196 C 216 240, 246 290, 262 330" stroke="#17405f" stroke-width="16" fill="none" stroke-linecap="round"/>
+          <path d="M330 -10 C 326 60, 320 130, 312 178" stroke="#17405f" stroke-width="13" fill="none" stroke-linecap="round"/>
+          <path d="M0 108 C 70 100, 150 92, 240 96 C 320 100, 390 108, 440 112" stroke="#163c59" stroke-width="11" fill="none"/>
+          <g fill="#13314a" stroke="#163a59">
+            <rect x="36" y="126" width="62" height="46" rx="4" fill="#13334d"/>
+            <rect x="112" y="118" width="40" height="40" rx="4" fill="#13334d"/>
+            <rect x="214" y="110" width="58" height="42" rx="4" fill="#13334d"/>
+            <rect x="300" y="100" width="52" height="38" rx="4" fill="#13334d"/>
+            <rect x="372" y="118" width="50" height="34" rx="4" fill="#13334d"/>
+            <rect x="52" y="252" width="66" height="44" rx="4" fill="#13334d"/>
+            <rect x="140" y="258" width="48" height="40" rx="4" fill="#13334d"/>
+            <rect x="286" y="222" width="62" height="46" rx="4" fill="#13334d"/>
+            <rect x="364" y="236" width="58" height="42" rx="4" fill="#13334d"/>
+          </g>
+          <g fill="#3a7fb8" opacity=".32">
+            <circle cx="214" cy="190" r="52"/>
+          </g>
+          <g>
+            <circle cx="214" cy="190" r="15" fill="#b5743c" opacity=".3"/>
+            <path d="M214 170c-7.2 0-13 5.8-13 13 0 9.3 13 21 13 21s13-11.7 13-21c0-7.2-5.8-13-13-13Z" fill="#b5743c"/>
+            <circle cx="214" cy="183" r="4.6" fill="#fff"/>
+          </g>
+          <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif">
+            <text x="214" y="146" fill="#e6f0f8" font-size="14" font-weight="700" text-anchor="middle">CH Inmobiliaria</text>
+            <text x="214" y="164" fill="#9fc0da" font-size="11.5" text-anchor="middle">Avda. Puente de Carlos III, 17</text>
+            <text x="48" y="222" fill="#6f93ae" font-size="11" transform="rotate(-6 48 222)">Avda. Puente de Carlos III</text>
+            <text x="356" y="300" fill="#5c7f9a" font-size="10.5" text-anchor="end">Reinosa · Cantabria</text>
+          </g>
+        </svg>
+        <p class="mapa__pie">Plano esquemático orientativo. En la web publicada se puede dejar así o enlazar al mapa real.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <div class="pie__top">
+      <div>
+        <div class="pie__marca">
+          <span class="marca__sigla">CH</span>
+          <strong>CH Inmobiliaria Reinosa</strong>
+        </div>
+        <p>Compraventa y alquiler de vivienda en Reinosa y su comarca. Avda. Puente de Carlos III, 17 — 39200 Reinosa (Cantabria).</p>
+      </div>
+      <div>
+        <h4>Secciones</h4>
+        <ul class="pie__enl">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#inmuebles">Inmuebles</a></li>
+          <li><a href="#vender">Vender con nosotros</a></li>
+          <li><a href="#valoracion">Valoración</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul class="pie__enl">
+          <li><a href="tel:+34942755675">942 755 675</a></li>
+          <li><a href="tel:+34645933425">645 933 425</a></li>
+          <li><a class="pie__mail" href="mailto:ch.inmobiliariareinosa@gmail.com">ch.inmobiliariareinosa@gmail.com</a></li>
+          <li>Consultar horario</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie__legal">
+      <span>© <span id="anio">2026</span> CH Inmobiliaria Reinosa</span>
+      <span>Reinosa · Cantabria</span>
+    </div>
+    <p class="pie__credito">Propuesta de rediseño presentada por <a href="https://aro42-ua.github.io/moderniza-web/" target="_blank" rel="noopener">moderniza</a> — Ángel Rubio, diseñador web · Alicante</p>
+  </div>
+</footer>
+
+<div class="llamada-movil">
+  <a class="uno" href="tel:+34942755675">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
+    942 755 675
+  </a>
+  <a class="dos2" href="tel:+34645933425">645 933 425</a>
+</div>
+
+<script>
+(function(){
+  document.getElementById('anio').textContent = new Date().getFullYear();
+
+  var f = document.getElementById('formValoracion');
+  var aviso = document.getElementById('avisoForm');
+  if (f) {
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      aviso.textContent = 'Esta es una maqueta de demostración: el envío está desactivado. En la web publicada, estos datos llegarían al correo de la inmobiliaria.';
+      aviso.style.background = '#e8d3bd';
+      aviso.style.color = '#6d4521';
+    });
+  }
+
+  var enlaces = document.querySelectorAll('a[href^="#"]');
+  for (var i=0;i<enlaces.length;i++){
+    enlaces[i].addEventListener('click', function(ev){
+      var id = this.getAttribute('href');
+      if (id.length < 2) return;
+      var t = document.querySelector(id);
+      if (!t) return;
+      ev.preventDefault();
+      var cab = document.querySelector('.cabecera-fija');
+      var off = cab ? cab.offsetHeight + 12 : 100;
+      var y = t.getBoundingClientRect().top + window.pageYOffset - off;
+      window.scrollTo({top:y, behavior:'smooth'});
+    });
+  }
+})();
+</script>
+</body>
+</html>

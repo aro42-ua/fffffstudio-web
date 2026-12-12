@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Mirasol · Órgiva (Granada)</title>
+<meta name="description" content="Maqueta de propuesta de rediseño para Hotel Mirasol, hotel rural de 2 estrellas en Órgiva (Granada).">
+<style>
+  :root{
+    --cream:#faf6ef;
+    --cream-2:#f2ebdf;
+    --ink:#241d16;
+    --ink-soft:#4f4335;
+    --ink-mute:#6f6354;
+    --terra:#b5542f;
+    --terra-dark:#8e3f21;
+    --olive:#4f5d3a;
+    --olive-dark:#39452a;
+    --ochre:#d79a3c;
+    --line:rgba(36,29,22,.14);
+    --radius:18px;
+    --maxw:1120px;
+    --bar-h:40px;
+    --font: "Iowan Old Style","Palatino Linotype","Palatino","Book Antiqua","Georgia",serif;
+    --sans: ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{max-width:100%;overflow-x:hidden}
+  body{
+    margin:0;
+    padding-top:var(--bar-h);
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:var(--font);font-weight:600;letter-spacing:-.01em}
+  h1{margin:0;font-size:clamp(2.3rem,5.4vw,4rem);line-height:1.04}
+  h2{margin:0;font-size:clamp(1.65rem,3.2vw,2.5rem);line-height:1.12}
+  h3{margin:0;font-size:1.12rem;line-height:1.3}
+  p{margin:0}
+  a{color:inherit}
+  img,svg{max-width:100%}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-family:var(--sans);font-size:.72rem;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--terra-dark);
+  }
+  .lede{font-size:1.07rem;color:var(--ink-soft);max-width:56ch}
+
+  /* ---- barra fija obligatoria ---- */
+  .proposal-bar{
+    position:fixed;inset:0 0 auto 0;z-index:100;
+    min-height:var(--bar-h);
+    display:flex;align-items:center;justify-content:center;
+    gap:8px;padding:7px 16px;
+    background:var(--ink);color:#f6efe4;
+    font-family:var(--sans);font-size:.76rem;line-height:1.3;
+    letter-spacing:.03em;text-align:center;
+    box-shadow:0 1px 0 rgba(0,0,0,.25);
+  }
+  .proposal-bar span{display:inline-block}
+  .proposal-bar .dot{
+    width:7px;height:7px;border-radius:50%;background:var(--ochre);flex:0 0 auto;
+  }
+
+  /* ---- cabecera ---- */
+  .site-head{
+    border-bottom:1px solid var(--line);
+    background:rgba(250,246,239,.9);
+  }
+  .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand-mark{flex:0 0 auto}
+  .brand-text{display:flex;flex-direction:column;line-height:1.1}
+  .brand-text b{font-family:var(--font);font-size:1.22rem;font-weight:600;letter-spacing:.01em}
+  .brand-text small{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+  .head-nav{display:flex;align-items:center;gap:26px}
+  .head-nav a{font-size:.9rem;text-decoration:none;color:var(--ink-soft)}
+  .head-nav a:hover{color:var(--terra-dark)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:13px 22px;border-radius:999px;text-decoration:none;
+    font-weight:600;font-size:.97rem;border:1px solid transparent;
+  }
+  .btn-primary{background:var(--terra);color:#fff8f1;box-shadow:0 6px 18px rgba(142,63,33,.22)}
+  .btn-primary:hover{background:var(--terra-dark)}
+  .btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
+  .btn-ghost:hover{border-color:var(--ink);background:rgba(36,29,22,.04)}
+  .btn-sm{padding:10px 18px;font-size:.88rem}
+
+  /* ---- hero ---- */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#fdfaf4 0%,#f6eee1 58%,#efe4d2 100%)}
+  .hero-sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:58%;opacity:.8;pointer-events:none}
+  .hero .wrap{position:relative;z-index:2;padding-top:72px;padding-bottom:0}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+  .hero-copy>*+*{margin-top:22px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .hero-note{font-size:.86rem;color:var(--ink-soft)}
+  .hero-art{position:relative}
+  .hero-art-frame{
+    border-radius:calc(var(--radius) + 6px);overflow:hidden;
+    border:1px solid rgba(36,29,22,.1);
+    box-shadow:0 26px 60px -30px rgba(36,29,22,.45);
+    background:#e9dcc6;
+  }
+  .hero-foot{
+    position:relative;z-index:2;margin:56px 0 64px;
+    background:rgba(253,250,245,.86);
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:0 26px;
+    display:grid;grid-template-columns:repeat(3,1fr);
+  }
+  .hero-foot div{padding:22px 0}
+  .hero-foot div+div{border-left:1px solid var(--line);padding-left:26px}
+  .hero-foot dt{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+  .hero-foot dd{margin:5px 0 0;font-family:var(--font);font-size:1.02rem}
+
+  /* ---- secciones ---- */
+  section{scroll-margin-top:calc(var(--bar-h) + 16px)}
+  .pad{padding:88px 0}
+  .pad-sm{padding:68px 0}
+  .sec-head{max-width:62ch}
+  .sec-head>*+*{margin-top:14px}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+  .card{
+    background:#fffdf8;border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 24px 28px;
+  }
+  .card .ico{display:block;margin-bottom:16px}
+  .card h3{margin-bottom:8px}
+  .card p{font-size:.95rem;color:var(--ink-soft)}
+
+  .steps-band{background:var(--olive);color:#f3f1e6}
+  .steps-band .eyebrow{color:var(--ochre)}
+  .steps-band .lede{color:rgba(243,241,230,.82)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+  .step{
+    border:1px solid rgba(243,241,230,.22);border-radius:var(--radius);
+    padding:26px 24px;background:rgba(255,255,255,.05);
+  }
+  .step .num{
+    display:flex;align-items:center;justify-content:center;
+    width:40px;height:40px;border-radius:50%;
+    background:var(--ochre);color:#2b2208;
+    font-family:var(--font);font-size:1.12rem;font-weight:700;margin-bottom:16px;
+  }
+  .step h3{color:#fffdf6}
+  .step p{margin-top:8px;font-size:.95rem;color:rgba(243,241,230,.8)}
+  .steps-cta{margin-top:36px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .steps-cta .btn-ghost{border-color:rgba(243,241,230,.4);color:#f3f1e6}
+  .steps-cta .btn-ghost:hover{background:rgba(255,255,255,.1);border-color:#f3f1e6}
+
+  /* ---- contacto ---- */
+  .contact-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;margin-top:44px;align-items:start}
+  .info-list{display:grid;gap:4px}
+  .info{display:flex;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+  .info:last-child{border-bottom:1px solid var(--line)}
+  .info .ico{flex:0 0 auto;margin-top:2px}
+  .info dt{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+  .info dd{margin:4px 0 0}
+  .info dd a{font-family:var(--font);font-size:1.18rem;text-decoration:none;border-bottom:1px solid rgba(181,84,47,.4);color:var(--terra-dark)}
+  .info dd a:hover{border-bottom-color:var(--terra-dark)}
+  .info dd.plain{font-family:var(--font);font-size:1.08rem;line-height:1.45}
+  .info dd small{display:block;font-family:var(--sans);font-size:.85rem;color:var(--ink-soft);margin-top:4px}
+  .map-card{
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#f4ecdd;
+  }
+  .map-card figcaption{
+    padding:14px 18px;font-size:.82rem;color:var(--ink-soft);
+    border-top:1px solid var(--line);background:#fffdf8;
+  }
+  .map-card svg{display:block;width:100%;height:auto}
+
+  /* ---- pie ---- */
+  .site-foot{background:var(--ink);color:#e9e1d3;padding:62px 0 34px}
+  .foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:36px}
+  .foot-grid h3{font-size:1.3rem;color:#fff9ef}
+  .foot-grid p,.foot-grid a,.foot-col li{font-size:.94rem;line-height:1.6;color:rgba(233,225,211,.78)}
+  .foot-grid a{text-decoration:none}
+  .foot-grid a:hover{color:#fff;text-decoration:underline}
+  .foot-col h4{margin:0 0 12px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-weight:700}
+  .foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .foot-rule{margin:40px 0 0;border:0;border-top:1px solid rgba(233,225,211,.18)}
+  .foot-sign{
+    margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;
+    font-size:.82rem;color:rgba(233,225,211,.66);line-height:1.5;
+  }
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:38px}
+    .cards,.steps{grid-template-columns:1fr 1fr}
+    .contact-grid{grid-template-columns:1fr;gap:32px}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .head-nav{display:none}
+  }
+  @media (max-width:640px){
+    :root{--bar-h:56px}
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    .proposal-bar{font-size:.7rem;letter-spacing:.01em}
+    .hero-sky{display:none}
+    .eyebrow{letter-spacing:.1em;font-size:.68rem}
+    .site-head .wrap{min-height:66px}
+    .hero .wrap{padding-top:44px}
+    .pad{padding:60px 0}
+    .pad-sm{padding:52px 0}
+    .cards,.steps{grid-template-columns:1fr;gap:16px}
+    .hero-foot{grid-template-columns:1fr}
+    .hero-foot{margin:36px 0 44px;padding:4px 20px}
+    .hero-foot div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}
+    .hero-foot div{padding:16px 0}
+    .foot-grid{grid-template-columns:1fr;gap:28px}
+    .btn{width:100%}
+    .hero-actions,.steps-cta{gap:10px}
+    .brand-text b{font-size:1.08rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="proposal-bar">
+  <span class="dot" aria-hidden="true"></span>
+  <span>Propuesta de diseño · maqueta no oficial · moderniza · Ángel Rubio</span>
+</div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#inicio">
+      <svg class="brand-mark" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="Emblema Hotel Mirasol">
+        <circle cx="20" cy="20" r="19" fill="#f2e7d2" stroke="#b5542f" stroke-width="1.4"/>
+        <circle cx="20" cy="16.5" r="5.6" fill="#d79a3c"/>
+        <g stroke="#b5542f" stroke-width="1.3" stroke-linecap="round">
+          <path d="M20 5.6v2.6M20 24.8v2.2M9.6 16.5h2.4M28 16.5h2.4M12.6 9.1l1.7 1.7M25.7 9.1l-1.7 1.7"/>
+        </g>
+        <path d="M5.5 31.5 13 24l5.5 5.2L25 22.4l9.5 9.1z" fill="#4f5d3a"/>
+      </svg>
+      <span class="brand-text">
+        <b>Hotel Mirasol</b>
+        <small>Órgiva · Granada</small>
+      </span>
+    </a>
+    <nav class="head-nav" aria-label="Navegación principal">
+      <a href="#alojamiento">El hotel</a>
+      <a href="#reserva">Tu reserva</a>
+      <a href="#contacto">Contacto</a>
+      <a class="btn btn-primary btn-sm" href="tel:+34958785108">Llamar ahora</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <svg class="hero-sky" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="g-far" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#cdbfa6"/><stop offset="1" stop-color="#ddd1ba"/>
+        </linearGradient>
+        <linearGradient id="g-mid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#9aa284"/><stop offset="1" stop-color="#b8bb9b"/>
+        </linearGradient>
+      </defs>
+      <circle cx="1180" cy="120" r="64" fill="#e9c37a" opacity=".5"/>
+      <path d="M0 360 160 268l120 64 150-108 160 120 140-78 170 108 150-72 190 118 200-66v258H0z" fill="url(#g-far)" opacity=".55"/>
+      <path d="M0 430 180 344l150 72 180-96 170 108 190-72 200 112 180-60 190 96v96H0z" fill="url(#g-mid)" opacity=".45"/>
+    </svg>
+
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Hotel rural · 2 estrellas · Órgiva (Granada)</p>
+          <h1>Dormir en la Alpujarra,<br>a un paso de Órgiva</h1>
+          <p class="lede">Hotel Mirasol I es un hotel rural de dos estrellas en el centro de Órgiva, en plena Alpujarra granadina. Consulta disponibilidad y condiciones directamente con nosotros, por teléfono o por email.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="tel:+34958785108">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 16.9v2.6a2 2 0 0 1-2.2 2 19.4 19.4 0 0 1-8.5-3 19 19 0 0 1-5.9-5.9 19.4 19.4 0 0 1-3-8.5A2 2 0 0 1 3.4 2H6a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.8a15.6 15.6 0 0 0 5.9 5.9l1.2-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7A2 2 0 0 1 21 16.9z"/>
+              </svg>
+              Llamar al +34 958 78 51 08
+            </a>
+            <a class="btn btn-ghost" href="mailto:reservas@hotelmirasolorgiva.com">Escribir un email</a>
+          </div>
+          <p class="hero-note">Reserva directa, sin intermediarios. Te atendemos nosotros.</p>
+        </div>
+
+        <div class="hero-art">
+          <div class="hero-art-frame">
+            <svg viewBox="0 0 520 420" role="img" aria-label="Ilustración del paisaje de la Alpujarra con casas blancas y terrazas de cultivo">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f6e2bd"/><stop offset=".55" stop-color="#eccfa3"/><stop offset="1" stop-color="#e3bf92"/>
+                </linearGradient>
+                <linearGradient id="ridge1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#8d7f66"/><stop offset="1" stop-color="#a89a80"/>
+                </linearGradient>
+                <linearGradient id="ridge2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#5d6a46"/><stop offset="1" stop-color="#78855b"/>
+                </linearGradient>
+                <linearGradient id="ridge3" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#46542f"/><stop offset="1" stop-color="#3a4727"/>
+                </linearGradient>
+              </defs>
+              <rect width="520" height="420" fill="url(#sky)"/>
+              <circle cx="372" cy="96" r="38" fill="#f4d58a"/>
+              <circle cx="372" cy="96" r="60" fill="#f4d58a" opacity=".3"/>
+              <!-- sierra lejana -->
+              <path d="M0 196 70 134l54 40 62-70 70 74 58-40 76 64 60-34 70 52v34H0z" fill="#9c8f77" opacity=".85"/>
+              <path d="M0 214 60 170l66 34 70-44 72 52 66-30 80 50 106-34v42H0z" fill="#7f7560" opacity=".8"/>
+              <!-- loma media con pueblo -->
+              <path d="M0 262c90-30 150-18 214-6 70 13 140 2 206-20 38-13 70-10 100-2v186H0z" fill="#8e9a73"/>
+              <!-- casas blancas -->
+              <g>
+                <rect x="112" y="214" width="44" height="34" fill="#fbf6ec"/>
+                <path d="M108 214h52l-26-15z" fill="#b5542f"/>
+                <rect x="124" y="228" width="9" height="20" fill="#5d6a46" opacity=".55"/>
+                <rect x="158" y="224" width="34" height="26" fill="#f4ece0"/>
+                <path d="M154 224h42l-21-12z" fill="#9c4524"/>
+                <rect x="196" y="230" width="28" height="22" fill="#fbf6ec"/>
+                <path d="M192 230h36l-18-11z" fill="#b5542f"/>
+                <rect x="204" y="240" width="7" height="12" fill="#5d6a46" opacity=".5"/>
+                <rect x="78" y="228" width="30" height="22" fill="#f4ece0"/>
+                <path d="M74 228h38l-19-11z" fill="#9c4524"/>
+              </g>
+              <!-- terrazas de cultivo -->
+              <path d="M0 300c110-26 230-20 330 6 60 16 128 14 190-6v30c-70 20-140 20-200 4-96-24-210-28-320-4z" fill="url(#ridge2)"/>
+              <path d="M0 344c120-24 240-16 340 10 58 15 120 13 180-4v34c-66 18-134 17-196 1-98-24-204-28-324-5z" fill="url(#ridge3)"/>
+              <!-- olivos -->
+              <g fill="#3a4727">
+                <ellipse cx="60" cy="286" rx="16" ry="12"/><rect x="58" y="292" width="4" height="14"/>
+                <ellipse cx="150" cy="296" rx="14" ry="11"/><rect x="148" y="301" width="4" height="13"/>
+                <ellipse cx="258" cy="306" rx="18" ry="13"/><rect x="256" y="312" width="4" height="14"/>
+                <ellipse cx="372" cy="298" rx="15" ry="11"/><rect x="370" y="303" width="4" height="13"/>
+                <ellipse cx="462" cy="288" rx="13" ry="10"/><rect x="460" y="292" width="4" height="12"/>
+              </g>
+              <path d="M0 392h520v28H0z" fill="#2f3a20"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <dl class="hero-foot">
+        <div>
+          <dt>Categoría</dt>
+          <dd>Hotel rural de 2 estrellas</dd>
+        </div>
+        <div>
+          <dt>Dónde estamos</dt>
+          <dd>Avda. González Robles 5, Órgiva</dd>
+        </div>
+        <div>
+          <dt>Reservas</dt>
+          <dd>+34 958 78 51 08</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ SERVICIOS ============ -->
+  <section class="pad" id="alojamiento">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">El hotel</p>
+        <h2>Un alojamiento sencillo, en el sitio justo</h2>
+        <p class="lede">Lo esencial para descansar y salir a caminar al día siguiente. Si necesitas un detalle concreto de la estancia, lo mejor es preguntarnos: te lo confirmamos nosotros mismos.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <svg class="ico" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#b5542f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 18v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5"/><path d="M3 18h18"/><path d="M6 11V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/><path d="M12 11V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/>
+          </svg>
+          <h3>Alojamiento</h3>
+          <p>Habitaciones de hotel rural de dos estrellas. Consulta tipos y disponibilidad para tus fechas por teléfono o por email.</p>
+        </article>
+
+        <article class="card">
+          <svg class="ico" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4f5d3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 18l6-8 4 5 3-4 7 7z"/><circle cx="17" cy="6" r="2.4"/>
+          </svg>
+          <h3>Base para la Alpujarra</h3>
+          <p>Órgiva es puerta de entrada a la Alpujarra granadina. Punto de partida cómodo si vienes a recorrer la comarca.</p>
+        </article>
+
+        <article class="card">
+          <svg class="ico" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#b5542f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21s-7-4.6-7-10a7 7 0 0 1 14 0c0 5.4-7 10-7 10z"/><circle cx="12" cy="11" r="2.6"/>
+          </svg>
+          <h3>En el propio pueblo</h3>
+          <p>En Avda. González Robles, dentro de Órgiva. Llegas, aparcas la mochila y ya estás en el pueblo.</p>
+        </article>
+
+        <article class="card">
+          <svg class="ico" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4f5d3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          <h3>Trato directo</h3>
+          <p>Reservas sin intermediarios: hablas con el hotel. Lo que te confirmamos es lo que vas a encontrar.</p>
+        </article>
+
+        <article class="card">
+          <svg class="ico" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#b5542f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4.5" width="18" height="16" rx="2.4"/><path d="M3 9.5h18M8 3v3M16 3v3"/>
+          </svg>
+          <h3>Estancias y grupos</h3>
+          <p>¿Varias noches, más de una habitación o un grupo? Cuéntanos qué necesitas y lo vemos caso por caso.</p>
+        </article>
+
+        <article class="card">
+          <svg class="ico" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4f5d3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/><path d="M12 8.2v.2M11.3 11.4h1.4V16h-1.4z" fill="#4f5d3a" stroke="none"/><circle cx="12" cy="8" r="1.1" fill="#4f5d3a" stroke="none"/>
+          </svg>
+          <h3>Información práctica</h3>
+          <p>Accesos, llegada, horario de atención y cualquier duda antes de venir: pregúntanos y te respondemos.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3 PASOS ============ -->
+  <section class="pad steps-band" id="reserva">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Reserva directa</p>
+        <h2>Tu reserva en 3 pasos</h2>
+        <p class="lede">Sin formularios que fallan ni pasarelas de terceros. Tres pasos y una persona al otro lado.</p>
+      </div>
+
+      <ol class="steps" style="list-style:none;padding:0;margin-top:44px">
+        <li class="step">
+          <span class="num">1</span>
+          <h3>Nos escribes o nos llamas</h3>
+          <p>Dinos tus fechas y cuántas personas seréis, por teléfono o por email. Nada más.</p>
+        </li>
+        <li class="step">
+          <span class="num">2</span>
+          <h3>Te confirmamos disponibilidad</h3>
+          <p>Comprobamos esas fechas y te decimos qué hay libre y en qué condiciones, sin compromiso.</p>
+        </li>
+        <li class="step">
+          <span class="num">3</span>
+          <h3>Cerramos la reserva</h3>
+          <p>Si te encaja, lo dejamos reservado y te damos las indicaciones para la llegada.</p>
+        </li>
+      </ol>
+
+      <div class="steps-cta">
+        <a class="btn btn-primary" href="tel:+34958785108">Llamar al +34 958 78 51 08</a>
+        <a class="btn btn-ghost" href="mailto:reservas@hotelmirasolorgiva.com">reservas@hotelmirasolorgiva.com</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACTO ============ -->
+  <section class="pad" id="contacto">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Contacto</p>
+        <h2>Cómo encontrarnos</h2>
+        <p class="lede">Estamos en el centro de Órgiva, en la avenida González Robles. Si vienes en coche o en autobús y tienes dudas con la llegada, llámanos.</p>
+      </div>
+
+      <div class="contact-grid">
+        <dl class="info-list">
+          <div class="info">
+            <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b5542f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 16.9v2.6a2 2 0 0 1-2.2 2 19.4 19.4 0 0 1-8.5-3 19 19 0 0 1-5.9-5.9 19.4 19.4 0 0 1-3-8.5A2 2 0 0 1 3.4 2H6a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.8a15.6 15.6 0 0 0 5.9 5.9l1.2-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7A2 2 0 0 1 21 16.9z"/>
+            </svg>
+            <div>
+              <dt>Teléfono</dt>
+              <dd><a href="tel:+34958785108">+34 958 78 51 08</a></dd>
+            </div>
+          </div>
+
+          <div class="info">
+            <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f5d3a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s-7-4.6-7-10a7 7 0 0 1 14 0c0 5.4-7 10-7 10z"/><circle cx="12" cy="11" r="2.6"/>
+            </svg>
+            <div>
+              <dt>Dirección</dt>
+              <dd class="plain">Avda. González Robles 5<br>18400 Órgiva (Granada)</dd>
+            </div>
+          </div>
+
+          <div class="info">
+            <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b5542f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/>
+            </svg>
+            <div>
+              <dt>Horario de atención</dt>
+              <dd class="plain">Consultar horario
+                <small>Llámanos y te indicamos el horario de atención y de llegada.</small>
+              </dd>
+            </div>
+          </div>
+
+          <div class="info">
+            <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f5d3a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2.3"/><path d="M3.5 6.5 12 13l8.5-6.5"/>
+            </svg>
+            <div>
+              <dt>Email de reservas</dt>
+              <dd><a href="mailto:reservas@hotelmirasolorgiva.com">reservas@hotelmirasolorgiva.com</a></dd>
+            </div>
+          </div>
+        </dl>
+
+        <figure class="map-card" style="margin:0">
+          <svg viewBox="0 0 640 400" role="img" aria-label="Mapa esquemático: cruce de calles abstractas con un marcador que señala la posición del hotel">
+            <rect width="640" height="400" fill="#f1e8d8"/>
+            <!-- manzanas -->
+            <g fill="#e5dac4">
+              <rect x="34" y="34" width="190" height="112" rx="6"/>
+              <rect x="256" y="34" width="150" height="112" rx="6"/>
+              <rect x="438" y="34" width="168" height="112" rx="6"/>
+              <rect x="34" y="214" width="150" height="152" rx="6"/>
+              <rect x="216" y="214" width="190" height="152" rx="6"/>
+              <rect x="438" y="214" width="168" height="152" rx="6"/>
+            </g>
+            <!-- calle principal (avenida) -->
+            <rect x="0" y="162" width="640" height="38" fill="#fdfaf3"/>
+            <line x1="0" y1="181" x2="640" y2="181" stroke="#d9c9a8" stroke-width="2.4" stroke-dasharray="18 14"/>
+            <!-- calles transversales -->
+            <rect x="196" y="0" width="26" height="400" fill="#fdfaf3"/>
+            <rect x="412" y="0" width="22" height="400" fill="#fdfaf3"/>
+            <!-- zona verde abstracta -->
+            <g>
+              <rect x="470" y="246" width="106" height="88" rx="8" fill="#cdd7b4"/>
+              <circle cx="498" cy="276" r="11" fill="#8a9a6c"/>
+              <circle cx="530" cy="300" r="14" fill="#8a9a6c"/>
+              <circle cx="556" cy="268" r="9" fill="#8a9a6c"/>
+            </g>
+            <!-- marcador -->
+            <g transform="translate(252,96)">
+              <ellipse cx="0" cy="74" rx="22" ry="7" fill="#241d16" opacity=".16"/>
+              <path d="M0 72C0 72-26 44-26 26A26 26 0 0 1 26 26C26 44 0 72 0 72z" fill="#b5542f"/>
+              <circle cx="0" cy="26" r="9.5" fill="#fdf7ec"/>
+            </g>
+            <text x="252" y="56" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#241d16">Hotel Mirasol</text>
+            <text x="620" y="192" text-anchor="end" font-family="system-ui, sans-serif" font-size="13" letter-spacing="1.6" fill="#9b8c70">AVENIDA</text>
+          </svg>
+          <figcaption>Mapa esquemático, orientativo. No es un plano a escala: para indicaciones exactas de llegada, llámanos.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ PIE ============ -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>Hotel Mirasol</h3>
+        <p style="margin-top:10px">Hotel rural de 2 estrellas en Órgiva, Alpujarra granadina.</p>
+        <p style="margin-top:14px">
+          <a href="mailto:reservas@hotelmirasolorgiva.com">reservas@hotelmirasolorgiva.com</a>
+        </p>
+      </div>
+      <div class="foot-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="tel:+34958785108">+34 958 78 51 08</a></li>
+          <li>Avda. González Robles 5</li>
+          <li>18400 Órgiva (Granada)</li>
+          <li>Consultar horario</li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Secciones</h4>
+        <ul>
+          <li><a href="#alojamiento">El hotel</a></li>
+          <li><a href="#reserva">Tu reserva en 3 pasos</a></li>
+          <li><a href="#contacto">Cómo encontrarnos</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="foot-rule">
+    <div class="foot-sign">
+      <span>Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</span>
+      <span>Maqueta de demostración. Los textos descriptivos son provisionales y debe validarlos el hotel.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabío Motor · Taller mecánico en A Pobra do Caramiñal — maqueta moderniza</title>
+<meta name="description" content="Maqueta de rediseño para Cabío Motor, taller mecánico multiservicio en A Pobra do Caramiñal: mecánica, chapa y pintura y pre-ITV. Propuesta de moderniza.">
+<meta name="author" content="moderniza">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --ink:#0c1016;
+    --ink-2:#141a23;
+    --ink-3:#1c242f;
+    --line:rgba(255,255,255,.10);
+    --paper:#f5f6f8;
+    --paper-2:#eceef2;
+    --txt:#101521;
+    --txt-soft:#4d5767;
+    --inv:#e8ebf0;
+    --inv-soft:#9aa5b5;
+    --amber:#ffb020;
+    --amber-d:#e08c00;
+    --steel:#5b8def;
+    --r:16px;
+    --max:1140px;
+    --pad:clamp(18px,4vw,40px);
+  }
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+  body{
+    background:var(--paper);color:var(--txt);
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    padding-top:42px;
+  }
+  img,svg{max-width:100%;display:block}
+  h1,h2,h3{line-height:1.12;letter-spacing:-.02em;margin:0;font-weight:800}
+  p{margin:0}
+  a{color:inherit}
+
+  /* ---------- barra fija ---------- */
+  .topbar{
+    position:fixed;inset:0 0 auto 0;z-index:100;
+    background:linear-gradient(90deg,#11161e,#1d2633 60%,#11161e);
+    color:#f2d9a6;border-bottom:1px solid rgba(255,176,32,.35);
+    min-height:42px;display:flex;align-items:center;justify-content:center;
+    padding:7px 14px;text-align:center;
+  }
+  .topbar span{
+    font-size:clamp(10.5px,2.4vw,12.5px);letter-spacing:.06em;text-transform:uppercase;
+    font-weight:600;line-height:1.3;
+  }
+
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  section{padding:clamp(48px,7vw,86px) 0}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--amber-d);margin-bottom:14px;
+  }
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--amber);border-radius:2px}
+  .lede{color:var(--txt-soft);font-size:clamp(15px,1.6vw,17.5px);max-width:62ch}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:var(--inv);
+    background:
+      radial-gradient(900px 520px at 85% -10%,rgba(255,176,32,.22),transparent 70%),
+      radial-gradient(700px 500px at 5% 110%,rgba(91,141,239,.20),transparent 70%),
+      linear-gradient(165deg,#0b0f15 0%,#141b25 55%,#0e141c 100%);
+    padding:clamp(44px,6vw,76px) 0 clamp(52px,7vw,84px);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:46px 46px;
+    mask-image:linear-gradient(to bottom,#000,transparent 85%);
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .brandline{display:flex;align-items:center;gap:12px;margin-bottom:clamp(26px,4vw,44px);flex-wrap:wrap}
+  .mark{
+    width:40px;height:40px;border-radius:11px;flex:0 0 auto;
+    background:linear-gradient(145deg,var(--amber),#ff8a00);
+    display:grid;place-items:center;box-shadow:0 8px 26px rgba(255,150,0,.28);
+  }
+  .brandname{font-weight:800;letter-spacing:-.01em;font-size:18px}
+  .brandname small{display:block;font-weight:500;font-size:11.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--inv-soft)}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,4vw,54px);align-items:center}
+  h1{font-size:clamp(31px,5.4vw,58px)}
+  h1 em{font-style:normal;color:var(--amber)}
+  .hero p.lede{color:#bcc6d4;margin-top:18px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+  .chips li{
+    font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.045);color:#cfd8e4;
+  }
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+    font-weight:700;font-size:15.5px;padding:14px 22px;border-radius:12px;
+    border:1px solid transparent;transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .btn-main{background:linear-gradient(145deg,var(--amber),#ff9500);color:#2a1a00;
+    box-shadow:0 10px 26px rgba(255,150,0,.26)}
+  .btn-main:hover{transform:translateY(-1px)}
+  .btn-ghost{border-color:rgba(255,255,255,.22);color:#e6ebf2;background:rgba(255,255,255,.04)}
+  .btn-ghost:hover{background:rgba(255,255,255,.09)}
+  .hero-note{margin-top:16px;font-size:13px;color:#8e9aaa}
+
+  .panel{
+    border:1px solid var(--line);border-radius:22px;padding:22px;
+    background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+    backdrop-filter:blur(2px);
+  }
+  .panel h3{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#aab5c4;font-weight:700}
+  .panel-art{margin:16px 0 4px;border-radius:14px;overflow:hidden;background:#0a0e14;border:1px solid var(--line)}
+  .kv{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+  .kv li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#c9d2de}
+  .kv b{color:#fff;font-weight:700}
+  .tick{flex:0 0 auto;margin-top:3px}
+
+  /* ---------- servicios ---------- */
+  .grid-svc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+  .card{
+    background:#fff;border:1px solid #e2e6ec;border-radius:var(--r);padding:22px;
+    box-shadow:0 1px 2px rgba(16,21,33,.04);display:flex;flex-direction:column;gap:12px;
+  }
+  .card .ic{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
+    background:linear-gradient(145deg,#fff3dc,#ffe1ab);border:1px solid #f3d9a7;
+  }
+  .card h3{font-size:17.5px}
+  .card p{font-size:14.5px;color:var(--txt-soft)}
+  .card ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--txt-soft)}
+  .card li{margin:3px 0}
+
+  /* ---------- pasos ---------- */
+  .steps-sec{background:var(--ink);color:var(--inv)}
+  .steps-sec .lede{color:#aab5c4}
+  .steps-sec .eyebrow{color:var(--amber)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+  .step{border:1px solid var(--line);border-radius:var(--r);padding:24px;
+    background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.015))}
+  .step .num{
+    font-size:13px;font-weight:800;letter-spacing:.08em;color:#2a1a00;
+    background:var(--amber);width:30px;height:30px;border-radius:9px;display:grid;place-items:center;margin-bottom:14px;
+  }
+  .step h3{font-size:17px;margin-bottom:8px}
+  .step p{font-size:14.5px;color:#aeb9c7}
+
+  /* ---------- faq ---------- */
+  .faq{display:grid;gap:12px;margin-top:32px;max-width:860px}
+  details{
+    background:#fff;border:1px solid #e2e6ec;border-radius:14px;overflow:hidden;
+  }
+  details[open]{border-color:#f0cf96;box-shadow:0 6px 22px rgba(16,21,33,.06)}
+  summary{
+    cursor:pointer;list-style:none;padding:17px 52px 17px 20px;position:relative;
+    font-weight:700;font-size:15.8px;line-height:1.35;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"";position:absolute;right:20px;top:50%;width:11px;height:11px;
+    border-right:2.4px solid var(--amber-d);border-bottom:2.4px solid var(--amber-d);
+    transform:translateY(-70%) rotate(45deg);transition:transform .2s ease;
+  }
+  details[open] summary::after{transform:translateY(-25%) rotate(225deg)}
+  details .ans{padding:0 20px 20px;font-size:15px;color:var(--txt-soft)}
+  details .ans p+p{margin-top:10px}
+  details .ans ul{margin:10px 0 0;padding-left:20px}
+  details .ans li{margin:4px 0}
+
+  /* ---------- contacto ---------- */
+  .contact{background:var(--paper-2)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(22px,3.5vw,40px);margin-top:32px;align-items:start}
+  .info{background:#fff;border:1px solid #e2e6ec;border-radius:var(--r);padding:clamp(20px,2.6vw,28px)}
+  .row{display:flex;gap:14px;padding:16px 0;border-top:1px solid #edeff3}
+  .row:first-of-type{border-top:0;padding-top:0}
+  .row .ic{
+    width:40px;height:40px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
+    background:#fff5e2;border:1px solid #f3dfb4;
+  }
+  .row .lbl{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#8b94a4;font-weight:700}
+  .row .val{font-weight:700;font-size:17px;word-break:break-word}
+  .row .val a{text-decoration:none;border-bottom:2px solid rgba(255,176,32,.6)}
+  .row .sub{font-size:14px;color:var(--txt-soft)}
+  .map{
+    border:1px solid #e2e6ec;border-radius:var(--r);overflow:hidden;background:#fff;
+  }
+  .map figcaption{padding:13px 18px;font-size:13.2px;color:var(--txt-soft);border-top:1px solid #edeff3}
+  .map svg{width:100%;height:auto;display:block}
+
+  /* ---------- pie ---------- */
+  footer{background:var(--ink);color:#aeb9c7;padding:clamp(40px,5vw,60px) 0 36px;font-size:14.5px}
+  .foot-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:start}
+  footer strong{color:#fff;font-size:17px;letter-spacing:-.01em}
+  footer a{color:#e8ebf0}
+  .foot-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
+  .credit{
+    margin-top:30px;padding-top:22px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;
+    font-size:13.6px;color:#97a2b1;
+  }
+  .credit a{color:var(--amber);text-decoration:none;border-bottom:1px solid rgba(255,176,32,.45)}
+
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr}
+    .grid-svc{grid-template-columns:repeat(2,1fr)}
+    .contact-grid,.foot-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    body{padding-top:52px}
+    .steps{grid-template-columns:1fr}
+    .grid-svc{grid-template-columns:1fr}
+    .btn{width:100%;justify-content:center}
+    .credit{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar"><span>Propuesta de diseño · maqueta no oficial · moderniza · Ángel Rubio</span></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brandline">
+      <div class="mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2a1a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3.2"/>
+          <path d="M12 2.6v3M12 18.4v3M2.6 12h3M18.4 12h3M5.4 5.4l2.1 2.1M16.5 16.5l2.1 2.1M18.6 5.4l-2.1 2.1M7.5 16.5l-2.1 2.1"/>
+        </svg>
+      </div>
+      <div class="brandname">Cabío Motor<small>Taller mecánico multiservicio</small></div>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">A Pobra do Caramiñal · A Coruña</span>
+        <h1>Mecánica, chapa y pintura y <em>pre-ITV</em> en un solo taller</h1>
+        <p class="lede">Cabío Motor atiende el coche de principio a fin: diagnóstico y reparación mecánica, trabajos de carrocería y pintura, y revisión previa a la ITV. Un único taller, un único interlocutor.</p>
+        <ul class="chips">
+          <li>Mecánica general</li><li>Chapa y pintura</li><li>Pre-ITV</li><li>Mantenimiento</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-main" href="tel:881026598">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.9v2.6a2 2 0 0 1-2.2 2 19.5 19.5 0 0 1-8.5-3 19.2 19.2 0 0 1-5.9-5.9 19.5 19.5 0 0 1-3-8.6A2 2 0 0 1 3.4 2H6a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.8a15.8 15.8 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7A2 2 0 0 1 21 16.9z"/></svg>
+            Llamar al 881 026 598
+          </a>
+          <a class="btn btn-ghost" href="#faq">Dudas frecuentes</a>
+        </div>
+        <p class="hero-note">Rúa Gavoteira, 35 Bajo — 15940 A Pobra do Caramiñal (A Coruña) · Consultar horario</p>
+      </div>
+
+      <aside class="panel">
+        <h3>El taller, de un vistazo</h3>
+        <div class="panel-art" aria-hidden="true">
+          <svg viewBox="0 0 420 230" role="img">
+            <defs>
+              <linearGradient id="gBody" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2b3647"/><stop offset="1" stop-color="#161d27"/>
+              </linearGradient>
+              <linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1a222e"/><stop offset="1" stop-color="#0a0e14"/>
+              </linearGradient>
+              <linearGradient id="gGlow" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#ffb020" stop-opacity=".0"/>
+                <stop offset=".5" stop-color="#ffb020" stop-opacity=".55"/>
+                <stop offset="1" stop-color="#ffb020" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <rect width="420" height="230" fill="url(#gFloor)"/>
+            <g stroke="#263141" stroke-width="1">
+              <path d="M0 150h420M0 175h420M0 200h420"/>
+              <path d="M60 150v80M150 150v80M240 150v80M330 150v80"/>
+            </g>
+            <rect x="30" y="26" width="360" height="4" rx="2" fill="url(#gGlow)"/>
+            <!-- coche esquemático -->
+            <g>
+              <path d="M78 140c4-26 14-42 30-46 22-6 56-6 78 0 10 3 20 12 30 22l34 6c16 3 26 9 28 18l-2 14H78z" fill="url(#gBody)" stroke="#3b4a5e" stroke-width="2"/>
+              <path d="M124 98c16-4 42-4 58 0 7 2 14 8 20 16h-86c2-8 4-14 8-16z" fill="#3d4b60" opacity=".85"/>
+              <circle cx="128" cy="154" r="20" fill="#0d121a" stroke="#4a5a70" stroke-width="3"/>
+              <circle cx="128" cy="154" r="7" fill="#ffb020" opacity=".85"/>
+              <circle cx="246" cy="154" r="20" fill="#0d121a" stroke="#4a5a70" stroke-width="3"/>
+              <circle cx="246" cy="154" r="7" fill="#ffb020" opacity=".85"/>
+              <rect x="268" y="124" width="14" height="7" rx="3" fill="#ffd27a"/>
+            </g>
+            <!-- elevador -->
+            <g stroke="#56677e" stroke-width="4" fill="none">
+              <path d="M330 190v-44M350 190v-44"/><path d="M318 146h44"/>
+            </g>
+            <!-- herramientas -->
+            <g stroke="#6c7f99" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".9">
+              <path d="M38 196l22-22M60 174l-6-6 10-10 6 6z"/>
+              <circle cx="36" cy="198" r="5"/>
+            </g>
+          </svg>
+        </div>
+        <ul class="kv">
+          <li><span class="tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Mecánica y carrocería</b> en el mismo sitio, sin mover el coche de un taller a otro.</span></li>
+          <li><span class="tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Revisión pre-ITV</b> antes de pasar la inspección.</span></li>
+          <li><span class="tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Presupuesto antes de intervenir</b>: se explica qué se va a hacer y se espera tu aprobación.</span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="servicios">
+    <div class="wrap">
+      <span class="eyebrow">Servicios</span>
+      <h2 style="font-size:clamp(25px,3.6vw,38px)">Lo que se puede resolver en el taller</h2>
+      <p class="lede" style="margin-top:14px">Cuatro áreas de trabajo propias de un taller multiservicio. Si no sabes a cuál corresponde tu caso, se valora el vehículo y se te indica.</p>
+
+      <div class="grid-svc">
+        <article class="card">
+          <div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a06a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></div>
+          <h3>Mecánica general</h3>
+          <p>Diagnóstico de averías y reparación de los sistemas del vehículo.</p>
+          <ul><li>Motor y distribución</li><li>Frenos y suspensión</li><li>Embrague y transmisión</li><li>Electricidad y diagnosis</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a06a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l7-7 4 4-7 7H3z"/><path d="M14 8l3-3 4 4-3 3z"/><path d="M5 20h14"/></svg></div>
+          <h3>Chapa y pintura</h3>
+          <p>Trabajos de carrocería, desde un golpe pequeño a una reparación mayor.</p>
+          <ul><li>Abollones y paragolpes</li><li>Sustitución de piezas</li><li>Pintado e igualado de color</li><li>Pulido y acabado</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a06a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2.5 2.5L16 9"/><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/></svg></div>
+          <h3>Pre-ITV</h3>
+          <p>Revisión previa de los puntos que mira la inspección, para no suspender.</p>
+          <ul><li>Luces y señalización</li><li>Frenos y neumáticos</li><li>Emisiones y escape</li><li>Holguras y dirección</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a06a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16"/><path d="M6 17V9l3-4h6l3 4v8"/><circle cx="8.5" cy="19.5" r="1.6"/><circle cx="15.5" cy="19.5" r="1.6"/></svg></div>
+          <h3>Mantenimiento</h3>
+          <p>Las revisiones periódicas que mantienen el coche en condiciones.</p>
+          <ul><li>Cambio de aceite y filtros</li><li>Pastillas y discos</li><li>Neumáticos y equilibrado</li><li>Batería y climatización</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps-sec" id="como-trabajamos">
+    <div class="wrap">
+      <span class="eyebrow">Cómo trabajamos</span>
+      <h2 style="font-size:clamp(25px,3.6vw,38px)">Tres pasos, sin sorpresas</h2>
+      <p class="lede" style="margin-top:14px">El mismo recorrido para una revisión rápida y para una reparación de carrocería.</p>
+      <div class="steps">
+        <article class="step">
+          <div class="num">01</div>
+          <h3>Nos cuentas el caso</h3>
+          <p>Por teléfono o pasando por el taller: qué vehículo es, qué síntoma notas y desde cuándo. Con eso se te orienta sobre lo que conviene revisar.</p>
+        </article>
+        <article class="step">
+          <div class="num">02</div>
+          <h3>Revisión y presupuesto</h3>
+          <p>Se comprueba el vehículo, se identifica el origen de la avería y se te pasa el presupuesto con las piezas y la mano de obra antes de tocar nada.</p>
+        </article>
+        <article class="step">
+          <div class="num">03</div>
+          <h3>Reparación y entrega</h3>
+          <p>Con tu aprobación se hace el trabajo y se te avisa cuando el coche está listo, explicándote qué se ha sustituido y qué conviene vigilar.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2 style="font-size:clamp(25px,3.6vw,38px)">Dudas habituales, con respuesta</h2>
+      <p class="lede" style="margin-top:14px">Respuestas generales del oficio para que sepas qué esperar antes de llamar.</p>
+
+      <div class="faq">
+        <details open>
+          <summary>¿Qué es una revisión pre-ITV y qué se comprueba?</summary>
+          <div class="ans">
+            <p>Es una revisión que se hace en el taller <em>antes</em> de llevar el coche a la estación de inspección, para detectar lo que haría suspender y corregirlo a tiempo. No sustituye a la ITV: la inspección oficial la sigue haciendo la estación.</p>
+            <ul>
+              <li>Alumbrado: luces de cruce y carretera, intermitentes, freno, matrícula y su reglaje.</li>
+              <li>Frenos: estado de pastillas, discos, latiguillos y freno de estacionamiento.</li>
+              <li>Neumáticos: dibujo, presión, desgaste irregular y que sean los adecuados al vehículo.</li>
+              <li>Dirección y suspensión: holguras, amortiguadores, rótulas y fugas.</li>
+              <li>Emisiones y escape: gases y que no haya fugas ni ruido excesivo.</li>
+              <li>Carrocería y visibilidad: cristales, limpiaparabrisas, espejos, cinturones y avisos del cuadro.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>¿Qué debo llevar cuando dejo el coche en el taller?</summary>
+          <div class="ans">
+            <p>Con poco basta, pero tenerlo a mano agiliza todo:</p>
+            <ul>
+              <li>Permiso de circulación y ficha técnica del vehículo.</li>
+              <li>Un teléfono de contacto donde podamos avisarte del presupuesto y de la entrega.</li>
+              <li>La llave y, si existe, el código o la segunda llave si el trabajo lo requiere.</li>
+              <li>El libro de mantenimiento o facturas anteriores, si los tienes: ayudan a saber qué se cambió y cuándo.</li>
+              <li>Retira objetos de valor y deja libre el maletero si el trabajo afecta a esa zona.</li>
+            </ul>
+            <p>Si el coche no arranca o no es seguro conducirlo, llama antes de moverlo y te indicamos cómo proceder.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>¿Cómo se pide un presupuesto?</summary>
+          <div class="ans">
+            <p>Llamando al taller y describiendo el caso. Para darte una orientación útil conviene tener a mano la marca, el modelo, el año y los kilómetros del vehículo, además del síntoma: un ruido, una luz del cuadro encendida, una vibración, una pérdida de líquido o un golpe en la carrocería.</p>
+            <p>En averías mecánicas suele hacer falta ver el coche antes de cerrar un importe, porque el mismo síntoma puede tener varias causas. En cualquier caso, el presupuesto se te comunica antes de empezar y el trabajo no se realiza hasta que lo apruebas.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>¿Cuánto tarda una reparación?</summary>
+          <div class="ans">
+            <p>Depende del trabajo y de la disponibilidad de las piezas. Un mantenimiento habitual —aceite, filtros, pastillas— se resuelve en la misma jornada. Una avería mecánica que exige diagnosis o desmontaje, y los trabajos de chapa y pintura, necesitan más tiempo porque la pintura tiene que secar y curar correctamente.</p>
+            <p>Cuando se acepta el presupuesto se te indica un plazo estimado, y si surge algo que lo altere se te avisa antes de continuar.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Tengo una luz encendida en el cuadro, ¿puedo seguir conduciendo?</summary>
+          <div class="ans">
+            <p>Como regla general: los avisos en rojo piden detener el vehículo en un lugar seguro y no seguir circulando (por ejemplo, presión de aceite, temperatura o fallo de frenos). Los avisos en ámbar indican una incidencia que hay que revisar pronto, pero que normalmente permite llegar al taller conduciendo con suavidad.</p>
+            <p>Si dudas, llama y descríbelo antes de ponerte en marcha. Conducir con un aviso rojo activo puede convertir una reparación pequeña en una avería mayor.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>¿Trabajáis con partes de seguro en chapa y pintura?</summary>
+          <div class="ans">
+            <p>Los daños de carrocería se pueden gestionar como reparación particular o a través de un parte con la compañía de seguros. Cada aseguradora tiene su propio procedimiento de peritaje y autorización, así que lo mejor es comentarlo al pedir el presupuesto: así se valora el daño y se te explica qué documentación hace falta en cada caso.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="wrap">
+      <span class="eyebrow">Contacto</span>
+      <h2 style="font-size:clamp(25px,3.6vw,38px)">Dónde estamos y cómo localizarnos</h2>
+      <p class="lede" style="margin-top:14px">La forma más rápida de resolver una duda o reservar hueco es una llamada.</p>
+
+      <div class="contact-grid">
+        <div class="info">
+          <div class="row">
+            <div class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a06a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.9v2.6a2 2 0 0 1-2.2 2 19.5 19.5 0 0 1-8.5-3 19.2 19.2 0 0 1-5.9-5.9 19.5 19.5 0 0 1-3-8.6A2 2 0 0 1 3.4 2H6a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.8a15.8 15.8 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7A2 2 0 0 1 21 16.9z"/></svg></div>
+            <div>
+              <div class="lbl">Teléfono</div>
+              <div class="val"><a href="tel:881026598">881 026 598</a></div>
+              <div class="sub">Consultar horario</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a06a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div>
+              <div class="lbl">Dirección</div>
+              <div class="val" style="font-size:16px">Rúa Gavoteira, 35 Bajo</div>
+              <div class="sub">15940 A Pobra do Caramiñal (A Coruña)</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a06a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg></div>
+            <div>
+              <div class="lbl">Correo</div>
+              <div class="val" style="font-size:16px"><a href="mailto:cabiomotor@gmail.com">cabiomotor@gmail.com</a></div>
+              <div class="sub">Para enviar fotos de un daño o documentación</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a06a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></svg></div>
+            <div>
+              <div class="lbl">Horario</div>
+              <div class="val" style="font-size:16px">Consultar horario</div>
+              <div class="sub">Llama antes de desplazarte para asegurar el hueco</div>
+            </div>
+          </div>
+          <div style="margin-top:20px">
+            <a class="btn btn-main" href="tel:881026598" style="box-shadow:0 8px 20px rgba(255,150,0,.22)">Llamar al 881 026 598</a>
+          </div>
+        </div>
+
+        <figure class="map" style="margin:0">
+          <svg viewBox="0 0 560 360" role="img" aria-label="Mapa esquemático de la ubicación del taller en Rúa Gavoteira, 35 Bajo, A Pobra do Caramiñal">
+            <defs>
+              <linearGradient id="mSea" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#cfe2f5"/><stop offset="1" stop-color="#b6d2ef"/>
+              </linearGradient>
+              <linearGradient id="mLand" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f4f6f9"/><stop offset="1" stop-color="#e7eaf0"/>
+              </linearGradient>
+            </defs>
+            <rect width="560" height="360" fill="url(#mLand)"/>
+            <path d="M0 268c70 6 120 24 190 22 78-2 120-26 200-20 60 5 110 22 170 18v72H0z" fill="url(#mSea)"/>
+            <path d="M0 268c70 6 120 24 190 22 78-2 120-26 200-20 60 5 110 22 170 18" fill="none" stroke="#8fb4da" stroke-width="2.5"/>
+            <g stroke="#dfe3ea" stroke-width="16" stroke-linecap="round">
+              <path d="M-10 120h580"/><path d="M120 -10v290"/><path d="M400 -10v250"/><path d="M-10 212h420"/>
+            </g>
+            <g stroke="#fff" stroke-width="2.4" stroke-dasharray="12 12">
+              <path d="M-10 120h580"/><path d="M120 -10v290"/><path d="M400 -10v250"/><path d="M-10 212h420"/>
+            </g>
+            <g fill="#e2e6ec" stroke="#d2d8e1" stroke-width="2">
+              <rect x="22" y="36" width="72" height="56" rx="6"/>
+              <rect x="150" y="30" width="96" height="62" rx="6"/>
+              <rect x="280" y="40" width="88" height="52" rx="6"/>
+              <rect x="430" y="150" width="96" height="62" rx="6"/>
+              <rect x="20" y="150" width="70" height="40" rx="6"/>
+              <rect x="152" y="152" width="78" height="42" rx="6"/>
+            </g>
+            <!-- parcela del taller -->
+            <rect x="232" y="142" width="156" height="58" rx="8" fill="#fff4de" stroke="#ffb020" stroke-width="3"/>
+            <text x="310" y="170" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#5a4100">Cabío Motor</text>
+            <text x="310" y="189" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12.5" fill="#7a6020">Rúa Gavoteira, 35 Bajo</text>
+            <!-- pin -->
+            <g transform="translate(310,106)">
+              <path d="M0 26c0 0-13-15-13-24A13 13 0 1 1 13 2c0 9-13 24-13 24z" fill="#ff9a00" stroke="#b86b00" stroke-width="2"/>
+              <circle cx="0" cy="2" r="4.6" fill="#fff"/>
+            </g>
+            <text x="18" y="112" font-family="Segoe UI,Arial,sans-serif" font-size="12.5" fill="#7d8697">Vía principal</text>
+            <text x="18" y="330" font-family="Segoe UI,Arial,sans-serif" font-size="12.5" fill="#5c7fa3">Ría de Arousa</text>
+          </svg>
+          <figcaption>Esquema orientativo de la zona: el taller está en Rúa Gavoteira, 35 Bajo, 15940 A Pobra do Caramiñal (A Coruña). No es un mapa a escala.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <strong>Cabío Motor</strong>
+        <p style="margin-top:8px;max-width:46ch">Taller mecánico multiservicio en A Pobra do Caramiñal: mecánica, chapa y pintura y pre-ITV.</p>
+        <ul class="foot-list">
+          <li>Rúa Gavoteira, 35 Bajo — 15940 A Pobra do Caramiñal (A Coruña)</li>
+          <li><a href="tel:881026598">881 026 598</a> · Consultar horario</li>
+          <li><a href="mailto:cabiomotor@gmail.com">cabiomotor@gmail.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong style="font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#aab5c4">Secciones</strong>
+        <ul class="foot-list">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#como-trabajamos">Cómo trabajamos</a></li>
+          <li><a href="#faq">Preguntas frecuentes</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="credit">
+      <span>Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</span>
+      <a href="https://moderniza.es/?o=correo">moderniza.es</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

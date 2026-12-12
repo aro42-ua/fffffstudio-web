@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AudiÓptica Sobrarbe · Propuesta de web — moderniza</title>
+<meta name="description" content="Propuesta de diseño web para AudiÓptica Sobrarbe, óptica y audiología en Aínsa-Sobrarbe (Huesca). Maqueta no oficial de moderniza.">
+<meta name="author" content="moderniza — Ángel Rubio">
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --azul:#0f3d56;
+    --azul-med:#1a6b8f;
+    --cian:#2fa8c9;
+    --cian-claro:#e4f4f8;
+    --arena:#f7f9fa;
+    --texto:#17282f;
+    --gris:#5b6f78;
+    --borde:#dde7ea;
+    --blanco:#fff;
+    --radio:16px;
+    --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--texto);
+    background:var(--blanco);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%}
+  a{color:var(--azul-med)}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* ---------- Barra fija ---------- */
+  .aviso{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:#0b2b3d;color:#dcecf2;
+    font-size:13px;line-height:1.4;
+    padding:9px 16px;text-align:center;
+    text-transform:none;
+    letter-spacing:.1px;
+  }
+  .aviso a{color:#8fd8ec;text-decoration:underline;text-transform:none}
+  body{padding-top:46px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(1000px 520px at 82% -10%, rgba(47,168,201,.30), transparent 62%),
+      radial-gradient(700px 420px at 8% 110%, rgba(26,107,143,.22), transparent 65%),
+      linear-gradient(170deg,#f9fcfd 0%,#eef7fa 100%);
+    border-bottom:1px solid var(--borde);
+  }
+  .hero-in{
+    display:flex;flex-wrap:wrap;align-items:center;gap:40px;
+    padding:64px 0 68px;
+  }
+  .hero-txt{flex:1 1 380px;min-width:0}
+  .hero-art{flex:0 1 360px;min-width:0;display:flex;justify-content:center}
+  .kicker{
+    display:inline-block;
+    background:var(--blanco);border:1px solid var(--borde);
+    color:var(--azul-med);font-size:12.5px;font-weight:600;
+    padding:5px 12px;border-radius:999px;margin-bottom:18px;
+  }
+  h1{
+    font-size:clamp(30px,5.2vw,50px);
+    line-height:1.08;margin:0 0 16px;
+    letter-spacing:-.02em;color:var(--azul);
+    font-weight:700;
+  }
+  .hero p.lead{font-size:clamp(16px,2.4vw,18.5px);color:var(--gris);margin:0 0 28px;max-width:34em}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:15.5px;font-weight:600;text-decoration:none;
+    padding:13px 22px;border-radius:12px;
+    border:1px solid transparent;
+  }
+  .btn-pri{background:var(--azul);color:#fff}
+  .btn-pri:hover{background:#0b2f44}
+  .btn-sec{background:var(--blanco);color:var(--azul);border-color:var(--borde)}
+  .btn-sec:hover{border-color:var(--cian)}
+  .hero-meta{margin-top:26px;font-size:14.5px;color:var(--gris)}
+  .hero-meta strong{color:var(--texto);font-weight:600}
+
+  /* ---------- Secciones ---------- */
+  section{padding:66px 0}
+  .sec-head{max-width:40em;margin:0 0 38px}
+  h2{
+    font-size:clamp(24px,3.6vw,33px);line-height:1.15;
+    margin:0 0 12px;color:var(--azul);letter-spacing:-.015em;font-weight:700;
+  }
+  .sec-head p{margin:0;color:var(--gris);font-size:16.5px}
+
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(248px,1fr))}
+  .card{
+    background:var(--blanco);border:1px solid var(--borde);
+    border-radius:var(--radio);padding:26px 24px;
+  }
+  .card .ico{
+    width:46px;height:46px;border-radius:12px;
+    background:var(--cian-claro);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:16px;
+  }
+  .card h3{margin:0 0 8px;font-size:17.5px;color:var(--azul);font-weight:650}
+  .card p{margin:0;font-size:15px;color:var(--gris)}
+
+  .alt{background:var(--arena);border-top:1px solid var(--borde);border-bottom:1px solid var(--borde)}
+
+  /* ---------- Pasos ---------- */
+  .pasos{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));counter-reset:p}
+  .paso{
+    background:var(--blanco);border:1px solid var(--borde);
+    border-radius:var(--radio);padding:26px 24px;position:relative;
+  }
+  .num{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--azul);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:16px;margin-bottom:14px;
+  }
+  .paso h3{margin:0 0 8px;font-size:17.5px;color:var(--azul);font-weight:650}
+  .paso p{margin:0;font-size:15px;color:var(--gris)}
+
+  /* ---------- Contacto ---------- */
+  .cont{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+  .datos{
+    background:var(--blanco);border:1px solid var(--borde);
+    border-radius:var(--radio);padding:28px 26px;
+  }
+  .dato{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--borde)}
+  .dato:last-child{border-bottom:0;padding-bottom:0}
+  .dato .ic{flex:0 0 36px;height:36px;border-radius:10px;background:var(--cian-claro);display:flex;align-items:center;justify-content:center}
+  .dato .tx{min-width:0}
+  .dato .et{font-size:12.5px;letter-spacing:.05em;color:var(--gris);font-weight:600;margin-bottom:2px}
+  .dato .vl{font-size:16px;color:var(--texto);word-break:break-word}
+  .dato .vl a{color:var(--azul);text-decoration:none;font-weight:600}
+  .dato .vl a:hover{text-decoration:underline}
+  .mapa{
+    background:var(--blanco);border:1px solid var(--borde);
+    border-radius:var(--radio);padding:18px;overflow:hidden;
+  }
+  .mapa svg{display:block;width:100%;height:auto;border-radius:10px}
+  .mapa .pie{font-size:13px;color:var(--gris);margin:12px 2px 0}
+
+  /* ---------- Pie ---------- */
+  footer{background:#0b2b3d;color:#c9dee7;padding:48px 0 40px}
+  footer h3{color:#fff;margin:0 0 10px;font-size:19px;font-weight:650}
+  .foot-grid{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  footer p{margin:4px 0;font-size:14.8px;word-break:break-word}
+  footer a{color:#8fd8ec;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .firma{
+    margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);
+    font-size:13.5px;color:#9fbccb;text-transform:none;
+  }
+  .firma a{color:#8fd8ec}
+  @media (max-width:700px){
+    body{padding-top:64px}
+    .wrap{padding:0 18px}
+    .hero-in{padding:28px 0 46px;gap:30px}
+    section{padding:50px 0}
+    .hero-art{flex:1 1 100%;order:-1}
+    .hero-art svg{max-width:280px}
+  }
+</style>
+</head>
+<body>
+
+<div class="aviso">Propuesta de diseño · maqueta no oficial · <a href="https://aro42-ua.github.io/moderniza-web/">moderniza</a> · Ángel Rubio</div>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <span class="kicker">Óptica y audiología · Aínsa-Sobrarbe</span>
+      <h1>AudiÓptica Sobrarbe</h1>
+      <p class="lead">Salud visual y auditiva en el centro de Sobrarbe. Graduación de la vista, gafas, lentes de contacto y audífonos, con atención cercana y sin prisas.</p>
+      <div class="btns">
+        <a class="btn btn-pri" href="tel:974500522">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2A2 2 0 0 1 6 3z"/></svg>
+          Llamar al 974 500 522
+        </a>
+        <a class="btn btn-sec" href="#contacto">Cómo llegar</a>
+      </div>
+      <p class="hero-meta">Avenida Pirenaica 7, bajo dcha. · <strong>22330 Aínsa-Sobrarbe</strong></p>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 340 300" width="340" height="300" role="img" aria-label="Ilustración de unas gafas y ondas de sonido">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2fa8c9"/><stop offset="1" stop-color="#0f3d56"/>
+          </linearGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#d9eef5" stop-opacity=".85"/>
+          </linearGradient>
+        </defs>
+        <circle cx="170" cy="150" r="128" fill="url(#g2)" stroke="#cfe6ee"/>
+        <circle cx="170" cy="150" r="98" fill="none" stroke="#bfdfe9" stroke-dasharray="3 7"/>
+        <!-- gafas -->
+        <g stroke="url(#g1)" stroke-width="7" fill="none" stroke-linecap="round">
+          <circle cx="122" cy="152" r="40" fill="#eaf6fa"/>
+          <circle cx="218" cy="152" r="40" fill="#eaf6fa"/>
+          <path d="M162 150c5-7 11-7 16 0"/>
+          <path d="M82 140 58 124"/>
+          <path d="M258 140l24-16"/>
+        </g>
+        <!-- ondas de sonido -->
+        <g stroke="#2fa8c9" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85">
+          <path d="M262 206a26 26 0 0 1 0 36"/>
+          <path d="M278 196a46 46 0 0 1 0 56"/>
+        </g>
+        <circle cx="248" cy="224" r="9" fill="#0f3d56"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Lo que podemos hacer por ti</h2>
+      <p>Servicios de óptica y audiología para toda la familia, de la primera revisión al seguimiento.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f3d56" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></div>
+        <h3>Graduación de la vista</h3>
+        <p>Revisión completa de la visión para saber si necesitas corrección y en qué medida, con explicación del resultado.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f3d56" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c3 2.6 3 14 0 17"/></svg></div>
+        <h3>Lentes de contacto</h3>
+        <p>Adaptación y seguimiento de lentillas, con las pautas de uso y de limpieza para llevarlas con comodidad.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f3d56" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="13" r="4.2"/><circle cx="17" cy="13" r="4.2"/><path d="M11.2 12.4c.5-.8 1.1-.8 1.6 0"/><path d="M2.8 11 1.6 9.6"/><path d="M21.2 11l1.2-1.4"/></svg></div>
+        <h3>Gafas graduadas y de sol</h3>
+        <p>Montura y lentes elegidas según tu graduación y tu día a día, con el montaje y los ajustes hechos aquí.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f3d56" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M7 9a5 5 0 0 1 10 0c0 3-2.5 3.6-2.5 6.5A3 3 0 0 1 11.5 19"/><path d="M9.5 9.2a2.6 2.6 0 0 1 4.7 1"/></svg></div>
+        <h3>Audiología y audífonos</h3>
+        <p>Estudio de la audición y, si hace falta, adaptación del audífono y revisiones para ajustarlo con el tiempo.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f3d56" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3.4"/><path d="M5 20c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg></div>
+        <h3>Revisión infantil</h3>
+        <p>Control de la visión de los más pequeños, importante para detectar a tiempo lo que puede afectar al colegio.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f3d56" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 8a4.5 4.5 0 0 1 7.5 3c0 5.4-7.5 10-7.5 10z"/></svg></div>
+        <h3>Atención cercana</h3>
+        <p>Te atendemos en el centro de Aínsa, sin desplazamientos largos, y resolvemos las dudas antes de decidir nada.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="visita">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Tu primera visita</h2>
+      <p>Tres pasos sencillos, desde la llamada hasta que sales con la solución puesta.</p>
+    </div>
+    <div class="pasos">
+      <div class="paso">
+        <div class="num">1</div>
+        <h3>Nos llamas</h3>
+        <p>Nos cuentas qué notas (vista cansada, cambios al oír, una revisión pendiente) y buscamos un hueco que te encaje.</p>
+      </div>
+      <div class="paso">
+        <div class="num">2</div>
+        <h3>Te revisamos</h3>
+        <p>Hacemos la revisión visual o auditiva en el centro y te explicamos el resultado con palabras claras, sin tecnicismos.</p>
+      </div>
+      <div class="paso">
+        <div class="num">3</div>
+        <h3>Elegimos juntos</h3>
+        <p>Vemos las opciones que encajan contigo, lo preparamos y luego hacemos el seguimiento para que todo quede bien ajustado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Dónde estamos</h2>
+      <p>En la Avenida Pirenaica, en Aínsa-Sobrarbe. Llámanos y te atendemos.</p>
+    </div>
+    <div class="cont">
+      <div class="datos">
+        <div class="dato">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f3d56" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2A2 2 0 0 1 6 3z"/></svg></div>
+          <div class="tx"><div class="et">Teléfono</div><div class="vl"><a href="tel:974500522">974 500 522</a></div></div>
+        </div>
+        <div class="dato">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f3d56" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-5.4-7-10.5A7 7 0 0 1 19 10.5C19 15.6 12 21 12 21z"/><circle cx="12" cy="10.3" r="2.6"/></svg></div>
+          <div class="tx"><div class="et">Dirección</div><div class="vl">Avenida Pirenaica 7, bajo dcha.<br>22330 Aínsa-Sobrarbe (Huesca)</div></div>
+        </div>
+        <div class="dato">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f3d56" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6V12l3 2"/></svg></div>
+          <div class="tx"><div class="et">Horario</div><div class="vl">Consultar horario</div></div>
+        </div>
+        <div class="dato">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f3d56" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="m3.6 6.6 8.4 6.2 8.4-6.2"/></svg></div>
+          <div class="tx"><div class="et">Correo</div><div class="vl"><a href="mailto:info@opticasobrarbe.com">info@opticasobrarbe.com</a></div></div>
+        </div>
+      </div>
+      <div class="mapa">
+        <svg viewBox="0 0 520 320" role="img" aria-label="Mapa esquemático de la situación del centro en la Avenida Pirenaica, Aínsa-Sobrarbe">
+          <rect width="520" height="320" fill="#eef5f7"/>
+          <g fill="#e2eef1">
+            <rect x="18" y="20" width="150" height="96" rx="7"/>
+            <rect x="196" y="20" width="128" height="96" rx="7"/>
+            <rect x="352" y="20" width="150" height="96" rx="7"/>
+            <rect x="18" y="206" width="186" height="96" rx="7"/>
+            <rect x="232" y="206" width="270" height="96" rx="7"/>
+          </g>
+          <!-- avenida principal -->
+          <rect x="0" y="134" width="520" height="54" fill="#ffffff"/>
+          <line x1="0" y1="161" x2="520" y2="161" stroke="#bcd6de" stroke-width="3" stroke-dasharray="22 18"/>
+          <!-- calle secundaria -->
+          <rect x="172" y="0" width="26" height="320" fill="#ffffff"/>
+          <text x="20" y="126" font-family="-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="15" fill="#5b6f78">Avenida Pirenaica</text>
+          <!-- marcador -->
+          <g>
+            <circle cx="330" cy="161" r="26" fill="#2fa8c9" opacity=".22"/>
+            <path d="M330 130a16 16 0 0 0-16 16c0 11.5 16 26 16 26s16-14.5 16-26a16 16 0 0 0-16-16z" fill="#0f3d56"/>
+            <circle cx="330" cy="146" r="5.6" fill="#fff"/>
+          </g>
+          <rect x="246" y="218" width="212" height="56" rx="10" fill="#ffffff" stroke="#cfe2e8"/>
+          <text x="262" y="243" font-family="-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="16" font-weight="600" fill="#0f3d56">AudiÓptica Sobrarbe</text>
+          <text x="262" y="263" font-family="-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13.5" fill="#5b6f78">Avenida Pirenaica 7, bajo dcha.</text>
+        </svg>
+        <p class="pie">Plano esquemático, solo para orientar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>AudiÓptica Sobrarbe</h3>
+        <p>Óptica y audiología</p>
+        <p>Avenida Pirenaica 7, bajo dcha.</p>
+        <p>22330 Aínsa-Sobrarbe (Huesca)</p>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <p><a href="tel:974500522">974 500 522</a></p>
+        <p><a href="mailto:info@opticasobrarbe.com">info@opticasobrarbe.com</a></p>
+        <p>Consultar horario</p>
+      </div>
+    </div>
+    <p class="firma">Propuesta de rediseño presentada por <a href="https://aro42-ua.github.io/moderniza-web/">moderniza</a> — Ángel Rubio, diseñador web · Alicante</p>
+  </div>
+</footer>
+
+</body>
+</html>

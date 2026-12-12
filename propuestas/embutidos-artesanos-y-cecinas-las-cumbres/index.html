@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embutidos Artesanos y Cecinas Las Cumbres — Astorga (León)</title>
+<meta name="description" content="Obrador y venta de embutidos artesanos y cecina en Astorga, comarca de la Maragatería (León). Propuesta de rediseño web.">
+<style>
+  :root{
+    --vino:#6b1f2a;
+    --vino-osc:#4a141c;
+    --brasa:#b4612c;
+    --crema:#f7f1e6;
+    --crema-2:#efe5d5;
+    --papel:#fffcf7;
+    --tinta:#241b17;
+    --tinta-2:#5a4a41;
+    --borde:#e2d5c2;
+    --salvia:#5c6b57;
+    --barra:40px;
+    --radio:14px;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --max:1140px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    padding-top:var(--barra);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.65;
+    color:var(--tinta);
+    background:var(--papel);
+    overflow-x:hidden;
+  }
+  img,svg{max-width:100%}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.14;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+  a{color:inherit}
+
+  /* ---------- barra fija ---------- */
+  .aviso{
+    position:fixed;inset:0 0 auto 0;z-index:100;
+    min-height:var(--barra);
+    display:block;
+    padding:11px 14px;
+    background:var(--tinta);
+    color:#f3e7d6;
+    font-size:12px;line-height:1.35;
+    letter-spacing:.04em;
+    text-align:center;
+    box-shadow:0 1px 0 rgba(255,255,255,.12) inset;
+  }
+  .aviso b{color:#fff;font-weight:600}
+
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+  section{position:relative}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:12px;letter-spacing:.17em;text-transform:uppercase;
+    font-weight:650;color:var(--brasa);margin-bottom:16px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:currentColor;opacity:.6}
+  .lead{color:var(--tinta-2);font-size:18px;max-width:62ch}
+
+  /* ---------- cabecera ---------- */
+  .top{
+    border-bottom:1px solid var(--borde);
+    background:var(--papel);
+  }
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:78px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+  .marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .marca .sello{flex:0 0 auto}
+  .marca .txt{display:flex;flex-direction:column;line-height:1.1}
+  .marca .n1{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.01em}
+  .marca .n2{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--tinta-2);margin-top:3px}
+  .navlinks{display:flex;gap:26px;font-size:14.5px}
+  .navlinks a{text-decoration:none;color:var(--tinta-2);padding:4px 0;border-bottom:1px solid transparent}
+  .navlinks a:hover{color:var(--vino);border-bottom-color:var(--vino)}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:14px 22px;border-radius:999px;
+    font-size:15.5px;font-weight:650;text-decoration:none;
+    border:1px solid transparent;
+    transition:transform .15s ease, background .15s ease, color .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-p{background:var(--vino);color:#fff8ef;box-shadow:0 8px 22px -12px rgba(107,31,42,.8)}
+  .btn-p:hover{background:var(--vino-osc)}
+  .btn-g{background:transparent;color:var(--vino);border-color:#d8c3ad}
+  .btn-g:hover{background:var(--crema)}
+  .btn-sm{padding:11px 18px;font-size:14.5px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(1100px 520px at 85% -10%, rgba(180,97,44,.20), transparent 60%),
+      radial-gradient(760px 420px at 0% 110%, rgba(92,107,87,.16), transparent 62%),
+      linear-gradient(176deg,var(--crema) 0%, var(--crema-2) 100%);
+    border-bottom:1px solid var(--borde);
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center;
+    padding-top:72px;padding-bottom:72px;
+  }
+  .hero h1{font-size:clamp(34px,5.2vw,58px)}
+  .hero h1 em{font-style:normal;color:var(--vino)}
+  .hero .lead{margin-top:20px}
+  .acciones{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+  .tel-nota{margin-top:16px;font-size:14px;color:var(--tinta-2)}
+  .pastillas{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;padding-top:26px;border-top:1px solid #dfd0bb}
+  .pastilla{
+    font-size:13px;letter-spacing:.02em;
+    background:rgba(255,255,255,.72);border:1px solid var(--borde);
+    padding:7px 14px;border-radius:999px;color:var(--tinta-2);
+  }
+  .hero-art{position:relative}
+  .hero-art svg{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 40px rgba(74,20,28,.18))}
+
+  /* ---------- bloques ---------- */
+  .bloque{padding:84px 0}
+  .bloque-crema{background:var(--crema);border-top:1px solid var(--borde);border-bottom:1px solid var(--borde)}
+  .cabecera-bloque{max-width:66ch;margin-bottom:46px}
+  .cabecera-bloque h2{font-size:clamp(27px,3.6vw,40px)}
+  .cabecera-bloque p{margin-top:16px}
+
+  .rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:22px}
+  .tarjeta{
+    background:var(--papel);
+    border:1px solid var(--borde);
+    border-radius:var(--radio);
+    padding:28px 26px 30px;
+    display:flex;flex-direction:column;gap:14px;
+    transition:border-color .18s ease, transform .18s ease;
+  }
+  .tarjeta:hover{border-color:#cdb79e;transform:translateY(-2px)}
+  .tarjeta h3{font-size:20.5px}
+  .tarjeta p{font-size:15.5px;color:var(--tinta-2)}
+  .icono{width:52px;height:52px;border-radius:12px;background:#fdf7ee;border:1px solid var(--borde);display:grid;place-items:center}
+  .bloque-crema .tarjeta{background:var(--papel)}
+
+  /* ---------- envíos ---------- */
+  .envios{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;
+    background:linear-gradient(170deg,var(--vino) 0%, var(--vino-osc) 100%);
+    color:#fdf3e6;border-radius:20px;padding:46px 44px;
+    box-shadow:0 30px 60px -36px rgba(74,20,28,.75);
+  }
+  .envios h2{font-size:clamp(25px,3.2vw,35px);color:#fff}
+  .envios .eyebrow{color:#e9b183}
+  .envios p{color:#f0ddc8;margin-top:16px;font-size:16.5px}
+  .envios ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+  .envios li{position:relative;padding-left:28px;font-size:15.5px;color:#f6e7d6}
+  .envios li::before{
+    content:"";position:absolute;left:0;top:.6em;width:12px;height:2px;background:#e9b183
+  }
+  .envios .btn-p{background:#fdf3e6;color:var(--vino-osc);box-shadow:none}
+  .envios .btn-p:hover{background:#fff}
+  .envios-aside{
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:var(--radio);padding:26px;
+  }
+  .envios-aside .rot{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#e9b183;font-weight:650}
+  .envios-aside .big{font-family:var(--serif);font-size:26px;margin-top:10px;color:#fff;line-height:1.2}
+  .envios-aside .nota{font-size:13.5px;color:#e3cdb4;margin-top:14px;line-height:1.6}
+  .envios-aside .acciones{margin-top:22px}
+
+  /* ---------- pasos ---------- */
+  .pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(252px,1fr));gap:26px;counter-reset:p}
+  .paso{position:relative;padding-top:30px;border-top:2px solid var(--borde)}
+  .paso .num{
+    font-family:var(--serif);font-size:15px;font-weight:600;
+    width:38px;height:38px;border-radius:50%;
+    display:grid;place-items:center;
+    background:var(--vino);color:#fff6ea;
+    position:absolute;top:-20px;left:0;
+  }
+  .paso h3{font-size:20px;margin-bottom:10px}
+  .paso p{font-size:15.5px;color:var(--tinta-2)}
+
+  /* ---------- contacto ---------- */
+  .contacto{display:grid;grid-template-columns:.95fr 1.05fr;gap:46px;align-items:start}
+  .datos{display:grid;gap:4px}
+  .dato{
+    display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;
+    padding:20px 0;border-bottom:1px solid var(--borde);
+  }
+  .dato:last-child{border-bottom:0}
+  .dato .k{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta-2);font-weight:650}
+  .dato .v{font-size:18px;margin-top:4px;word-break:break-word}
+  .dato .v a{text-decoration:none;color:var(--vino);font-weight:650;border-bottom:1px solid rgba(107,31,42,.3)}
+  .dato .v small{display:block;font-size:14px;color:var(--tinta-2);font-weight:400;margin-top:6px;letter-spacing:0}
+  .dato .ic{width:44px;height:44px;border-radius:11px;background:var(--crema);border:1px solid var(--borde);display:grid;place-items:center}
+
+  .mapa{
+    background:var(--crema);border:1px solid var(--borde);border-radius:18px;
+    padding:22px 22px 18px;
+  }
+  .mapa svg{display:block;width:100%;height:auto;border-radius:12px}
+  .mapa .pie{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--tinta-2)}
+  .mapa .pie span{display:inline-flex;align-items:center;gap:8px}
+  .mapa .pie i{width:11px;height:11px;border-radius:50%;background:var(--vino);display:inline-block}
+  .mapa .pie i.v2{background:var(--salvia);border-radius:2px}
+  .mapa .nota{font-size:12.5px;color:var(--tinta-2);margin-top:10px;line-height:1.5}
+
+  /* ---------- pie ---------- */
+  footer{background:var(--tinta);color:#e9ddd0;padding:58px 0 34px;margin-top:0}
+  .pie-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:36px}
+  footer h3{font-family:var(--serif);font-size:19px;color:#fff;margin-bottom:12px}
+  footer p,footer a{font-size:15px;color:#cdbcab;text-decoration:none}
+  footer a:hover{color:#fff}
+  footer ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+  .pie-rot{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#9c8877;font-weight:650;margin-bottom:14px}
+  .firma{
+    margin-top:42px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);
+    display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;
+    font-size:13.5px;color:#a89584;
+  }
+  .firma strong{color:#f1e4d5;font-weight:600}
+
+  @media (max-width:980px){
+    .hero .wrap{grid-template-columns:1fr;gap:40px;padding-top:54px;padding-bottom:58px}
+    .hero-art{order:-1;max-width:460px}
+    .envios{grid-template-columns:1fr;padding:38px 30px;gap:30px}
+    .contacto{grid-template-columns:1fr;gap:34px}
+    .pie-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:620px){
+    :root{--barra:58px}
+    body{font-size:16.5px}
+    .wrap{padding:0 18px}
+    .bloque{padding:58px 0}
+    .top .wrap{min-height:0;flex-wrap:nowrap;gap:12px}
+    .navlinks{display:none}
+    .marca .n2{display:none}
+    .marca .n1{font-size:18px}
+    .marca .sello svg{width:38px;height:38px}
+    .top .btn{margin-left:auto;padding:10px 15px;font-size:13.5px;white-space:nowrap}
+    .hero .lead,.lead{font-size:17px}
+    .acciones .btn{width:100%}
+    .envios{padding:30px 22px;border-radius:16px}
+    .envios-aside{padding:22px}
+    .pie-grid{grid-template-columns:1fr;gap:28px}
+    .firma{gap:10px}
+    .dato{grid-template-columns:38px 1fr;gap:13px}
+    .dato .ic{width:38px;height:38px}
+    .mapa{padding:16px 16px 14px}
+  }
+</style>
+</head>
+<body>
+
+<div class="aviso" role="note">Propuesta de diseño · maqueta no oficial · <b>moderniza</b> · Ángel Rubio</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#inicio">
+      <span class="sello" aria-hidden="true">
+        <svg width="44" height="44" viewBox="0 0 44 44" role="img">
+          <defs>
+            <linearGradient id="g-sello" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7d2531"/><stop offset="1" stop-color="#4a141c"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="42" height="42" rx="11" fill="url(#g-sello)"/>
+          <path d="M9 30 L16 15 L22 26 L28 13 L35 30" fill="none" stroke="#f0c79a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="22" cy="34.5" r="1.8" fill="#f0c79a"/>
+        </svg>
+      </span>
+      <span class="txt">
+        <span class="n1">Las Cumbres</span>
+        <span class="n2">Embutidos artesanos y cecinas</span>
+      </span>
+    </a>
+    <nav class="navlinks" aria-label="Secciones">
+      <a href="#producto">Producto</a>
+      <a href="#envios">Pedidos y envíos</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-p btn-sm" href="tel:+34987600066">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v4a1.5 1.5 0 0 1-1.7 1.5A16.5 16.5 0 0 1 2.5 5.7A1.5 1.5 0 0 1 4 4Z"/></svg>
+      987 60 00 66
+    </a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Astorga · Maragatería · León</span>
+        <h1>Obrador de <em>embutidos artesanos</em> y cecina en el corazón de la Maragatería</h1>
+        <p class="lead">Elaboración propia y curación lenta en Astorga. Trabajamos como obrador y atendemos la venta directa a quien busca embutido artesano y cecina hechos con tiempo.</p>
+        <div class="acciones">
+          <a class="btn btn-p" href="tel:+34987600066">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v4a1.5 1.5 0 0 1-1.7 1.5A16.5 16.5 0 0 1 2.5 5.7A1.5 1.5 0 0 1 4 4Z"/></svg>
+            Llamar al 987 60 00 66
+          </a>
+          <a class="btn btn-g" href="#envios">Pedidos y envíos</a>
+        </div>
+        <p class="tel-nota">Atención directa por teléfono para consultas y pedidos. Horario: consultar horario.</p>
+        <div class="pastillas">
+          <span class="pastilla">Obrador propio</span>
+          <span class="pastilla">Curación lenta</span>
+          <span class="pastilla">Venta directa</span>
+          <span class="pastilla">Carretera Madrid-Coruña, Km 328</span>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <!-- Vara de curación con piezas colgadas: ilustración abstracta -->
+        <svg viewBox="0 0 520 440" role="img">
+          <defs>
+            <linearGradient id="fondo" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#f0e2cd"/>
+            </linearGradient>
+            <linearGradient id="pieza" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8d2e38"/><stop offset="1" stop-color="#55171f"/>
+            </linearGradient>
+            <linearGradient id="pieza2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#b4612c"/><stop offset="1" stop-color="#7d3c18"/>
+            </linearGradient>
+            <linearGradient id="madera" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#6d5742"/><stop offset=".5" stop-color="#8b7257"/><stop offset="1" stop-color="#604a38"/>
+            </linearGradient>
+          </defs>
+
+          <rect x="0" y="0" width="520" height="440" rx="20" fill="url(#fondo)"/>
+          <!-- muro insinuado -->
+          <g opacity=".30" stroke="#c9b394" stroke-width="1">
+            <path d="M0 96h520M0 192h520M0 288h520M0 384h520"/>
+            <path d="M86 0v440M258 0v440M430 0v440"/>
+          </g>
+          <!-- vara -->
+          <rect x="44" y="74" width="432" height="14" rx="7" fill="url(#madera)"/>
+          <circle cx="44" cy="81" r="10" fill="#4f3c2c"/>
+          <circle cx="476" cy="81" r="10" fill="#4f3c2c"/>
+
+          <!-- piezas colgando -->
+          <g stroke="#8b7257" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M78 88v26M130 88v26M176 88v18M248 88v32M296 88v30M344 88v30M392 88v28"/>
+          </g>
+
+          <!-- pieza 1: ristra en herradura -->
+          <path d="M78 114v100a26 26 0 0 0 52 0V114" fill="none" stroke="url(#pieza)" stroke-width="24" stroke-linecap="round"/>
+          <!-- pieza 2: pieza alargada atada -->
+          <rect x="158" y="106" width="36" height="182" rx="18" fill="url(#pieza2)"/>
+          <g stroke="#f3dcc0" stroke-width="2.5" opacity=".5">
+            <path d="M158 148h36M158 186h36M158 224h36M158 262h36"/>
+          </g>
+          <!-- pieza 3: pieza ancha curada -->
+          <path d="M226 120h44a10 10 0 0 1 10 11l-14 150a16 16 0 0 1-16 14h-4a16 16 0 0 1-16-14l-14-150a10 10 0 0 1 10-11Z" fill="url(#pieza)"/>
+          <path d="M248 132v160" stroke="#f3dcc0" stroke-width="2" opacity=".32"/>
+          <!-- pieza 4: ristra en herradura -->
+          <path d="M296 118v84a24 24 0 0 0 48 0v-84" fill="none" stroke="url(#pieza2)" stroke-width="22" stroke-linecap="round"/>
+          <!-- pieza 5 -->
+          <rect x="374" y="116" width="36" height="158" rx="18" fill="url(#pieza)"/>
+          <g stroke="#f3dcc0" stroke-width="2.5" opacity=".45">
+            <path d="M374 152h36M374 190h36M374 228h36"/>
+          </g>
+
+          <!-- suelo / sombra -->
+          <ellipse cx="260" cy="368" rx="196" ry="20" fill="#d8c3a6" opacity=".55"/>
+          <!-- cartela -->
+          <rect x="150" y="386" width="220" height="38" rx="19" fill="#fffaf2" stroke="#ddc9ae"/>
+          <text x="260" y="410" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#6b1f2a">Curación en obrador</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTO -->
+  <section class="bloque" id="producto">
+    <div class="wrap">
+      <div class="cabecera-bloque">
+        <span class="eyebrow">Qué hacemos</span>
+        <h2>Obrador y venta: del despiece a la pieza curada</h2>
+        <p class="lead">Somos obrador de embutidos artesanos y cecina, y vendemos directamente lo que elaboramos. Para conocer las piezas disponibles en cada momento, lo mejor es llamarnos.</p>
+      </div>
+      <div class="rejilla">
+
+        <article class="tarjeta">
+          <span class="icono" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6b1f2a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 3v3M7 6c-3 0-4.5 3-4.5 7S4 21 7 21s4.5-3.5 4.5-8S10 6 7 6Z"/>
+              <path d="M17 3v3M17 6c-3 0-4.5 3-4.5 7s1.5 5 4.5 5 4.5-3.5 4.5-8S20 6 17 6Z"/>
+            </svg>
+          </span>
+          <h3>Embutidos artesanos</h3>
+          <p>Elaboración artesanal en nuestro propio obrador, con el trabajo manual y los tiempos que pide cada pieza. Pregúntanos qué tenemos disponible.</p>
+        </article>
+
+        <article class="tarjeta">
+          <span class="icono" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6b1f2a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5h16"/><path d="M8 5v2a4 4 0 0 0 8 0V5"/>
+              <path d="M9 11h6l-1.2 8.2a1.8 1.8 0 0 1-1.8 1.8h0a1.8 1.8 0 0 1-1.8-1.8Z"/>
+            </svg>
+          </span>
+          <h3>Cecina</h3>
+          <p>Cecina elaborada y curada por nosotros, siguiendo el modo de trabajar propio de la zona. Te explicamos cómo conservarla y servirla.</p>
+        </article>
+
+        <article class="tarjeta">
+          <span class="icono" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6b1f2a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3c1.6 1.6 1.6 3 0 4.5S6.4 11 8 12.5"/>
+              <path d="M13 2.5c2 2 2 3.8 0 5.8s-2 3.8 0 5.8"/>
+              <path d="M18 4.5c1.4 1.4 1.4 2.6 0 4s-1.4 2.6 0 4"/>
+              <path d="M3.5 17.5h17M5.5 21h13"/>
+            </svg>
+          </span>
+          <h3>Curación con tiempo</h3>
+          <p>El secado y la curación marcan el ritmo del obrador: la pieza sale cuando está, no cuando toca. De ahí que la disponibilidad varíe.</p>
+        </article>
+
+        <article class="tarjeta">
+          <span class="icono" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6b1f2a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 8.5 12 4l9 4.5-9 4.5Z"/><path d="M3 8.5V16l9 4.5 9-4.5V8.5"/><path d="M12 13v7.5"/>
+            </svg>
+          </span>
+          <h3>Pedidos y envíos</h3>
+          <p>Preparamos pedidos para quien no puede pasar por el obrador. Consúltanos por teléfono y lo vemos contigo caso por caso.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ENVIOS -->
+  <section class="bloque bloque-crema" id="envios">
+    <div class="wrap">
+      <div class="envios">
+        <div>
+          <span class="eyebrow">Venta a distancia</span>
+          <h2>Pedidos y envíos, hablados uno a uno</h2>
+          <p>Este espacio queda reservado para la venta a distancia. Hoy el pedido se cierra por teléfono: nos dices qué buscas y para cuándo, y te confirmamos qué podemos preparar según lo que haya curado en ese momento.</p>
+          <ul>
+            <li>Nos cuentas qué necesitas y para cuántas personas.</li>
+            <li>Te decimos qué hay disponible en el obrador.</li>
+            <li>Acordamos el envío o la recogida directamente contigo.</li>
+          </ul>
+          <div class="acciones">
+            <a class="btn btn-p" href="tel:+34987600066">Llamar y preguntar</a>
+            <a class="btn btn-g" style="color:#fdf3e6;border-color:rgba(255,255,255,.35)" href="mailto:carrera273@gmail.com">Escribir un correo</a>
+          </div>
+        </div>
+        <aside class="envios-aside">
+          <p class="rot">Espacio previsto</p>
+          <p class="big">Tienda online</p>
+          <p class="nota">Esta maqueta deja preparado el hueco para una tienda propia cuando el obrador quiera darla de alta: fichas de producto, carrito y pago. En esta propuesta no hay precios ni compra activa, y no se compromete ningún plazo de entrega.</p>
+          <div class="acciones">
+            <a class="btn btn-p btn-sm" href="#contacto">Ver datos de contacto</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="bloque" id="proceso">
+    <div class="wrap">
+      <div class="cabecera-bloque">
+        <span class="eyebrow">Cómo trabajamos</span>
+        <h2>Tres pasos para hacer un pedido</h2>
+        <p class="lead">Sin formularios y sin esperas: el trato es directo con el obrador.</p>
+      </div>
+      <div class="pasos">
+        <div class="paso">
+          <span class="num">1</span>
+          <h3>Nos llamas</h3>
+          <p>Marca el <a href="tel:+34987600066" style="color:var(--vino);text-decoration:none;border-bottom:1px solid rgba(107,31,42,.3);font-weight:650">987 60 00 66</a> y cuéntanos qué tipo de pieza buscas. Si prefieres escribir, también atendemos el correo.</p>
+        </div>
+        <div class="paso">
+          <span class="num">2</span>
+          <h3>Vemos qué hay curado</h3>
+          <p>Revisamos lo que tenemos en ese momento en el obrador y te proponemos lo que mejor encaja con lo que necesitas.</p>
+        </div>
+        <div class="paso">
+          <span class="num">3</span>
+          <h3>Recoges o te lo enviamos</h3>
+          <p>Puedes pasar por el obrador en la Carretera Madrid-Coruña Km 328 o acordar con nosotros el envío de tu pedido.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="bloque bloque-crema" id="contacto">
+    <div class="wrap">
+      <div class="cabecera-bloque">
+        <span class="eyebrow">Contacto</span>
+        <h2>Estamos en Astorga, a pie de la Madrid-Coruña</h2>
+      </div>
+      <div class="contacto">
+        <div class="datos">
+
+          <div class="dato">
+            <span class="ic" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b1f2a" stroke-width="1.9" stroke-linecap="round"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v4a1.5 1.5 0 0 1-1.7 1.5A16.5 16.5 0 0 1 2.5 5.7A1.5 1.5 0 0 1 4 4Z"/></svg>
+            </span>
+            <div>
+              <p class="k">Teléfono</p>
+              <p class="v"><a href="tel:+34987600066">987 60 00 66</a><small>Atención y pedidos por teléfono.</small></p>
+            </div>
+          </div>
+
+          <div class="dato">
+            <span class="ic" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b1f2a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            </span>
+            <div>
+              <p class="k">Dirección</p>
+              <p class="v">Carretera Madrid-Coruña Km 328<small>24714 Astorga (León)</small></p>
+            </div>
+          </div>
+
+          <div class="dato">
+            <span class="ic" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b1f2a" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2.2"/></svg>
+            </span>
+            <div>
+              <p class="k">Horario</p>
+              <p class="v">Consultar horario<small>Llámanos antes de venir y te lo confirmamos.</small></p>
+            </div>
+          </div>
+
+          <div class="dato">
+            <span class="ic" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b1f2a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.8 6.5 8.2 6 8.2-6"/></svg>
+            </span>
+            <div>
+              <p class="k">Correo</p>
+              <p class="v"><a href="mailto:carrera273@gmail.com">carrera273@gmail.com</a></p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="mapa">
+          <svg viewBox="0 0 560 330" role="img" aria-label="Plano esquemático: el obrador se sitúa junto a la Carretera Madrid-Coruña en el kilómetro 328">
+            <defs>
+              <linearGradient id="campo" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#f1e8d8"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="560" height="330" rx="12" fill="url(#campo)"/>
+            <!-- textura de parcelas abstracta -->
+            <g opacity=".5" stroke="#dfd0b8" stroke-width="1.4">
+              <path d="M0 48h560M0 282h560"/>
+              <path d="M70 0v48M170 0v48M270 0v48M370 0v48M470 0v48"/>
+              <path d="M110 282v48M230 282v48M350 282v48M470 282v48"/>
+            </g>
+
+            <!-- carretera abstracta -->
+            <path d="M-10 196 C 120 196, 180 140, 300 138 S 470 150, 572 126" fill="none" stroke="#c9b79e" stroke-width="34" stroke-linecap="round"/>
+            <path d="M-10 196 C 120 196, 180 140, 300 138 S 470 150, 572 126" fill="none" stroke="#efe4d2" stroke-width="26" stroke-linecap="round"/>
+            <path d="M-10 196 C 120 196, 180 140, 300 138 S 470 150, 572 126" fill="none" stroke="#c6b298" stroke-width="2.6" stroke-dasharray="16 14"/>
+
+            <!-- rotulo de la carretera -->
+            <g>
+              <rect x="24" y="226" width="196" height="34" rx="8" fill="#fffaf2" stroke="#ddc9ae"/>
+              <text x="122" y="248" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#5a4a41">Carretera Madrid-Coruña</text>
+            </g>
+
+            <!-- hito kilometrico -->
+            <g>
+              <rect x="246" y="186" width="58" height="46" rx="8" fill="#fff" stroke="#6b1f2a" stroke-width="2"/>
+              <text x="275" y="204" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#6b1f2a">Km</text>
+              <text x="275" y="222" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="bold" fill="#6b1f2a">328</text>
+              <path d="M275 186v-34" stroke="#6b1f2a" stroke-width="2" stroke-dasharray="5 5"/>
+            </g>
+
+            <!-- marcador del obrador -->
+            <g transform="translate(300,138)">
+              <circle cx="0" cy="0" r="26" fill="#6b1f2a" opacity=".14"/>
+              <circle cx="0" cy="0" r="15" fill="#6b1f2a" opacity=".22"/>
+              <path d="M0 -42c-11.6 0-21 9.4-21 21 0 15.6 21 33 21 33s21-17.4 21-33c0-11.6-9.4-21-21-21Z" fill="#6b1f2a"/>
+              <circle cx="0" cy="-21" r="7.4" fill="#fdf3e6"/>
+            </g>
+            <g>
+              <rect x="316" y="62" width="186" height="48" rx="10" fill="#6b1f2a"/>
+              <text x="409" y="82" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#fdf3e6">Las Cumbres</text>
+              <text x="409" y="100" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11.5" fill="#e9c6a6">Obrador · Astorga (León)</text>
+              <path d="M330 110 L316 138" stroke="#6b1f2a" stroke-width="2"/>
+            </g>
+
+            <!-- nucleo abstracto -->
+            <g transform="translate(92,118)">
+              <rect x="-34" y="-20" width="68" height="40" rx="7" fill="#e3d6c0" stroke="#cdbb9f"/>
+              <path d="M-18 20V2h12v18M4 20V-4h14v24" fill="#f3ead9" stroke="#cdbb9f"/>
+              <text x="0" y="40" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11.5" fill="#5a4a41">Astorga</text>
+            </g>
+          </svg>
+          <div class="pie">
+            <span><i></i> Obrador y venta</span>
+            <span><i class="v2"></i> Núcleo urbano de Astorga</span>
+          </div>
+          <p class="nota">Plano esquemático, no a escala: sitúa el obrador junto a la carretera en el punto kilométrico 328. No sustituye a un mapa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pie-grid">
+      <div>
+        <h3>Embutidos Artesanos y Cecinas Las Cumbres</h3>
+        <p>Obrador y venta de embutidos artesanos y cecina en Astorga, comarca de la Maragatería (León).</p>
+      </div>
+      <div>
+        <p class="pie-rot">Contacto</p>
+        <ul>
+          <li><a href="tel:+34987600066">987 60 00 66</a></li>
+          <li><a href="mailto:carrera273@gmail.com">carrera273@gmail.com</a></li>
+          <li>Consultar horario</li>
+        </ul>
+      </div>
+      <div>
+        <p class="pie-rot">Dónde estamos</p>
+        <ul>
+          <li>Carretera Madrid-Coruña Km 328</li>
+          <li>24714 Astorga (León)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="firma">
+      <p><strong>Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</strong></p>
+      <p>Maqueta sin carácter contractual: no incluye precios, plazos ni compra en línea.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

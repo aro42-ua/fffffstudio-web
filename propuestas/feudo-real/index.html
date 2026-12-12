@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feudo Real · Sidrería-Restaurante en Grado · moderniza</title>
+<meta name="description" content="Propuesta de rediseño para Feudo Real, sidrería-restaurante con ganadería propia en Grado (Asturias). Maqueta no oficial presentada por moderniza.">
+<meta name="author" content="moderniza">
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  --verde:#1f3a2e;
+  --verde-2:#2c5340;
+  --verde-claro:#6f9c7e;
+  --madera:#5a3a22;
+  --madera-2:#7d5331;
+  --sidra:#e3b23c;
+  --sidra-claro:#f3d78a;
+  --crema:#f7f1e6;
+  --crema-2:#efe5d4;
+  --tinta:#211c16;
+  --tinta-suave:#4c463d;
+  --borde:rgba(33,28,22,.14);
+  --sombra:0 14px 34px rgba(33,28,22,.13);
+  --radio:16px;
+  --barra:46px;
+  --serif:ui-serif,Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--tinta);
+  background:var(--crema);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- barra fija ---------- */
+.aviso{
+  position:fixed;inset:0 0 auto 0;z-index:200;
+  min-height:var(--barra);
+  display:flex;align-items:center;justify-content:center;
+  gap:.5em;
+  background:linear-gradient(90deg,#211c16,#3b2b1c 55%,#211c16);
+  color:#f6ead1;
+  font-size:12.5px;letter-spacing:.02em;
+  padding:8px 14px;text-align:center;
+  border-bottom:1px solid rgba(227,178,60,.45);
+}
+.aviso span{display:inline-block}
+.aviso a{color:var(--sidra-claro);text-decoration:none;border-bottom:1px solid rgba(243,215,138,.5)}
+body{padding-top:var(--barra)}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;top:var(--barra);z-index:150;
+  background:rgba(247,241,230,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--borde);
+}
+.nav .wrap{display:flex;align-items:center;gap:16px;min-height:66px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.marca .sello{width:38px;height:38px;flex:0 0 38px}
+.marca b{font-family:var(--serif);font-size:19px;letter-spacing:.01em;display:block;line-height:1.1}
+.marca small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.16em;color:var(--tinta-suave)}
+.menu{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.menu a{
+  text-decoration:none;font-size:14px;font-weight:600;
+  padding:8px 11px;border-radius:999px;color:var(--tinta-suave);
+}
+.menu a:hover,.menu a:focus{background:var(--crema-2);color:var(--verde)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+  font-weight:700;font-size:15px;text-decoration:none;
+  padding:12px 20px;border-radius:999px;border:1px solid transparent;
+  cursor:pointer;font-family:var(--sans);
+}
+.btn-tel{background:var(--verde);color:#fff;box-shadow:0 6px 16px rgba(31,58,46,.26)}
+.btn-tel:hover{background:var(--verde-2)}
+.btn-ghost{background:transparent;color:var(--verde);border-color:rgba(31,58,46,.3)}
+.btn-ghost:hover{background:rgba(31,58,46,.07)}
+.btn-sidra{background:var(--sidra);color:#2b2109}
+.btn-sidra:hover{background:#d6a52f}
+.nav .btn{padding:10px 16px;font-size:14px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:var(--verde);color:#f4efe4}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(900px 440px at 12% -10%,rgba(227,178,60,.30),transparent 62%),
+    radial-gradient(700px 520px at 92% 8%,rgba(111,156,126,.38),transparent 65%),
+    linear-gradient(170deg,#1f3a2e 0%,#24402f 48%,#432d1b 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:120px;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 10px,rgba(255,255,255,.04) 10px 22px);
+  opacity:.5;
+}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding-top:76px;padding-bottom:84px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.6em;
+  font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--sidra-claro);
+  border:1px solid rgba(243,215,138,.4);border-radius:999px;padding:7px 14px;margin-bottom:22px;
+}
+.hero h1{font-size:clamp(2.1rem,5.1vw,3.5rem);color:#fff;margin-bottom:.35em}
+.hero h1 em{font-style:normal;color:var(--sidra-claro);display:block}
+.hero p.lead{font-size:clamp(1rem,1.5vw,1.14rem);color:rgba(244,239,228,.9);max-width:46ch}
+.hero .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero .datos{
+  display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;
+  padding-top:22px;border-top:1px solid rgba(255,255,255,.17);
+  font-size:14px;color:rgba(244,239,228,.84);
+}
+.hero .datos div{display:flex;align-items:center;gap:.5em}
+.hero-art{position:relative}
+.vaso{
+  position:relative;border-radius:22px;padding:26px;
+  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 22px 50px rgba(0,0,0,.3);
+}
+.vaso svg{width:100%;height:auto}
+
+/* ---------- secciones ---------- */
+section{scroll-margin-top:calc(var(--barra) + 76px)}
+.bloque{padding:72px 0}
+.bloque.alt{background:var(--crema-2)}
+.bloque.oscuro{background:var(--verde);color:#f1ece1}
+.bloque.oscuro h2,.bloque.oscuro h3{color:#fff}
+.titulo{max-width:58ch;margin-bottom:38px}
+.titulo .kicker{
+  font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--madera-2);margin:0 0 10px;
+}
+.bloque.oscuro .titulo .kicker{color:var(--sidra)}
+.titulo h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}
+.titulo p{color:var(--tinta-suave);margin:0}
+.bloque.oscuro .titulo p{color:rgba(241,236,225,.82)}
+
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+.card{
+  background:#fff;border:1px solid var(--borde);border-radius:var(--radio);
+  padding:26px;box-shadow:var(--sombra);
+}
+.card h3{font-size:1.18rem;margin-bottom:.4em}
+.card p{color:var(--tinta-suave);margin:0}
+.card .ico{width:44px;height:44px;margin-bottom:16px}
+.nota{
+  font-size:13px;color:var(--tinta-suave);
+  background:rgba(227,178,60,.14);border:1px dashed rgba(122,84,30,.35);
+  border-radius:12px;padding:12px 14px;margin-top:22px;
+}
+.bloque.oscuro .nota{color:rgba(241,236,225,.85);background:rgba(255,255,255,.07);border-color:rgba(243,215,138,.35)}
+
+/* carta */
+.carta-card{
+  background:#fff;border:1px solid var(--borde);border-radius:var(--radio);
+  padding:26px;box-shadow:var(--sombra);
+}
+.carta-card header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.carta-card header svg{width:34px;height:34px;flex:0 0 34px}
+.carta-card h3{margin:0;font-size:1.1rem}
+.carta-card ul{list-style:none;margin:0;padding:0}
+.carta-card li{
+  display:flex;align-items:baseline;gap:10px;
+  padding:9px 0;border-bottom:1px dotted rgba(33,28,22,.18);
+  font-size:14.5px;color:var(--tinta-suave);
+}
+.carta-card li:last-child{border-bottom:0}
+.carta-card li span:first-child{flex:1 1 auto;min-width:0}
+.pend{
+  flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--madera-2);background:rgba(227,178,60,.2);border-radius:999px;padding:3px 9px;
+}
+
+/* pasos */
+.pasos{counter-reset:p;display:grid;gap:22px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.paso{
+  position:relative;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.16);border-radius:var(--radio);padding:26px 24px;
+}
+.paso .num{
+  width:42px;height:42px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--sidra);color:#2b2109;font-family:var(--serif);font-size:1.2rem;font-weight:700;
+  margin-bottom:14px;
+}
+.paso h3{font-size:1.1rem;margin-bottom:.35em}
+.paso p{margin:0;color:rgba(241,236,225,.82);font-size:14.5px}
+
+/* reserva */
+.reserva{display:grid;grid-template-columns:1.02fr .98fr;gap:34px;align-items:start}
+form.rsv{
+  background:#fff;border:1px solid var(--borde);border-radius:var(--radio);
+  padding:28px;box-shadow:var(--sombra);
+}
+.campos{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.campo{display:flex;flex-direction:column;gap:6px;min-width:0}
+.campo.full{grid-column:1 / -1}
+label{font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tinta-suave)}
+input,select,textarea{
+  font:inherit;font-size:15px;color:var(--tinta);
+  background:var(--crema);border:1px solid var(--borde);border-radius:10px;
+  padding:11px 12px;width:100%;min-width:0;
+}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--verde-claro);outline-offset:1px;background:#fff}
+textarea{resize:vertical;min-height:88px}
+form.rsv .btn{width:100%;margin-top:4px}
+.aviso-form{font-size:12.5px;color:var(--tinta-suave);margin:14px 0 0;text-align:center}
+.alt-reserva{
+  background:linear-gradient(165deg,#2c5340,#1f3a2e);color:#f1ece1;
+  border-radius:var(--radio);padding:30px;box-shadow:var(--sombra);
+}
+.alt-reserva h3{color:#fff}
+.alt-reserva p{color:rgba(241,236,225,.85)}
+.alt-reserva .tel{
+  display:inline-flex;align-items:center;gap:.5em;
+  font-family:var(--serif);font-size:1.45rem;color:var(--sidra-claro);
+  text-decoration:none;margin:6px 0 4px;word-break:break-word;
+}
+.lista-check{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.lista-check li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:rgba(241,236,225,.88)}
+.lista-check svg{width:18px;height:18px;flex:0 0 18px;margin-top:3px}
+
+/* contacto */
+.contacto{display:grid;grid-template-columns:.95fr 1.05fr;gap:30px;align-items:stretch}
+.fichas{display:grid;gap:16px;align-content:start}
+.ficha{
+  display:flex;gap:14px;align-items:flex-start;
+  background:#fff;border:1px solid var(--borde);border-radius:14px;padding:18px 20px;
+}
+.ficha svg{width:26px;height:26px;flex:0 0 26px;margin-top:3px}
+.ficha h4{margin:0 0 3px;font-size:1rem}
+.ficha p,.ficha a{margin:0;font-size:14.5px;color:var(--tinta-suave);text-decoration:none;word-break:break-word}
+.ficha a:hover{color:var(--verde)}
+.mapa{
+  background:#fff;border:1px solid var(--borde);border-radius:var(--radio);
+  padding:14px;box-shadow:var(--sombra);
+}
+.mapa svg{width:100%;height:auto;border-radius:10px;display:block}
+.mapa figcaption{font-size:12.5px;color:var(--tinta-suave);padding:10px 4px 2px;margin:0}
+
+/* pie */
+footer.pie{background:#191511;color:#d9d0c1;padding:54px 0 30px}
+footer.pie a{color:var(--sidra-claro);text-decoration:none}
+footer.pie a:hover{text-decoration:underline}
+.pie-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}
+footer.pie h4{color:#fff;font-size:1rem;margin-bottom:.6em}
+footer.pie p{font-size:14px;color:#b9b1a4}
+footer.pie ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.pie-firma{
+  margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);
+  display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;
+  font-size:13px;color:#a79e90;
+}
+.pie-firma strong{color:#e7dfd0;font-weight:600}
+
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:54px;padding-bottom:60px}
+  .hero-art{order:-1}
+  .reserva,.contacto{grid-template-columns:1fr}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pie-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .nav .wrap{min-height:0}
+  .menu{display:none}
+  .g2,.g3,.g4,.pasos{grid-template-columns:1fr}
+  .bloque{padding:52px 0}
+  .campos{grid-template-columns:1fr}
+  .pie-grid{grid-template-columns:1fr}
+  .aviso{font-size:11px;letter-spacing:0;line-height:1.35}
+  :root{--barra:52px}
+}
+@media (max-width:420px){
+  .wrap{padding:0 16px}
+  .card,.carta-card,form.rsv,.alt-reserva{padding:20px}
+  .hero .acciones .btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="aviso" role="note">
+  <span>Propuesta de diseño · maqueta no oficial · <a href="https://aro42-ua.github.io/moderniza-web/" target="_blank" rel="noopener">moderniza</a> · Ángel Rubio</span>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="marca" href="#inicio">
+      <svg class="sello" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="#1f3a2e"/>
+        <path d="M24 9c5 4 8 8 8 13 0 5-3.6 8.5-8 8.5S16 27 16 22c0-5 3-9 8-13z" fill="#6f9c7e"/>
+        <path d="M24 31v8" stroke="#e3b23c" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M14 36c6-2.5 14-2.5 20 0" stroke="#e3b23c" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span>
+        <b>Feudo Real</b>
+        <small>Sidrería · Restaurante</small>
+      </span>
+    </a>
+    <nav aria-label="Secciones">
+      <ul class="menu">
+        <li><a href="#carta">Carta</a></li>
+        <li><a href="#menu-dia">Menú del día</a></li>
+        <li><a href="#tradicion">Sidrería y tradición</a></li>
+        <li><a href="#celebraciones">Celebraciones</a></li>
+        <li><a href="#reservas">Reservas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-tel" href="tel:+34985754796">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 5 5L15 12l5 2v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4 5.2 2 2 0 0 1 6 3z"/></svg>
+      985 75 47 96
+    </a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Grado · Asturias</p>
+        <h1>Sidrería asturiana<em>con ganadería propia</em></h1>
+        <p class="lead">Feudo Real es sidrería y restaurante en el centro de Grado. La carne que servimos en la mesa viene de nuestra propia ganadería, y la sidra se escancia como se ha hecho siempre.</p>
+        <div class="acciones">
+          <a class="btn btn-sidra" href="tel:+34985754796">Llamar y reservar mesa</a>
+          <a class="btn btn-ghost" style="color:#f3d78a;border-color:rgba(243,215,138,.45)" href="#carta">Ver la carta</a>
+        </div>
+        <div class="datos">
+          <div>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#f3d78a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            C/ Tras los Hórreos, 2 · 33820 Grado
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#f3d78a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></svg>
+            Consultar horario
+          </div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="vaso">
+          <svg viewBox="0 0 420 300" role="img" aria-label="Ilustración de un escanciado de sidra sobre un llagar de madera">
+            <defs>
+              <linearGradient id="gMadera" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#7d5331"/><stop offset="1" stop-color="#4a2f1a"/>
+              </linearGradient>
+              <linearGradient id="gSidra" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f6e2a7"/><stop offset="1" stop-color="#e3b23c"/>
+              </linearGradient>
+              <linearGradient id="gBotella" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2f6a45"/><stop offset="1" stop-color="#17402a"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="420" height="300" rx="14" fill="#1b3327"/>
+            <g opacity=".55">
+              <path d="M0 232h420v68H0z" fill="url(#gMadera)"/>
+              <g stroke="rgba(0,0,0,.28)" stroke-width="2">
+                <path d="M0 250h420M0 272h420"/><path d="M60 232v68M190 232v68M320 232v68"/>
+              </g>
+            </g>
+            <!-- hórreo esquemático -->
+            <g opacity=".3" transform="translate(286 86)">
+              <path d="M0 42h96L48 6z" fill="#f3d78a"/>
+              <rect x="10" y="42" width="76" height="44" fill="#e3b23c"/>
+              <g fill="#1b3327"><rect x="16" y="86" width="10" height="26"/><rect x="70" y="86" width="10" height="26"/></g>
+            </g>
+            <!-- botella -->
+            <g transform="translate(78 24) rotate(28 40 40)">
+              <rect x="30" y="0" width="20" height="36" rx="6" fill="url(#gBotella)"/>
+              <path d="M28 36h24l10 26v96a10 10 0 0 1-10 10H28a10 10 0 0 1-10-10V62z" fill="url(#gBotella)"/>
+              <rect x="22" y="86" width="36" height="34" rx="4" fill="#f3d78a" opacity=".85"/>
+            </g>
+            <!-- chorro -->
+            <path d="M160 96 C 176 150, 196 186, 214 214" stroke="url(#gSidra)" stroke-width="5" fill="none" stroke-linecap="round" opacity=".92"/>
+            <!-- vaso -->
+            <g transform="translate(186 196)">
+              <path d="M0 0h58l-7 58a9 9 0 0 1-9 8H16a9 9 0 0 1-9-8z" fill="rgba(255,255,255,.22)" stroke="rgba(255,255,255,.5)" stroke-width="2"/>
+              <path d="M5 30h48l-4 28a9 9 0 0 1-9 8H18a9 9 0 0 1-9-8z" fill="url(#gSidra)" opacity=".92"/>
+            </g>
+            <g fill="#f3d78a" opacity=".75">
+              <circle cx="246" cy="178" r="3"/><circle cx="262" cy="200" r="2"/><circle cx="238" cy="206" r="2.4"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUÉ SOMOS -->
+  <section class="bloque" id="casa">
+    <div class="wrap">
+      <div class="titulo">
+        <p class="kicker">La casa</p>
+        <h2>De la finca a la mesa, y de la botella al vaso</h2>
+        <p>Una sidrería-restaurante en Grado con algo que no es fácil de encontrar: la ganadería es nuestra, así que sabemos de dónde viene lo que ponemos en el plato.</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <rect width="48" height="48" rx="14" fill="#eaf0ea"/>
+            <path d="M14 30c0-6 4.5-10 10-10s10 4 10 10" stroke="#1f3a2e" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M14 30h20M17 30v5M31 30v5" stroke="#1f3a2e" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M18 20c-2-3-1-6 1-7M30 20c2-3 1-6-1-7" stroke="#6f9c7e" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <h3>Ganadería propia</h3>
+          <p>Criamos nosotros los animales que después llegan a la cocina. Es nuestra forma de controlar la calidad de la carne de principio a fin.</p>
+        </article>
+        <article class="card">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <rect width="48" height="48" rx="14" fill="#faf0d9"/>
+            <path d="M18 16h12l-2 16a4 4 0 0 1-4 3.6h-0a4 4 0 0 1-4-3.6z" stroke="#7d5331" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M19.4 26h9.2" stroke="#e3b23c" stroke-width="4" stroke-linecap="round"/>
+            <path d="M24 12v-2" stroke="#7d5331" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <h3>Sidra escanciada</h3>
+          <p>La sidra se sirve como manda la tradición asturiana, culín a culín, en mesa o en barra, con el ritmo de la casa.</p>
+        </article>
+        <article class="card">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <rect width="48" height="48" rx="14" fill="#eaf0ea"/>
+            <path d="M12 32h24L24 14z" stroke="#1f3a2e" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M16 32v6M32 32v6" stroke="#1f3a2e" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M20 26h8" stroke="#6f9c7e" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <h3>En el centro de Grado</h3>
+          <p>Estamos en la calle Tras los Hórreos, a un paso del centro de Grado, con cocina asturiana de todos los días.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARTA -->
+  <section class="bloque alt" id="carta">
+    <div class="wrap">
+      <div class="titulo">
+        <p class="kicker">Carta</p>
+        <h2>La carta, aquí mismo y en la propia página</h2>
+        <p>Sin PDF que haya que descargar y sin enlaces que no abren: la carta se lee en la misma página, también desde el móvil.</p>
+      </div>
+      <div class="grid g3">
+        <article class="carta-card">
+          <header>
+            <svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#1f3a2e"/><path d="M11 13h12M11 17h12M11 21h8" stroke="#f3d78a" stroke-width="2" stroke-linecap="round"/></svg>
+            <h3>Para empezar y para compartir</h3>
+          </header>
+          <ul>
+            <li><span>Entrantes de la casa</span><span class="pend">Vuestros platos</span></li>
+            <li><span>Tablas y embutidos</span><span class="pend">Vuestros platos</span></li>
+            <li><span>Quesos asturianos</span><span class="pend">Vuestros platos</span></li>
+            <li><span>Cucharas y potes</span><span class="pend">Vuestros platos</span></li>
+          </ul>
+        </article>
+        <article class="carta-card">
+          <header>
+            <svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#7d5331"/><path d="M13 10v14M21 10v6a3 3 0 0 0 3 3v5" stroke="#f7f1e6" stroke-width="2" stroke-linecap="round"/><path d="M11 10v5a2 2 0 0 0 4 0v-5" stroke="#f7f1e6" stroke-width="2" stroke-linecap="round"/></svg>
+            <h3>Carnes de nuestra ganadería</h3>
+          </header>
+          <ul>
+            <li><span>Cortes a la parrilla</span><span class="pend">Vuestros platos</span></li>
+            <li><span>Guisos de carne</span><span class="pend">Vuestros platos</span></li>
+            <li><span>Especialidades de temporada</span><span class="pend">Vuestros platos</span></li>
+            <li><span>Para los más pequeños</span><span class="pend">Vuestros platos</span></li>
+          </ul>
+        </article>
+        <article class="carta-card">
+          <header>
+            <svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#6f9c7e"/><path d="M10 20c2-6 12-6 14 0" stroke="#1b3327" stroke-width="2" stroke-linecap="round"/><path d="M9 23h16" stroke="#1b3327" stroke-width="2" stroke-linecap="round"/><path d="M17 12v-2" stroke="#1b3327" stroke-width="2" stroke-linecap="round"/></svg>
+            <h3>Postres y bebidas</h3>
+          </header>
+          <ul>
+            <li><span>Postres caseros</span><span class="pend">Vuestros platos</span></li>
+            <li><span>Sidra de la casa</span><span class="pend">Vuestra selección</span></li>
+            <li><span>Vinos</span><span class="pend">Vuestra selección</span></li>
+            <li><span>Café e infusiones</span><span class="pend">Vuestra selección</span></li>
+          </ul>
+        </article>
+      </div>
+      <p class="nota">Los apartados de la carta son de ejemplo: al terminar la web se rellenan con vuestros platos, descripciones y precios reales, tal y como los tengáis en la carta de la casa. Ningún precio de esta maqueta es un precio vuestro.</p>
+    </div>
+  </section>
+
+  <!-- MENU DEL DIA -->
+  <section class="bloque" id="menu-dia">
+    <div class="wrap">
+      <div class="titulo">
+        <p class="kicker">Menú del día</p>
+        <h2>El menú del día, actualizado sin pelearse con el ordenador</h2>
+        <p>Un apartado fijo en la web donde el menú de cada jornada se cambia en un minuto, para que quien busque "menú del día en Grado" lo encuentre al momento.</p>
+      </div>
+      <div class="grid g2">
+        <article class="card">
+          <h3>Así se ve en la página</h3>
+          <ul style="list-style:none;margin:0;padding:0;display:grid;gap:12px">
+            <li style="display:flex;gap:12px;align-items:baseline"><span style="font-family:var(--serif);color:var(--madera-2);font-weight:700">1.</span><span>Primeros a elegir <span class="pend">A completar</span></span></li>
+            <li style="display:flex;gap:12px;align-items:baseline"><span style="font-family:var(--serif);color:var(--madera-2);font-weight:700">2.</span><span>Segundos a elegir <span class="pend">A completar</span></span></li>
+            <li style="display:flex;gap:12px;align-items:baseline"><span style="font-family:var(--serif);color:var(--madera-2);font-weight:700">3.</span><span>Postre o café <span class="pend">A completar</span></span></li>
+          </ul>
+          <p style="margin-top:16px">El precio del menú y lo que incluye se escriben con vuestros datos; en esta maqueta no aparece ninguna cifra porque no nos la hemos inventado.</p>
+        </article>
+        <article class="card">
+          <h3>¿Quién lo cambia?</h3>
+          <p>Lo podéis cambiar vosotros desde el móvil, sin tocar código. Y si preferís no tocar nada, nos mandáis el menú y lo actualizamos nosotros.</p>
+          <p style="margin-top:12px">También se puede dejar preparado el menú de la semana completa para no tener que pensar en ello cada mañana.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRADICION -->
+  <section class="bloque oscuro" id="tradicion">
+    <div class="wrap">
+      <div class="titulo">
+        <p class="kicker">Sidrería y tradición</p>
+        <h2>Lo que hace que esto sea una sidrería, y no un bar cualquiera</h2>
+        <p>Esta sección cuenta vuestra historia: la ganadería, la casa, la forma de escanciar. Es lo que convence a quien todavía no os conoce.</p>
+      </div>
+      <div class="grid g3">
+        <article class="paso" style="background:rgba(255,255,255,.07)">
+          <h3>El escanciado</h3>
+          <p>La sidra se sirve en culín, levantando la botella, para que llegue al vaso como debe llegar. Un gesto que se explica mejor contándolo que escondiéndolo.</p>
+        </article>
+        <article class="paso">
+          <h3>La ganadería</h3>
+          <p>La carne no se compra a un intermediario desconocido: sale de nuestra propia ganadería. Es el argumento más fuerte que tenéis y hoy no se ve en ningún sitio de la web.</p>
+        </article>
+        <article class="paso">
+          <h3>La casa en Grado</h3>
+          <p>Tras los Hórreos, 2. Un espacio para comer sin prisa, con la cocina asturiana de siempre y la sidra en la mesa.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CELEBRACIONES -->
+  <section class="bloque" id="celebraciones">
+    <div class="wrap">
+      <div class="titulo">
+        <p class="kicker">Celebraciones</p>
+        <h2>Comidas de grupo, familia y empresa</h2>
+        <p>Un apartado propio para los grupos, con un formulario que llega directo al teléfono o al correo de la casa en lugar de perderse.</p>
+      </div>
+      <div class="grid g4">
+        <article class="card"><h3>Comidas familiares</h3><p>Bautizos, comuniones, cumpleaños y reuniones de familia, con menú acordado con vosotros.</p></article>
+        <article class="card"><h3>Comidas de empresa</h3><p>Grupos de trabajo y celebraciones de equipo, con horario y menú cerrados por teléfono.</p></article>
+        <article class="card"><h3>Espichas y grupos</h3><p>Reuniones alrededor de la sidra para grupos, organizadas según la disponibilidad de la casa.</p></article>
+        <article class="card"><h3>Menús a medida</h3><p>Se habla el menú, el número de comensales y los detalles, y lo confirmáis vosotros directamente.</p></article>
+      </div>
+      <p class="nota">Esta maqueta no indica aforo, número de comensales ni precios de grupo: esos datos los ponéis vosotros cuando terminemos la web.</p>
+    </div>
+  </section>
+
+  <!-- COMO RESERVAR -->
+  <section class="bloque alt" id="visita">
+    <div class="wrap">
+      <div class="titulo">
+        <p class="kicker">Tu visita</p>
+        <h2>Reservar, en tres pasos</h2>
+        <p>Hoy los botones de RESERVAS de vuestra web apuntan a una dirección interna del ordenador de quien la hizo y no abren para nadie. Aquí la reserva se entiende de un vistazo.</p>
+      </div>
+      <div class="pasos">
+        <article class="paso" style="background:#fff;border-color:var(--borde);box-shadow:var(--sombra)">
+          <div class="num">1</div>
+          <h3 style="color:var(--tinta)">Elegís día y personas</h3>
+          <p style="color:var(--tinta-suave)">Desde el formulario de esta página o llamando al 985 75 47 96, como prefiráis.</p>
+        </article>
+        <article class="paso" style="background:#fff;border-color:var(--borde);box-shadow:var(--sombra)">
+          <div class="num">2</div>
+          <h3 style="color:var(--tinta)">Os confirmamos</h3>
+          <p style="color:var(--tinta-suave)">La casa confirma la mesa por teléfono. Si hay algo especial, se habla en ese momento.</p>
+        </article>
+        <article class="paso" style="background:#fff;border-color:var(--borde);box-shadow:var(--sombra)">
+          <div class="num">3</div>
+          <h3 style="color:var(--tinta)">Os esperamos en Grado</h3>
+          <p style="color:var(--tinta-suave)">C/ Tras los Hórreos, 2. Llegáis, os sentáis y se escancia la primera botella.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVAS -->
+  <section class="bloque" id="reservas">
+    <div class="wrap">
+      <div class="titulo">
+        <p class="kicker">Reservas</p>
+        <h2>Pedir mesa en Feudo Real</h2>
+        <p>El formulario está montado y listo. Al terminar la web se conecta para que cada petición os llegue al correo o al teléfono de la casa.</p>
+      </div>
+      <div class="reserva">
+        <form class="rsv" novalidate>
+          <div class="campos">
+            <div class="campo">
+              <label for="r-nombre">Nombre</label>
+              <input id="r-nombre" name="nombre" type="text" autocomplete="name" placeholder="Nombre y apellidos">
+            </div>
+            <div class="campo">
+              <label for="r-tel">Teléfono</label>
+              <input id="r-tel" name="telefono" type="tel" autocomplete="tel" placeholder="Para confirmar la mesa">
+            </div>
+            <div class="campo">
+              <label for="r-fecha">Día</label>
+              <input id="r-fecha" name="fecha" type="date">
+            </div>
+            <div class="campo">
+              <label for="r-hora">Hora aproximada</label>
+              <input id="r-hora" name="hora" type="time">
+            </div>
+            <div class="campo">
+              <label for="r-personas">Comensales</label>
+              <select id="r-personas" name="personas">
+                <option value="">Elegir</option>
+                <option>1</option><option>2</option><option>3</option><option>4</option>
+                <option>5</option><option>6</option><option>7</option><option>8</option>
+                <option>Más de 8 (grupo)</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="r-motivo">Tipo de reserva</label>
+              <select id="r-motivo" name="motivo">
+                <option value="">Elegir</option>
+                <option>Comida o cena</option>
+                <option>Menú del día</option>
+                <option>Celebración o grupo</option>
+                <option>Comida de empresa</option>
+              </select>
+            </div>
+            <div class="campo full">
+              <label for="r-notas">Algo que debamos saber</label>
+              <textarea id="r-notas" name="notas" placeholder="Alergias, trona, celebración, cualquier detalle"></textarea>
+            </div>
+          </div>
+          <button class="btn btn-tel" type="button" id="btn-rsv">Enviar la petición de reserva</button>
+          <p class="aviso-form" id="msg-rsv">Formulario de ejemplo: en esta maqueta no se envía nada. Para reservar hoy, llamad al 985 75 47 96.</p>
+        </form>
+        <aside class="alt-reserva">
+          <h3>Mejor por teléfono</h3>
+          <p>Si queréis mesa para hoy o es una comida de grupo, lo más rápido sigue siendo una llamada:</p>
+          <a class="tel" href="tel:+34985754796">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 5 5L15 12l5 2v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4 5.2 2 2 0 0 1 6 3z"/></svg>
+            985 75 47 96
+          </a>
+          <ul class="lista-check">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#f3d78a" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 13l4 4 10-10"/></svg><span>Confirmación directa con la casa, sin esperas.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#f3d78a" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 13l4 4 10-10"/></svg><span>Grupos y celebraciones se cierran hablando.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#f3d78a" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 13l4 4 10-10"/></svg><span>Horario: consultar horario llamando al restaurante.</span></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="bloque alt" id="contacto">
+    <div class="wrap">
+      <div class="titulo">
+        <p class="kicker">Contacto</p>
+        <h2>Dónde estamos</h2>
+        <p>En el centro de Grado, en la calle Tras los Hórreos.</p>
+      </div>
+      <div class="contacto">
+        <div class="fichas">
+          <div class="ficha">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1f3a2e" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            <div>
+              <h4>Dirección</h4>
+              <p>C/ Tras los Hórreos, 2<br>33820 Grado (Asturias)</p>
+            </div>
+          </div>
+          <div class="ficha">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1f3a2e" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 5 5L15 12l5 2v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4 5.2 2 2 0 0 1 6 3z"/></svg>
+            <div>
+              <h4>Teléfono</h4>
+              <a href="tel:+34985754796">985 75 47 96</a>
+            </div>
+          </div>
+          <div class="ficha">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1f3a2e" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></svg>
+            <div>
+              <h4>Horario</h4>
+              <p>Consultar horario</p>
+            </div>
+          </div>
+          <div class="ficha">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1f3a2e" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+            <div>
+              <h4>Correo</h4>
+              <a href="mailto:flor@telegrado.es">flor@telegrado.es</a>
+            </div>
+          </div>
+        </div>
+        <figure class="mapa">
+          <svg viewBox="0 0 640 400" role="img" aria-label="Mapa esquemático de la ubicación de Feudo Real en la calle Tras los Hórreos, 2, en Grado">
+            <rect width="640" height="400" rx="10" fill="#eef1ea"/>
+            <g fill="#e2e7dd">
+              <rect x="34" y="34" width="150" height="96" rx="6"/>
+              <rect x="212" y="34" width="190" height="72" rx="6"/>
+              <rect x="430" y="34" width="176" height="110" rx="6"/>
+              <rect x="34" y="176" width="124" height="84" rx="6"/>
+              <rect x="430" y="196" width="176" height="80" rx="6"/>
+              <rect x="34" y="300" width="188" height="66" rx="6"/>
+              <rect x="268" y="300" width="150" height="66" rx="6"/>
+              <rect x="462" y="314" width="144" height="52" rx="6"/>
+            </g>
+            <g stroke="#cfd7c9" stroke-width="2" fill="none">
+              <rect x="34" y="34" width="150" height="96" rx="6"/><rect x="430" y="34" width="176" height="110" rx="6"/>
+            </g>
+            <!-- calles -->
+            <g stroke="#ffffff" stroke-linecap="round">
+              <path d="M0 152h640" stroke-width="30"/>
+              <path d="M196 0v400" stroke-width="24"/>
+              <path d="M0 286h640" stroke-width="22"/>
+              <path d="M424 0v400" stroke-width="18"/>
+            </g>
+            <g stroke="#c9d2c2" stroke-width="2" stroke-dasharray="10 10">
+              <path d="M0 152h640"/><path d="M196 0v400"/><path d="M0 286h640"/>
+            </g>
+            <!-- rotulos -->
+            <g font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" fill="#5d6a58" font-weight="600">
+              <text x="300" y="146">C/ Tras los Hórreos</text>
+              <text x="206" y="372" >Centro de Grado</text>
+              <text x="40" y="280">Travesía</text>
+            </g>
+            <!-- parque -->
+            <g>
+              <rect x="236" y="196" width="150" height="76" rx="10" fill="#d8e6d2"/>
+              <circle cx="272" cy="234" r="15" fill="#9dc39f"/><circle cx="312" cy="226" r="11" fill="#9dc39f"/><circle cx="348" cy="240" r="13" fill="#9dc39f"/>
+            </g>
+            <!-- marcador -->
+            <g transform="translate(372 96)">
+              <ellipse cx="22" cy="74" rx="20" ry="6" fill="rgba(31,58,46,.22)"/>
+              <path d="M22 72C22 72 44 44 44 26A22 22 0 1 0 0 26c0 18 22 46 22 46z" fill="#1f3a2e"/>
+              <circle cx="22" cy="26" r="9" fill="#f3d78a"/>
+              <g font-family="ui-serif,Georgia,serif" font-size="17" fill="#1f3a2e" font-weight="700">
+                <text x="58" y="22">Feudo Real</text>
+              </g>
+              <g font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#5d6a58">
+                <text x="58" y="42">Tras los Hórreos, 2</text>
+              </g>
+            </g>
+          </svg>
+          <figcaption>Mapa esquemático orientativo, dibujado para la maqueta. En la web final se sustituye por el mapa real de la calle Tras los Hórreos, 2.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <div class="pie-grid">
+      <div>
+        <h4>Feudo Real · Sidrería-Restaurante</h4>
+        <p>Sidrería y restaurante en Grado (Asturias) con ganadería propia. Cocina asturiana y sidra escanciada.</p>
+        <p>C/ Tras los Hórreos, 2 · 33820 Grado (Asturias)</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="tel:+34985754796">985 75 47 96</a></li>
+          <li><a href="mailto:flor@telegrado.es">flor@telegrado.es</a></li>
+          <li>Consultar horario</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Secciones</h4>
+        <ul>
+          <li><a href="#carta">Carta</a></li>
+          <li><a href="#menu-dia">Menú del día</a></li>
+          <li><a href="#tradicion">Sidrería y tradición</a></li>
+          <li><a href="#celebraciones">Celebraciones</a></li>
+          <li><a href="#reservas">Reservas</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie-firma">
+      <span>Propuesta de rediseño presentada por <a href="https://aro42-ua.github.io/moderniza-web/" target="_blank" rel="noopener">moderniza</a> — Ángel Rubio, diseñador web · Alicante</span>
+      <span><strong>moderniza</strong> · maqueta no oficial</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.getElementById('btn-rsv'),m=document.getElementById('msg-rsv');
+  if(b&&m){b.addEventListener('click',function(){
+    m.textContent='Esta es una maqueta de ejemplo: el formulario todavía no está conectado. Para reservar, llamad al 985 75 47 96.';
+    m.style.color='#5a3a22';m.style.fontWeight='700';
+  });}
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector(a.getAttribute('href'));
+      if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+    });
+  });
+})();
+</script>
+</body>
+</html>
