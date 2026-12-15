@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restaurante El Corral del Pacheco — propuesta de diseño | moderniza</title>
+<meta name="description" content="Propuesta de rediseño no oficial para Restaurante El Corral del Pacheco (Olvera, Cádiz). Maqueta preparada por moderniza.">
+<meta name="author" content="moderniza">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    --tinta:#231713;
+    --tinta-2:#4a362e;
+    --crema:#fdf6ec;
+    --crema-2:#f6e9d7;
+    --barro:#b4461f;
+    --barro-osc:#8c3414;
+    --oliva:#5c6b3c;
+    --oro:#d99b36;
+    --linea:rgba(35,23,19,.14);
+    --barra-h:46px;
+    --radio:18px;
+    --sombra:0 18px 44px -24px rgba(35,23,19,.45);
+    --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    --serif:Georgia,"Times New Roman",serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{max-width:100%;overflow-x:hidden}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    color:var(--tinta);
+    background:var(--crema);
+    line-height:1.6;
+    font-size:17px;
+    padding-top:var(--barra-h);
+  }
+  img,svg{max-width:100%}
+  h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.14;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+  a{color:inherit}
+  .env{width:min(1120px,100% - 44px);margin-inline:auto}
+  @media (max-width:640px){ .env{width:calc(100% - 32px)} }
+
+  /* ---------- barra fija ---------- */
+  .barra{
+    position:fixed;inset:0 0 auto 0;z-index:90;
+    height:var(--barra-h);
+    display:flex;align-items:center;justify-content:center;
+    background:var(--tinta);
+    color:#f4e6d4;
+    border-bottom:1px solid rgba(217,155,54,.45);
+    padding:0 14px;
+  }
+  .barra span{
+    font-size:12.5px;letter-spacing:.055em;text-transform:uppercase;
+    text-align:center;line-height:1.3;
+  }
+  .barra b{color:var(--oro);font-weight:700}
+  @media (max-width:430px){ :root{--barra-h:54px} .barra span{font-size:11px;letter-spacing:.03em} }
+
+  /* ---------- cabecera ---------- */
+  .cab{
+    position:sticky;top:var(--barra-h);z-index:80;
+    background:rgba(253,246,236,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--linea);
+  }
+  .cab-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;min-height:64px}
+  .marca{display:flex;align-items:center;gap:11px;min-width:0}
+  .marca .sello{flex:0 0 auto}
+  .marca-tx{min-width:0}
+  .marca-tx strong{display:block;font-family:var(--serif);font-size:16px;line-height:1.15;letter-spacing:-.01em}
+  .marca-tx small{display:block;font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--tinta-2);opacity:.8}
+  .nav{display:flex;align-items:center;gap:22px}
+  .nav a{font-size:14px;text-decoration:none;color:var(--tinta-2)}
+  .nav a:hover{color:var(--barro)}
+  @media (max-width:900px){ .nav{display:none} }
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:13px 22px;border-radius:999px;
+    font-size:15px;font-weight:700;text-decoration:none;
+    border:1.5px solid transparent;white-space:nowrap;
+  }
+  .btn-pri{background:var(--barro);color:#fff;box-shadow:0 10px 22px -12px rgba(140,52,20,.9)}
+  .btn-pri:hover{background:var(--barro-osc)}
+  .btn-sec{border-color:rgba(35,23,19,.3);color:var(--tinta)}
+  .btn-sec:hover{border-color:var(--tinta);background:rgba(35,23,19,.04)}
+  .btn-cab{padding:10px 18px;font-size:14px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;background:
+      radial-gradient(1100px 520px at 88% -8%, rgba(217,155,54,.30), transparent 62%),
+      radial-gradient(760px 520px at 4% 100%, rgba(92,107,60,.22), transparent 60%),
+      linear-gradient(170deg,#fdf6ec 0%,#f7e7d1 58%,#f2dcc0 100%);
+    border-bottom:1px solid var(--linea)}
+  .hero-deco{position:absolute;inset:0;pointer-events:none;opacity:.5}
+  .hero-in{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center;padding:76px 0 72px}
+  .kicker{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--barro-osc);font-weight:700;margin-bottom:22px}
+  .kicker::before{content:"";width:28px;height:2px;background:var(--barro);display:block}
+  .hero h1{font-size:clamp(34px,5.1vw,60px)}
+  .hero h1 em{font-style:normal;color:var(--barro);display:block}
+  .hero .bajada{margin-top:20px;font-size:clamp(16px,1.5vw,19px);color:var(--tinta-2);max-width:30em}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
+  .hero-tel{margin-top:18px;font-size:14px;color:var(--tinta-2)}
+  .hero-tel b{font-family:var(--serif);font-size:18px;color:var(--tinta)}
+  .hero-art{display:flex;justify-content:center}
+  @media (max-width:900px){
+    .hero-in{grid-template-columns:1fr;gap:30px;padding:44px 0 48px}
+    .hero-art{order:-1}
+    .hero-art svg{max-width:300px}
+  }
+
+  /* ---------- tiras y secciones ---------- */
+  .tira{background:var(--tinta);color:#f1e2cf}
+  .tira-in{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;padding:16px 0;font-size:13.5px;letter-spacing:.04em}
+  .tira-in span{display:inline-flex;align-items:center;gap:9px}
+  .tira-in svg{flex:0 0 auto}
+
+  section{padding:78px 0}
+  @media (max-width:640px){ section{padding:54px 0} }
+  .enc{max-width:38em;margin-bottom:40px}
+  .enc h2{font-size:clamp(26px,3.4vw,38px)}
+  .enc p{margin-top:14px;color:var(--tinta-2)}
+  .et{font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--oliva);font-weight:700;margin-bottom:12px}
+
+  /* ---------- servicios ---------- */
+  .rej-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media (max-width:900px){ .rej-3{grid-template-columns:1fr} }
+  .tarj{
+    background:#fff;border:1px solid var(--linea);border-radius:var(--radio);
+    padding:28px 26px;box-shadow:var(--sombra);
+  }
+  .tarj h3{font-size:21px;margin-bottom:10px}
+  .tarj p{color:var(--tinta-2);font-size:15.5px}
+  .ico{
+    width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(145deg,var(--crema-2),#efdcc2);margin-bottom:18px;
+  }
+
+  /* ---------- carta ---------- */
+  .carta{background:linear-gradient(180deg,#f8ecdc,#fdf6ec)}
+  .aviso{
+    display:flex;gap:14px;align-items:flex-start;
+    background:rgba(217,155,54,.14);border:1px dashed rgba(180,70,31,.5);
+    border-radius:14px;padding:16px 18px;margin-bottom:34px;
+  }
+  .aviso p{font-size:14.5px;color:var(--tinta-2)}
+  .aviso b{color:var(--barro-osc)}
+  .carta-rej{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  @media (max-width:900px){ .carta-rej{grid-template-columns:1fr} }
+  .bloque{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:26px 24px}
+  .bloque h3{font-size:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .pend{
+    font-family:var(--sans);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;
+    color:var(--barro-osc);background:rgba(180,70,31,.1);border:1px solid rgba(180,70,31,.28);
+    padding:4px 10px;border-radius:999px;white-space:nowrap;
+  }
+  .lineas{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+  .lineas li{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+  .hueco{height:13px;border-radius:7px;background:repeating-linear-gradient(135deg,rgba(35,23,19,.09) 0 7px,rgba(35,23,19,.03) 7px 14px);border:1px dashed rgba(35,23,19,.2)}
+  .hueco.corto{width:62%}
+  .hueco.medio{width:82%}
+  .hueco-precio{width:62px;height:13px;border-radius:7px;background:rgba(180,70,31,.1);border:1px dashed rgba(180,70,31,.35)}
+  .bloque .nota{margin-top:16px;font-size:13px;color:var(--tinta-2);opacity:.85}
+
+  /* ---------- pasos ---------- */
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:p}
+  @media (max-width:900px){ .pasos{grid-template-columns:1fr} }
+  .paso{position:relative;background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:30px 26px 26px}
+  .paso .num{
+    width:42px;height:42px;border-radius:50%;background:var(--barro);color:#fff;
+    font-family:var(--serif);font-size:19px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  }
+  .paso h3{font-size:19px;margin-bottom:9px}
+  .paso p{font-size:15.5px;color:var(--tinta-2)}
+
+  /* ---------- contacto ---------- */
+  .contacto{background:var(--tinta);color:#f3e5d3}
+  .contacto .enc h2{color:#fff}
+  .contacto .enc p{color:rgba(243,229,211,.76)}
+  .contacto .et{color:var(--oro)}
+  .cont-rej{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+  @media (max-width:900px){ .cont-rej{grid-template-columns:1fr;gap:26px} }
+  .datos{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+  .datos li{display:flex;gap:15px;align-items:flex-start}
+  .dato-ico{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:rgba(217,155,54,.16);border:1px solid rgba(217,155,54,.34);display:flex;align-items:center;justify-content:center}
+  .datos small{display:block;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:rgba(243,229,211,.6);margin-bottom:3px}
+  .datos a,.datos strong{font-family:var(--serif);font-size:18px;color:#fff;text-decoration:none;font-weight:700;overflow-wrap:anywhere}
+  .datos a:hover{color:var(--oro)}
+  .datos .sub{font-family:var(--sans);font-size:14px;font-weight:400;color:rgba(243,229,211,.78);display:block;margin-top:3px}
+  .mapa{background:rgba(255,255,255,.05);border:1px solid rgba(243,229,211,.2);border-radius:var(--radio);padding:16px}
+  .mapa svg{display:block;width:100%;height:auto;border-radius:10px}
+  .mapa .pie-mapa{margin-top:11px;font-size:12.5px;color:rgba(243,229,211,.62);text-align:center}
+
+  /* ---------- pie ---------- */
+  .pie{background:#190f0c;color:rgba(243,229,211,.8);padding:46px 0 36px}
+  .pie-rej{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:start}
+  @media (max-width:900px){ .pie-rej{grid-template-columns:1fr} }
+  .pie h3{font-size:19px;color:#fff;margin-bottom:10px}
+  .pie p,.pie a{font-size:14.5px;overflow-wrap:anywhere}
+  .pie a{color:var(--oro)}
+  .pie-lista{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .firma{margin-top:34px;padding-top:22px;border-top:1px solid rgba(243,229,211,.16);font-size:13.5px;line-height:1.7}
+  .firma b{color:#fff}
+</style>
+</head>
+<body>
+
+<div class="barra" role="note">
+  <span>Propuesta de diseño · maqueta no oficial · <b>moderniza</b> · Ángel Rubio</span>
+</div>
+
+<header class="cab">
+  <div class="env cab-in">
+    <div class="marca">
+      <svg class="sello" width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+        <circle cx="21" cy="21" r="20" fill="#231713"/>
+        <circle cx="21" cy="21" r="16.5" fill="none" stroke="#d99b36" stroke-width="1.1"/>
+        <path d="M13 26.5c0-4.4 3.6-8 8-8s8 3.6 8 8" fill="none" stroke="#fdf6ec" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M21 18.5V13M17.5 15.2 21 13l3.5 2.2" fill="none" stroke="#d99b36" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M11 29.5h20" stroke="#b4461f" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="marca-tx">
+        <strong>El Corral del Pacheco</strong>
+        <small>Olvera · Cádiz</small>
+      </span>
+    </div>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#servicios">Servicios</a>
+      <a href="#carta">Carta</a>
+      <a href="#pedido">Vuestro pedido</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-pri btn-cab" href="tel:654180087">
+      <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3l1.4 3.3-1.9 1.3a10 10 0 0 0 4 4l1.3-1.9L14 10v3a1 1 0 0 1-1.1 1A12 12 0 0 1 2 3.1 1 1 0 0 1 3 2z" fill="currentColor"/></svg>
+      654 18 00 87
+    </a>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <svg class="hero-deco" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 470c150-40 260 20 420-10s300-90 460-50 240 60 320 40v150H0z" fill="rgba(92,107,60,.13)"/>
+      <path d="M0 520c180-30 300 30 470 10s330-70 480-40 190 50 250 40v70H0z" fill="rgba(180,70,31,.1)"/>
+    </svg>
+    <div class="env hero-in">
+      <div>
+        <span class="kicker">Restaurante en Olvera</span>
+        <h1>Cocina de pueblo,<em>mesa puesta cada día</em></h1>
+        <p class="bajada">Restaurante El Corral del Pacheco abre sus puertas en Olvera para comer en el local, pedir a domicilio o celebrar con los vuestros. Llamad y os atendemos.</p>
+        <div class="hero-cta">
+          <a class="btn btn-pri" href="tel:654180087">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3l1.4 3.3-1.9 1.3a10 10 0 0 0 4 4l1.3-1.9L14 10v3a1 1 0 0 1-1.1 1A12 12 0 0 1 2 3.1 1 1 0 0 1 3 2z" fill="currentColor"/></svg>
+            Llamar al 654 18 00 87
+          </a>
+          <a class="btn btn-sec" href="#carta">Ver la carta</a>
+        </div>
+        <p class="hero-tel">Pedidos y reservas por teléfono: <b>654 18 00 87</b></p>
+      </div>
+      <div class="hero-art">
+        <svg width="380" height="330" viewBox="0 0 380 330" role="img" aria-label="Ilustración de un plato servido sobre mantel">
+          <defs>
+            <linearGradient id="g-mantel" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1dcc0"/>
+            </linearGradient>
+            <linearGradient id="g-plato" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9d6bc"/>
+            </linearGradient>
+            <linearGradient id="g-tapa" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#d99b36"/><stop offset="1" stop-color="#b4461f"/>
+            </linearGradient>
+          </defs>
+          <rect x="18" y="56" width="344" height="236" rx="26" fill="url(#g-mantel)" stroke="rgba(35,23,19,.12)"/>
+          <g stroke="rgba(180,70,31,.22)" stroke-width="2">
+            <path d="M18 112h344M18 240h344"/>
+          </g>
+          <ellipse cx="190" cy="266" rx="112" ry="16" fill="rgba(35,23,19,.1)"/>
+          <circle cx="190" cy="190" r="86" fill="url(#g-plato)" stroke="rgba(35,23,19,.14)"/>
+          <circle cx="190" cy="190" r="64" fill="none" stroke="rgba(180,70,31,.3)" stroke-width="2"/>
+          <path d="M126 180a64 64 0 0 1 128 0z" fill="url(#g-tapa)" opacity=".92"/>
+          <path d="M126 180h128" stroke="#8c3414" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="190" cy="108" r="8" fill="#231713"/>
+          <path d="M190 100v-8" stroke="#231713" stroke-width="4" stroke-linecap="round"/>
+          <g stroke="#5c6b3c" stroke-width="3.4" stroke-linecap="round" fill="none" opacity=".85">
+            <path d="M156 76c0 12 8 17 8 26"/><path d="M190 72c0 12-8 17-8 26"/><path d="M224 76c0 12 8 17 8 26"/>
+          </g>
+          <g stroke="#231713" stroke-width="3.6" stroke-linecap="round" fill="none">
+            <path d="M62 168v66"/><path d="M54 168v24a8 8 0 0 0 16 0v-24"/>
+            <path d="M318 168c10 6 10 30 0 34v32"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="tira">
+    <div class="env tira-in">
+      <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 12h12M4 12V6h8v6M6 6V4h4v2" stroke="#d99b36" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg> Comer en el local</span>
+      <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 10h9V5H1zM10 7h3l2 3v2h-5z" stroke="#d99b36" stroke-width="1.4" fill="none" stroke-linejoin="round"/><circle cx="4.5" cy="12.5" r="1.4" fill="#d99b36"/><circle cx="11.5" cy="12.5" r="1.4" fill="#d99b36"/></svg> Servicio a domicilio</span>
+      <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="5" r="2.4" stroke="#d99b36" stroke-width="1.4" fill="none"/><circle cx="11" cy="6" r="2" stroke="#d99b36" stroke-width="1.4" fill="none"/><path d="M1.5 13c.5-2.5 2-3.6 4-3.6s3.5 1.1 4 3.6M10 9.6c2 0 3.6 1.1 4 3.4" stroke="#d99b36" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg> Eventos y grupos</span>
+      <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3l1.4 3.3-1.9 1.3a10 10 0 0 0 4 4l1.3-1.9L14 10v3a1 1 0 0 1-1.1 1A12 12 0 0 1 2 3.1 1 1 0 0 1 3 2z" fill="#d99b36"/></svg> Pedidos por teléfono</span>
+    </div>
+  </div>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="env">
+      <div class="enc">
+        <p class="et">Lo que ofrecemos</p>
+        <h2>Tres maneras de sentaros a la mesa</h2>
+        <p>En el local, en vuestra casa o con todos los vuestros alrededor. Lo organizamos por teléfono, sin complicaciones.</p>
+      </div>
+      <div class="rej-3">
+        <article class="tarj">
+          <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M5 19v-9h14v9M9 10V7h6v3" stroke="#8c3414" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Comer en el local</h3>
+          <p>Salón de restaurante en Olvera para comer con calma, en pareja, en familia o con la cuadrilla. Las reservas se hacen por teléfono.</p>
+        </article>
+        <article class="tarj">
+          <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15h13V7H2zM15 10h4l3 4v1h-7z" stroke="#8c3414" stroke-width="1.7" fill="none" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2" stroke="#8c3414" stroke-width="1.7" fill="none"/><circle cx="17.5" cy="18" r="2" stroke="#8c3414" stroke-width="1.7" fill="none"/></svg></div>
+          <h3>Pedidos a domicilio</h3>
+          <p>Llevamos vuestro pedido hasta la puerta de casa. Nos decís qué queréis y dónde, y nosotros nos encargamos del resto.</p>
+        </article>
+        <article class="tarj">
+          <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8" r="3.2" stroke="#8c3414" stroke-width="1.7" fill="none"/><circle cx="16.5" cy="9" r="2.6" stroke="#8c3414" stroke-width="1.7" fill="none"/><path d="M2.5 19c.7-3.4 3-5 6-5s5.3 1.6 6 5M15 14c2.8 0 5 1.6 5.6 4.6" stroke="#8c3414" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></div>
+          <h3>Eventos y grupos</h3>
+          <p>Comidas de grupo y celebraciones. Contadnos cuántos sois y qué día, y lo preparamos hablándolo antes por teléfono.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARTA -->
+  <section id="carta" class="carta">
+    <div class="env">
+      <div class="enc">
+        <p class="et">La carta</p>
+        <h2>Nuestra carta, lista para rellenar</h2>
+        <p>Así quedaría la carta dentro de la web: por apartados, con su espacio para cada plato y su precio, y visible desde el móvil.</p>
+      </div>
+      <div class="aviso">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex:0 0 auto"><circle cx="12" cy="12" r="10" fill="none" stroke="#8c3414" stroke-width="1.7"/><path d="M12 7v6M12 16.5v.6" stroke="#8c3414" stroke-width="2" stroke-linecap="round"/></svg>
+        <p><b>Contenido pendiente de aportar por el restaurante.</b> En esta maqueta los platos y los precios se dejan vacíos a propósito: los rellenamos con lo que nos facilite el restaurante, sin inventar nada.</p>
+      </div>
+      <div class="carta-rej">
+        <article class="bloque">
+          <h3>Para empezar <span class="pend">Pendiente de rellenar</span></h3>
+          <ul class="lineas">
+            <li><span class="hueco medio"></span><span class="hueco-precio"></span></li>
+            <li><span class="hueco corto"></span><span class="hueco-precio"></span></li>
+            <li><span class="hueco medio"></span><span class="hueco-precio"></span></li>
+            <li><span class="hueco corto"></span><span class="hueco-precio"></span></li>
+          </ul>
+          <p class="nota">Cada línea llevará el nombre del plato y su precio.</p>
+        </article>
+        <article class="bloque">
+          <h3>Platos principales <span class="pend">Pendiente de rellenar</span></h3>
+          <ul class="lineas">
+            <li><span class="hueco medio"></span><span class="hueco-precio"></span></li>
+            <li><span class="hueco corto"></span><span class="hueco-precio"></span></li>
+            <li><span class="hueco medio"></span><span class="hueco-precio"></span></li>
+            <li><span class="hueco corto"></span><span class="hueco-precio"></span></li>
+          </ul>
+          <p class="nota">Cada línea llevará el nombre del plato y su precio.</p>
+        </article>
+        <article class="bloque">
+          <h3>Postres <span class="pend">Pendiente de rellenar</span></h3>
+          <ul class="lineas">
+            <li><span class="hueco corto"></span><span class="hueco-precio"></span></li>
+            <li><span class="hueco medio"></span><span class="hueco-precio"></span></li>
+            <li><span class="hueco corto"></span><span class="hueco-precio"></span></li>
+          </ul>
+          <p class="nota">Cada línea llevará el nombre del postre y su precio.</p>
+        </article>
+        <article class="bloque">
+          <h3>Bebidas <span class="pend">Pendiente de rellenar</span></h3>
+          <ul class="lineas">
+            <li><span class="hueco corto"></span><span class="hueco-precio"></span></li>
+            <li><span class="hueco medio"></span><span class="hueco-precio"></span></li>
+            <li><span class="hueco corto"></span><span class="hueco-precio"></span></li>
+          </ul>
+          <p class="nota">Cada línea llevará la bebida y su precio.</p>
+        </article>
+      </div>
+      <p style="margin-top:26px;font-size:15px;color:var(--tinta-2)">¿Preferís consultarlo de viva voz? Llamad al <a href="tel:654180087" style="color:var(--barro-osc);font-weight:700">654 18 00 87</a>.</p>
+    </div>
+  </section>
+
+  <!-- PEDIDO -->
+  <section id="pedido">
+    <div class="env">
+      <div class="enc">
+        <p class="et">Vuestro pedido</p>
+        <h2>Cómo pedir, en tres pasos</h2>
+        <p>Sin aplicaciones ni registros: una llamada y poco más.</p>
+      </div>
+      <div class="pasos">
+        <article class="paso">
+          <div class="num">1</div>
+          <h3>Mirad la carta</h3>
+          <p>Echad un vistazo a los apartados de la carta y apuntad lo que os apetezca.</p>
+        </article>
+        <article class="paso">
+          <div class="num">2</div>
+          <h3>Llamadnos</h3>
+          <p>Marcad el <a href="tel:654180087" style="color:var(--barro-osc);font-weight:700;text-decoration:none">654 18 00 87</a> y nos decís el pedido, si es para recoger o a domicilio, y la dirección.</p>
+        </article>
+        <article class="paso">
+          <div class="num">3</div>
+          <h3>Lo preparamos</h3>
+          <p>Lo dejamos listo y os confirmamos en la misma llamada cuándo podéis pasar o cuándo lo llevamos.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="contacto">
+    <div class="env">
+      <div class="enc">
+        <p class="et">Dónde estamos</p>
+        <h2>Contacto y localización</h2>
+        <p>Restaurante El Corral del Pacheco, en Olvera (Cádiz).</p>
+      </div>
+      <div class="cont-rej">
+        <ul class="datos">
+          <li>
+            <span class="dato-ico"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3l1.4 3.3-1.9 1.3a10 10 0 0 0 4 4l1.3-1.9L14 10v3a1 1 0 0 1-1.1 1A12 12 0 0 1 2 3.1 1 1 0 0 1 3 2z" fill="#d99b36"/></svg></span>
+            <span>
+              <small>Teléfono</small>
+              <a href="tel:654180087">654 18 00 87</a>
+              <span class="sub">Pedidos, reservas y grupos</span>
+            </span>
+          </li>
+          <li>
+            <span class="dato-ico"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5A4.5 4.5 0 0 0 3.5 6c0 3.4 4.5 8.5 4.5 8.5S12.5 9.4 12.5 6A4.5 4.5 0 0 0 8 1.5z" fill="none" stroke="#d99b36" stroke-width="1.4"/><circle cx="8" cy="6" r="1.8" fill="#d99b36"/></svg></span>
+            <span>
+              <small>Dirección</small>
+              <strong>Av. Julián Besteiro, 44</strong>
+              <span class="sub">11690 Olvera (Cádiz)</span>
+            </span>
+          </li>
+          <li>
+            <span class="dato-ico"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="#d99b36" stroke-width="1.4"/><path d="M8 4.3V8l2.6 1.6" stroke="#d99b36" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg></span>
+            <span>
+              <small>Horario</small>
+              <strong>Consultar horario</strong>
+              <span class="sub">Por teléfono os indicamos el horario del día.</span>
+            </span>
+          </li>
+          <li>
+            <span class="dato-ico"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="3.4" width="12.4" height="9.2" rx="1.6" fill="none" stroke="#d99b36" stroke-width="1.4"/><path d="m2.4 4.6 5.6 4 5.6-4" fill="none" stroke="#d99b36" stroke-width="1.4"/></svg></span>
+            <span>
+              <small>Correo</small>
+              <a href="mailto:restauratelapacheca@gmail.com">restauratelapacheca@gmail.com</a>
+            </span>
+          </li>
+        </ul>
+
+        <div class="mapa">
+          <svg viewBox="0 0 420 300" role="img" aria-label="Mapa esquemático de la zona del restaurante en Olvera">
+            <rect width="420" height="300" rx="10" fill="#f6e9d7"/>
+            <g fill="rgba(92,107,60,.18)">
+              <rect x="22" y="24" width="110" height="74" rx="6"/>
+              <rect x="300" y="30" width="96" height="62" rx="6"/>
+              <rect x="30" y="200" width="104" height="72" rx="6"/>
+              <rect x="296" y="196" width="100" height="78" rx="6"/>
+            </g>
+            <g stroke="#ffffff" stroke-width="22" stroke-linecap="round">
+              <path d="M0 150h420"/><path d="M212 0v300"/>
+            </g>
+            <g stroke="rgba(180,70,31,.45)" stroke-width="2" stroke-dasharray="9 9">
+              <path d="M0 150h420"/><path d="M212 0v300"/>
+            </g>
+            <text x="30" y="140" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#4a362e">Av. Julián Besteiro</text>
+            <text x="222" y="286" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#4a362e">Olvera (Cádiz)</text>
+            <g transform="translate(212 150)">
+              <circle r="30" fill="rgba(180,70,31,.14)"/>
+              <circle r="15" fill="#b4461f"/>
+              <path d="M-6 2a6 6 0 0 1 12 0z" fill="#fdf6ec"/>
+              <path d="M0 -2v-6" stroke="#fdf6ec" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(250 112)">
+              <rect x="0" y="-16" width="150" height="26" rx="8" fill="#231713"/>
+              <text x="11" y="2" font-family="Helvetica,Arial,sans-serif" font-size="12.5" fill="#fdf6ec">El Corral del Pacheco</text>
+            </g>
+          </svg>
+          <p class="pie-mapa">Mapa esquemático orientativo, no a escala.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="env">
+    <div class="pie-rej">
+      <div>
+        <h3>Restaurante El Corral del Pacheco</h3>
+        <p>Av. Julián Besteiro, 44 — 11690 Olvera (Cádiz)</p>
+        <p style="margin-top:6px">Teléfono: <a href="tel:654180087">654 18 00 87</a> · Correo: <a href="mailto:restauratelapacheca@gmail.com">restauratelapacheca@gmail.com</a></p>
+        <p style="margin-top:6px">Horario: consultar horario.</p>
+      </div>
+      <div>
+        <h3>Secciones</h3>
+        <ul class="pie-lista">
+          <li><a href="#servicios" style="color:inherit">Servicios</a></li>
+          <li><a href="#carta" style="color:inherit">Carta</a></li>
+          <li><a href="#pedido" style="color:inherit">Vuestro pedido</a></li>
+          <li><a href="#contacto" style="color:inherit">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="firma">
+      Propuesta de rediseño presentada por <b>moderniza</b> — Ángel Rubio, diseñador web · Alicante<br>
+      <a href="https://moderniza.es/?o=correo">moderniza.es</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

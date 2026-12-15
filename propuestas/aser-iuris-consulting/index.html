@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aser-Iuris Consulting — Propuesta de diseño web</title>
+<meta name="description" content="Propuesta de rediseño web para Aser-Iuris Consulting, gestoría y asesoría en El Barco de Ávila.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    --tinta:#111c2b;
+    --tinta-2:#1d2d44;
+    --azul:#24456b;
+    --azul-claro:#e8eef5;
+    --gris:#5a6775;
+    --gris-borde:#dde3ea;
+    --papel:#fbfcfd;
+    --oro:#9a7b35;
+    --oro-claro:#f3ecdd;
+    --blanco:#ffffff;
+    --barra:46px;
+    --serif: Georgia, "Times New Roman", "Liberation Serif", serif;
+    --sans: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    color:var(--tinta);
+    background:var(--papel);
+    line-height:1.65;
+    font-size:16px;
+    overflow-x:hidden;
+  }
+  img,svg{max-width:100%}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.2;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+  a{color:inherit}
+
+  /* ---------- barra fija ---------- */
+  .barra{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    min-height:var(--barra);
+    display:flex;align-items:center;justify-content:center;
+    gap:.5rem;flex-wrap:wrap;
+    padding:.4rem 1rem;
+    background:var(--tinta);
+    color:#e9edf2;
+    font-size:.74rem;
+    letter-spacing:.07em;
+    text-transform:uppercase;
+    text-align:center;
+    border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .barra span{display:inline-block}
+  .barra a{
+    color:#f0dfb8;text-decoration:none;
+    border-bottom:1px solid rgba(240,223,184,.45);
+    padding-bottom:1px;
+    white-space:nowrap;
+  }
+  .barra a:hover{color:#fff;border-bottom-color:#fff}
+
+  .envoltura{max-width:1120px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem)}
+
+  /* ---------- cabecera de marca ---------- */
+  .cabecera{
+    padding-top:calc(var(--barra) + 1.4rem);
+    padding-bottom:1.1rem;
+    background:var(--blanco);
+    border-bottom:1px solid var(--gris-borde);
+  }
+  .cabecera .envoltura{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:1rem;flex-wrap:wrap;
+  }
+  .marca{display:flex;align-items:center;gap:.8rem;min-width:0}
+  .marca .sello{flex:0 0 auto}
+  .marca-txt{min-width:0}
+  .marca-txt strong{
+    display:block;font-family:var(--serif);font-weight:400;
+    font-size:1.22rem;letter-spacing:.005em;color:var(--tinta);
+  }
+  .marca-txt small{
+    display:block;font-size:.69rem;letter-spacing:.17em;
+    text-transform:uppercase;color:var(--gris);margin-top:.15rem;
+  }
+  .cab-tel{
+    display:flex;align-items:center;gap:.55rem;
+    text-decoration:none;font-size:1.02rem;color:var(--azul);
+    font-weight:600;white-space:nowrap;
+  }
+  .cab-tel:hover{color:var(--tinta)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(120% 140% at 88% 8%, rgba(154,123,53,.16) 0%, rgba(154,123,53,0) 55%),
+      linear-gradient(160deg,#16263b 0%, #1d3350 48%, #24456b 100%);
+    color:#eef2f7;
+    padding:clamp(3rem,7vw,5.2rem) 0 clamp(3rem,7vw,5rem);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+                     linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size:68px 68px;
+    mask-image:linear-gradient(to bottom, rgba(0,0,0,.6), transparent 72%);
+    -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.6), transparent 72%);
+  }
+  .hero .envoltura{position:relative;z-index:1}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.8rem,4vw,3.4rem);align-items:center}
+  .etiqueta{
+    display:inline-block;
+    font-size:.68rem;letter-spacing:.19em;text-transform:uppercase;
+    color:#e6cf9b;
+    border:1px solid rgba(230,207,155,.4);
+    border-radius:999px;
+    padding:.34rem .85rem;
+    margin-bottom:1.3rem;
+  }
+  .hero h1{
+    font-size:clamp(2rem,4.6vw,3.15rem);
+    color:#fff;margin-bottom:1rem;
+  }
+  .hero h1 em{font-style:normal;color:#e6cf9b}
+  .hero-sub{
+    font-size:clamp(1rem,1.5vw,1.09rem);
+    color:#c3cfdd;max-width:46ch;margin-bottom:1.9rem;
+  }
+  .acciones{display:flex;flex-wrap:wrap;gap:.85rem;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:.55rem;
+    text-decoration:none;border-radius:4px;
+    padding:.85rem 1.35rem;
+    font-size:.97rem;font-weight:600;letter-spacing:.01em;
+    transition:background .18s, color .18s, border-color .18s;
+  }
+  .btn-oro{background:#e6cf9b;color:#1b2b40;border:1px solid #e6cf9b}
+  .btn-oro:hover{background:#f2e2bb;border-color:#f2e2bb}
+  .btn-linea{background:transparent;color:#eef2f7;border:1px solid rgba(238,242,247,.42)}
+  .btn-linea:hover{border-color:#eef2f7;background:rgba(255,255,255,.07)}
+
+  /* aviso: el problema */
+  .aviso{
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.14);
+    border-left:3px solid #d9534f;
+    border-radius:6px;
+    padding:1.25rem 1.3rem;
+  }
+  .aviso-cab{
+    display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem;
+    font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:#f0b4b2;
+  }
+  .aviso p{color:#c9d5e2;font-size:.93rem}
+  .aviso p + p{margin-top:.6rem}
+  .aviso strong{color:#fff;font-weight:600}
+
+  /* ---------- secciones ---------- */
+  section{padding:clamp(3rem,6vw,4.6rem) 0}
+  .sec-cab{max-width:62ch;margin-bottom:clamp(1.8rem,3.5vw,2.6rem)}
+  .sec-cab .kicker{
+    display:block;font-size:.69rem;letter-spacing:.19em;text-transform:uppercase;
+    color:var(--oro);margin-bottom:.7rem;
+  }
+  .sec-cab h2{font-size:clamp(1.55rem,3vw,2.2rem);margin-bottom:.75rem}
+  .sec-cab p{color:var(--gris);font-size:1.02rem}
+
+  .servicios{background:var(--blanco);border-top:1px solid var(--gris-borde);border-bottom:1px solid var(--gris-borde)}
+  .rejilla-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+  .tarjeta{
+    background:var(--papel);
+    border:1px solid var(--gris-borde);
+    border-radius:7px;
+    padding:1.5rem 1.35rem 1.6rem;
+    display:flex;flex-direction:column;
+    transition:border-color .18s, transform .18s;
+  }
+  .tarjeta:hover{border-color:#bfcbd9;transform:translateY(-2px)}
+  .icono{
+    width:44px;height:44px;border-radius:6px;
+    background:var(--azul-claro);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:1rem;flex:0 0 auto;
+  }
+  .tarjeta h3{font-size:1.14rem;margin-bottom:.5rem}
+  .tarjeta p{color:var(--gris);font-size:.93rem}
+  .tarjeta ul{
+    list-style:none;margin:.9rem 0 0;padding:0;
+    font-size:.87rem;color:var(--gris);
+  }
+  .tarjeta li{position:relative;padding-left:1.05rem;margin-top:.35rem}
+  .tarjeta li::before{
+    content:"";position:absolute;left:0;top:.62em;
+    width:5px;height:5px;border-radius:50%;background:var(--oro);
+  }
+
+  /* pasos */
+  .pasos{background:linear-gradient(180deg,var(--papel) 0%, #f2f5f8 100%)}
+  .rejilla-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+  .paso{
+    background:var(--blanco);
+    border:1px solid var(--gris-borde);
+    border-radius:7px;
+    padding:1.6rem 1.45rem;
+    position:relative;
+  }
+  .paso .num{
+    font-family:var(--serif);
+    font-size:1.05rem;
+    width:38px;height:38px;border-radius:50%;
+    background:var(--tinta);color:#f0dfb8;
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:1rem;
+  }
+  .paso h3{font-size:1.12rem;margin-bottom:.5rem}
+  .paso p{color:var(--gris);font-size:.93rem}
+
+  /* contacto */
+  .contacto{background:var(--blanco);border-top:1px solid var(--gris-borde)}
+  .contacto-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(1.6rem,4vw,3rem);align-items:start}
+  .datos{list-style:none;margin:0;padding:0}
+  .datos li{
+    display:flex;gap:.95rem;align-items:flex-start;
+    padding:1.05rem 0;border-bottom:1px solid var(--gris-borde);
+  }
+  .datos li:first-child{border-top:1px solid var(--gris-borde)}
+  .datos .ic{
+    flex:0 0 auto;width:34px;height:34px;border-radius:5px;
+    background:var(--oro-claro);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .datos .et{
+    display:block;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--gris);margin-bottom:.15rem;
+  }
+  .datos .vl{display:block;font-size:1.02rem;color:var(--tinta);word-break:break-word}
+  .datos a.vl{text-decoration:none;font-weight:600;color:var(--azul)}
+  .datos a.vl:hover{color:var(--tinta)}
+  .nota-horario{font-size:.9rem;color:var(--gris);margin-top:1.1rem}
+
+  .mapa-caja{
+    border:1px solid var(--gris-borde);
+    border-radius:8px;overflow:hidden;background:#eef1ee;
+  }
+  .mapa-caja svg{display:block;width:100%;height:auto}
+  .mapa-pie{
+    padding:.7rem .95rem;background:var(--blanco);
+    border-top:1px solid var(--gris-borde);
+    font-size:.78rem;color:var(--gris);
+  }
+
+  /* cta final */
+  .cta{
+    background:linear-gradient(140deg,#1b2b40 0%, #24456b 100%);
+    color:#eef2f7;text-align:center;
+  }
+  .cta h2{font-size:clamp(1.5rem,3vw,2.1rem);color:#fff;margin-bottom:.8rem}
+  .cta p{color:#c3cfdd;max-width:52ch;margin:0 auto 1.8rem}
+  .cta .acciones{justify-content:center}
+
+  /* pie */
+  .pie{background:var(--tinta);color:#aebbc9;padding:2.6rem 0 2.2rem;font-size:.9rem}
+  .pie-grid{display:flex;flex-wrap:wrap;gap:1.4rem 2.5rem;justify-content:space-between;align-items:flex-start}
+  .pie strong{display:block;color:#fff;font-family:var(--serif);font-weight:400;font-size:1.05rem;margin-bottom:.45rem}
+  .pie a{color:#e6cf9b;text-decoration:none;word-break:break-word}
+  .pie a:hover{color:#fff;text-decoration:underline}
+  .pie-legal{
+    margin-top:2rem;padding-top:1.3rem;
+    border-top:1px solid rgba(255,255,255,.13);
+    font-size:.82rem;color:#8e9dad;
+    display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;justify-content:space-between;
+  }
+
+  @media (max-width:980px){
+    .rejilla-4{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr}
+    .contacto-grid{grid-template-columns:1fr}
+    .rejilla-3{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    :root{--barra:72px}
+    body{font-size:15.5px}
+    .barra{font-size:.645rem;letter-spacing:.05em;line-height:1.45}
+    .rejilla-4{grid-template-columns:1fr}
+    .cabecera .envoltura{flex-direction:column;align-items:flex-start;gap:.85rem}
+    .acciones{flex-direction:column;align-items:stretch}
+    .btn{justify-content:center}
+    .pie-grid{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<div class="barra" role="note">
+  <span>Propuesta de diseño · maqueta no oficial · moderniza · Ángel Rubio</span>
+  <a href="https://moderniza.es/?o=correo" target="_blank" rel="noopener">moderniza.es</a>
+</div>
+
+<header class="cabecera">
+  <div class="envoltura">
+    <div class="marca">
+      <svg class="sello" width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+        <rect x="1" y="1" width="44" height="44" rx="5" fill="#1d2d44"/>
+        <path d="M13 32 L23 13 L33 32" fill="none" stroke="#e6cf9b" stroke-width="2.1" stroke-linejoin="round"/>
+        <line x1="17.4" y1="26.5" x2="28.6" y2="26.5" stroke="#e6cf9b" stroke-width="2.1" stroke-linecap="round"/>
+      </svg>
+      <div class="marca-txt">
+        <strong>Aser-Iuris Consulting</strong>
+        <small>Gestoría y asesoría</small>
+      </div>
+    </div>
+    <a class="cab-tel" href="tel:+34920341121">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6.6 3.5h3l1.4 4-2 1.4a12 12 0 0 0 5.6 5.6l1.4-2 4 1.4v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7 2 2 0 0 1 6.6 3.5z"/>
+      </svg>
+      920 341 121
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="envoltura">
+      <div class="hero-grid">
+        <div>
+          <span class="etiqueta">Propuesta de rediseño</span>
+          <h1>Su asesoría transmite rigor.<br><em>Su web debería hacerlo también.</em></h1>
+          <p class="hero-sub">Gestión administrativa, fiscal, contable, laboral y de comunidades en El Barco de Ávila. Una web clara, segura y rápida para que quien le busca encuentre exactamente eso.</p>
+          <div class="acciones">
+            <a class="btn btn-oro" href="tel:+34920341121">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6.6 3.5h3l1.4 4-2 1.4a12 12 0 0 0 5.6 5.6l1.4-2 4 1.4v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7 2 2 0 0 1 6.6 3.5z"/>
+              </svg>
+              Llamar al 920 341 121
+            </a>
+            <a class="btn btn-linea" href="#contacto">Ver cómo llegar</a>
+          </div>
+        </div>
+        <aside class="aviso">
+          <div class="aviso-cab">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 3.5 2.6 20h18.8L12 3.5z" stroke-linejoin="round"/>
+              <line x1="12" y1="10" x2="12" y2="14.4"/>
+              <circle cx="12" cy="17.2" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+            El problema hoy
+          </div>
+          <p>Al abrir su dirección web, el navegador muestra un <strong>aviso de certificado no seguro</strong>. Detrás solo aparece la <strong>página publicitaria del proveedor de alojamiento</strong>.</p>
+          <p>Para una asesoría, eso se lleva por delante justo lo que más importa: la credibilidad. Esta maqueta enseña la alternativa.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="servicios" id="servicios">
+    <div class="envoltura">
+      <div class="sec-cab">
+        <span class="kicker">Áreas de trabajo</span>
+        <h2>Todo lo administrativo, en un mismo despacho</h2>
+        <p>Cuatro áreas que se apoyan entre sí: lo que se declara, lo que se contabiliza, lo que se cotiza y lo que se acuerda en junta.</p>
+      </div>
+      <div class="rejilla-4">
+
+        <article class="tarjeta">
+          <div class="icono">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#24456b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4.5" y="2.8" width="15" height="18.4" rx="2"/>
+              <line x1="8" y1="7.5" x2="16" y2="7.5"/>
+              <line x1="8" y1="11.5" x2="16" y2="11.5"/>
+              <line x1="8" y1="15.5" x2="13" y2="15.5"/>
+            </svg>
+          </div>
+          <h3>Fiscal</h3>
+          <p>Obligaciones con Hacienda planificadas con tiempo, no resueltas a última hora.</p>
+          <ul>
+            <li>Declaraciones periódicas</li>
+            <li>Renta y sociedades</li>
+            <li>Altas y censos</li>
+          </ul>
+        </article>
+
+        <article class="tarjeta">
+          <div class="icono">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#24456b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <line x1="3" y1="9" x2="21" y2="9"/>
+              <line x1="7.5" y1="13" x2="7.5" y2="16.5"/>
+              <line x1="12" y1="12" x2="12" y2="16.5"/>
+              <line x1="16.5" y1="14" x2="16.5" y2="16.5"/>
+            </svg>
+          </div>
+          <h3>Contable</h3>
+          <p>Contabilidad al día y cuentas que se entienden al leerlas.</p>
+          <ul>
+            <li>Libros y registros</li>
+            <li>Cuentas anuales</li>
+            <li>Cierre de ejercicio</li>
+          </ul>
+        </article>
+
+        <article class="tarjeta">
+          <div class="icono">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#24456b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="8" r="3.2"/>
+              <path d="M3.4 19.5c.4-3.2 2.8-5 5.6-5s5.2 1.8 5.6 5"/>
+              <path d="M16.2 5.4a3 3 0 0 1 0 5.5"/>
+              <path d="M17.6 14.9c2 .6 3.2 2.3 3.4 4.6"/>
+            </svg>
+          </div>
+          <h3>Laboral</h3>
+          <p>Nóminas, contratos y seguros sociales gestionados mes a mes.</p>
+          <ul>
+            <li>Altas y bajas</li>
+            <li>Nóminas y seguros sociales</li>
+            <li>Contratos y finiquitos</li>
+          </ul>
+        </article>
+
+        <article class="tarjeta">
+          <div class="icono">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#24456b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 20.5V9.6L12 3.6l8.5 6v10.9"/>
+              <rect x="8.2" y="13.2" width="7.6" height="7.3"/>
+              <line x1="12" y1="13.2" x2="12" y2="20.5"/>
+            </svg>
+          </div>
+          <h3>Comunidades</h3>
+          <p>Administración de fincas con cuentas claras y juntas bien preparadas.</p>
+          <ul>
+            <li>Presupuestos y cuotas</li>
+            <li>Convocatorias y actas</li>
+            <li>Seguimiento de incidencias</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="pasos" id="primera-visita">
+    <div class="envoltura">
+      <div class="sec-cab">
+        <span class="kicker">Cómo trabajamos</span>
+        <h2>Su primera visita, en tres pasos</h2>
+        <p>Sin trámites intermedios: una llamada, una conversación y un plan de trabajo por escrito.</p>
+      </div>
+      <div class="rejilla-3">
+        <article class="paso">
+          <div class="num">1</div>
+          <h3>Llame y cuente su caso</h3>
+          <p>Una llamada al despacho basta para situar su situación y acordar cuándo pasarse por Calle Mayor.</p>
+        </article>
+        <article class="paso">
+          <div class="num">2</div>
+          <h3>Revisamos su documentación</h3>
+          <p>Vemos juntos lo que ya tiene y lo que falta, y le decimos con claridad qué obligaciones le afectan.</p>
+        </article>
+        <article class="paso">
+          <div class="num">3</div>
+          <h3>Nos hacemos cargo</h3>
+          <p>Se fija qué gestionamos nosotros, qué plazos hay por delante y a quién dirigirse ante cualquier duda.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <div class="envoltura">
+      <div class="sec-cab">
+        <span class="kicker">Contacto</span>
+        <h2>Dónde encontrarnos</h2>
+        <p>El despacho está en el centro de El Barco de Ávila, en Calle Mayor.</p>
+      </div>
+      <div class="contacto-grid">
+        <div>
+          <ul class="datos">
+            <li>
+              <span class="ic">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#9a7b35" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6.6 3.5h3l1.4 4-2 1.4a12 12 0 0 0 5.6 5.6l1.4-2 4 1.4v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7 2 2 0 0 1 6.6 3.5z"/>
+                </svg>
+              </span>
+              <span>
+                <span class="et">Teléfono</span>
+                <a class="vl" href="tel:+34920341121">920 341 121</a>
+              </span>
+            </li>
+            <li>
+              <span class="ic">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#9a7b35" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/>
+                  <circle cx="12" cy="10" r="2.6"/>
+                </svg>
+              </span>
+              <span>
+                <span class="et">Dirección</span>
+                <span class="vl">Calle Mayor, 28<br>05600 El Barco de Ávila (Ávila)</span>
+              </span>
+            </li>
+            <li>
+              <span class="ic">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#9a7b35" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="8.6"/>
+                  <polyline points="12,6.8 12,12 15.6,14"/>
+                </svg>
+              </span>
+              <span>
+                <span class="et">Horario</span>
+                <span class="vl">Consultar horario</span>
+              </span>
+            </li>
+            <li>
+              <span class="ic">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#9a7b35" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="5.2" width="18" height="13.6" rx="2"/>
+                  <polyline points="3.6,6.2 12,13 20.4,6.2"/>
+                </svg>
+              </span>
+              <span>
+                <span class="et">Correo</span>
+                <a class="vl" href="mailto:gestion@aseriurisconsulting.com">gestion@aseriurisconsulting.com</a>
+              </span>
+            </li>
+          </ul>
+          <p class="nota-horario">Para concertar una cita o consultar horario, lo más rápido es llamar al despacho.</p>
+        </div>
+
+        <div class="mapa-caja">
+          <svg viewBox="0 0 520 360" role="img" aria-label="Plano esquemático de la ubicación del despacho en Calle Mayor, 28, El Barco de Ávila">
+            <defs>
+              <linearGradient id="fondoMapa" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f4f6f3"/>
+                <stop offset="100%" stop-color="#e7ebe6"/>
+              </linearGradient>
+            </defs>
+            <rect width="520" height="360" fill="url(#fondoMapa)"/>
+
+            <!-- manzanas -->
+            <g fill="#dde2dc">
+              <rect x="34" y="36" width="150" height="92" rx="4"/>
+              <rect x="212" y="36" width="118" height="92" rx="4"/>
+              <rect x="358" y="36" width="128" height="92" rx="4"/>
+              <rect x="34" y="208" width="122" height="78" rx="4"/>
+              <rect x="186" y="208" width="144" height="78" rx="4"/>
+              <rect x="358" y="208" width="128" height="78" rx="4"/>
+              <rect x="34" y="310" width="452" height="32" rx="4"/>
+            </g>
+
+            <!-- río esquemático -->
+            <path d="M-10 318 C 110 300, 200 336, 320 312 S 500 300, 530 320" fill="none" stroke="#bfd4de" stroke-width="13" stroke-linecap="round" opacity=".85"/>
+
+            <!-- calles secundarias -->
+            <g stroke="#ffffff" stroke-width="13" stroke-linecap="square">
+              <line x1="198" y1="20" x2="198" y2="300"/>
+              <line x1="344" y1="20" x2="344" y2="300"/>
+              <line x1="170" y1="296" x2="500" y2="296"/>
+            </g>
+
+            <!-- Calle Mayor -->
+            <line x1="10" y1="168" x2="510" y2="168" stroke="#ffffff" stroke-width="30" stroke-linecap="butt"/>
+            <line x1="10" y1="168" x2="510" y2="168" stroke="#c9d1c7" stroke-width="30" stroke-linecap="butt" opacity=".35"/>
+            <line x1="10" y1="168" x2="510" y2="168" stroke="#ffffff" stroke-width="24" stroke-linecap="butt"/>
+            <text x="46" y="162" font-family="Helvetica, Arial, sans-serif" font-size="13" letter-spacing="2.4" fill="#6b7a6b">CALLE MAYOR</text>
+
+            <!-- plaza -->
+            <circle cx="420" cy="168" r="27" fill="#ffffff"/>
+            <circle cx="420" cy="168" r="13" fill="#dde2dc"/>
+
+            <!-- marcador del despacho -->
+            <g transform="translate(258,168)">
+              <circle r="30" fill="#24456b" opacity=".12"/>
+              <circle r="19" fill="#24456b" opacity=".2"/>
+              <path d="M0 -34 C 10.5 -34, 19 -25.5, 19 -15 C 19 -2, 0 14, 0 14 C 0 14, -19 -2, -19 -15 C -19 -25.5, -10.5 -34, 0 -34 Z" fill="#1d2d44"/>
+              <circle cx="0" cy="-16" r="6.4" fill="#e6cf9b"/>
+            </g>
+            <g transform="translate(258,168)">
+              <rect x="-86" y="22" width="172" height="48" rx="5" fill="#ffffff" stroke="#d3dad2"/>
+              <text x="0" y="40" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#111c2b">Aser-Iuris Consulting</text>
+              <text x="0" y="60" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5a6775">Calle Mayor, 28</text>
+            </g>
+
+            <!-- rosa de los vientos -->
+            <g transform="translate(482,330)" opacity=".55">
+              <path d="M0 -16 L5 0 L0 -4 L-5 0 Z" fill="#5a6775"/>
+              <text x="0" y="-19" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5a6775">N</text>
+            </g>
+          </svg>
+          <div class="mapa-pie">Plano esquemático, no a escala. Referencia visual de la ubicación del despacho.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="envoltura">
+      <h2>Hablemos de su caso</h2>
+      <p>Una llamada al despacho es el camino más corto para saber qué necesita y cuándo podemos verle.</p>
+      <div class="acciones">
+        <a class="btn btn-oro" href="tel:+34920341121">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6.6 3.5h3l1.4 4-2 1.4a12 12 0 0 0 5.6 5.6l1.4-2 4 1.4v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7 2 2 0 0 1 6.6 3.5z"/>
+          </svg>
+          920 341 121
+        </a>
+        <a class="btn btn-linea" href="mailto:gestion@aseriurisconsulting.com">Escribir un correo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <div class="pie-grid">
+      <div>
+        <strong>Aser-Iuris Consulting</strong>
+        Calle Mayor, 28 · 05600 El Barco de Ávila (Ávila)<br>
+        <a href="tel:+34920341121">920 341 121</a> · <a href="mailto:gestion@aseriurisconsulting.com">gestion@aseriurisconsulting.com</a>
+      </div>
+      <div>
+        <strong>Áreas</strong>
+        Fiscal · Contable · Laboral · Comunidades<br>
+        Horario: consultar horario
+      </div>
+      <div>
+        <strong>Sobre esta página</strong>
+        Maqueta de demostración, sin carácter oficial.<br>
+        <a href="https://moderniza.es/?o=correo" target="_blank" rel="noopener">moderniza.es</a>
+      </div>
+    </div>
+    <div class="pie-legal">
+      <span>Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</span>
+      <span>Propuesta de diseño · maqueta no oficial</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

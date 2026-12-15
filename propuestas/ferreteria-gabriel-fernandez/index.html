@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferretería Gabriel Fernández · Medina de Pomar — propuesta de diseño</title>
+<meta name="description" content="Maqueta de propuesta de sitio web para Ferretería Gabriel Fernández, ferretería y materiales de construcción en Medina de Pomar (Burgos).">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+  :root{
+    --tinta:#14181d;
+    --tinta-2:#2b3440;
+    --gris:#5b6672;
+    --gris-claro:#8793a0;
+    --papel:#f6f4f0;
+    --papel-2:#ffffff;
+    --linea:#dcd8d0;
+    --ocre:#b4621a;
+    --ocre-osc:#8d4a10;
+    --ocre-claro:#e6a558;
+    --acero:#3d4b5c;
+    --sombra:0 1px 2px rgba(20,24,29,.06),0 8px 24px rgba(20,24,29,.07);
+    --r:14px;
+    --barra:44px;
+  }
+  body{
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--tinta);
+    background:var(--papel);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    font-size:16px;
+  }
+  img,svg{max-width:100%}
+  a{color:inherit}
+  h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.02em;font-weight:650}
+  p{margin:0}
+  .env{width:100%;max-width:1120px;margin:0 auto;padding-inline:20px}
+
+  /* ---------- Barra fija de propuesta ---------- */
+  .aviso{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    height:var(--barra);
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,#1b2129,#12171c);
+    color:#e9e4da;
+    border-bottom:1px solid rgba(230,165,88,.35);
+    font-size:clamp(9px,2.7vw,11.5px);letter-spacing:.005em;
+    padding:0 10px;text-align:center;
+  }
+  .aviso__txt{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  body{padding-top:var(--barra)}
+  .aviso a{
+    color:var(--ocre-claro);text-decoration:none;
+    border-bottom:1px solid rgba(230,165,88,.45);
+    white-space:nowrap;
+  }
+  .aviso a:hover{color:#f3c88c}
+
+  /* ---------- Cabecera ---------- */
+  .cab{
+    background:rgba(246,244,240,.96);
+    position:relative;z-index:80;
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--linea);
+  }
+  .cab__in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+  .marca{display:flex;align-items:center;gap:11px;min-width:0}
+  .marca__ico{flex:0 0 auto}
+  .marca__txt{min-width:0}
+  .marca__n{display:block;font-weight:700;font-size:15px;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .marca__s{display:block;font-size:11.5px;color:var(--gris);letter-spacing:.06em;text-transform:uppercase;line-height:1.3}
+  .cab__nav{display:none;gap:26px;font-size:14px;color:var(--tinta-2)}
+  .cab__nav a{text-decoration:none}
+  .cab__nav a:hover{color:var(--ocre)}
+  .cab__tel{
+    display:none;align-items:center;gap:8px;
+    background:var(--tinta);color:#fff;text-decoration:none;
+    padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;
+  }
+  .cab__tel:hover{background:var(--acero)}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;background:
+      radial-gradient(1000px 420px at 85% -10%,rgba(180,98,26,.13),transparent 60%),
+      linear-gradient(170deg,#fbfaf8 0%,#f1efe9 100%);
+    border-bottom:1px solid var(--linea);
+  }
+  .hero__in{padding-block:48px 52px;display:grid;gap:34px;align-items:center}
+  .etiqueta{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ocre-osc);background:rgba(180,98,26,.09);
+    border:1px solid rgba(180,98,26,.2);
+    padding:6px 12px;border-radius:999px;font-weight:650;
+  }
+  .hero h1{font-size:clamp(30px,7.2vw,54px);margin:18px 0 0}
+  .hero h1 span{color:var(--ocre)}
+  .hero__p{margin-top:18px;font-size:clamp(15px,3.6vw,18px);color:var(--gris);max-width:36em}
+  .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    text-decoration:none;font-weight:650;font-size:15px;
+    padding:14px 22px;border-radius:12px;border:1px solid transparent;
+    transition:background .18s,color .18s,border-color .18s;
+  }
+  .btn--p{background:var(--ocre);color:#fff;box-shadow:0 6px 18px rgba(180,98,26,.25)}
+  .btn--p:hover{background:var(--ocre-osc)}
+  .btn--s{background:transparent;color:var(--tinta);border-color:#cdc7bd}
+  .btn--s:hover{border-color:var(--tinta);background:rgba(20,24,29,.04)}
+  .hero__nota{margin-top:16px;font-size:13px;color:var(--gris-claro)}
+
+  /* tarjeta lateral del hero */
+  .ficha{
+    background:var(--papel-2);border:1px solid var(--linea);border-radius:var(--r);
+    box-shadow:var(--sombra);overflow:hidden;
+  }
+  .ficha__cab{
+    display:flex;align-items:center;gap:10px;
+    padding:14px 18px;border-bottom:1px solid var(--linea);
+    background:linear-gradient(180deg,#fcfbf9,#f7f5f1);
+    font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);font-weight:650;
+  }
+  .ficha__li{display:flex;gap:13px;padding:15px 18px;border-bottom:1px solid #eceae4;align-items:flex-start}
+  .ficha__li:last-child{border-bottom:0}
+  .ficha__li dt{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--gris-claro);margin:0 0 3px;font-weight:650}
+  .ficha__li dd{margin:0;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+  .ficha__li dd a{text-decoration:none}
+  .ficha__li dd a:hover{color:var(--ocre)}
+  .ficha dl{margin:0}
+  .ico-c{flex:0 0 auto;width:34px;height:34px;border-radius:9px;background:rgba(61,75,92,.08);display:flex;align-items:center;justify-content:center;margin-top:2px}
+
+  /* ---------- Secciones ---------- */
+  .sec{padding:56px 0}
+  .sec--alt{background:var(--papel-2);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+  .sec__cab{max-width:40em;margin-bottom:34px}
+  .sec__cab h2{font-size:clamp(23px,5.2vw,34px)}
+  .sec__cab p{margin-top:12px;color:var(--gris);font-size:16px}
+  .sobre{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ocre-osc);font-weight:700;margin-bottom:12px}
+
+  .rejilla{display:grid;gap:16px;grid-template-columns:1fr}
+  .carta{
+    background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);
+    padding:22px;transition:border-color .18s,transform .18s;
+  }
+  .sec--alt .carta{background:var(--papel)}
+  .carta:hover{border-color:#c3bcb0;transform:translateY(-2px)}
+  .carta h3{font-size:17px;margin-bottom:8px}
+  .carta p{color:var(--gris);font-size:14.5px}
+  .carta__ico{width:42px;height:42px;border-radius:11px;background:linear-gradient(160deg,#fdf3e7,#f6e5cf);border:1px solid rgba(180,98,26,.18);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+
+  /* pasos */
+  .pasos{display:grid;gap:18px;grid-template-columns:1fr;counter-reset:p}
+  .paso{position:relative;background:var(--papel-2);border:1px solid var(--linea);border-radius:var(--r);padding:24px 22px 22px;box-shadow:var(--sombra)}
+  .sec--alt .paso{background:var(--papel)}
+  .paso__n{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--tinta);color:var(--ocre-claro);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:15px;margin-bottom:15px;
+  }
+  .paso h3{font-size:17px;margin-bottom:8px}
+  .paso p{color:var(--gris);font-size:14.5px}
+
+  /* ---------- Contacto ---------- */
+  .contacto{display:grid;gap:22px;grid-template-columns:1fr}
+  .panel{background:var(--papel-2);border:1px solid var(--linea);border-radius:var(--r);padding:24px;box-shadow:var(--sombra)}
+  .panel h3{font-size:18px;margin-bottom:4px}
+  .tels{display:grid;gap:10px;margin:18px 0 0}
+  .tel{
+    display:flex;align-items:center;gap:12px;text-decoration:none;
+    border:1px solid var(--linea);border-radius:12px;padding:13px 15px;
+    background:var(--papel);transition:border-color .18s,background .18s;
+  }
+  .tel:hover{border-color:var(--ocre);background:#fdf6ee}
+  .tel__t{min-width:0}
+  .tel__k{display:block;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--gris-claro);font-weight:650}
+  .tel__v{display:block;font-size:17px;font-weight:700;letter-spacing:.01em}
+  .datos{margin:20px 0 0;display:grid;gap:14px}
+  .dato{display:flex;gap:12px;align-items:flex-start}
+  .dato__k{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--gris-claro);font-weight:650;display:block;margin-bottom:2px}
+  .dato__v{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+  .dato__v a{text-decoration:none}
+  .dato__v a:hover{color:var(--ocre)}
+  .pista{font-size:13px;color:var(--gris);margin-top:4px;font-weight:400}
+
+  .mapa{background:var(--papel-2);border:1px solid var(--linea);border-radius:var(--r);box-shadow:var(--sombra);overflow:hidden;display:flex;flex-direction:column}
+  .mapa__svg{display:block;width:100%;height:auto;background:#eef0ec}
+  .mapa__pie{padding:13px 18px;border-top:1px solid var(--linea);font-size:12.5px;color:var(--gris-claro);display:flex;gap:8px;align-items:flex-start}
+
+  /* ---------- Pie ---------- */
+  .pie{background:#12171c;color:#cfd5dc;padding:44px 0 26px;margin-top:0}
+  .pie__g{display:grid;gap:26px;grid-template-columns:1fr}
+  .pie h4{margin:0 0 12px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#8e9aa6;font-weight:700}
+  .pie p,.pie a{font-size:14.5px;color:#cfd5dc;overflow-wrap:anywhere}
+  .pie a{text-decoration:none}
+  .pie a:hover{color:var(--ocre-claro)}
+  .pie__marca{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+  .pie__marca strong{font-size:15px;color:#fff;letter-spacing:-.01em}
+  .pie__fin{
+    margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);
+    display:grid;gap:10px;font-size:13px;color:#8e9aa6;
+  }
+  .pie__fin a{font-size:13px;color:var(--ocre-claro)}
+  .pie__fin p{font-size:13px;color:#8e9aa6}
+
+  @media (max-width:560px){
+    .acciones{display:grid;grid-template-columns:1fr;gap:10px}
+    .acciones .btn{width:100%}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (min-width:700px){
+    .rejilla{grid-template-columns:repeat(2,1fr)}
+    .pasos{grid-template-columns:repeat(3,1fr)}
+    .pie__g{grid-template-columns:1.3fr 1fr 1fr}
+    .pie__fin{grid-template-columns:1fr auto;align-items:center}
+  }
+  @media (min-width:900px){
+    .aviso{font-size:12.5px}
+    .cab__nav{display:flex}
+    .cab__tel{display:inline-flex}
+    .hero__in{grid-template-columns:1.15fr .85fr;padding-block:76px 84px;gap:48px}
+    .rejilla{grid-template-columns:repeat(3,1fr)}
+    .contacto{grid-template-columns:1fr 1fr;align-items:stretch}
+    .sec{padding:76px 0}
+    .env{padding-inline:32px}
+  }
+</style>
+</head>
+<body>
+
+<!-- Barra fija de propuesta + cabecera -->
+<div class="aviso" role="note">
+  <a class="aviso__txt" href="https://moderniza.es/?o=correo" target="_blank" rel="noopener">Propuesta de diseño · maqueta no oficial · moderniza · Ángel Rubio</a>
+</div>
+
+<!-- Cabecera -->
+<header class="cab">
+  <div class="env cab__in">
+    <div class="marca">
+      <svg class="marca__ico" width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="36" height="36" rx="10" fill="#14181d"/>
+        <path d="M14.2 23.6 23 14.8" stroke="#e6a558" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M24.9 16.6a4.4 4.4 0 0 1-5.9-5.4l2.3 2.3 2.1-.5.5-2.1-2.3-2.3a4.4 4.4 0 0 1 5.4 5.9z" fill="#f6f4f0"/>
+        <path d="M13.5 22.3 11 24.8a2.1 2.1 0 1 0 3 3l2.5-2.5z" fill="#f6f4f0"/>
+      </svg>
+      <span class="marca__txt">
+        <span class="marca__n">Ferretería Gabriel Fernández</span>
+        <span class="marca__s">Medina de Pomar</span>
+      </span>
+    </div>
+    <nav class="cab__nav" aria-label="Secciones">
+      <a href="#servicios">Qué encontrarás</a>
+      <a href="#visita">Tu visita</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="cab__tel" href="tel:+34947147000">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 2h2.4l1.2 3-1.5 1.1a9 9 0 0 0 4.8 4.8L11 9.4l3 1.2V13a1 1 0 0 1-1.1 1A11.6 11.6 0 0 1 2 3.1 1 1 0 0 1 3 2z" fill="currentColor"/></svg>
+      947 147 000
+    </a>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="env hero__in">
+    <div>
+      <span class="etiqueta">
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 3.4v3.1l2 1.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+        Ferretería y materiales de construcción
+      </span>
+      <h1>La ferretería de <span>Medina de Pomar</span>, ahora también en internet</h1>
+      <p class="hero__p">Menaje, pinturas, fontanería, electricidad y jardinería. Lo que necesitas para la casa, la obra y el huerto, con el trato de siempre y el consejo de quien conoce el producto.</p>
+      <div class="acciones">
+        <a class="btn btn--p" href="tel:+34947147000">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 2h2.4l1.2 3-1.5 1.1a9 9 0 0 0 4.8 4.8L11 9.4l3 1.2V13a1 1 0 0 1-1.1 1A11.6 11.6 0 0 1 2 3.1 1 1 0 0 1 3 2z" fill="currentColor"/></svg>
+          Llamar al 947 147 000
+        </a>
+        <a class="btn btn--s" href="#contacto">Cómo llegar</a>
+      </div>
+      <p class="hero__nota">Calle Algorta, 14 · 09500 Medina de Pomar (Burgos) · Consultar horario</p>
+    </div>
+
+    <div class="ficha">
+      <div class="ficha__cab">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="1.5" y="2.5" width="11" height="9" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 5.5h11" stroke="currentColor" stroke-width="1.4"/></svg>
+        Datos de la tienda
+      </div>
+      <dl>
+        <div class="ficha__li">
+          <span class="ico-c"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 16s5.5-5 5.5-9A5.5 5.5 0 0 0 3.5 7c0 4 5.5 9 5.5 9z" stroke="#3d4b5c" stroke-width="1.5"/><circle cx="9" cy="7" r="2" stroke="#3d4b5c" stroke-width="1.5"/></svg></span>
+          <div><dt>Dirección</dt><dd>Calle Algorta, 14<br>09500 Medina de Pomar (Burgos)</dd></div>
+        </div>
+        <div class="ficha__li">
+          <span class="ico-c"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 2h2.4l1.2 3-1.5 1.1a9 9 0 0 0 4.8 4.8L11 9.4l3 1.2V13a1 1 0 0 1-1.1 1A11.6 11.6 0 0 1 2 3.1 1 1 0 0 1 3 2z" fill="#3d4b5c"/></svg></span>
+          <div><dt>Teléfonos</dt><dd><a href="tel:+34947147000">947 147 000</a><br><a href="tel:+34620997711">620 997 711</a></dd></div>
+        </div>
+        <div class="ficha__li">
+          <span class="ico-c"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7" stroke="#3d4b5c" stroke-width="1.5"/><path d="M9 4.8V9l2.8 1.7" stroke="#3d4b5c" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          <div><dt>Horario</dt><dd>Consultar horario</dd></div>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- Servicios -->
+<section class="sec sec--alt" id="servicios">
+  <div class="env">
+    <div class="sec__cab">
+      <p class="sobre">Qué encontrarás</p>
+      <h2>Una ferretería completa, sin salir del pueblo</h2>
+      <p>Secciones habituales de ferretería y materiales de construcción. Si no está a la vista, pregunta: muchas piezas se consiguen bajo pedido.</p>
+    </div>
+    <div class="rejilla">
+
+      <article class="carta">
+        <div class="carta__ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9h16v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" stroke="#b4621a" stroke-width="1.7"/><path d="M8 9V6a4 4 0 0 1 8 0v3" stroke="#b4621a" stroke-width="1.7"/></svg></div>
+        <h3>Menaje y hogar</h3>
+        <p>Artículos de cocina, orden y limpieza, y los recambios pequeños que siempre hacen falta en casa.</p>
+      </article>
+
+      <article class="carta">
+        <div class="carta__ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h8v6H5z" stroke="#b4621a" stroke-width="1.7"/><path d="M13 7h4a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-5" stroke="#b4621a" stroke-width="1.7"/><rect x="9.5" y="14" width="5" height="6" rx="1.4" stroke="#b4621a" stroke-width="1.7"/></svg></div>
+        <h3>Pinturas y acabados</h3>
+        <p>Pintura para interior y exterior, imprimaciones, barnices y todo el material auxiliar para dar el acabado.</p>
+      </article>
+
+      <article class="carta">
+        <div class="carta__ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 4v5a3 3 0 0 0 3 3h3a3 3 0 0 1 3 3v5" stroke="#b4621a" stroke-width="1.7"/><rect x="3.5" y="2.5" width="5" height="3" rx="1" stroke="#b4621a" stroke-width="1.7"/><rect x="13.5" y="18.5" width="5" height="3" rx="1" stroke="#b4621a" stroke-width="1.7"/></svg></div>
+        <h3>Fontanería</h3>
+        <p>Griferías, desagües, juntas, racores y accesorios para reparar una fuga o montar una instalación nueva.</p>
+      </article>
+
+      <article class="carta">
+        <div class="carta__ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2 5 13h6l-1 9 8-11h-6z" stroke="#b4621a" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+        <h3>Electricidad</h3>
+        <p>Mecanismos, cable, iluminación, pilas y pequeño material eléctrico para la vivienda y el taller.</p>
+      </article>
+
+      <article class="carta">
+        <div class="carta__ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21c0-6 3-10 8-11-1 6-3.5 9-8 11z" stroke="#b4621a" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 21C9 16 5 14 4 8c5 1 8 5 8 13z" stroke="#b4621a" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+        <h3>Jardín y huerto</h3>
+        <p>Herramienta de mano, mangueras y riego, y lo necesario para el mantenimiento de la parcela.</p>
+      </article>
+
+      <article class="carta">
+        <div class="carta__ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20h18" stroke="#b4621a" stroke-width="1.7" stroke-linecap="round"/><path d="M5 20V9l7-5 7 5v11" stroke="#b4621a" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 20v-5h4v5" stroke="#b4621a" stroke-width="1.7"/></svg></div>
+        <h3>Materiales de construcción</h3>
+        <p>Material de obra y reforma para profesionales y particulares, con asesoramiento sobre cantidades y usos.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- Tu visita -->
+<section class="sec" id="visita">
+  <div class="env">
+    <div class="sec__cab">
+      <p class="sobre">Tu visita</p>
+      <h2>Cómo trabajamos, en tres pasos</h2>
+      <p>La idea es simple: que salgas de la tienda con la pieza correcta y sabiendo cómo colocarla.</p>
+    </div>
+    <div class="pasos">
+
+      <article class="paso">
+        <div class="paso__n">1</div>
+        <h3>Cuéntanos qué necesitas</h3>
+        <p>Pásate por la tienda o llama por teléfono. Con una foto o la pieza vieja en la mano se acierta a la primera.</p>
+      </article>
+
+      <article class="paso">
+        <div class="paso__n">2</div>
+        <h3>Te damos la solución</h3>
+        <p>Te enseñamos las opciones disponibles y te explicamos las diferencias, sin vender de más. Si algo no está en tienda, se consulta.</p>
+      </article>
+
+      <article class="paso">
+        <div class="paso__n">3</div>
+        <h3>Te lo llevas resuelto</h3>
+        <p>Sales con el material y las indicaciones para montarlo. Y si surge una duda después, vuelves a preguntar.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- Contacto -->
+<section class="sec sec--alt" id="contacto">
+  <div class="env">
+    <div class="sec__cab">
+      <p class="sobre">Contacto</p>
+      <h2>Dónde estamos</h2>
+      <p>En el centro de Medina de Pomar, en la calle Algorta. Lo más rápido para preguntar por un producto es el teléfono.</p>
+    </div>
+
+    <div class="contacto">
+      <div class="panel">
+        <h3>Llámanos</h3>
+        <p class="pista">Te atendemos en el horario de la tienda.</p>
+        <div class="tels">
+          <a class="tel" href="tel:+34947147000">
+            <span class="ico-c"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 2h2.4l1.2 3-1.5 1.1a9 9 0 0 0 4.8 4.8L11 9.4l3 1.2V13a1 1 0 0 1-1.1 1A11.6 11.6 0 0 1 2 3.1 1 1 0 0 1 3 2z" fill="#3d4b5c"/></svg></span>
+            <span class="tel__t"><span class="tel__k">Tienda</span><span class="tel__v">947 147 000</span></span>
+          </a>
+          <a class="tel" href="tel:+34620997711">
+            <span class="ico-c"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="5" y="1.5" width="8" height="15" rx="2" stroke="#3d4b5c" stroke-width="1.5"/><path d="M8 13.8h2" stroke="#3d4b5c" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            <span class="tel__t"><span class="tel__k">Móvil</span><span class="tel__v">620 997 711</span></span>
+          </a>
+        </div>
+
+        <div class="datos">
+          <div class="dato">
+            <span class="ico-c"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 16s5.5-5 5.5-9A5.5 5.5 0 0 0 3.5 7c0 4 5.5 9 5.5 9z" stroke="#3d4b5c" stroke-width="1.5"/><circle cx="9" cy="7" r="2" stroke="#3d4b5c" stroke-width="1.5"/></svg></span>
+            <span><span class="dato__k">Dirección</span><span class="dato__v">Calle Algorta, 14 · 09500 Medina de Pomar (Burgos)</span></span>
+          </div>
+          <div class="dato">
+            <span class="ico-c"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7" stroke="#3d4b5c" stroke-width="1.5"/><path d="M9 4.8V9l2.8 1.7" stroke="#3d4b5c" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            <span><span class="dato__k">Horario</span><span class="dato__v">Consultar horario</span></span>
+          </div>
+          <div class="dato">
+            <span class="ico-c"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="1.5" y="3.5" width="15" height="11" rx="2" stroke="#3d4b5c" stroke-width="1.5"/><path d="m2 5 7 5 7-5" stroke="#3d4b5c" stroke-width="1.5"/></svg></span>
+            <span><span class="dato__k">Correo</span><span class="dato__v"><a href="mailto:ferreteriagabri@gmail.com">ferreteriagabri@gmail.com</a></span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mapa">
+        <svg class="mapa__svg" viewBox="0 0 520 380" role="img" aria-label="Plano esquemático de situación: la ferretería está en la calle Algorta, 14, en Medina de Pomar.">
+          <rect width="520" height="380" fill="#eef0ec"/>
+          <!-- manzanas -->
+          <g fill="#e2e5e0">
+            <rect x="24" y="24" width="150" height="110" rx="6"/>
+            <rect x="214" y="24" width="120" height="110" rx="6"/>
+            <rect x="374" y="24" width="122" height="110" rx="6"/>
+            <rect x="24" y="200" width="150" height="90" rx="6"/>
+            <rect x="214" y="200" width="120" height="90" rx="6"/>
+            <rect x="374" y="200" width="122" height="156" rx="6"/>
+            <rect x="24" y="326" width="310" height="30" rx="6"/>
+          </g>
+          <!-- viales -->
+          <g stroke="#ffffff" stroke-width="26" stroke-linecap="square">
+            <path d="M0 167h520"/>
+            <path d="M194 0v380"/>
+            <path d="M354 0v380"/>
+            <path d="M0 308h520"/>
+          </g>
+          <g stroke="#cfd4cd" stroke-width="1.2">
+            <path d="M0 154h520M0 180h520M0 295h520M0 321h520"/>
+            <path d="M181 0v380M207 0v380M341 0v380M367 0v380"/>
+          </g>
+          <!-- calle destacada -->
+          <path d="M0 167h520" stroke="#f6dfc2" stroke-width="26"/>
+          <path d="M0 167h520" stroke="#e6a558" stroke-width="2" stroke-dasharray="10 9"/>
+          <!-- etiquetas de calle -->
+          <text x="28" y="162" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#8d4a10" letter-spacing=".06em">CALLE ALGORTA</text>
+          <text x="201" y="368" font-family="system-ui,sans-serif" font-size="11" fill="#7d8a93" letter-spacing=".06em" transform="rotate(-90 201 368)">Calle</text>
+          <text x="361" y="368" font-family="system-ui,sans-serif" font-size="11" fill="#7d8a93" letter-spacing=".06em" transform="rotate(-90 361 368)">Calle</text>
+          <text x="28" y="303" font-family="system-ui,sans-serif" font-size="11" fill="#7d8a93" letter-spacing=".06em">Calle</text>
+          <!-- marcador -->
+          <g>
+            <ellipse cx="260" cy="208" rx="22" ry="7" fill="#14181d" opacity=".14"/>
+            <path d="M260 206c0 0 20-19.5 20-34a20 20 0 1 0-40 0c0 14.5 20 34 20 34z" fill="#b4621a"/>
+            <circle cx="260" cy="172" r="7.5" fill="#fdf3e7"/>
+          </g>
+          <g>
+            <rect x="152" y="96" width="216" height="46" rx="10" fill="#14181d"/>
+            <text x="168" y="114" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Ferretería Gabriel Fernández</text>
+            <text x="168" y="132" font-family="system-ui,sans-serif" font-size="12" fill="#b9c2cb">Calle Algorta, 14</text>
+          </g>
+          <!-- rosa de los vientos -->
+          <g transform="translate(470,330)">
+            <circle r="20" fill="#ffffff" opacity=".85"/>
+            <path d="M0 -14 4 0 0 3 -4 0z" fill="#b4621a"/>
+            <path d="M0 14 4 1 0 -2 -4 1z" fill="#9aa4ad"/>
+            <text x="0" y="-16" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" font-weight="700" fill="#5b6672">N</text>
+          </g>
+        </svg>
+        <div class="mapa__pie">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex:0 0 auto;margin-top:3px"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.3"/><path d="M7 6.3v4M7 4.1v.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span>Plano esquemático, sin escala ni exactitud geográfica. Sirve solo para situar la calle.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pie -->
+<footer class="pie">
+  <div class="env">
+    <div class="pie__g">
+      <div>
+        <div class="pie__marca">
+          <svg width="34" height="34" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="36" height="36" rx="10" fill="#1d242c"/>
+            <path d="M14.2 23.6 23 14.8" stroke="#e6a558" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M24.9 16.6a4.4 4.4 0 0 1-5.9-5.4l2.3 2.3 2.1-.5.5-2.1-2.3-2.3a4.4 4.4 0 0 1 5.4 5.9z" fill="#f6f4f0"/>
+            <path d="M13.5 22.3 11 24.8a2.1 2.1 0 1 0 3 3l2.5-2.5z" fill="#f6f4f0"/>
+          </svg>
+          <strong>Ferretería Gabriel Fernández</strong>
+        </div>
+        <p>Ferretería y materiales de construcción en Medina de Pomar (Burgos).</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <p><a href="tel:+34947147000">947 147 000</a></p>
+        <p><a href="tel:+34620997711">620 997 711</a></p>
+        <p><a href="mailto:ferreteriagabri@gmail.com">ferreteriagabri@gmail.com</a></p>
+      </div>
+      <div>
+        <h4>Tienda</h4>
+        <p>Calle Algorta, 14<br>09500 Medina de Pomar<br>Burgos</p>
+        <p style="margin-top:8px">Consultar horario</p>
+      </div>
+    </div>
+    <div class="pie__fin">
+      <p>Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</p>
+      <a href="https://moderniza.es/?o=correo" target="_blank" rel="noopener">moderniza.es</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

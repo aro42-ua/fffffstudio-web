@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Mesón Fuente del Pino · Olvera (Cádiz) — maqueta moderniza</title>
+<meta name="description" content="Maqueta de propuesta de rediseño para Hotel Mesón Fuente del Pino, hotel rural con restaurante y salón de celebraciones en Olvera (Cádiz). Propuesta no oficial de moderniza.">
+<meta name="author" content="moderniza">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --verde:#2f4435;
+    --verde-osc:#1e2d23;
+    --verde-cl:#52705a;
+    --crema:#f6f1e7;
+    --crema-2:#efe7d8;
+    --arena:#c9a96a;
+    --arena-osc:#8c6f36;
+    --tinta:#23251f;
+    --tinta-sv:#4d5248;
+    --linea:rgba(47,68,53,.16);
+    --blanco:#fffdf8;
+    --radio:14px;
+    --sombra:0 1px 2px rgba(31,45,35,.06),0 10px 30px -12px rgba(31,45,35,.22);
+    --max:1140px;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--crema);
+    color:var(--tinta);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    font-size:17px;
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  img,svg{max-width:100%;display:block}
+  h1,h2,h3,h4{margin:0;line-height:1.14;font-weight:600;letter-spacing:-.01em}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+  .sans{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  .eyebrow{
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:12px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;
+    color:var(--arena-osc);margin:0 0 14px
+  }
+  .eyebrow.claro{color:var(--arena)}
+
+  /* ---------- barra fija ---------- */
+  .barra{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:var(--verde-osc);
+    color:#efe9db;
+    border-bottom:1px solid rgba(201,169,106,.35);
+  }
+  .barra .wrap{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    min-height:42px;padding-top:7px;padding-bottom:7px;
+  }
+  .barra p{
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:12px;letter-spacing:.055em;text-align:center;
+    text-wrap:balance;
+  }
+  .barra strong{color:var(--arena);font-weight:600}
+  body{padding-top:42px}
+
+  /* ---------- cabecera ---------- */
+  .cab{
+    position:relative;z-index:30;
+    border-bottom:1px solid var(--linea);
+    background:rgba(246,241,231,.92);
+  }
+  .cab .wrap{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding-top:16px;padding-bottom:16px;flex-wrap:wrap;
+  }
+  .marca{display:flex;align-items:center;gap:12px;min-width:0}
+  .marca .escudo{flex:0 0 auto}
+  .marca .txt{min-width:0}
+  .marca .n{font-size:17px;font-weight:600;letter-spacing:.005em;line-height:1.2}
+  .marca .s{
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--tinta-sv);margin-top:3px
+  }
+  .nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .nav a{
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:14px;text-decoration:none;color:var(--tinta-sv);padding:4px 0;
+    border-bottom:1px solid transparent;
+  }
+  .nav a:hover{color:var(--verde);border-bottom-color:var(--arena)}
+
+  /* ---------- botones ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:15px;font-weight:600;letter-spacing:.01em;
+    padding:13px 22px;border-radius:999px;text-decoration:none;border:1px solid transparent;
+    line-height:1.2;text-align:center;
+  }
+  .btn svg{flex:0 0 auto}
+  .btn-pri{background:var(--verde);color:#fdfaf3;box-shadow:var(--sombra)}
+  .btn-pri:hover{background:var(--verde-osc)}
+  .btn-sec{background:transparent;color:var(--verde);border-color:rgba(47,68,53,.35)}
+  .btn-sec:hover{border-color:var(--verde);background:rgba(47,68,53,.05)}
+  .btn-cl{background:var(--arena);color:#241c0b}
+  .btn-cl:hover{background:#d8bb80}
+  .btn-cl-sec{background:transparent;color:#f1ebdd;border-color:rgba(241,235,221,.4)}
+  .btn-cl-sec:hover{border-color:#f1ebdd;background:rgba(255,255,255,.07)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;background:
+      radial-gradient(130% 90% at 82% 8%, #3d5844 0%, rgba(61,88,68,0) 58%),
+      linear-gradient(176deg,#263a2d 0%,#1e2d23 54%,#182319 100%);
+    color:#f2ecde}
+  .hero .cielo{position:absolute;inset:0;pointer-events:none}
+  .hero .wrap{position:relative;z-index:2;padding-top:72px;padding-bottom:76px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:52px;align-items:center}
+  .hero h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-.022em}
+  .hero .lead{margin-top:20px;font-size:clamp(17px,1.5vw,20px);color:#dcd4c2;max-width:34em}
+  .hero .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .hero .dato{
+    margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 26px;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:13.5px;color:#c3bca9
+  }
+  .hero .dato span{display:inline-flex;align-items:center;gap:8px}
+  .hero-art{
+    border:1px solid rgba(201,169,106,.28);border-radius:18px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.14));
+    box-shadow:0 24px 60px -30px rgba(0,0,0,.7)
+  }
+  .hero-art .pie{
+    padding:13px 18px;border-top:1px solid rgba(201,169,106,.22);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#bdb6a3
+  }
+
+  /* ---------- cinta de aviso ---------- */
+  .cinta{background:var(--crema-2);border-bottom:1px solid var(--linea)}
+  .cinta .wrap{
+    display:flex;align-items:flex-start;gap:14px;padding-top:16px;padding-bottom:16px;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:13.5px;color:var(--tinta-sv)
+  }
+  .cinta svg{flex:0 0 auto;margin-top:1px}
+
+  /* ---------- secciones ---------- */
+  section{scroll-margin-top:56px}
+  .sec{padding:74px 0}
+  .sec-cab{max-width:46em}
+  .sec-cab h2{font-size:clamp(26px,3vw,38px)}
+  .sec-cab p{margin-top:16px;color:var(--tinta-sv);font-size:18px}
+
+  .servicios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+  .card{
+    background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);
+    padding:26px 24px 28px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:14px
+  }
+  .card .ico{
+    width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(160deg,#e7dfcc,#d7cbb0);border:1px solid rgba(140,111,54,.25)
+  }
+  .card h3{font-size:21px}
+  .card p{color:var(--tinta-sv);font-size:16px}
+  .card ul{
+    margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:14px;color:var(--tinta-sv)
+  }
+  .card li{display:flex;gap:9px;align-items:flex-start}
+  .card li::before{
+    content:"";flex:0 0 auto;width:6px;height:6px;border-radius:50%;
+    background:var(--arena);margin-top:8px
+  }
+
+  /* ---------- reserva ---------- */
+  .reserva{background:
+      linear-gradient(180deg,var(--crema-2) 0%,#e8dfcd 100%);
+    border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+  .reserva-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:44px;align-items:start;margin-top:8px}
+  .form-caja{
+    background:var(--blanco);border:1px solid var(--linea);border-radius:18px;
+    box-shadow:var(--sombra);overflow:hidden
+  }
+  .form-caja > header{
+    padding:20px 24px;border-bottom:1px solid var(--linea);
+    display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    background:linear-gradient(180deg,#fffdf8,#faf5ea)
+  }
+  .form-caja > header h3{font-size:19px}
+  .chip{
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    background:rgba(140,111,54,.12);color:var(--arena-osc);
+    border:1px solid rgba(140,111,54,.3);border-radius:999px;padding:5px 11px;white-space:nowrap
+  }
+  .form-cuerpo{padding:24px}
+  .campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .campo{display:flex;flex-direction:column;gap:7px;min-width:0}
+  .campo.ancho{grid-column:1 / -1}
+  .campo label{
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-sv)
+  }
+  .campo .hueco{
+    border:1px dashed rgba(47,68,53,.32);border-radius:10px;background:#fbf7ee;
+    min-height:48px;display:flex;align-items:center;gap:10px;padding:0 14px;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:14.5px;color:#8a8f84
+  }
+  .campo .hueco svg{flex:0 0 auto}
+  .campo .hueco.alto{min-height:84px;align-items:flex-start;padding-top:13px}
+  .form-cuerpo .nota{
+    margin-top:20px;padding-top:18px;border-top:1px solid var(--linea);
+    display:flex;gap:12px;align-items:flex-start;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:13.5px;color:var(--tinta-sv)
+  }
+  .form-cuerpo .nota svg{flex:0 0 auto;margin-top:2px}
+  .form-cuerpo .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+  .btn.inerte{opacity:.5;cursor:default}
+  .reserva-texto h2{font-size:clamp(26px,3vw,38px)}
+  .reserva-texto p{margin-top:16px;color:var(--tinta-sv);font-size:17.5px}
+  .reserva-texto .tel{
+    margin-top:24px;display:inline-flex;align-items:center;gap:12px;text-decoration:none;
+    background:var(--blanco);border:1px solid var(--linea);border-radius:14px;
+    padding:14px 18px;box-shadow:var(--sombra)
+  }
+  .reserva-texto .tel .et{
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-sv)
+  }
+  .reserva-texto .tel .nm{font-size:22px;font-weight:600;color:var(--verde);letter-spacing:.01em;line-height:1.25}
+
+  /* ---------- pasos ---------- */
+  .pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px;counter-reset:p}
+  .paso{
+    background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);
+    padding:26px 24px;box-shadow:var(--sombra);position:relative
+  }
+  .paso .num{
+    width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+    background:var(--verde);color:#fdfaf3;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:15px;font-weight:700;margin-bottom:16px
+  }
+  .paso h3{font-size:19px}
+  .paso p{margin-top:10px;color:var(--tinta-sv);font-size:16px}
+
+  /* ---------- contacto ---------- */
+  .contacto{background:var(--verde-osc);color:#eee8da}
+  .contacto .sec-cab h2{color:#f4eee0}
+  .contacto .sec-cab p{color:#c3bca9}
+  .cont-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:44px;align-items:start;margin-top:42px}
+  .datos{display:flex;flex-direction:column;gap:16px}
+  .dato-fila{
+    display:flex;gap:16px;align-items:flex-start;
+    background:rgba(255,255,255,.045);border:1px solid rgba(201,169,106,.22);
+    border-radius:var(--radio);padding:18px 20px
+  }
+  .dato-fila .ico{
+    flex:0 0 auto;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;
+    background:rgba(201,169,106,.16);border:1px solid rgba(201,169,106,.32)
+  }
+  .dato-fila .et{
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--arena)
+  }
+  .dato-fila .vl{margin-top:6px;font-size:17.5px;color:#f2ecde;text-decoration:none;word-break:break-word}
+  a.vl:hover{text-decoration:underline;text-underline-offset:3px}
+  .dato-fila .ex{
+    margin-top:4px;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:13px;color:#b5ae9c
+  }
+  .mapa{
+    border:1px solid rgba(201,169,106,.26);border-radius:18px;overflow:hidden;
+    background:rgba(255,255,255,.04)
+  }
+  .mapa .pie{
+    padding:14px 18px;border-top:1px solid rgba(201,169,106,.2);
+    display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:12.5px;color:#b5ae9c
+  }
+
+  /* ---------- pie ---------- */
+  .pie-sitio{background:#141d17;color:#cfc8b8;border-top:1px solid rgba(201,169,106,.22)}
+  .pie-sitio .wrap{padding-top:44px;padding-bottom:44px}
+  .pie-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:34px;align-items:start}
+  .pie-sitio h4{
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:11.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--arena);margin-bottom:12px
+  }
+  .pie-sitio p{font-size:16px;line-height:1.7}
+  .pie-sitio a{color:#eadfc6}
+  .pie-legal{
+    border-top:1px solid rgba(255,255,255,.1);margin-top:34px;padding-top:22px;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:13px;color:#a8a191;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between
+  }
+  .pie-legal a{text-decoration:underline;text-underline-offset:3px}
+
+  @media (max-width:980px){
+    .hero-grid,.reserva-grid,.cont-grid,.pie-grid{grid-template-columns:minmax(0,1fr)}
+    .servicios,.pasos{grid-template-columns:minmax(0,1fr)}
+    .hero-grid{gap:38px}
+  }
+  @media (max-width:640px){
+    body{font-size:16.5px;padding-top:56px}
+    .barra .wrap{min-height:56px}
+    .wrap{padding:0 18px}
+    .sec{padding:54px 0}
+    .hero .wrap{padding-top:48px;padding-bottom:54px}
+    .nav{display:none}
+    .cab .wrap{padding-top:14px;padding-bottom:14px}
+    .hero .acciones .btn,.form-cuerpo .acciones .btn{width:100%}
+    .campos{grid-template-columns:minmax(0,1fr)}
+    .reserva-texto .tel{width:100%}
+    .pie-legal{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<!-- BARRA FIJA -->
+<div class="barra" role="note">
+  <div class="wrap">
+    <p>Propuesta de diseño · maqueta no oficial · <strong>moderniza</strong> · Ángel Rubio</p>
+  </div>
+</div>
+
+<!-- CABECERA -->
+<header class="cab">
+  <div class="wrap">
+    <div class="marca">
+      <svg class="escudo" width="40" height="44" viewBox="0 0 40 44" aria-hidden="true">
+        <path d="M20 1.6 37.2 8.4v14.4c0 9.6-6.9 16.3-17.2 19.6C9.7 39.1 2.8 32.4 2.8 22.8V8.4Z" fill="none" stroke="#2f4435" stroke-width="1.6"/>
+        <path d="M20 12v18" stroke="#8c6f36" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M20 13.5c-3.4 1.2-5.2 4-5.4 7.4 2.9-.3 4.8-1.8 5.4-4.1Z" fill="#52705a"/>
+        <path d="M20 13.5c3.4 1.2 5.2 4 5.4 7.4-2.9-.3-4.8-1.8-5.4-4.1Z" fill="#2f4435"/>
+        <path d="M20 21.5c-3 1.1-4.6 3.6-4.8 6.7 2.6-.3 4.3-1.6 4.8-3.7Z" fill="#52705a"/>
+        <path d="M20 21.5c3 1.1 4.6 3.6 4.8 6.7-2.6-.3-4.3-1.6-4.8-3.7Z" fill="#2f4435"/>
+        <path d="M13.5 33.5h13" stroke="#8c6f36" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <div class="txt">
+        <div class="n">Hotel Mesón Fuente del Pino</div>
+        <div class="s">Olvera · Cádiz</div>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#servicios">Servicios</a>
+      <a href="#reserva">Reservar</a>
+      <a href="#llegar">Cómo llegar</a>
+      <a href="#contacto">Contacto</a>
+      <a href="tel:956130232">956 13 02 32</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="t-hero">
+  <svg class="cielo" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="s1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4a6a52" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#4a6a52" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="s2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#33503c" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#33503c" stop-opacity=".1"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 330 170 236l128 70 142-104 150 118 138-74 160 96 144-66 148 86 80-42v300H0Z" fill="url(#s1)"/>
+    <path d="M0 400 150 330l150 54 160-78 150 86 160-56 170 80 150-52 150 70v206H0Z" fill="url(#s2)"/>
+  </svg>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow claro">Hotel rural · Sierra de Cádiz</p>
+        <h1 id="t-hero">Descansar en la sierra, a un paso de Olvera</h1>
+        <p class="lead">Alojamiento, restaurante y salón de celebraciones en la carretera de Antequera. Consulta disponibilidad por teléfono o déjanos tu petición de reserva y te respondemos.</p>
+        <div class="acciones">
+          <a class="btn btn-cl" href="tel:956130232">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 3h3l1.5 4.2-2.1 1.5a12 12 0 0 0 5.3 5.3l1.5-2.1L20 13.4v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            Llamar al 956 13 02 32
+          </a>
+          <a class="btn btn-cl-sec" href="#reserva">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 10h17M8 3.2v3.6M16 3.2v3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            Pedir reserva
+          </a>
+        </div>
+        <div class="dato">
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" stroke="#c9a96a" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="#c9a96a" stroke-width="1.7"/></svg>
+            Carretera de Antequera, Km 103 — Olvera
+          </span>
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11" stroke="#c9a96a" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 20v-5h5v5" stroke="#c9a96a" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            Hotel · Restaurante · Celebraciones
+          </span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 520 380" role="img" aria-label="Ilustración del cortijo entre olivos y la sierra, dibujada con formas planas">
+          <defs>
+            <linearGradient id="h-cielo" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#43604c"/><stop offset="1" stop-color="#20301f"/>
+            </linearGradient>
+            <linearGradient id="h-campo" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2b3f2f"/><stop offset="1" stop-color="#1a251b"/>
+            </linearGradient>
+          </defs>
+          <rect width="520" height="380" fill="url(#h-cielo)"/>
+          <circle cx="398" cy="78" r="34" fill="#c9a96a" opacity=".22"/>
+          <circle cx="398" cy="78" r="19" fill="#e0c389" opacity=".55"/>
+          <path d="M0 196 88 142l74 40 86-56 92 62 76-38 104 56v218H0Z" fill="#2f4738" opacity=".85"/>
+          <path d="M0 232 104 186l92 44 96-34 110 48 118-30v142H0Z" fill="url(#h-campo)"/>
+          <!-- cortijo -->
+          <g>
+            <path d="M176 258V214l62-30 62 30v44Z" fill="#f3ecdc" opacity=".93"/>
+            <path d="M166 216 238 180l72 36-6 9-66-33-66 33Z" fill="#8c6f36"/>
+            <rect x="196" y="230" width="20" height="18" rx="2" fill="#2f4435"/>
+            <rect x="260" y="230" width="20" height="18" rx="2" fill="#2f4435"/>
+            <path d="M228 258v-26h20v26Z" fill="#8c6f36"/>
+            <rect x="282" y="190" width="12" height="20" fill="#f3ecdc" opacity=".8"/>
+          </g>
+          <!-- olivos -->
+          <g fill="#3d5a43">
+            <ellipse cx="86" cy="250" rx="30" ry="22"/><rect x="83" y="262" width="6" height="26" fill="#6d5a32"/>
+            <ellipse cx="420" cy="262" rx="34" ry="24"/><rect x="417" y="276" width="6" height="28" fill="#6d5a32"/>
+            <ellipse cx="136" cy="286" rx="24" ry="17"/><rect x="133" y="296" width="5" height="22" fill="#6d5a32"/>
+          </g>
+          <path d="M0 300c90-16 160 14 250 4s180-32 270-16v92H0Z" fill="#192318"/>
+          <g stroke="#c9a96a" stroke-width="2" opacity=".35" fill="none">
+            <path d="M0 344c120-22 200 10 300 2s160-24 220-14"/>
+          </g>
+        </svg>
+        <p class="pie">Ilustración de la maqueta · sin fotografías</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CINTA DE AVISO -->
+<div class="cinta">
+  <div class="wrap">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#8c6f36" stroke-width="1.7"/><path d="M12 7.6v5.2M12 16.2h.01" stroke="#8c6f36" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <p>Maqueta de demostración: los textos son de muestra y los formularios no están conectados. No se recogen ni se envían datos.</p>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section class="sec" id="servicios" aria-labelledby="t-serv">
+  <div class="wrap">
+    <div class="sec-cab">
+      <p class="eyebrow">Qué ofrecemos</p>
+      <h2 id="t-serv">Un alto en el camino, con mesa y con salón</h2>
+      <p>Hotel rural con restaurante propio y espacio para celebraciones, en plena carretera de Antequera a su paso por Olvera.</p>
+    </div>
+    <div class="servicios">
+      <article class="card">
+        <div class="ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 18v-6.5A2.5 2.5 0 0 1 5.5 9h13A2.5 2.5 0 0 1 21 11.5V18" stroke="#2f4435" stroke-width="1.7" stroke-linecap="round"/><path d="M5.5 9V6.6A1.6 1.6 0 0 1 7.1 5h9.8A1.6 1.6 0 0 1 18.5 6.6V9" stroke="#2f4435" stroke-width="1.7" stroke-linecap="round"/><path d="M3 15.5h18M4.5 18v1.8M19.5 18v1.8" stroke="#2f4435" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Alojamiento</h3>
+        <p>Habitaciones de hotel rural para una noche de paso o para una estancia de varios días en la sierra.</p>
+        <ul>
+          <li>Estancias cortas y de varios días</li>
+          <li>Parada cómoda en ruta</li>
+          <li>Disponibilidad por teléfono</li>
+        </ul>
+      </article>
+      <article class="card">
+        <div class="ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3v8a2.5 2.5 0 0 0 5 0V3M9.5 3v6M16.5 3c1.6 1 2.3 2.8 2.3 5 0 1.7-.7 2.7-1.8 3.1V21" stroke="#2f4435" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 13.5V21" stroke="#2f4435" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Restaurante</h3>
+        <p>Comedor del mesón, abierto a quienes se alojan y a quienes se acercan solo a comer.</p>
+        <ul>
+          <li>Cocina de la zona</li>
+          <li>Comidas y cenas en el comedor</li>
+          <li>Reserva de mesa por teléfono</li>
+        </ul>
+      </article>
+      <article class="card">
+        <div class="ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20v-7.5l8-5 8 5V20" stroke="#2f4435" stroke-width="1.7" stroke-linejoin="round"/><path d="M2.5 20h19" stroke="#2f4435" stroke-width="1.7" stroke-linecap="round"/><path d="M9 20v-4.5h6V20" stroke="#2f4435" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 3.2v2.4" stroke="#2f4435" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Salón de celebraciones y eventos</h3>
+        <p>Salón para bodas, comuniones, bautizos, comidas de empresa y reuniones familiares.</p>
+        <ul>
+          <li>Celebraciones familiares</li>
+          <li>Comidas de grupo y de empresa</li>
+          <li>Presupuesto a medida, consultando</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVA -->
+<section class="sec reserva" id="reserva" aria-labelledby="t-res">
+  <div class="wrap">
+    <div class="reserva-grid">
+      <div class="reserva-texto">
+        <p class="eyebrow">Reserva directa</p>
+        <h2 id="t-res">Pide tu reserva sin intermediarios</h2>
+        <p>Dinos las fechas, cuántos sois y, si es una celebración, de qué tipo. Te confirmamos disponibilidad y condiciones por teléfono o por correo.</p>
+        <p style="margin-top:14px">¿Prefieres resolverlo en un minuto? Llámanos y lo vemos al momento.</p>
+        <a class="tel" href="tel:956130232">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 3h3l1.5 4.2-2.1 1.5a12 12 0 0 0 5.3 5.3l1.5-2.1L20 13.4v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3Z" stroke="#2f4435" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <span>
+            <span class="et">Reservas por teléfono</span><br>
+            <span class="nm">956 13 02 32</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="form-caja">
+        <header>
+          <h3>Petición de reserva</h3>
+          <span class="chip">Pendiente de conectar</span>
+        </header>
+        <div class="form-cuerpo">
+          <div class="campos">
+            <div class="campo">
+              <label for="c-ent">Fecha de entrada</label>
+              <div class="hueco" id="c-ent" role="presentation">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" stroke="#8a8f84" stroke-width="1.6"/><path d="M3.5 10h17M8 3.2v3.6M16 3.2v3.6" stroke="#8a8f84" stroke-width="1.6" stroke-linecap="round"/></svg>
+                dd / mm / aaaa
+              </div>
+            </div>
+            <div class="campo">
+              <label for="c-sal">Fecha de salida</label>
+              <div class="hueco" id="c-sal" role="presentation">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" stroke="#8a8f84" stroke-width="1.6"/><path d="M3.5 10h17M8 3.2v3.6M16 3.2v3.6" stroke="#8a8f84" stroke-width="1.6" stroke-linecap="round"/></svg>
+                dd / mm / aaaa
+              </div>
+            </div>
+            <div class="campo">
+              <label for="c-per">Número de personas</label>
+              <div class="hueco" id="c-per" role="presentation">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2" stroke="#8a8f84" stroke-width="1.6"/><path d="M3.6 19c.5-3 2.7-4.6 5.4-4.6s4.9 1.6 5.4 4.6" stroke="#8a8f84" stroke-width="1.6" stroke-linecap="round"/><path d="M16.2 6.2a3 3 0 0 1 0 5.8M17.4 14.8c2 .5 3.1 2 3.4 4.2" stroke="#8a8f84" stroke-width="1.6" stroke-linecap="round"/></svg>
+                Adultos y niños
+              </div>
+            </div>
+            <div class="campo">
+              <label for="c-tip">Tipo de celebración</label>
+              <div class="hueco" id="c-tip" role="presentation">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 20.5 12 6l6 14.5" stroke="#8a8f84" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.6 14.5h6.8M12 6V3.4" stroke="#8a8f84" stroke-width="1.6" stroke-linecap="round"/></svg>
+                Sin seleccionar
+              </div>
+            </div>
+            <div class="campo ancho">
+              <label for="c-com">Comentarios</label>
+              <div class="hueco alto" id="c-com" role="presentation">Espacio para detalles de la petición</div>
+            </div>
+          </div>
+
+          <div class="nota">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 20.5 19H3.5Z" stroke="#8c6f36" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9.5v3.8M12 16.3h.01" stroke="#8c6f36" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <p>Formulario de muestra, sin campos activos ni envío. Queda pendiente de conectar con el correo del hotel o con un motor de reservas.</p>
+          </div>
+
+          <div class="acciones">
+            <span class="btn btn-pri inerte" aria-disabled="true">Enviar petición</span>
+            <a class="btn btn-sec" href="tel:956130232">Reservar por teléfono</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO LLEGAR -->
+<section class="sec" id="llegar" aria-labelledby="t-lle">
+  <div class="wrap">
+    <div class="sec-cab">
+      <p class="eyebrow">Vuestra reserva, en 3 pasos</p>
+      <h2 id="t-lle">De la llamada a la llegada</h2>
+      <p>Así funciona una reserva en el hotel, tanto para una habitación como para una celebración.</p>
+    </div>
+    <div class="pasos">
+      <article class="paso">
+        <div class="num">1</div>
+        <h3>Nos lo contáis</h3>
+        <p>Llamáis al hotel o dejáis la petición con las fechas, el número de personas y el motivo de la visita.</p>
+      </article>
+      <article class="paso">
+        <div class="num">2</div>
+        <h3>Confirmamos</h3>
+        <p>Revisamos disponibilidad y os respondemos con las condiciones y lo que haga falta para cerrar la reserva.</p>
+      </article>
+      <article class="paso">
+        <div class="num">3</div>
+        <h3>Os esperamos</h3>
+        <p>Estamos en la carretera de Antequera, Km 103, a las afueras de Olvera, con acceso directo desde la carretera.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="sec contacto" id="contacto" aria-labelledby="t-con">
+  <div class="wrap">
+    <div class="sec-cab">
+      <p class="eyebrow claro">Contacto</p>
+      <h2 id="t-con">Dónde estamos y cómo localizarnos</h2>
+      <p>Para disponibilidad, reservas de mesa o presupuestos de celebración, el teléfono es la vía más rápida.</p>
+    </div>
+    <div class="cont-grid">
+      <div class="datos">
+        <div class="dato-fila">
+          <div class="ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 3h3l1.5 4.2-2.1 1.5a12 12 0 0 0 5.3 5.3l1.5-2.1L20 13.4v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3Z" stroke="#c9a96a" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="et">Teléfono</div>
+            <a class="vl" href="tel:956130232">956 13 02 32</a>
+          </div>
+        </div>
+        <div class="dato-fila">
+          <div class="ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" stroke="#c9a96a" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="#c9a96a" stroke-width="1.7"/></svg>
+          </div>
+          <div>
+            <div class="et">Dirección</div>
+            <div class="vl">Carretera de Antequera, Km 103<br>11690 Olvera (Cádiz)</div>
+          </div>
+        </div>
+        <div class="dato-fila">
+          <div class="ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.6" stroke="#c9a96a" stroke-width="1.7"/><path d="M12 7v5.3l3.3 2" stroke="#c9a96a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="et">Horario</div>
+            <div class="vl">Consultar horario</div>
+            <div class="ex">Por teléfono os indicamos el horario de recepción y de comedor.</div>
+          </div>
+        </div>
+        <div class="dato-fila">
+          <div class="ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.4" y="5.6" width="17.2" height="12.8" rx="2.4" stroke="#c9a96a" stroke-width="1.7"/><path d="m4.2 7.4 7.8 5.4 7.8-5.4" stroke="#c9a96a" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="et">Correo</div>
+            <a class="vl" href="mailto:info@hotelolvera.com">info@hotelolvera.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mapa">
+        <svg viewBox="0 0 560 384" role="img" aria-label="Mapa esquemático: el hotel junto a la carretera de Antequera, en el kilómetro 103, a las afueras de Olvera">
+          <rect width="560" height="384" fill="#1a2820"/>
+          <g stroke="rgba(201,169,106,.10)" stroke-width="1">
+            <path d="M0 64h560M0 128h560M0 192h560M0 256h560M0 320h560"/>
+            <path d="M70 0v384M140 0v384M210 0v384M280 0v384M350 0v384M420 0v384M490 0v384"/>
+          </g>
+          <path d="M0 96 90 56l70 34 80-40 90 48 80-34 150 60v-70H0Z" fill="#24382b"/>
+          <path d="M-10 298C120 282 210 224 310 204s170-36 270-86" stroke="#c9a96a" stroke-width="13" fill="none" stroke-linecap="round" opacity=".85"/>
+          <path d="M-10 298C120 282 210 224 310 204s170-36 270-86" stroke="#1a2820" stroke-width="2.6" fill="none" stroke-dasharray="15 15"/>
+          <path d="M124 300c6-30 34-52 86-62" stroke="#6f8a76" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/>
+          <g>
+            <circle cx="124" cy="306" r="9" fill="#efe7d8"/>
+            <circle cx="124" cy="306" r="18" fill="none" stroke="#efe7d8" stroke-width="1.4" opacity=".45"/>
+            <text x="124" y="352" fill="#ded7c6" font-size="20" font-family="ui-sans-serif,system-ui,Arial" text-anchor="middle">Olvera</text>
+          </g>
+          <g>
+            <circle cx="384" cy="176" r="14" fill="#c9a96a"/>
+            <circle cx="384" cy="176" r="25" fill="none" stroke="#c9a96a" stroke-width="1.6" opacity=".5"/>
+            <path d="M377 178v-8l7-5 7 5v8Z" fill="#1a2820"/>
+            <text x="384" y="136" fill="#f2ecde" font-size="21" font-weight="600" font-family="ui-sans-serif,system-ui,Arial" text-anchor="middle">Hotel · Km 103</text>
+          </g>
+          <g transform="translate(286 296)">
+            <rect x="0" y="0" width="254" height="36" rx="18" fill="#c9a96a" opacity=".16" stroke="#c9a96a" stroke-opacity=".4"/>
+            <text x="18" y="24" fill="#dcc795" font-size="18" font-family="ui-sans-serif,system-ui,Arial">Carretera de Antequera</text>
+          </g>
+          <g transform="translate(512 50)" opacity=".75">
+            <path d="M0-20 6 0 0 6-6 0Z" fill="#c9a96a"/>
+            <text x="0" y="26" fill="#c9a96a" font-size="15" font-family="ui-sans-serif,system-ui,Arial" text-anchor="middle">N</text>
+          </g>
+        </svg>
+        <p class="pie">Mapa esquemático, no a escala · ubicación orientativa sobre la carretera de Antequera</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PIE -->
+<footer class="pie-sitio">
+  <div class="wrap">
+    <div class="pie-grid">
+      <div>
+        <h4>Hotel Mesón Fuente del Pino</h4>
+        <p>
+          Carretera de Antequera, Km 103 — 11690 Olvera (Cádiz)<br>
+          Teléfono: <a href="tel:956130232">956 13 02 32</a><br>
+          Correo: <a href="mailto:info@hotelolvera.com">info@hotelolvera.com</a><br>
+          Horario: consultar horario
+        </p>
+      </div>
+      <div>
+        <h4>Sobre esta página</h4>
+        <p>Maqueta de propuesta de rediseño, sin vínculo oficial con el establecimiento. Textos de muestra, formularios sin conectar y sin fotografías: todo el grafismo es SVG y CSS.</p>
+      </div>
+    </div>
+    <div class="pie-legal">
+      <p>Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</p>
+      <p><a href="https://moderniza.es/?o=correo">moderniza.es</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
