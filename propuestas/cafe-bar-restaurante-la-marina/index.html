@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Bar Restaurante La Marina · Cáceres — propuesta de diseño de moderniza</title>
+<meta name="description" content="Maqueta de propuesta de sitio web para Café Bar Restaurante La Marina, Cáceres. Propuesta de rediseño presentada por moderniza — Ángel Rubio.">
+<meta name="author" content="moderniza">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    --vino:#5c1a24;
+    --vino-osc:#3d0f17;
+    --brasa:#a8382a;
+    --pimenton:#c4552f;
+    --oro:#d8a14a;
+    --crema:#f6efe3;
+    --crema-2:#efe4d2;
+    --tinta:#231a17;
+    --tinta-2:#5a4a42;
+    --oliva:#4d5a3a;
+    --borde:rgba(35,26,23,.14);
+    --barra:46px;
+    --max:1120px;
+    --r:14px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--crema);
+    color:var(--tinta);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    font-size:17px;
+    line-height:1.6;
+  }
+  img,svg{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3,h4{margin:0;line-height:1.15;letter-spacing:-.015em;font-weight:600}
+  p{margin:0}
+  .sans{font-family:"Helvetica Neue",Helvetica,Arial,"Segoe UI",system-ui,sans-serif}
+
+  /* ---------- barra fija ---------- */
+  .aviso{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    min-height:var(--barra);
+    display:flex;align-items:center;justify-content:center;
+    background:var(--tinta);color:var(--crema);
+    font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+    padding:9px 16px;text-align:center;
+    border-bottom:2px solid var(--oro);
+  }
+  .aviso span{display:inline-block;max-width:100%}
+  body{padding-top:var(--barra)}
+
+  /* ---------- layout ---------- */
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 28px}
+  section{padding:76px 0;scroll-margin-top:calc(var(--barra) + 10px)}
+  .eyebrow{
+    font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--brasa);font-weight:700;margin-bottom:14px;
+  }
+  .lead{color:var(--tinta-2);font-size:18px;max-width:62ch}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:relative;z-index:90;
+    background:rgba(246,239,227,.94);
+    backdrop-filter:saturate(140%) blur(8px);
+    border-bottom:1px solid var(--borde);
+  }
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  .marca{display:flex;align-items:center;gap:11px;min-width:0}
+  .marca .sello{flex:0 0 auto}
+  .marca b{display:block;font-size:16.5px;letter-spacing:.01em;line-height:1.2}
+  .marca small{
+    display:block;font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--tinta-2);
+  }
+  .menu{display:flex;gap:26px;align-items:center;font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-size:13.5px}
+  .menu a{text-decoration:none;color:var(--tinta-2);padding:4px 0;border-bottom:1.5px solid transparent}
+  .menu a:hover{color:var(--vino);border-bottom-color:var(--oro)}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    font-size:14.5px;font-weight:600;letter-spacing:.01em;
+    text-decoration:none;border-radius:999px;padding:12px 22px;
+    background:var(--vino);color:#fff;border:1.5px solid var(--vino);
+    transition:background .18s,transform .18s;
+  }
+  .btn:hover{background:var(--vino-osc);transform:translateY(-1px)}
+  .btn--ghost{background:transparent;color:var(--vino);border-color:rgba(92,26,36,.35)}
+  .btn--ghost:hover{background:rgba(92,26,36,.07);color:var(--vino)}
+  .btn--claro{background:var(--oro);border-color:var(--oro);color:#2a1a07}
+  .btn--claro:hover{background:#c9913d;color:#2a1a07}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;background:var(--vino-osc);color:var(--crema);padding:0}
+  .hero .bg{position:absolute;inset:0;
+    background:
+      radial-gradient(900px 520px at 78% 12%, rgba(216,161,74,.33), transparent 62%),
+      radial-gradient(700px 500px at 8% 88%, rgba(168,56,42,.42), transparent 60%),
+      linear-gradient(160deg,#4a131d 0%, #3d0f17 48%, #26090f 100%);
+  }
+  .hero .vetas{position:absolute;inset:0;opacity:.14;
+    background:repeating-linear-gradient(115deg, rgba(255,255,255,.5) 0 1px, transparent 1px 13px);
+  }
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:84px;padding-bottom:84px}
+  .hero h1{font-size:clamp(34px,5.1vw,60px);letter-spacing:-.025em}
+  .hero h1 em{font-style:normal;color:var(--oro)}
+  .hero .kicker{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
+    border:1px solid rgba(246,239,227,.32);border-radius:999px;padding:7px 15px;margin-bottom:22px;
+    color:rgba(246,239,227,.9);
+  }
+  .hero p.sub{margin-top:20px;font-size:19px;color:rgba(246,239,227,.84);max-width:52ch}
+  .hero .acciones{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+  .hero .btn--claro{box-shadow:0 10px 26px rgba(0,0,0,.28)}
+  .hero .meta{
+    margin-top:30px;display:flex;gap:10px 28px;flex-wrap:wrap;
+    font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-size:13px;
+    color:rgba(246,239,227,.72);
+  }
+  .hero .meta span{display:inline-flex;align-items:center;gap:8px}
+  .punto{width:6px;height:6px;border-radius:50%;background:var(--oro);flex:0 0 auto}
+
+  .plato{position:relative;width:100%;max-width:400px;margin-left:auto}
+  .plato svg{width:100%;height:auto;filter:drop-shadow(0 22px 40px rgba(0,0,0,.42))}
+
+  /* ---------- tiras ---------- */
+  .tira{background:var(--tinta);color:var(--crema-2);padding:0}
+  .tira .wrap{display:flex;gap:18px 40px;flex-wrap:wrap;justify-content:space-between;padding-top:18px;padding-bottom:18px;
+    font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  .tira .wrap>span{display:inline-flex;align-items:center;gap:10px}
+
+  /* ---------- casa ---------- */
+  .casa .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:52px;align-items:center}
+  .casa h2{font-size:clamp(27px,3.4vw,40px)}
+  .casa p+p{margin-top:16px}
+  .marco{
+    border-radius:var(--r);overflow:hidden;border:1px solid var(--borde);
+    background:linear-gradient(150deg,#f0e4d0,#e3d3ba);
+    padding:26px;
+  }
+  .marco svg{width:100%;height:auto}
+
+  /* ---------- carta ---------- */
+  .carta{background:var(--crema-2);border-top:1px solid var(--borde);border-bottom:1px solid var(--borde)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
+  .card{
+    background:#fffaf1;border:1px solid var(--borde);border-radius:var(--r);
+    padding:26px 22px 24px;display:flex;flex-direction:column;gap:12px;
+    box-shadow:0 1px 0 rgba(255,255,255,.7) inset;
+  }
+  .card .ico{width:46px;height:46px}
+  .card h3{font-size:20px}
+  .card p{font-size:15.5px;color:var(--tinta-2);line-height:1.55}
+  .hueco{
+    margin-top:auto;
+    font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--brasa);background:rgba(196,85,47,.09);
+    border:1px dashed rgba(196,85,47,.4);border-radius:8px;
+    padding:9px 11px;line-height:1.45;
+  }
+  .nota-carta{
+    margin-top:28px;border-left:3px solid var(--oro);padding:4px 0 4px 18px;
+    color:var(--tinta-2);font-size:16px;max-width:70ch;
+  }
+
+  /* ---------- reservar ---------- */
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+  .paso{position:relative;background:#fffaf1;border:1px solid var(--borde);border-radius:var(--r);padding:28px 24px}
+  .paso .n{
+    width:44px;height:44px;border-radius:50%;background:var(--vino);color:var(--oro);
+    display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;margin-bottom:16px;
+  }
+  .paso h3{font-size:19px;margin-bottom:8px}
+  .paso p{font-size:15.5px;color:var(--tinta-2)}
+  .paso .tel-in{display:inline-block;margin-top:12px;font-weight:600;color:var(--vino);text-decoration:none;border-bottom:1.5px solid var(--oro)}
+
+  /* ---------- contacto ---------- */
+  .contacto{background:var(--vino-osc);color:var(--crema);position:relative;overflow:hidden}
+  .contacto::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(760px 460px at 88% 92%, rgba(216,161,74,.22), transparent 62%),
+               radial-gradient(620px 420px at 4% 6%, rgba(168,56,42,.3), transparent 60%);}
+  .contacto .wrap{position:relative;z-index:2;display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:start}
+  .contacto h2{font-size:clamp(27px,3.4vw,40px);color:#fff}
+  .datos{margin-top:30px;display:flex;flex-direction:column;gap:20px}
+  .dato{display:flex;gap:14px;align-items:flex-start}
+  .dato .ico{flex:0 0 auto;width:38px;height:38px;border-radius:10px;background:rgba(246,239,227,.1);border:1px solid rgba(246,239,227,.18);display:flex;align-items:center;justify-content:center}
+  .dato b{display:block;font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--oro);margin-bottom:5px;font-weight:700}
+  .dato p,.dato a{font-size:17px;color:rgba(246,239,227,.92);text-decoration:none;word-break:break-word}
+  .dato a:hover{color:#fff;text-decoration:underline}
+  .dato .pend{font-size:14px;color:rgba(246,239,227,.6);margin-top:4px}
+  .mapa{background:rgba(255,255,255,.055);border:1px solid rgba(246,239,227,.18);border-radius:var(--r);padding:18px}
+  .mapa svg{width:100%;height:auto;border-radius:8px;display:block}
+  .mapa .pie{margin-top:12px;font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-size:12px;color:rgba(246,239,227,.62);letter-spacing:.03em}
+
+  /* ---------- pie ---------- */
+  footer{background:var(--tinta);color:rgba(246,239,227,.82);padding:52px 0 40px}
+  footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:34px}
+  footer h4{font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--oro);margin-bottom:14px}
+  footer a{color:rgba(246,239,227,.82)}
+  footer p,footer li{font-size:15px;line-height:1.65}
+  footer ul{list-style:none;margin:0;padding:0}
+  footer li+li{margin-top:7px}
+  .legal{
+    margin-top:38px;padding-top:22px;border-top:1px solid rgba(246,239,227,.16);
+    display:flex;gap:12px 26px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+    font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-size:13px;color:rgba(246,239,227,.66);
+  }
+  .legal a{color:var(--oro);text-decoration:none;border-bottom:1px solid rgba(216,161,74,.45)}
+  .legal a:hover{color:#f0c477}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1000px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .hero .wrap,.casa .wrap,.contacto .wrap{grid-template-columns:1fr;gap:38px}
+    .plato{margin:0 auto}
+    footer .cols{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:720px){
+    :root{--barra:58px}
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    section{padding:54px 0}
+    .menu{display:none}
+    .nav .wrap{min-height:60px}
+    .pasos{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr}
+    footer .cols{grid-template-columns:1fr}
+    .aviso{font-size:11px;letter-spacing:.05em;line-height:1.35}
+    .hero .wrap{padding-top:52px;padding-bottom:56px}
+    .hero p.sub{font-size:17px}
+    .hero .acciones .btn{width:100%;justify-content:center}
+    .tira .wrap{font-size:11.5px;gap:12px 20px}
+    .legal{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<div class="aviso"><span>Propuesta de diseño · maqueta no oficial · moderniza · Ángel Rubio</span></div>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="marca">
+      <svg class="sello" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#5c1a24"/>
+        <circle cx="20" cy="20" r="15.5" fill="none" stroke="#d8a14a" stroke-width="1.2"/>
+        <path d="M12 15h10a4 4 0 0 1 0 8h-1" fill="none" stroke="#f6efe3" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M12 15v7a5 5 0 0 0 5 5h0a5 5 0 0 0 5-5" fill="none" stroke="#f6efe3" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M11 30h18" stroke="#d8a14a" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>
+        <b>La Marina</b>
+        <small>Café · Bar · Restaurante</small>
+      </span>
+    </div>
+    <nav class="menu">
+      <a href="#casa">La casa</a>
+      <a href="#carta">Qué servimos</a>
+      <a href="#reservar">Cómo reservar</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn" href="tel:+34927221769">Llamar · 927 22 17 69</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="bg"></div>
+    <div class="vetas"></div>
+    <div class="wrap">
+      <div>
+        <span class="kicker"><span class="punto"></span>Cáceres · Cocina tradicional extremeña</span>
+        <h1>Del café de la mañana<br>a la <em>mesa de siempre</em></h1>
+        <p class="sub">Café Bar Restaurante La Marina es un negocio familiar en la Avenida Virgen de la Montaña: barra para el desayuno, tapas a media mañana y cocina tradicional extremeña a mediodía.</p>
+        <div class="acciones">
+          <a class="btn btn--claro" href="tel:+34927221769">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3z" stroke="#2a1a07" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            Llamar y reservar mesa
+          </a>
+          <a class="btn btn--ghost" style="color:#f6efe3;border-color:rgba(246,239,227,.4)" href="#carta">Ver qué servimos</a>
+        </div>
+        <div class="meta">
+          <span><span class="punto"></span>Avda. Virgen de la Montaña, 18 · Cáceres</span>
+          <span><span class="punto"></span>Negocio familiar</span>
+          <span><span class="punto"></span>Consultar horario</span>
+        </div>
+      </div>
+      <div class="plato">
+        <svg viewBox="0 0 340 340" role="img" aria-label="Ilustración de una mesa puesta: plato, taza de café y cubiertos">
+          <defs>
+            <radialGradient id="g-plato" cx="42%" cy="34%" r="72%">
+              <stop offset="0" stop-color="#fffaf1"/><stop offset="1" stop-color="#ddcbb0"/>
+            </radialGradient>
+            <linearGradient id="g-mantel" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#6d2029"/><stop offset="1" stop-color="#3d0f17"/>
+            </linearGradient>
+            <linearGradient id="g-cafe" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#6b4226"/><stop offset="1" stop-color="#2f1a0e"/>
+            </linearGradient>
+          </defs>
+          <rect x="6" y="6" width="328" height="328" rx="22" fill="url(#g-mantel)"/>
+          <g opacity=".22" stroke="#f6efe3" stroke-width="1">
+            <path d="M6 96h328M6 186h328M6 276h328M96 6v328M186 6v328M276 6v328"/>
+          </g>
+          <circle cx="170" cy="168" r="104" fill="rgba(0,0,0,.25)"/>
+          <circle cx="170" cy="162" r="104" fill="url(#g-plato)"/>
+          <circle cx="170" cy="162" r="83" fill="none" stroke="#c4552f" stroke-width="2.4" opacity=".55"/>
+          <circle cx="170" cy="162" r="62" fill="#efe1c8"/>
+          <g opacity=".85">
+            <circle cx="152" cy="150" r="13" fill="#a8382a"/>
+            <circle cx="186" cy="146" r="10" fill="#c4552f"/>
+            <circle cx="176" cy="180" r="15" fill="#8d6b2f"/>
+            <circle cx="146" cy="182" r="9" fill="#4d5a3a"/>
+            <path d="M196 176c10 4 14 10 12 18" stroke="#4d5a3a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          </g>
+          <g>
+            <rect x="42" y="118" width="10" height="92" rx="5" fill="#e6dcc9"/>
+            <path d="M42 100h10v22H42z" fill="#e6dcc9"/>
+            <path d="M39 98h4v24h-4zM45 98h4v24h-4zM51 98h4v24h-4z" fill="#3d0f17" opacity=".25"/>
+          </g>
+          <g>
+            <rect x="288" y="118" width="10" height="92" rx="5" fill="#e6dcc9"/>
+            <ellipse cx="293" cy="108" rx="9" ry="15" fill="#e6dcc9"/>
+          </g>
+          <g transform="translate(228 236)">
+            <ellipse cx="34" cy="52" rx="42" ry="9" fill="rgba(0,0,0,.28)"/>
+            <path d="M4 10h60l-6 34a14 14 0 0 1-14 11H24a14 14 0 0 1-14-11z" fill="#f6efe3"/>
+            <path d="M8 16h52l-4.6 26a10 10 0 0 1-10 8H22.6a10 10 0 0 1-10-8z" fill="url(#g-cafe)"/>
+            <path d="M64 18c12-2 18 4 16 13s-11 11-18 9" fill="none" stroke="#f6efe3" stroke-width="5" stroke-linecap="round"/>
+            <g stroke="#f6efe3" stroke-width="3" stroke-linecap="round" opacity=".55" fill="none">
+              <path d="M24 2c-4-6 4-8 0-14M38 2c-4-6 4-8 0-14M52 2c-4-6 4-8 0-14"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIRA -->
+  <div class="tira">
+    <div class="wrap">
+      <span><span class="punto"></span>Desayunos en barra</span>
+      <span><span class="punto"></span>Tapas y raciones</span>
+      <span><span class="punto"></span>Menú de mediodía</span>
+      <span><span class="punto"></span>Comida para llevar</span>
+    </div>
+  </div>
+
+  <!-- CASA -->
+  <section class="casa" id="casa">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">La casa</p>
+        <h2>Un bar de barrio con cocina de verdad</h2>
+        <p class="lead" style="margin-top:18px">La Marina es un café, bar y restaurante familiar en Cáceres. La cocina es tradicional extremeña: lo que se guisa en casa, servido en mesa y también en barra.</p>
+        <p class="lead" style="margin-top:16px">Hoy, quien busca La Marina en internet no encuentra una web del negocio: el dominio lleva a un directorio comercial de terceros, con los datos que ese directorio decida mostrar. Esta maqueta propone que el teléfono, la dirección y la carta estén donde deben estar: en una página propia de La Marina.</p>
+        <div class="acciones" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:28px">
+          <a class="btn" href="tel:+34927221769">Llamar al 927 22 17 69</a>
+          <a class="btn btn--ghost" href="#contacto">Cómo llegar</a>
+        </div>
+      </div>
+      <div class="marco">
+        <svg viewBox="0 0 520 330" role="img" aria-label="Ilustración de la fachada y la barra del local">
+          <defs>
+            <linearGradient id="g-fach" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f7f0e4"/><stop offset="1" stop-color="#e7d9c0"/>
+            </linearGradient>
+            <linearGradient id="g-crist" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7d3340"/><stop offset="1" stop-color="#3d0f17"/>
+            </linearGradient>
+          </defs>
+          <rect width="520" height="330" rx="10" fill="url(#g-fach)"/>
+          <rect x="0" y="236" width="520" height="94" fill="#ddcdb3"/>
+          <g>
+            <rect x="46" y="54" width="428" height="188" rx="6" fill="#efe2cb" stroke="rgba(35,26,23,.18)"/>
+            <rect x="46" y="54" width="428" height="42" fill="#5c1a24"/>
+            <text x="260" y="82" text-anchor="middle" fill="#d8a14a" font-family="Georgia,serif" font-size="21" letter-spacing="3">LA MARINA</text>
+            <rect x="66" y="110" width="178" height="116" rx="4" fill="url(#g-crist)"/>
+            <rect x="276" y="110" width="178" height="116" rx="4" fill="url(#g-crist)"/>
+            <g opacity=".3" stroke="#f6efe3" stroke-width="2">
+              <path d="M78 206 150 118M110 212 182 124M290 206 362 118M322 212 394 124"/>
+            </g>
+            <g fill="#d8a14a" opacity=".9">
+              <rect x="86" y="168" width="140" height="7" rx="3.5"/>
+              <rect x="296" y="168" width="140" height="7" rx="3.5"/>
+            </g>
+            <g fill="#f6efe3" opacity=".75">
+              <circle cx="104" cy="152" r="7"/><circle cx="126" cy="150" r="5"/><circle cx="148" cy="153" r="6"/>
+              <circle cx="316" cy="151" r="6"/><circle cx="338" cy="153" r="7"/><circle cx="360" cy="150" r="5"/>
+            </g>
+          </g>
+          <g fill="#4d5a3a">
+            <rect x="26" y="252" width="56" height="10" rx="5"/>
+            <rect x="438" y="252" width="56" height="10" rx="5"/>
+          </g>
+          <g stroke="rgba(35,26,23,.3)" stroke-width="2" fill="none">
+            <path d="M118 252v56M118 308h66M184 252v56"/>
+            <path d="M336 252v56M336 308h66M402 252v56"/>
+          </g>
+          <g fill="#a8382a" opacity=".85">
+            <circle cx="151" cy="266" r="9"/><circle cx="369" cy="266" r="9"/>
+          </g>
+          <path d="M0 236h520" stroke="rgba(35,26,23,.2)" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARTA -->
+  <section class="carta" id="carta">
+    <div class="wrap">
+      <p class="eyebrow">Qué servimos</p>
+      <h2 style="font-size:clamp(27px,3.4vw,40px)">La jornada completa, de la barra a la mesa</h2>
+      <p class="lead" style="margin-top:18px">Cuatro apartados pensados para cómo funciona un café bar restaurante. El contenido concreto de cada uno se completa con los datos que nos facilite La Marina.</p>
+
+      <div class="grid">
+        <article class="card">
+          <svg class="ico" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M10 16h24l-3 20a7 7 0 0 1-7 6h-4a7 7 0 0 1-7-6z" fill="#f6efe3" stroke="#5c1a24" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M34 20c7-1 10 3 9 8s-6 7-10 6" fill="none" stroke="#5c1a24" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M17 10c-2-3 2-4 0-7M24 10c-2-3 2-4 0-7M31 10c-2-3 2-4 0-7" fill="none" stroke="#c4552f" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <h3>Desayunos</h3>
+          <p>El café de primera hora en la barra, con la tostada y el pincho de cada mañana.</p>
+          <p class="hueco">La carta de desayunos, pendiente de vuestros datos</p>
+        </article>
+
+        <article class="card">
+          <svg class="ico" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="17" cy="21" r="9" fill="#f6efe3" stroke="#5c1a24" stroke-width="2.2"/>
+            <circle cx="31" cy="30" r="9" fill="#f6efe3" stroke="#5c1a24" stroke-width="2.2"/>
+            <circle cx="17" cy="21" r="3.4" fill="#c4552f"/>
+            <circle cx="31" cy="30" r="3.4" fill="#4d5a3a"/>
+            <path d="M6 41h36" stroke="#d8a14a" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+          <h3>Tapas y raciones</h3>
+          <p>Para compartir a media mañana o antes de comer, en barra o en mesa.</p>
+          <p class="hueco">La carta de tapas y raciones, pendiente de vuestros datos</p>
+        </article>
+
+        <article class="card">
+          <svg class="ico" viewBox="0 0 48 48" aria-hidden="true">
+            <ellipse cx="24" cy="26" rx="17" ry="12" fill="#f6efe3" stroke="#5c1a24" stroke-width="2.2"/>
+            <ellipse cx="24" cy="26" rx="9" ry="6" fill="#efe1c8" stroke="#c4552f" stroke-width="1.8"/>
+            <path d="M24 14c-4-4 4-6 0-10" fill="none" stroke="#c4552f" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M6 40h36" stroke="#d8a14a" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+          <h3>Comidas</h3>
+          <p>Cocina tradicional extremeña al mediodía, de guiso y cuchara, servida en el comedor.</p>
+          <p class="hueco">El menú y la carta, pendientes de vuestros datos</p>
+        </article>
+
+        <article class="card">
+          <svg class="ico" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M11 18h26l-2.5 22a4 4 0 0 1-4 3.6H17.5a4 4 0 0 1-4-3.6z" fill="#f6efe3" stroke="#5c1a24" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M18 18V12a6 6 0 0 1 12 0v6" fill="none" stroke="#c4552f" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M16 27h16" stroke="#d8a14a" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <h3>Para llevar</h3>
+          <p>Lo de la casa, preparado para recoger en el local llamando por teléfono.</p>
+          <p class="hueco">Los platos disponibles para llevar, pendientes de vuestros datos</p>
+        </article>
+      </div>
+
+      <p class="nota-carta">En esta maqueta no se publica ningún plato, precio ni horario: los apartados quedan preparados y se rellenan con la información real que facilite el negocio.</p>
+    </div>
+  </section>
+
+  <!-- RESERVAR -->
+  <section id="reservar">
+    <div class="wrap">
+      <p class="eyebrow">Cómo reservar</p>
+      <h2 style="font-size:clamp(27px,3.4vw,40px)">Tres pasos, una llamada</h2>
+      <p class="lead" style="margin-top:18px">Sin formularios ni aplicaciones: la reserva se hace hablando con el local, como se ha hecho siempre.</p>
+
+      <div class="pasos">
+        <article class="paso">
+          <div class="n">1</div>
+          <h3>Llamad al local</h3>
+          <p>Un solo número para mesa, raciones o pedido para llevar.</p>
+          <a class="tel-in" href="tel:+34927221769">927 22 17 69</a>
+        </article>
+        <article class="paso">
+          <div class="n">2</div>
+          <h3>Decid día, hora y personas</h3>
+          <p>Indicad cuántos sois y si preferís comedor o barra. Si hay algún aviso sobre alergias o niños, es el momento de decirlo.</p>
+        </article>
+        <article class="paso">
+          <div class="n">3</div>
+          <h3>Confirmamos por teléfono</h3>
+          <p>En la misma llamada queda confirmada la mesa y se os indica dónde estamos: Avda. Virgen de la Montaña, 18, en Cáceres.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contacto" id="contacto">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" style="color:var(--oro)">Contacto</p>
+        <h2>Dónde estamos y cómo localizarnos</h2>
+        <div class="datos">
+          <div class="dato">
+            <span class="ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3z" stroke="#d8a14a" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <b>Teléfono</b>
+              <a href="tel:+34927221769">927 22 17 69</a>
+            </div>
+          </div>
+          <div class="dato">
+            <span class="ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z" stroke="#d8a14a" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" stroke="#d8a14a" stroke-width="1.8"/></svg>
+            </span>
+            <div>
+              <b>Dirección</b>
+              <p>Avda. Virgen de la Montaña, 18<br>Cáceres</p>
+            </div>
+          </div>
+          <div class="dato">
+            <span class="ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#d8a14a" stroke-width="1.8"/><path d="M12 7v5.2l3.4 2" stroke="#d8a14a" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <b>Horario</b>
+              <p>Consultar horario</p>
+              <p class="pend">Se publicará cuando nos lo facilite el negocio.</p>
+            </div>
+          </div>
+          <div class="dato">
+            <span class="ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.4" stroke="#d8a14a" stroke-width="1.8"/><path d="m3.8 7 8.2 6 8.2-6" stroke="#d8a14a" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <b>Correo</b>
+              <a href="mailto:cafebarlamarina@hotmail.com">cafebarlamarina@hotmail.com</a>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:30px">
+          <a class="btn btn--claro" href="tel:+34927221769">Llamar ahora</a>
+        </div>
+      </div>
+
+      <div class="mapa">
+        <svg viewBox="0 0 560 380" role="img" aria-label="Mapa esquemático de la situación del local en la Avenida Virgen de la Montaña, 18, Cáceres">
+          <defs>
+            <linearGradient id="g-mapa" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2b3326"/><stop offset="1" stop-color="#1d2219"/>
+            </linearGradient>
+          </defs>
+          <rect width="560" height="380" rx="8" fill="url(#g-mapa)"/>
+          <g fill="rgba(246,239,227,.05)">
+            <rect x="24" y="24" width="150" height="104" rx="4"/>
+            <rect x="24" y="252" width="150" height="104" rx="4"/>
+            <rect x="386" y="24" width="150" height="104" rx="4"/>
+            <rect x="386" y="252" width="150" height="104" rx="4"/>
+          </g>
+          <!-- avenida principal diagonal -->
+          <path d="M-20 300 L580 92" stroke="#c9b48a" stroke-width="34" opacity=".9"/>
+          <path d="M-20 300 L580 92" stroke="#f6efe3" stroke-width="2" stroke-dasharray="16 16" opacity=".55"/>
+          <!-- calles secundarias -->
+          <path d="M200 -10 L200 390" stroke="#8d8068" stroke-width="16" opacity=".6"/>
+          <path d="M360 -10 L360 390" stroke="#8d8068" stroke-width="16" opacity=".6"/>
+          <path d="M-10 160 L570 160" stroke="#8d8068" stroke-width="12" opacity=".35"/>
+          <!-- zona verde -->
+          <g>
+            <rect x="222" y="246" width="118" height="104" rx="10" fill="#3f5234" opacity=".85"/>
+            <g fill="#4d5a3a" opacity=".9">
+              <circle cx="252" cy="282" r="13"/><circle cx="296" cy="300" r="16"/><circle cx="318" cy="268" r="10"/>
+            </g>
+          </g>
+          <!-- marcador -->
+          <g transform="translate(244 108)">
+            <ellipse cx="36" cy="74" rx="26" ry="7" fill="rgba(0,0,0,.4)"/>
+            <path d="M36 74C36 74 62 48 62 29A26 26 0 1 0 10 29c0 19 26 45 26 45z" fill="#a8382a" stroke="#d8a14a" stroke-width="2.5"/>
+            <circle cx="36" cy="29" r="10.5" fill="#f6efe3"/>
+            <text x="36" y="33.5" text-anchor="middle" fill="#5c1a24" font-family="Georgia,serif" font-size="12" font-weight="bold">18</text>
+          </g>
+          <!-- etiquetas -->
+          <g font-family="Helvetica Neue,Helvetica,Arial,sans-serif" fill="#f6efe3">
+            <text x="306" y="202" font-size="21" font-weight="bold">La Marina</text>
+            <text x="306" y="226" font-size="15" opacity=".8">Avda. Virgen de la Montaña, 18</text>
+            <g opacity=".6" font-size="12">
+              <text x="34" y="212" font-size="15" transform="rotate(-19 34 212)">Avda. Virgen de la Montaña</text>
+              <text x="30" y="366" font-size="15">Cáceres</text>
+            </g>
+          </g>
+          <g stroke="#d8a14a" stroke-width="2" fill="none" opacity=".8">
+            <path d="M300 194 L288 180"/>
+          </g>
+        </svg>
+        <p class="pie">Mapa esquemático, sin escala. Orientativo: la referencia es el número 18 de la Avenida Virgen de la Montaña, en Cáceres.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Café Bar Restaurante La Marina</h4>
+        <p>Café, bar y restaurante familiar de cocina tradicional extremeña en Cáceres.</p>
+        <p style="margin-top:12px">Avda. Virgen de la Montaña, 18 · Cáceres</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="tel:+34927221769">927 22 17 69</a></li>
+          <li><a href="mailto:cafebarlamarina@hotmail.com">cafebarlamarina@hotmail.com</a></li>
+          <li>Consultar horario</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Secciones</h4>
+        <ul>
+          <li><a href="#casa">La casa</a></li>
+          <li><a href="#carta">Qué servimos</a></li>
+          <li><a href="#reservar">Cómo reservar</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</span>
+      <a href="https://moderniza.es/?o=correo">moderniza.es</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Óptica Cuéllar · Propuesta de diseño — moderniza</title>
+<meta name="description" content="Propuesta de rediseño web para Óptica Cuéllar, centro óptico y audiológico en Cuéllar (Segovia). Maqueta no oficial presentada por moderniza.">
+<meta name="author" content="moderniza — Ángel Rubio">
+<meta name="robots" content="noindex, nofollow">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+:root{
+  --tinta:#0b1f2a;
+  --tinta-2:#143d4f;
+  --agua:#0e7f91;
+  --agua-cl:#2ba9b8;
+  --arena:#f5f1ea;
+  --papel:#ffffff;
+  --gris:#5d6f78;
+  --linea:rgba(11,31,42,.10);
+  --barra:46px;
+  --sans:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+body{
+  font-family:var(--sans);
+  color:var(--tinta);
+  background:var(--papel);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.02em;font-weight:700}
+p{margin:0}
+
+/* ---------- barra fija ---------- */
+.barra{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  min-height:var(--barra);
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(90deg,#0b1f2a,#143d4f 55%,#0e7f91);
+  color:#eaf6f8;
+  font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+  padding:9px 16px;text-align:center;
+  border-bottom:1px solid rgba(255,255,255,.14);
+}
+.barra span{display:inline-block;max-width:100%}
+body{padding-top:var(--barra)}
+
+/* ---------- utilidades ---------- */
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 24px}
+.sec{padding:84px 0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--agua);font-weight:700;margin-bottom:18px;
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--agua);display:block;flex:none}
+
+/* ---------- nav marca ---------- */
+.cab{
+  position:relative;z-index:90;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--linea);
+}
+.cab .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.logo small{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gris);font-weight:600}
+.nav{display:flex;gap:26px;font-size:14.5px;color:var(--tinta-2);text-decoration:none}
+.nav a{text-decoration:none;opacity:.85}
+.nav a:hover{opacity:1;color:var(--agua)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 22px;border-radius:999px;text-decoration:none;
+  font-weight:700;font-size:15px;white-space:nowrap;
+}
+.btn-pri{background:linear-gradient(135deg,var(--agua),var(--tinta-2));color:#fff;box-shadow:0 10px 24px -12px rgba(14,127,145,.9)}
+.btn-pri:hover{filter:brightness(1.08)}
+.btn-sec{border:1.5px solid rgba(11,31,42,.22);color:var(--tinta)}
+.btn-sm{padding:10px 18px;font-size:14px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(165deg,#eef7f8 0%,#f7f4ee 55%,#e7f1f4 100%)}
+.hero::after{
+  content:"";position:absolute;inset:auto -140px -220px auto;width:620px;height:620px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,rgba(43,169,184,.35),rgba(43,169,184,0) 68%);
+  pointer-events:none;
+}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:76px;padding-bottom:76px}
+.hero h1{font-size:clamp(32px,4.4vw,56px)}
+.hero h1 em{font-style:normal;color:var(--agua)}
+.hero p.lead{font-size:clamp(16px,1.3vw,19px);color:var(--gris);margin-top:20px;max-width:46ch}
+.acciones{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.mini{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;font-size:13.5px;color:var(--tinta-2)}
+.mini span{display:inline-flex;align-items:center;gap:8px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--agua-cl);flex:none}
+
+/* tarjeta visual hero */
+.visual{
+  position:relative;border-radius:26px;overflow:hidden;
+  background:linear-gradient(150deg,#0b1f2a,#143d4f 48%,#0e7f91);
+  padding:30px;color:#eaf6f8;min-height:340px;
+  box-shadow:0 34px 60px -34px rgba(11,31,42,.6);
+}
+.visual h3{font-size:17px;letter-spacing:.02em}
+.visual p{font-size:13.5px;color:rgba(234,246,248,.72);margin-top:8px}
+.visual .anillo{position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;border:1px solid rgba(255,255,255,.18)}
+.visual .anillo.b{right:-30px;top:-30px;width:150px;height:150px;border-color:rgba(255,255,255,.12)}
+.ojo{display:block;margin:22px auto 0;width:100%;max-width:300px;height:auto}
+.visual .tags{display:flex;gap:18px;margin-top:22px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(234,246,248,.6);flex-wrap:wrap}
+
+/* ---------- franja ---------- */
+.franja{background:var(--tinta);color:#dceef1;padding:22px 0}
+.franja .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:center;font-size:13.5px;letter-spacing:.04em;text-align:center}
+.franja strong{color:#fff}
+
+/* ---------- servicios ---------- */
+.grid-serv{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:42px}
+.card{
+  border:1px solid var(--linea);border-radius:20px;padding:26px 24px;background:#fff;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -28px rgba(11,31,42,.5);border-color:rgba(14,127,145,.35)}
+.card .ico{
+  width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(140deg,#e3f3f6,#f5f1ea);margin-bottom:18px;
+}
+.card h3{font-size:17.5px}
+.card p{font-size:14.5px;color:var(--gris);margin-top:9px}
+.card.ancha{grid-column:span 4;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:linear-gradient(120deg,#f7f4ee,#eef7f8)}
+.card.ancha .ico{margin-bottom:0}
+
+/* ---------- pasos ---------- */
+.visita{background:var(--arena)}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px;counter-reset:p}
+.paso{background:#fff;border-radius:20px;padding:28px 26px;border:1px solid var(--linea);position:relative}
+.paso .num{
+  width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--agua),var(--tinta-2));color:#fff;font-weight:700;font-size:16px;margin-bottom:16px;
+}
+.paso h3{font-size:17px}
+.paso p{font-size:14.5px;color:var(--gris);margin-top:9px}
+
+/* ---------- contacto ---------- */
+.contacto .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:start}
+.datos{display:grid;gap:14px;margin-top:30px}
+.dato{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--linea);border-radius:16px;padding:16px 18px;background:#fff}
+.dato .ico{width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,#e3f3f6,#f5f1ea);display:flex;align-items:center;justify-content:center;flex:none}
+.dato h4{margin:0;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);font-weight:700}
+.dato a,.dato p{font-size:16px;color:var(--tinta);text-decoration:none;font-weight:600;word-break:break-word}
+.dato a:hover{color:var(--agua)}
+.mapa{border:1px solid var(--linea);border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#eef7f8,#f7f4ee)}
+.mapa svg{display:block;width:100%;height:auto}
+.mapa .cap{padding:14px 18px;font-size:13px;color:var(--gris);border-top:1px solid var(--linea);background:#fff}
+
+/* ---------- cta final ---------- */
+.cta{background:linear-gradient(135deg,#0b1f2a,#143d4f 55%,#0e7f91);color:#eaf6f8;text-align:center}
+.cta h2{font-size:clamp(26px,3.2vw,40px);color:#fff}
+.cta p{color:rgba(234,246,248,.78);margin:16px auto 0;max-width:52ch;font-size:16px}
+.cta .acciones{justify-content:center}
+.cta .btn-sec{border-color:rgba(255,255,255,.4);color:#fff}
+
+/* ---------- pie ---------- */
+.pie{background:#081821;color:#9fb6bf;padding:56px 0 34px;font-size:14px}
+.pie .top{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:34px}
+.pie h4{color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px}
+.pie a{color:#cfe3e8;text-decoration:none;word-break:break-word}
+.pie a:hover{color:#fff;text-decoration:underline}
+.pie ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.pie .legal{
+  margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;font-size:13px;
+}
+.pie .legal strong{color:#fff;font-weight:700}
+
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;gap:38px}
+  .grid-serv{grid-template-columns:repeat(2,1fr)}
+  .card.ancha{grid-column:span 2}
+  .contacto .wrap{grid-template-columns:1fr;gap:34px}
+  .pie .top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .nav{display:none}
+  .pasos{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  :root{--barra:62px}
+  .sec{padding:58px 0}
+  .wrap{padding:0 18px}
+  .hero .wrap{padding-top:48px;padding-bottom:52px}
+  .grid-serv{grid-template-columns:1fr}
+  .card.ancha{grid-column:span 1;grid-template-columns:1fr}
+  .pie .top{grid-template-columns:1fr}
+  .barra{font-size:11px;letter-spacing:.05em;line-height:1.45}
+  .acciones .btn{width:100%}
+  .acciones{gap:10px}
+  .visual{padding:22px;min-height:0}
+  .franja .wrap{gap:10px 20px;font-size:12.5px}
+}
+</style>
+</head>
+<body>
+
+<div class="barra"><span>Propuesta de diseño · maqueta no oficial · moderniza · Ángel Rubio</span></div>
+
+<header class="cab">
+  <div class="wrap">
+    <div class="logo">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ba9b8"/><stop offset="1" stop-color="#143d4f"/></linearGradient></defs>
+        <rect width="34" height="34" rx="10" fill="url(#lg)"/>
+        <path d="M6 17c3.2-4.4 7-6.6 11-6.6S24.8 12.6 28 17c-3.2 4.4-7 6.6-11 6.6S9.2 21.4 6 17z" fill="none" stroke="#fff" stroke-width="1.6"/>
+        <circle cx="17" cy="17" r="3.4" fill="#fff"/>
+      </svg>
+      <span>Óptica Cuéllar<small>Centro óptico y audiológico</small></span>
+    </div>
+    <nav class="nav">
+      <a href="#servicios">Servicios</a>
+      <a href="#visita">Tu primera visita</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-pri btn-sm" href="tel:+34921143199">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.6 3h3l1.5 4-2 1.4a13 13 0 0 0 6.5 6.5l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3z"/></svg>
+      921 143 199
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Cuéllar · Segovia</span>
+      <h1>Cuida tu <em>vista</em> y tu <em>audición</em> cerca de casa</h1>
+      <p class="lead">Centro óptico y audiológico en la Calle Huertas de Cuéllar. Revisiones de salud visual, adaptación de lentes de contacto, audiología y gafas graduadas y de sol, con atención personal y seguimiento.</p>
+      <div class="acciones">
+        <a class="btn btn-pri" href="tel:+34921143199">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.6 3h3l1.5 4-2 1.4a13 13 0 0 0 6.5 6.5l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3z"/></svg>
+          Llamar al 921 143 199
+        </a>
+        <a class="btn btn-sec" href="#servicios">Ver servicios</a>
+      </div>
+      <div class="mini">
+        <span><i class="dot"></i> Salud visual</span>
+        <span><i class="dot"></i> Audiología</span>
+        <span><i class="dot"></i> Lentes de contacto</span>
+      </div>
+    </div>
+
+    <div class="visual">
+      <div class="anillo"></div><div class="anillo b"></div>
+      <h3>Revisión visual y auditiva</h3>
+      <p>Una cita, una exploración completa y una explicación clara de lo que necesitas.</p>
+      <svg class="ojo" viewBox="0 0 300 150" aria-hidden="true">
+        <defs>
+          <linearGradient id="iris" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fe3ef"/><stop offset="1" stop-color="#0e7f91"/></linearGradient>
+          <radialGradient id="glow" cx="50%" cy="50%"><stop offset="0" stop-color="rgba(127,227,239,.45)"/><stop offset="1" stop-color="rgba(127,227,239,0)"/></radialGradient>
+        </defs>
+        <circle cx="150" cy="75" r="72" fill="url(#glow)"/>
+        <path d="M22 75c38-48 84-62 128-62s90 14 128 62c-38 48-84 62-128 62S60 123 22 75z" fill="none" stroke="rgba(234,246,248,.55)" stroke-width="2.2"/>
+        <circle cx="150" cy="75" r="40" fill="url(#iris)" opacity=".92"/>
+        <circle cx="150" cy="75" r="16" fill="#071a22"/>
+        <circle cx="138" cy="63" r="6" fill="rgba(255,255,255,.85)"/>
+        <g stroke="rgba(234,246,248,.35)" stroke-width="1">
+          <path d="M150 20v-14M150 130v14M90 75H60M210 75h30"/>
+        </g>
+      </svg>
+      <div class="tags"><span>Vista</span><span>Audición</span><span>Seguimiento</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="franja">
+  <div class="wrap">
+    <span><strong>Calle Huertas, 8</strong> · 40200 Cuéllar (Segovia)</span>
+    <span><strong>921 143 199</strong> · 672 877 841</span>
+    <span>Cita previa por teléfono</span>
+  </div>
+</div>
+
+<section class="sec" id="servicios">
+  <div class="wrap">
+    <span class="eyebrow">Servicios</span>
+    <h2 style="font-size:clamp(26px,3.2vw,40px);max-width:20ch">Todo lo que tu vista y tu oído necesitan, en el mismo centro</h2>
+    <div class="grid-serv">
+
+      <article class="card">
+        <div class="ico">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0e7f91" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1.5 12S5 5.5 12 5.5 22.5 12 22.5 12 19 18.5 12 18.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.3"/></svg>
+        </div>
+        <h3>Salud visual</h3>
+        <p>Exámenes de la visión y control de la graduación para detectar cambios a tiempo y recomendar la corrección adecuada.</p>
+      </article>
+
+      <article class="card">
+        <div class="ico">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0e7f91" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5a5.5 5.5 0 0 1 11 0c0 3-2.1 4.2-3.3 5.6-1 1.2-.9 2.1-1.2 3.1-.4 1.3-1.3 2.3-2.8 2.3-1.7 0-2.9-1.3-2.9-3"/><path d="M9.6 9.6a2.5 2.5 0 0 1 4.9.6c0 1.5-1.2 2.2-2 3"/></svg>
+        </div>
+        <h3>Audiología</h3>
+        <p>Valoración de la audición y asesoramiento sobre soluciones auditivas, con adaptación y revisiones de seguimiento.</p>
+      </article>
+
+      <article class="card">
+        <div class="ico">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0e7f91" stroke-width="1.8" aria-hidden="true"><path d="M12 3.5c4.4 0 7.5 3.6 7.5 8.2S16.4 20.5 12 20.5 4.5 16.3 4.5 11.7 7.6 3.5 12 3.5z"/><path d="M7.6 9.2c1-1.6 2.6-2.5 4.4-2.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Lentes de contacto</h3>
+        <p>Adaptación personalizada de lentes de contacto, enseñanza de manejo e higiene y controles periódicos.</p>
+      </article>
+
+      <article class="card">
+        <div class="ico">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0e7f91" stroke-width="1.8" aria-hidden="true"><circle cx="6.2" cy="14.5" r="3.6"/><circle cx="17.8" cy="14.5" r="3.6"/><path d="M9.8 14.5c.7-1 3.7-1 4.4 0M2.6 12.2 4.4 8.2h3M21.4 12.2 19.6 8.2h-3" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Gafas graduadas y de sol</h3>
+        <p>Selección de monturas y lentes según tu graduación y tu día a día, con montaje, ajuste y puesta a punto.</p>
+      </article>
+
+      <article class="card ancha">
+        <div class="ico">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0e7f91" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-7.5-10A7.5 7.5 0 0 1 12 3.5 7.5 7.5 0 0 1 19.5 11c0 5.4-7.5 10-7.5 10z"/><circle cx="12" cy="11" r="2.6"/></svg>
+        </div>
+        <div>
+          <h3>Atención de barrio, seguimiento de verdad</h3>
+          <p>En Óptica Cuéllar te atiende siempre el mismo equipo, en la Calle Huertas, 8. Si necesitas ajustar tus gafas, revisar la adaptación de tus lentes o volver a comprobar tu audición, pasas por el centro y lo resolvemos sin complicaciones.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec visita" id="visita">
+  <div class="wrap">
+    <span class="eyebrow">Tu primera visita</span>
+    <h2 style="font-size:clamp(26px,3.2vw,40px);max-width:18ch">Así de sencillo es empezar</h2>
+    <div class="pasos">
+      <article class="paso">
+        <div class="num">1</div>
+        <h3>Pide tu cita</h3>
+        <p>Llama al 921 143 199 o al 672 877 841 y cuéntanos qué necesitas: una revisión de la vista, de la audición o un ajuste de tus gafas.</p>
+      </article>
+      <article class="paso">
+        <div class="num">2</div>
+        <h3>Revisión en el centro</h3>
+        <p>Te esperamos en la Calle Huertas, 8. Hacemos la exploración que corresponda y te explicamos los resultados con calma.</p>
+      </article>
+      <article class="paso">
+        <div class="num">3</div>
+        <h3>Solución y seguimiento</h3>
+        <p>Elegimos juntos la opción que mejor encaja contigo y fijamos las revisiones necesarias para comprobar que todo va bien.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec contacto" id="contacto">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Contacto</span>
+      <h2 style="font-size:clamp(26px,3.2vw,40px);max-width:16ch">Estamos en el centro de Cuéllar</h2>
+      <div class="datos">
+        <div class="dato">
+          <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0e7f91" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6.6 3h3l1.5 4-2 1.4a13 13 0 0 0 6.5 6.5l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3z"/></svg></div>
+          <div>
+            <h4>Teléfonos</h4>
+            <a href="tel:+34921143199">921 143 199</a><br>
+            <a href="tel:+34672877841">672 877 841</a>
+          </div>
+        </div>
+        <div class="dato">
+          <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0e7f91" stroke-width="1.9" aria-hidden="true"><path d="M12 21s-7.5-4.6-7.5-10A7.5 7.5 0 0 1 12 3.5 7.5 7.5 0 0 1 19.5 11c0 5.4-7.5 10-7.5 10z"/><circle cx="12" cy="11" r="2.6"/></svg></div>
+          <div>
+            <h4>Dirección</h4>
+            <p>Calle Huertas, 8 · 40200 Cuéllar (Segovia)</p>
+          </div>
+        </div>
+        <div class="dato">
+          <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0e7f91" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.2 2" stroke-linecap="round"/></svg></div>
+          <div>
+            <h4>Horario</h4>
+            <p>Consultar horario</p>
+          </div>
+        </div>
+        <div class="dato">
+          <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0e7f91" stroke-width="1.9" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="2.4"/><path d="m3.4 6.6 8.6 6 8.6-6" stroke-linecap="round"/></svg></div>
+          <div>
+            <h4>Email</h4>
+            <a href="mailto:opticacuellar@gmail.com">opticacuellar@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mapa">
+      <svg viewBox="0 0 600 420" role="img" aria-label="Mapa esquemático de la zona de la Calle Huertas, 8, en Cuéllar (Segovia)">
+        <rect width="600" height="420" fill="#eef7f8"/>
+        <g fill="#e3ece4">
+          <rect x="30" y="30" width="150" height="110" rx="8"/>
+          <rect x="400" y="40" width="170" height="90" rx="8"/>
+          <rect x="60" y="290" width="140" height="100" rx="8"/>
+          <rect x="420" y="270" width="150" height="120" rx="8"/>
+        </g>
+        <g stroke="#cfdfe2" stroke-width="2" fill="none">
+          <rect x="30" y="30" width="150" height="110" rx="8"/>
+          <rect x="400" y="40" width="170" height="90" rx="8"/>
+          <rect x="60" y="290" width="140" height="100" rx="8"/>
+          <rect x="420" y="270" width="150" height="120" rx="8"/>
+        </g>
+        <!-- viales -->
+        <g stroke="#fdfcf9" stroke-width="26" stroke-linecap="round">
+          <path d="M0 210h600"/>
+          <path d="M300 0v420"/>
+          <path d="M0 330 H600"/>
+        </g>
+        <g stroke="#b9ccd1" stroke-width="1.6" stroke-dasharray="9 9" fill="none">
+          <path d="M0 210h600"/><path d="M300 0v420"/>
+        </g>
+        <text x="20" y="196" font-family="sans-serif" font-size="15" fill="#5d6f78" letter-spacing="1">CALLE HUERTAS</text>
+        <text x="312" y="70" font-family="sans-serif" font-size="14" fill="#8ba1a8" letter-spacing="1">CENTRO DE CUÉLLAR</text>
+        <!-- marcador -->
+        <g transform="translate(300 210)">
+          <circle r="46" fill="rgba(14,127,145,.14)"/>
+          <circle r="26" fill="rgba(14,127,145,.22)"/>
+          <g transform="translate(-15 -46)">
+            <path d="M15 0a15 15 0 0 1 15 15c0 11-15 27-15 27S0 26 0 15A15 15 0 0 1 15 0z" fill="#0e7f91"/>
+            <circle cx="15" cy="15" r="5.6" fill="#fff"/>
+          </g>
+          <text x="38" y="6" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0b1f2a">Óptica Cuéllar</text>
+          <text x="38" y="26" font-family="sans-serif" font-size="13" fill="#5d6f78">Calle Huertas, 8</text>
+        </g>
+      </svg>
+      <div class="cap">Mapa esquemático orientativo, no a escala. Dirección exacta: Calle Huertas, 8 · 40200 Cuéllar (Segovia).</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec cta">
+  <div class="wrap">
+    <h2>¿Pedimos tu cita?</h2>
+    <p>Una llamada basta para reservar tu revisión visual o auditiva en Óptica Cuéllar.</p>
+    <div class="acciones">
+      <a class="btn btn-pri" style="background:#fff;color:#0b1f2a;box-shadow:none" href="tel:+34921143199">Llamar al 921 143 199</a>
+      <a class="btn btn-sec" href="tel:+34672877841">O al 672 877 841</a>
+    </div>
+  </div>
+</section>
+
+<footer class="pie">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h4>Óptica Cuéllar</h4>
+        <p>Centro óptico y audiológico en Cuéllar (Segovia). Salud visual, lentes de contacto, audiología y gafas graduadas y de sol.</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="tel:+34921143199">921 143 199</a></li>
+          <li><a href="tel:+34672877841">672 877 841</a></li>
+          <li><a href="mailto:opticacuellar@gmail.com">opticacuellar@gmail.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Dónde estamos</h4>
+        <ul>
+          <li>Calle Huertas, 8</li>
+          <li>40200 Cuéllar (Segovia)</li>
+          <li>Consultar horario</li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span><strong>Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</strong></span>
+      <span><a href="https://moderniza.es/?o=correo">moderniza.es</a> · maqueta no oficial, sin vínculo comercial con el negocio</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

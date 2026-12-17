@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academia de Peluquería y Estética Carei · Propuesta de diseño — moderniza</title>
+<meta name="description" content="Maqueta de propuesta web para la Academia de Peluquería y Estética Carei (Tomelloso). Propuesta de rediseño no oficial presentada por moderniza.">
+<meta name="author" content="moderniza — Ángel Rubio">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    --tinta:#231118;
+    --tinta-2:#3c2029;
+    --crema:#fbf6f1;
+    --crema-2:#f3e8e0;
+    --vino:#7b2f45;
+    --vino-claro:#a94f68;
+    --oro:#c8a16a;
+    --rosa:#e9c9c4;
+    --linea:rgba(35,17,24,.12);
+    --maxw:1180px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+  body{
+    background:var(--crema);
+    color:var(--tinta);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:17px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding-top:40px;
+  }
+  img,svg{max-width:100%;display:block}
+  h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  /* ---------- barra fija ---------- */
+  .aviso{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    height:40px;display:flex;align-items:center;justify-content:center;
+    background:var(--tinta);color:#f6ece7;
+    font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;
+    border-bottom:1px solid rgba(200,161,106,.45);
+    padding:0 14px;text-align:center;
+  }
+  .aviso span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+
+  /* ---------- cabecera ---------- */
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:22px 0 18px;
+  }
+  .marca{display:flex;align-items:center;gap:12px;min-width:0}
+  .sello{
+    width:46px;height:46px;flex:0 0 46px;border-radius:50%;
+    background:linear-gradient(145deg,var(--vino),var(--tinta) 70%);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--oro);font-size:19px;font-weight:700;letter-spacing:.02em;
+    box-shadow:0 6px 18px rgba(123,47,69,.28);
+  }
+  .marca-txt{min-width:0}
+  .marca-txt strong{display:block;font-size:16px;line-height:1.15;letter-spacing:-.01em}
+  .marca-txt small{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--vino)}
+  .nav-cta{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--tinta);color:#fff;text-decoration:none;
+    padding:11px 18px;border-radius:999px;font-size:14.5px;font-weight:600;white-space:nowrap;
+  }
+  .nav-cta svg{width:15px;height:15px;fill:var(--oro)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;border-radius:26px;
+    background:
+      radial-gradient(130% 110% at 88% 8%, rgba(200,161,106,.30) 0%, rgba(200,161,106,0) 55%),
+      radial-gradient(120% 120% at 8% 92%, rgba(233,201,196,.42) 0%, rgba(233,201,196,0) 60%),
+      linear-gradient(135deg,#2b1420 0%,#55203a 48%,#7b2f45 100%);
+    color:#fdf7f3;padding:58px 44px 60px;margin-bottom:18px;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+  .eyebrow{
+    display:inline-block;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:#f0d7b9;border:1px solid rgba(240,215,185,.45);border-radius:999px;
+    padding:6px 14px;margin-bottom:22px;
+  }
+  .hero h1{font-size:clamp(30px,4.4vw,54px);margin-bottom:18px}
+  .hero h1 em{font-style:italic;color:var(--oro)}
+  .hero p.lead{font-size:17.5px;color:rgba(253,247,243,.84);max-width:46ch;margin-bottom:28px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+    padding:14px 24px;border-radius:999px;font-weight:700;font-size:16px;
+  }
+  .btn-oro{background:linear-gradient(135deg,#dcb87f,#c8a16a);color:#2b1420}
+  .btn-oro svg{width:17px;height:17px;fill:#2b1420}
+  .btn-linea{border:1px solid rgba(253,247,243,.5);color:#fdf7f3}
+  .hero-nota{margin-top:22px;font-size:13.5px;color:rgba(253,247,243,.6)}
+
+  .tijera{width:100%;height:auto}
+
+  /* ---------- tira ---------- */
+  .tira{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--linea);border:1px solid var(--linea);border-radius:18px;overflow:hidden;
+    margin-bottom:64px;
+  }
+  .tira div{background:var(--crema);padding:20px 22px}
+  .tira strong{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--vino);margin-bottom:5px}
+  .tira span{font-size:15px;color:var(--tinta-2)}
+
+  /* ---------- secciones ---------- */
+  section{scroll-margin-top:56px}
+  .sec{padding:16px 0 64px}
+  .sec-cab{max-width:62ch;margin-bottom:34px}
+  .sec-cab .kicker{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--vino);margin-bottom:12px;display:block}
+  .sec-cab h2{font-size:clamp(25px,3.1vw,36px);margin-bottom:14px}
+  .sec-cab p{color:var(--tinta-2)}
+
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .card{
+    background:#fff;border:1px solid var(--linea);border-radius:20px;padding:26px 22px 24px;
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .card .ico{
+    width:46px;height:46px;border-radius:14px;flex:0 0 auto;
+    background:linear-gradient(145deg,var(--crema-2),var(--rosa));
+    display:flex;align-items:center;justify-content:center;
+  }
+  .card .ico svg{width:24px;height:24px;stroke:var(--vino);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:18.5px}
+  .card p{font-size:15.2px;color:var(--tinta-2)}
+
+  /* ---------- pasos ---------- */
+  .pasos-bloque{
+    background:linear-gradient(160deg,#fff 0%,var(--crema-2) 100%);
+    border:1px solid var(--linea);border-radius:26px;padding:44px 40px;
+  }
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:30px}
+  .paso{position:relative;padding-top:8px}
+  .paso .num{
+    width:42px;height:42px;border-radius:50%;background:var(--tinta);color:var(--oro);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;margin-bottom:14px;
+  }
+  .paso h3{font-size:18.5px;margin-bottom:8px}
+  .paso p{font-size:15.2px;color:var(--tinta-2)}
+
+  /* ---------- contacto ---------- */
+  .contacto{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+  .datos{background:#fff;border:1px solid var(--linea);border-radius:22px;padding:30px 28px}
+  .dato{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--linea)}
+  .dato:last-child{border-bottom:0;padding-bottom:0}
+  .dato:first-child{padding-top:0}
+  .dato .ico{width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:var(--crema-2);display:flex;align-items:center;justify-content:center}
+  .dato .ico svg{width:19px;height:19px;stroke:var(--vino);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .dato strong{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--vino);margin-bottom:3px}
+  .dato a{font-size:17px;font-weight:600;text-decoration:none;word-break:break-word}
+  .dato span{font-size:16px;color:var(--tinta-2)}
+  .mapa{
+    background:#fff;border:1px solid var(--linea);border-radius:22px;padding:18px;
+  }
+  .mapa svg{width:100%;height:auto;border-radius:14px;display:block}
+  .mapa .pie{font-size:13px;color:var(--tinta-2);padding:12px 6px 2px}
+
+  /* ---------- pie ---------- */
+  footer{
+    background:var(--tinta);color:#efe3dc;margin-top:24px;padding:46px 0 34px;
+  }
+  .pie-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:start}
+  footer h3{font-size:19px;color:#fff;margin-bottom:10px}
+  footer p{font-size:15px;color:rgba(239,227,220,.75);margin-bottom:8px}
+  footer a{color:var(--oro);text-decoration:none;word-break:break-word}
+  .firma{
+    margin-top:34px;padding-top:20px;border-top:1px solid rgba(239,227,220,.18);
+    font-size:13.6px;color:rgba(239,227,220,.72);
+    display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:28px}
+    .hero-art{order:-1;max-width:260px}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .contacto{grid-template-columns:1fr}
+    .pie-grid{grid-template-columns:1fr}
+    .tira{grid-template-columns:1fr}
+    .pasos{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    body{font-size:16px;padding-top:54px}
+    .aviso{height:54px;font-size:11px;letter-spacing:.05em;line-height:1.3}
+    .aviso span{white-space:normal}
+    .wrap{padding:0 16px}
+    .nav{flex-direction:column;align-items:flex-start;gap:14px;padding:18px 0 14px}
+    .nav-cta{width:100%;justify-content:center}
+    .hero{padding:34px 22px 38px;border-radius:20px}
+    .hero-art{max-width:200px;margin:0 auto}
+    .hero p.lead{font-size:16.5px}
+    .btn{width:100%;justify-content:center}
+    .cards{grid-template-columns:1fr}
+    .pasos-bloque{padding:28px 20px}
+    .datos,.mapa{padding:20px 18px}
+    .sec{padding:8px 0 48px}
+    .firma{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<div class="aviso"><span>Propuesta de diseño · maqueta no oficial · moderniza · Ángel Rubio</span></div>
+
+<div class="wrap">
+  <header class="nav">
+    <div class="marca">
+      <div class="sello">C</div>
+      <div class="marca-txt">
+        <strong>Academia Carei</strong>
+        <small>Peluquería y Estética · Tomelloso</small>
+      </div>
+    </div>
+    <a class="nav-cta" href="tel:+34926506416">
+      <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1l-2.2 1.9z"/></svg>
+      926 506 416
+    </a>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Formación en peluquería y estética</span>
+        <h1>Aprende el oficio <em>con las manos</em>, en Tomelloso</h1>
+        <p class="lead">Academia de Peluquería y Estética Carei. Formación práctica en técnicas de peluquería y estética, en la Avda. Antonio Huertas de Tomelloso. Llámanos y te explicamos cómo funciona.</p>
+        <div class="btns">
+          <a class="btn btn-oro" href="tel:+34926506416">
+            <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1l-2.2 1.9z"/></svg>
+            Llamar al 926 506 416
+          </a>
+          <a class="btn btn-linea" href="#contacto">Cómo llegar</a>
+        </div>
+        <p class="hero-nota">Avda. Antonio Huertas, 85 · 13700 Tomelloso (Ciudad Real)</p>
+      </div>
+      <div class="hero-art">
+        <svg class="tijera" viewBox="0 0 320 320" role="img" aria-label="Ilustración de tijeras de peluquería">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f3dcc0"/><stop offset="1" stop-color="#c8a16a"/>
+            </linearGradient>
+            <linearGradient id="g2" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#e9c9c4" stop-opacity=".55"/>
+            </linearGradient>
+          </defs>
+          <circle cx="160" cy="160" r="128" fill="url(#g2)" opacity=".16"/>
+          <circle cx="160" cy="160" r="96" fill="none" stroke="url(#g1)" stroke-width="1.5" opacity=".7"/>
+          <g stroke="url(#g1)" stroke-width="7" fill="none" stroke-linecap="round">
+            <path d="M104 214 208 96"/>
+            <path d="M216 214 112 96"/>
+          </g>
+          <g fill="none" stroke="url(#g1)" stroke-width="7">
+            <circle cx="96" cy="234" r="22"/>
+            <circle cx="224" cy="234" r="22"/>
+          </g>
+          <circle cx="160" cy="155" r="7.5" fill="#c8a16a"/>
+          <g fill="none" stroke="#e9c9c4" stroke-width="3" stroke-linecap="round" opacity=".85">
+            <path d="M56 96c14-16 30-16 44 0"/>
+            <path d="M220 60c14-16 30-16 44 0"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="tira">
+    <div><strong>Dónde</strong><span>Avda. Antonio Huertas, 85 — Tomelloso</span></div>
+    <div><strong>Teléfono</strong><span>926 506 416</span></div>
+    <div><strong>Horario</strong><span>Consultar horario</span></div>
+  </div>
+
+  <!-- ÁREAS -->
+  <section class="sec" id="formacion">
+    <div class="sec-cab">
+      <span class="kicker">Áreas de formación</span>
+      <h2>Las dos ramas del oficio, en la misma academia</h2>
+      <p>Áreas generales del sector que se trabajan en una academia de peluquería y estética. Para conocer la oferta concreta disponible en cada momento, lo mejor es llamar y preguntar.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M7.8 16.2 17 5M16.2 16.2 7 5"/></svg></div>
+        <h3>Peluquería</h3>
+        <p>Corte, peinado y recogidos, lavado y cuidado del cabello, y el manejo de las herramientas del día a día en el salón.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5"/><path d="M8 13h7M8 16.5h5"/></svg></div>
+        <h3>Color y técnicas</h3>
+        <p>Trabajo con color y cambios de tono, mezclas, aplicación y los criterios para elegir la técnica adecuada en cada caso.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3.5c3 3.4 5 6 5 8.6a5 5 0 0 1-10 0c0-2.6 2-5.2 5-8.6z"/><path d="M12 15.5c-1.2 0-2-.8-2-2"/></svg></div>
+        <h3>Estética facial y corporal</h3>
+        <p>Cuidado de la piel, protocolos de tratamiento, higiene y preparación de cabina, y atención a la persona que se sienta delante.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M7 20V9.5C7 7 9 5 11.5 5S16 7 16 9.5V14"/><path d="M4.5 20h15"/><path d="M11.5 9.5v4.5"/></svg></div>
+        <h3>Manicura, pedicura y maquillaje</h3>
+        <p>Trabajo de manos y pies, acabados y maquillaje, con la práctica necesaria para coger soltura y ritmo de trabajo.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- MATRÍCULA -->
+  <section class="sec" id="matricula">
+    <div class="pasos-bloque">
+      <div class="sec-cab" style="margin-bottom:0">
+        <span class="kicker">Cómo es la matrícula</span>
+        <h2>Tres pasos, sin complicaciones</h2>
+        <p>Así sería el camino desde la primera llamada hasta empezar en la academia.</p>
+      </div>
+      <div class="pasos">
+        <div class="paso">
+          <div class="num">1</div>
+          <h3>Llamas y preguntas</h3>
+          <p>Una llamada al <a href="tel:+34926506416" style="color:var(--vino)">926 506 416</a> para contar qué te interesa y resolver tus dudas desde el principio.</p>
+        </div>
+        <div class="paso">
+          <div class="num">2</div>
+          <h3>Visitas la academia</h3>
+          <p>Te pasas por la Avda. Antonio Huertas, 85, conoces las instalaciones y ves de cerca cómo se trabaja.</p>
+        </div>
+        <div class="paso">
+          <div class="num">3</div>
+          <h3>Formalizas la matrícula</h3>
+          <p>Se concreta contigo la documentación y los detalles, y ya puedes incorporarte a la formación.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="sec" id="contacto">
+    <div class="sec-cab">
+      <span class="kicker">Contacto</span>
+      <h2>Estamos en Tomelloso</h2>
+      <p>Llama o acércate. Si prefieres escribir, también puedes hacerlo al correo de la academia.</p>
+    </div>
+    <div class="contacto">
+      <div class="datos">
+        <div class="dato">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1l-2.2 1.9z"/></svg></div>
+          <div><strong>Teléfono</strong><a href="tel:+34926506416">926 506 416</a></div>
+        </div>
+        <div class="dato">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+          <div><strong>Dirección</strong><span>Avda. Antonio Huertas, 85<br>13700 Tomelloso (Ciudad Real)</span></div>
+        </div>
+        <div class="dato">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg></div>
+          <div><strong>Horario</strong><span>Consultar horario</span></div>
+        </div>
+        <div class="dato">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 5.5L19.5 7"/></svg></div>
+          <div><strong>Correo</strong><a href="mailto:academia-carei@hotmail.com">academia-carei@hotmail.com</a></div>
+        </div>
+      </div>
+
+      <div class="mapa">
+        <svg viewBox="0 0 520 340" role="img" aria-label="Mapa esquemático de la ubicación de la academia en la Avenida Antonio Huertas, 85, Tomelloso">
+          <rect width="520" height="340" rx="14" fill="#f6efe8"/>
+          <g stroke="#e3d3c6" stroke-width="1">
+            <path d="M0 60h520M0 130h520M0 270h520M90 0v340M370 0v340"/>
+          </g>
+          <rect x="0" y="175" width="520" height="52" fill="#ded0c2"/>
+          <path d="M0 201h520" stroke="#fbf6f1" stroke-width="3" stroke-dasharray="22 16"/>
+          <rect x="300" y="0" width="34" height="340" fill="#e7dbd0"/>
+          <g fill="#efe4da" stroke="#e0d0c2">
+            <rect x="24" y="78" width="52" height="38" rx="4"/>
+            <rect x="120" y="78" width="70" height="38" rx="4"/>
+            <rect x="214" y="78" width="60" height="38" rx="4"/>
+            <rect x="394" y="78" width="86" height="38" rx="4"/>
+            <rect x="24" y="246" width="78" height="40" rx="4"/>
+            <rect x="140" y="246" width="54" height="40" rx="4"/>
+            <rect x="396" y="246" width="84" height="40" rx="4"/>
+          </g>
+          <text x="22" y="168" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#7b2f45" letter-spacing="1.6">AVDA. ANTONIO HUERTAS</text>
+          <text x="312" y="330" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#9b8676" transform="rotate(-90 312 330)">calle</text>
+          <g>
+            <rect x="196" y="238" width="128" height="52" rx="8" fill="#7b2f45"/>
+            <text x="260" y="262" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="bold" fill="#f7e9d9">Academia Carei</text>
+            <text x="260" y="279" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#e9c9c4">Nº 85</text>
+          </g>
+          <g>
+            <path d="M260 238v-18" stroke="#7b2f45" stroke-width="2"/>
+            <circle cx="260" cy="212" r="10" fill="#c8a16a"/>
+            <circle cx="260" cy="212" r="3.6" fill="#2b1420"/>
+          </g>
+        </svg>
+        <p class="pie">Mapa esquemático orientativo: situación aproximada de la academia sobre la Avda. Antonio Huertas, 85.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="pie-grid">
+      <div>
+        <h3>Academia de Peluquería y Estética Carei</h3>
+        <p>Avda. Antonio Huertas, 85 · 13700 Tomelloso (Ciudad Real)</p>
+        <p>Teléfono: <a href="tel:+34926506416">926 506 416</a></p>
+        <p>Correo: <a href="mailto:academia-carei@hotmail.com">academia-carei@hotmail.com</a></p>
+        <p>Horario: consultar horario.</p>
+      </div>
+      <div>
+        <h3>Sobre esta maqueta</h3>
+        <p>Maqueta de demostración, sin vínculo oficial con la academia. Los contenidos son de ejemplo y los datos de contacto son públicos.</p>
+        <p><a href="https://moderniza.es/?o=correo">moderniza.es</a></p>
+      </div>
+    </div>
+    <div class="firma">
+      <span>Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</span>
+      <a href="https://moderniza.es/?o=correo">https://moderniza.es/?o=correo</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
