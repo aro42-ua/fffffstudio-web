@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bar Tito · Abelón (Sayago) — propuesta de diseño · moderniza</title>
+<meta name="description" content="Maqueta no oficial de página web para Bar Tito, restaurante y bar con terraza en Abelón (Moral de Sayago), Zamora. Propuesta de diseño de moderniza.">
+<meta name="author" content="moderniza">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --tinto:#5c1f22;
+    --tinto-osc:#3d1416;
+    --barro:#c0652f;
+    --dorado:#d8a24a;
+    --crema:#f7f1e6;
+    --crema-2:#efe5d4;
+    --tierra:#2a211c;
+    --gris:#6c6057;
+    --linea:rgba(42,33,28,.14);
+    --barra:52px;
+    --sans:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    --serif:Georgia,"Times New Roman",Times,serif;
+  }
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--sans);color:var(--tierra);background:var(--crema);
+    line-height:1.65;overflow-x:hidden;max-width:100%;padding-top:var(--barra);
+  }
+  img,svg{max-width:100%;display:block}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.01em}
+  a{color:inherit}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* ---------- barra fija ---------- */
+  .aviso{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:var(--tinto-osc);color:#f1e3cd;
+    min-height:var(--barra);display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:8px 16px;
+    font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;
+    border-bottom:1px solid rgba(216,162,74,.35);
+  }
+  .aviso span{display:inline-block;max-width:100%}
+  .aviso b{color:var(--dorado);font-weight:600}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:var(--barra);z-index:90;
+    background:rgba(247,241,230,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--linea);
+  }
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+  .marca{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .marca .sello{width:38px;height:38px;flex:0 0 38px}
+  .marca .txt{display:flex;flex-direction:column;line-height:1.05}
+  .marca .txt b{font-family:var(--serif);font-size:20px;font-weight:400;letter-spacing:.02em}
+  .marca .txt small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+  .menu{display:flex;align-items:center;gap:26px}
+  .menu a{font-size:14px;text-decoration:none;color:var(--gris);letter-spacing:.02em}
+  .menu a:hover{color:var(--tinto)}
+  .btn{
+    display:inline-block;text-decoration:none;border-radius:999px;
+    font-weight:600;letter-spacing:.02em;white-space:nowrap;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-p{background:var(--tinto);color:#fff;padding:12px 22px;font-size:15px;box-shadow:0 6px 18px rgba(92,31,34,.26)}
+  .btn-s{border:1px solid rgba(42,33,28,.3);color:var(--tierra);padding:11px 21px;font-size:15px;background:transparent}
+  .nav .btn-p{padding:10px 18px;font-size:14px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;background:
+      radial-gradient(1100px 620px at 78% -10%, rgba(216,162,74,.34), transparent 62%),
+      radial-gradient(760px 520px at 8% 108%, rgba(192,101,47,.26), transparent 65%),
+      linear-gradient(170deg,#fbf6ec 0%, var(--crema) 45%, var(--crema-2) 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(rgba(92,31,34,.09) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;padding-top:68px;padding-bottom:88px}
+  .kicker{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--tinto);
+    background:rgba(216,162,74,.2);border:1px solid rgba(216,162,74,.5);
+    padding:7px 15px;border-radius:999px;margin-bottom:24px;
+  }
+  .kicker i{width:6px;height:6px;border-radius:50%;background:var(--barro);display:inline-block}
+  h1{font-size:clamp(40px,5.4vw,66px);margin-bottom:20px}
+  h1 em{font-style:italic;color:var(--tinto)}
+  .lead{font-size:18px;color:var(--gris);max-width:30em;margin-bottom:30px}
+  .acciones{display:flex;flex-wrap:wrap;gap:13px;align-items:center}
+  .tel-nota{font-size:13px;color:var(--gris);margin-top:16px}
+
+  /* escena SVG hero */
+  .escena{
+    border-radius:20px;overflow:hidden;
+    box-shadow:0 26px 60px rgba(61,20,22,.22);
+    border:1px solid rgba(92,31,34,.16);
+    background:#3d1416;
+  }
+  .escena svg{width:100%;height:auto}
+
+  /* tira de datos */
+  .tira{background:var(--tinto);color:#f3e6d2}
+  .tira .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;padding:0 24px}
+  .tira .celda{padding:24px 10px;text-align:center}
+  .tira .celda + .celda{border-left:1px solid rgba(243,230,210,.2)}
+  .tira .celda b{display:block;font-family:var(--serif);font-size:19px;margin-bottom:3px}
+  .tira .celda span{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.72}
+
+  /* ---------- secciones ---------- */
+  section{padding:88px 0}
+  .cab{max-width:36em;margin-bottom:46px}
+  .cab .eti{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--barro);margin-bottom:12px;display:block}
+  .cab h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:14px}
+  .cab p{color:var(--gris);font-size:16.5px}
+
+  .rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .carta{
+    background:#fff;border:1px solid var(--linea);border-radius:16px;padding:30px 26px;
+    box-shadow:0 2px 0 rgba(42,33,28,.04);
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .carta:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(61,20,22,.1);border-color:rgba(192,101,47,.42)}
+  .ico{width:50px;height:50px;border-radius:13px;background:linear-gradient(145deg,#fbeedb,#f2dcbd);display:flex;align-items:center;justify-content:center;margin-bottom:18px;border:1px solid rgba(192,101,47,.26)}
+  .carta h3{font-size:21px;margin-bottom:9px}
+  .carta p{font-size:15px;color:var(--gris)}
+
+  /* pasos */
+  .pasos-sec{background:linear-gradient(180deg,#fbf7ef,#f3ebdc)}
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;position:relative}
+  .paso{position:relative;padding-top:8px}
+  .paso .num{
+    width:54px;height:54px;border-radius:50%;background:var(--tinto);color:var(--dorado);
+    font-family:var(--serif);font-size:24px;display:flex;align-items:center;justify-content:center;
+    margin-bottom:18px;box-shadow:0 8px 20px rgba(92,31,34,.26);
+  }
+  .paso h3{font-size:20px;margin-bottom:8px}
+  .paso p{font-size:15px;color:var(--gris)}
+
+  /* contacto */
+  .contacto{background:var(--tierra);color:#efe4d5}
+  .contacto .cab h2{color:#fff}
+  .contacto .cab p{color:rgba(239,228,213,.72)}
+  .contacto .eti{color:var(--dorado)}
+  .cols{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:start}
+  .datos{display:flex;flex-direction:column;gap:4px}
+  .dato{display:flex;gap:16px;padding:19px 0;border-bottom:1px solid rgba(239,228,213,.16)}
+  .dato .ico-c{width:40px;height:40px;flex:0 0 40px;border-radius:11px;background:rgba(216,162,74,.16);border:1px solid rgba(216,162,74,.34);display:flex;align-items:center;justify-content:center}
+  .dato .et{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--dorado);margin-bottom:3px}
+  .dato .vl{font-size:17px;color:#fff;text-decoration:none;word-break:break-word}
+  a.vl:hover{color:var(--dorado)}
+  .dato .sub{font-size:13.5px;color:rgba(239,228,213,.6)}
+  .mapa{
+    border-radius:18px;overflow:hidden;border:1px solid rgba(216,162,74,.3);
+    background:#211a16;box-shadow:0 20px 44px rgba(0,0,0,.3);
+  }
+  .mapa svg{width:100%;height:auto}
+  .mapa-pie{padding:13px 18px;font-size:12.5px;color:rgba(239,228,213,.6);border-top:1px solid rgba(216,162,74,.22);background:rgba(0,0,0,.2)}
+  .cta-tel{margin-top:26px}
+
+  /* pie */
+  footer{background:var(--tinto-osc);color:rgba(241,227,205,.82);padding:52px 0 40px;font-size:14px}
+  .pie-top{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-start;padding-bottom:26px;border-bottom:1px solid rgba(216,162,74,.22)}
+  .pie-top .marca .txt b{color:#fff}
+  .pie-top .marca .txt small{color:rgba(241,227,205,.6)}
+  .pie-contacto{display:flex;flex-direction:column;gap:5px}
+  .pie-contacto a{color:rgba(241,227,205,.9);text-decoration:none;word-break:break-word}
+  .pie-contacto a:hover{color:var(--dorado)}
+  .creditos{padding-top:24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:13.5px}
+  .creditos p{color:rgba(241,227,205,.72)}
+  .creditos a.estudio{color:var(--dorado);text-decoration:none;border-bottom:1px solid rgba(216,162,74,.45);padding-bottom:1px}
+  .creditos a.estudio:hover{color:#fff}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:38px;padding-top:56px;padding-bottom:60px}
+    .rejilla,.pasos{grid-template-columns:1fr 1fr}
+    .cols{grid-template-columns:1fr;gap:34px}
+  }
+  @media (max-width:680px){
+    :root{--barra:62px}
+    .wrap{padding:0 18px}
+    .menu{display:none}
+    .nav .wrap{min-height:60px}
+    .aviso{font-size:11px;letter-spacing:.06em;line-height:1.45}
+    section{padding:58px 0}
+    .hero .wrap{padding-top:40px;padding-bottom:48px}
+    h1{font-size:34px}
+    .lead{font-size:16.5px}
+    .acciones{flex-direction:column;align-items:stretch}
+    .acciones .btn{text-align:center;width:100%}
+    .rejilla,.pasos{grid-template-columns:1fr;gap:16px}
+    .tira .wrap{grid-template-columns:1fr}
+    .tira .celda + .celda{border-left:0;border-top:1px solid rgba(243,230,210,.2)}
+    .tira .celda{padding:18px 6px}
+    .cab{margin-bottom:32px}
+    .creditos{flex-direction:column;align-items:flex-start;gap:8px}
+    .pie-top{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<div class="aviso"><span>Propuesta de diseño · maqueta no oficial · moderniza · Ángel Rubio</span></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="marca" href="#inicio">
+      <svg class="sello" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="#5c1f22"/>
+        <circle cx="24" cy="24" r="19" fill="none" stroke="#d8a24a" stroke-width="1.2"/>
+        <path d="M16 15h16v4c0 4.4-3.6 8-8 8s-8-3.6-8-8v-4z" fill="#d8a24a"/>
+        <path d="M32 16h3.2a3.2 3.2 0 0 1 0 6.4H32" fill="none" stroke="#d8a24a" stroke-width="1.6"/>
+        <path d="M24 27v6" stroke="#d8a24a" stroke-width="1.8"/>
+        <path d="M18 34h12" stroke="#d8a24a" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span class="txt"><b>Bar Tito</b><small>Abelón · Sayago</small></span>
+    </a>
+    <nav class="menu">
+      <a href="#inicio">La casa</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#visita">Tu primera visita</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-p" href="tel:+34633147508">633 147 508</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0">
+    <div class="wrap">
+      <div>
+        <span class="kicker"><i></i> Restaurante y bar con terraza</span>
+        <h1>La parada de <em>Sayago</em>, con la terraza puesta.</h1>
+        <p class="lead">Bar Tito está en Abelón, en pleno corazón de la comarca de Sayago (Zamora). Cocina de bar y restaurante, mesas dentro y terraza fuera, para comer, tomar algo o parar un rato de camino.</p>
+        <div class="acciones">
+          <a class="btn btn-p" href="tel:+34633147508">Llamar al 633 147 508</a>
+          <a class="btn btn-s" href="#contacto">Cómo llegar</a>
+        </div>
+        <p class="tel-nota">Para reservas de grupo o consultar el horario, lo más rápido es una llamada.</p>
+      </div>
+
+      <div class="escena">
+        <svg viewBox="0 0 520 400" role="img" aria-label="Ilustración de la terraza del bar al atardecer">
+          <defs>
+            <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3d1416"/>
+              <stop offset="48%" stop-color="#8c3a26"/>
+              <stop offset="100%" stop-color="#d8a24a"/>
+            </linearGradient>
+            <linearGradient id="suelo" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5a3b2a"/>
+              <stop offset="100%" stop-color="#2a1c15"/>
+            </linearGradient>
+            <linearGradient id="toldo" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#f7f1e6"/>
+              <stop offset="100%" stop-color="#e3d2b4"/>
+            </linearGradient>
+          </defs>
+          <rect width="520" height="400" fill="url(#cielo)"/>
+          <circle cx="400" cy="250" r="46" fill="#f3d99a" opacity=".55"/>
+          <!-- sierra / horizonte sayagués -->
+          <path d="M0 262 L70 232 L120 252 L185 212 L245 248 L310 224 L375 254 L440 234 L520 258 L520 290 L0 290 Z" fill="#4a241f" opacity=".85"/>
+          <!-- muro de piedra -->
+          <rect x="0" y="282" width="520" height="30" fill="#6b4a33" opacity=".7"/>
+          <g stroke="#2a1c15" stroke-width="1" opacity=".45">
+            <path d="M0 296h520M40 282v30M110 282v14M110 296v16M190 282v30M265 282v14M265 296v16M340 282v30M420 282v14M420 296v16M480 282v30"/>
+          </g>
+          <rect x="0" y="312" width="520" height="88" fill="url(#suelo)"/>
+          <!-- fachada -->
+          <rect x="22" y="120" width="190" height="170" fill="#4b2b22"/>
+          <rect x="34" y="150" width="58" height="72" rx="3" fill="#d8a24a" opacity=".55"/>
+          <rect x="106" y="150" width="58" height="72" rx="3" fill="#d8a24a" opacity=".35"/>
+          <rect x="60" y="238" width="48" height="52" rx="3" fill="#2a1c15"/>
+          <!-- toldo -->
+          <path d="M14 118 L220 118 L236 150 L4 150 Z" fill="url(#toldo)"/>
+          <g fill="#5c1f22" opacity=".85">
+            <path d="M24 150 L29 118 L54 118 L52 150 Z"/>
+            <path d="M80 150 L82 118 L107 118 L108 150 Z"/>
+            <path d="M136 150 L135 118 L160 118 L164 150 Z"/>
+            <path d="M192 150 L188 118 L213 118 L220 150 Z"/>
+          </g>
+          <!-- rótulo -->
+          <rect x="52" y="86" width="132" height="26" rx="5" fill="#2a1c15" stroke="#d8a24a" stroke-width="1"/>
+          <text x="118" y="104" font-family="Georgia,serif" font-size="15" fill="#d8a24a" text-anchor="middle" letter-spacing="2">BAR TITO</text>
+          <!-- guirnalda -->
+          <path d="M226 128 Q320 108 420 136 Q470 148 512 138" fill="none" stroke="#d8a24a" stroke-width="1.2" opacity=".7"/>
+          <g fill="#f3d99a">
+            <circle cx="258" cy="124" r="3.4"/><circle cx="300" cy="117" r="3.4"/><circle cx="344" cy="117" r="3.4"/>
+            <circle cx="388" cy="127" r="3.4"/><circle cx="432" cy="139" r="3.4"/><circle cx="478" cy="141" r="3.4"/>
+          </g>
+          <!-- mesas de terraza -->
+          <g>
+            <ellipse cx="300" cy="330" rx="56" ry="15" fill="#2a1c15" opacity=".4"/>
+            <rect x="252" y="286" width="96" height="9" rx="4" fill="#efe4d5"/>
+            <rect x="294" y="295" width="9" height="40" fill="#8a6a4e"/>
+            <rect x="272" y="333" width="54" height="7" rx="3" fill="#8a6a4e"/>
+            <rect x="286" y="268" width="10" height="20" rx="3" fill="#7d1f24"/>
+            <rect x="305" y="274" width="12" height="14" rx="2" fill="#d8a24a" opacity=".8"/>
+          </g>
+          <g>
+            <ellipse cx="438" cy="358" rx="62" ry="16" fill="#2a1c15" opacity=".4"/>
+            <rect x="386" y="310" width="104" height="10" rx="5" fill="#efe4d5"/>
+            <rect x="432" y="320" width="10" height="44" fill="#8a6a4e"/>
+            <rect x="408" y="362" width="58" height="8" rx="4" fill="#8a6a4e"/>
+            <circle cx="412" cy="302" r="9" fill="#f7f1e6" opacity=".9"/>
+            <rect x="452" y="292" width="11" height="22" rx="3" fill="#7d1f24"/>
+          </g>
+          <!-- sillas -->
+          <g fill="#6b4a33">
+            <rect x="196" y="296" width="9" height="46" rx="3"/><rect x="178" y="296" width="44" height="8" rx="3"/><rect x="178" y="272" width="8" height="30" rx="3"/>
+            <rect x="358" y="326" width="9" height="48" rx="3"/><rect x="340" y="326" width="48" height="8" rx="3"/><rect x="340" y="300" width="8" height="32" rx="3"/>
+          </g>
+          <!-- maceta -->
+          <path d="M44 356 l6 -26 h30 l6 26 z" fill="#b1562c"/>
+          <path d="M64 330 q-18 -22 -4 -38 q10 16 22 10 q-2 20 -18 28z" fill="#4e6b3a"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="tira">
+    <div class="wrap">
+      <div class="celda"><b>Terraza</b><span>Mesas al aire libre</span></div>
+      <div class="celda"><b>Abelón · Moral de Sayago</b><span>Comarca de Sayago, Zamora</span></div>
+      <div class="celda"><b>633 147 508</b><span>Consultar horario</span></div>
+    </div>
+  </div>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="wrap">
+      <div class="cab">
+        <span class="eti">Servicios</span>
+        <h2>Bar y restaurante, en el mismo sitio</h2>
+        <p>Lo que se espera de un bar de pueblo que además da de comer: barra para el café o la caña, comedor para sentarse con calma y terraza cuando acompaña el tiempo.</p>
+      </div>
+      <div class="rejilla">
+        <article class="carta">
+          <div class="ico">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5c1f22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 5h13v6a6.5 6.5 0 0 1-13 0V5z"/><path d="M17 6h2.5a2.5 2.5 0 0 1 0 5H17"/><path d="M3 21h16"/>
+            </svg>
+          </div>
+          <h3>Barra</h3>
+          <p>Cafés, refrescos, cervezas y vinos, para tomar algo rápido o quedarse un rato de charla.</p>
+        </article>
+        <article class="carta">
+          <div class="ico">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5c1f22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 3v8a2.5 2.5 0 0 0 5 0V3"/><path d="M8.5 11v10"/><path d="M17 3c-1.6 1.6-2 3.4-2 5.5 0 1.6.7 2.5 2 2.5v10"/>
+            </svg>
+          </div>
+          <h3>Restaurante</h3>
+          <p>Comedor para comer sentado, tanto si vas solo de paso como si sois varios a la mesa.</p>
+        </article>
+        <article class="carta">
+          <div class="ico">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5c1f22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10h18l-2-4H5z"/><path d="M12 10v11"/><path d="M7 21h10"/><path d="M12 6V3"/>
+            </svg>
+          </div>
+          <h3>Terraza</h3>
+          <p>Mesas fuera para los días buenos, una de las señas del local que recoge su ficha oficial de turismo.</p>
+        </article>
+        <article class="carta">
+          <div class="ico">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5c1f22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.6 14.4c3 .4 5.4 2.9 5.4 5.6"/>
+            </svg>
+          </div>
+          <h3>Grupos y celebraciones</h3>
+          <p>Comidas de varios comensales avisando por teléfono, para que esté todo preparado al llegar.</p>
+        </article>
+        <article class="carta">
+          <div class="ico">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5c1f22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 17V8a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v9"/><path d="M15 10h3l3 3.5V17h-6"/><circle cx="7.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/>
+            </svg>
+          </div>
+          <h3>Parada de ruta</h3>
+          <p>Punto de parada para quien recorre Sayago en coche, en bici o a pie por los caminos de la comarca.</p>
+        </article>
+        <article class="carta">
+          <div class="ico">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5c1f22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s-7-5.1-7-10a7 7 0 0 1 14 0c0 4.9-7 10-7 10z"/><circle cx="12" cy="11" r="2.6"/>
+            </svg>
+          </div>
+          <h3>En el centro del pueblo</h3>
+          <p>En la Calle Plaza de Abelón, fácil de encontrar y de aparcar cerca al llegar al pueblo.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASOS -->
+  <section id="visita" class="pasos-sec">
+    <div class="wrap">
+      <div class="cab">
+        <span class="eti">Tu primera visita</span>
+        <h2>Así de sencillo, en tres pasos</h2>
+        <p>Sin reservas complicadas ni formularios: un teléfono, una dirección y la mesa puesta.</p>
+      </div>
+      <div class="pasos">
+        <div class="paso">
+          <div class="num">1</div>
+          <h3>Llama antes de venir</h3>
+          <p>Una llamada al 633 147 508 para consultar el horario del día, confirmar la terraza o avisar de cuántos sois.</p>
+        </div>
+        <div class="paso">
+          <div class="num">2</div>
+          <h3>Llega a Abelón</h3>
+          <p>Calle Plaza, 3, en Abelón (Moral de Sayago). Está en el centro del pueblo, a pie de calle.</p>
+        </div>
+        <div class="paso">
+          <div class="num">3</div>
+          <h3>Siéntate y pide</h3>
+          <p>Barra, comedor o terraza, según el día y las ganas. Te cuentan en el momento qué hay para comer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="contacto">
+    <div class="wrap">
+      <div class="cab">
+        <span class="eti">Contacto</span>
+        <h2>Dónde estamos</h2>
+        <p>En Abelón, pedanía de Moral de Sayago, dentro de la comarca de Sayago, al oeste de la provincia de Zamora.</p>
+      </div>
+
+      <div class="cols">
+        <div class="datos">
+          <div class="dato">
+            <div class="ico-c">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d8a24a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.4 1.8.6 2.8.8a2 2 0 0 1 1.7 2z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="et">Teléfono</div>
+              <a class="vl" href="tel:+34633147508">633 147 508</a>
+              <div class="sub">Reservas, grupos y dudas, por llamada.</div>
+            </div>
+          </div>
+
+          <div class="dato">
+            <div class="ico-c">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d8a24a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s-7-5.1-7-10a7 7 0 0 1 14 0c0 4.9-7 10-7 10z"/><circle cx="12" cy="11" r="2.6"/>
+              </svg>
+            </div>
+            <div>
+              <div class="et">Dirección</div>
+              <div class="vl">Calle Plaza, 3 — Abelón (Moral de Sayago), 49254 Zamora</div>
+              <div class="sub">Comarca de Sayago.</div>
+            </div>
+          </div>
+
+          <div class="dato">
+            <div class="ico-c">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d8a24a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>
+              </svg>
+            </div>
+            <div>
+              <div class="et">Horario</div>
+              <div class="vl">Consultar horario</div>
+              <div class="sub">Lo confirmamos por teléfono según el día.</div>
+            </div>
+          </div>
+
+          <div class="dato" style="border-bottom:0">
+            <div class="ico-c">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d8a24a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10h18l-2-4H5z"/><path d="M12 10v11"/><path d="M7 21h10"/>
+              </svg>
+            </div>
+            <div>
+              <div class="et">Terraza</div>
+              <div class="vl">Sí, con mesas al aire libre</div>
+              <div class="sub">Dato recogido en su ficha del portal oficial de turismo.</div>
+            </div>
+          </div>
+
+          <div class="cta-tel">
+            <a class="btn btn-p" href="tel:+34633147508">Llamar al 633 147 508</a>
+          </div>
+        </div>
+
+        <div class="mapa">
+          <svg viewBox="0 0 560 420" role="img" aria-label="Mapa esquemático y abstracto de la situación del bar en el centro del pueblo">
+            <rect width="560" height="420" fill="#211a16"/>
+            <g opacity=".16" stroke="#d8a24a" stroke-width=".6">
+              <path d="M0 40h560M0 100h560M0 160h560M0 220h560M0 280h560M0 340h560M0 400h560"/>
+              <path d="M40 0v420M100 0v420M160 0v420M220 0v420M280 0v420M340 0v420M400 0v420M460 0v420M520 0v420"/>
+            </g>
+            <!-- manzanas -->
+            <g fill="#2e241d" stroke="#3d3028" stroke-width="1.5">
+              <rect x="54" y="52" width="130" height="92" rx="7"/>
+              <rect x="372" y="48" width="140" height="78" rx="7"/>
+              <rect x="56" y="246" width="118" height="110" rx="7"/>
+              <rect x="368" y="258" width="146" height="100" rx="7"/>
+              <rect x="226" y="40" width="104" height="66" rx="7"/>
+              <rect x="232" y="306" width="96" height="62" rx="7"/>
+            </g>
+            <!-- calles -->
+            <g stroke="#4a3a2e" stroke-width="26" stroke-linecap="round" fill="none">
+              <path d="M0 196 H560"/>
+              <path d="M204 0 V420"/>
+              <path d="M350 118 L350 420"/>
+              <path d="M0 118 L560 118" opacity=".55" stroke-width="16"/>
+            </g>
+            <g stroke="#d8a24a" stroke-width="1.4" stroke-dasharray="10 12" opacity=".55" fill="none">
+              <path d="M0 196 H560"/><path d="M204 0 V420"/>
+            </g>
+            <!-- plaza -->
+            <circle cx="272" cy="196" r="54" fill="#3a2d24" stroke="#5c4433" stroke-width="2"/>
+            <circle cx="272" cy="196" r="20" fill="#2e241d" stroke="#5c4433" stroke-width="1.5"/>
+            <text x="272" y="268" font-family="Georgia,serif" font-size="13" fill="#a8927a" text-anchor="middle" letter-spacing="2">PLAZA</text>
+            <!-- marcador bar -->
+            <g>
+              <circle cx="206" cy="150" r="30" fill="#5c1f22" opacity=".32"/>
+              <path d="M206 120 c-11 0-20 9-20 20 0 14 20 32 20 32s20-18 20-32c0-11-9-20-20-20z" fill="#7d1f24" stroke="#d8a24a" stroke-width="2"/>
+              <circle cx="206" cy="140" r="7.5" fill="#d8a24a"/>
+            </g>
+            <text x="206" y="96" font-family="Georgia,serif" font-size="17" fill="#f7f1e6" text-anchor="middle">Bar Tito</text>
+            <text x="206" y="114" font-family="Segoe UI,sans-serif" font-size="11.5" fill="#a8927a" text-anchor="middle" letter-spacing="1.5">CALLE PLAZA, 3</text>
+            <!-- rotulos de orientación -->
+            <text x="22" y="186" font-family="Segoe UI,sans-serif" font-size="10.5" fill="#8d7a66" letter-spacing="1.5">SALIDA DEL PUEBLO</text>
+            <text x="538" y="186" font-family="Segoe UI,sans-serif" font-size="10.5" fill="#8d7a66" letter-spacing="1.5" text-anchor="end">HACIA SAYAGO</text>
+            <text x="366" y="404" font-family="Segoe UI,sans-serif" font-size="10.5" fill="#8d7a66" letter-spacing="1.5">CASCO DEL PUEBLO</text>
+            <!-- brujula -->
+            <g transform="translate(506,366)">
+              <circle r="22" fill="#2a211c" stroke="#5c4433" stroke-width="1.4"/>
+              <path d="M0 -14 L5 3 L0 -1 L-5 3 Z" fill="#d8a24a"/>
+              <text y="16" font-family="Segoe UI,sans-serif" font-size="9" fill="#a8927a" text-anchor="middle">N</text>
+            </g>
+          </svg>
+          <div class="mapa-pie">Esquema orientativo del entorno, no es un mapa a escala.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pie-top">
+      <a class="marca" href="#inicio" style="text-decoration:none">
+        <svg class="sello" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="23" fill="#5c1f22"/>
+          <circle cx="24" cy="24" r="19" fill="none" stroke="#d8a24a" stroke-width="1.2"/>
+          <path d="M16 15h16v4c0 4.4-3.6 8-8 8s-8-3.6-8-8v-4z" fill="#d8a24a"/>
+          <path d="M32 16h3.2a3.2 3.2 0 0 1 0 6.4H32" fill="none" stroke="#d8a24a" stroke-width="1.6"/>
+          <path d="M24 27v6" stroke="#d8a24a" stroke-width="1.8"/>
+          <path d="M18 34h12" stroke="#d8a24a" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="txt"><b>Bar Tito</b><small>Restaurante y bar con terraza</small></span>
+      </a>
+      <div class="pie-contacto">
+        <a href="tel:+34633147508">633 147 508</a>
+        <a href="mailto:bartito.abelon@gmail.com">bartito.abelon@gmail.com</a>
+        <span>Calle Plaza, 3 — Abelón (Moral de Sayago), 49254 Zamora</span>
+        <span>Consultar horario</span>
+      </div>
+    </div>
+    <div class="creditos">
+      <p>Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</p>
+      <a class="estudio" href="https://moderniza.es/?o=correo">moderniza.es</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

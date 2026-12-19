@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Pelü · Peluquería y estética en Guadalajara — propuesta de diseño · moderniza</title>
+<meta name="description" content="Maqueta no oficial de web para La Pelü, peluquería y centro de estética en Guadalajara. Propuesta de diseño de moderniza — Ángel Rubio.">
+<meta name="author" content="moderniza">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  *,*::before,*::after{box-sizing:border-box;}
+  :root{
+    --ink:#20170f;
+    --ink-soft:#5d5048;
+    --cream:#fbf7f2;
+    --sand:#f1e6da;
+    --clay:#c8926d;
+    --clay-dark:#a5704c;
+    --plum:#4a2f33;
+    --line:rgba(74,47,51,.14);
+    --bar:46px;
+    --r:18px;
+  }
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    padding-top:var(--bar);
+  }
+  img,svg{max-width:100%;}
+  h1,h2,h3{line-height:1.12;margin:0;font-weight:600;letter-spacing:-.015em;}
+  p{margin:0;}
+  a{color:inherit;}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 28px;}
+  .sans{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  .eyebrow{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--clay-dark);font-weight:700;margin:0 0 18px;
+  }
+
+  /* ---------- barra fija ---------- */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:99;
+    min-height:var(--bar);
+    display:flex;align-items:center;justify-content:center;
+    background:var(--plum);color:#f6ece6;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:12px;letter-spacing:.06em;
+    padding:9px 16px;text-align:center;
+    border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .topbar span{display:inline-block;}
+
+  /* ---------- nav ---------- */
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:22px 0 10px;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand .mark{width:40px;height:40px;flex:0 0 40px;}
+  .brand b{font-size:22px;font-weight:600;letter-spacing:.01em;}
+  .brand small{display:block;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);}
+  .nav-links{display:flex;gap:26px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:13px;letter-spacing:.04em;}
+  .nav-links a{text-decoration:none;color:var(--ink-soft);padding:4px 0;border-bottom:1px solid transparent;}
+  .nav-links a:hover{color:var(--ink);border-bottom-color:var(--clay);}
+
+  /* ---------- botones ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:14px;font-weight:600;letter-spacing:.02em;
+    padding:14px 24px;border-radius:999px;text-decoration:none;
+    border:1px solid transparent;
+  }
+  .btn-main{background:var(--plum);color:#fdf7f2;}
+  .btn-main:hover{background:#5d3b40;}
+  .btn-ghost{border-color:var(--line);color:var(--ink);background:rgba(255,255,255,.55);}
+  .btn-ghost:hover{border-color:var(--clay);}
+
+  /* ---------- hero ---------- */
+  .hero{padding:48px 0 72px;}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center;}
+  .hero h1{font-size:clamp(38px,5.2vw,62px);}
+  .hero h1 em{font-style:italic;color:var(--clay-dark);}
+  .hero p.lead{margin-top:22px;font-size:19px;color:var(--ink-soft);max-width:34em;}
+  .hero-cta{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;}
+  .hero-note{margin-top:20px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:12.5px;color:var(--ink-soft);letter-spacing:.02em;}
+  .hero-art{
+    position:relative;border-radius:var(--r);overflow:hidden;
+    aspect-ratio:4/5;min-height:340px;
+    background:
+      radial-gradient(120% 90% at 18% 12%, #f7e3d2 0%, rgba(247,227,210,0) 60%),
+      radial-gradient(100% 80% at 88% 82%, #d7b7a4 0%, rgba(215,183,164,0) 62%),
+      linear-gradient(150deg,#e9cdb8 0%, #c79a79 48%, #7c4f49 100%);
+    box-shadow:0 26px 60px -34px rgba(74,47,51,.65);
+  }
+  .hero-art svg{position:absolute;inset:0;width:100%;height:100%;}
+  .hero-chip{
+    position:absolute;left:18px;bottom:18px;right:18px;
+    background:rgba(253,248,243,.93);border-radius:12px;padding:14px 16px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  .hero-chip strong{display:block;font-size:14px;letter-spacing:.02em;}
+  .hero-chip span{display:block;font-size:12px;color:var(--ink-soft);margin-top:3px;}
+
+  /* ---------- franja ---------- */
+  .strip{
+    background:var(--plum);color:#f3e7df;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  .strip .wrap{display:flex;gap:14px 44px;flex-wrap:wrap;justify-content:center;
+    padding-top:18px;padding-bottom:18px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;}
+  .strip span{opacity:.92;}
+
+  /* ---------- secciones ---------- */
+  section{padding:76px 0;}
+  section[id],[id]{scroll-margin-top:calc(var(--bar) + 16px);}
+  .sec-head{max-width:640px;margin-bottom:44px;}
+  .sec-head h2{font-size:clamp(28px,3.6vw,40px);}
+  .sec-head p{margin-top:16px;color:var(--ink-soft);}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--r);
+    padding:26px 24px 28px;display:flex;flex-direction:column;gap:14px;
+  }
+  .card .ico{width:46px;height:46px;border-radius:12px;background:var(--sand);
+    display:flex;align-items:center;justify-content:center;}
+  .card h3{font-size:21px;}
+  .card p{color:var(--ink-soft);font-size:15.5px;}
+  .card ul{margin:0;padding-left:18px;color:var(--ink-soft);font-size:15px;}
+  .card li{margin-bottom:5px;}
+
+  /* ---------- pasos ---------- */
+  .steps-sec{background:var(--sand);}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .step{background:var(--cream);border-radius:var(--r);padding:28px 24px;border:1px solid var(--line);}
+  .step .num{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--clay-dark);
+    display:block;margin-bottom:14px;
+  }
+  .step h3{font-size:20px;margin-bottom:10px;}
+  .step p{color:var(--ink-soft);font-size:15.5px;}
+
+  /* ---------- contacto ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch;}
+  .info{display:flex;flex-direction:column;gap:18px;}
+  .info-row{display:flex;gap:16px;align-items:flex-start;
+    padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:14px;}
+  .info-row .ico{width:38px;height:38px;flex:0 0 38px;border-radius:10px;background:var(--sand);
+    display:flex;align-items:center;justify-content:center;}
+  .info-row .k{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11px;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--clay-dark);font-weight:700;}
+  .info-row .v{font-size:18px;margin-top:4px;word-break:break-word;}
+  .info-row .v a{text-decoration:none;border-bottom:1px solid var(--clay);}
+  .info-row .v small{display:block;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:13px;color:var(--ink-soft);border:0;margin-top:4px;}
+  .map{
+    border-radius:var(--r);overflow:hidden;border:1px solid var(--line);
+    background:#f6ece2;min-height:330px;position:relative;display:flex;
+  }
+  .map svg{width:100%;height:100%;display:block;}
+  .map-cap{
+    position:absolute;left:14px;bottom:14px;right:14px;
+    background:rgba(251,247,242,.94);border-radius:10px;padding:10px 13px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12px;color:var(--ink-soft);
+  }
+
+  /* ---------- pie ---------- */
+  footer{background:var(--plum);color:#efe2da;padding:56px 0 40px;}
+  footer a{color:#f6e8de;}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:34px;}
+  footer h4{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11px;
+    letter-spacing:.2em;text-transform:uppercase;margin:0 0 14px;opacity:.65;font-weight:700;}
+  footer p{font-size:15.5px;opacity:.92;margin-bottom:6px;word-break:break-word;}
+  .foot-brand b{font-size:24px;}
+  .foot-note{
+    margin-top:42px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12.5px;
+    line-height:1.7;opacity:.82;
+  }
+  .foot-note a{text-decoration:underline;}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:36px;}
+    .cards,.steps{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;gap:26px;}
+  }
+  @media (max-width:560px){
+    body{font-size:16px;}
+    .wrap{padding:0 18px;}
+    section{padding:52px 0;}
+    .nav{padding:18px 0 6px;}
+    .nav-links{gap:16px;font-size:12px;}
+    .hero{padding:30px 0 48px;}
+    .hero p.lead{font-size:17px;}
+    .btn{padding:13px 20px;font-size:13.5px;}
+    .hero-cta .btn{flex:1 1 100%;justify-content:center;}
+    .hero-art{min-height:300px;aspect-ratio:1/1;}
+    .strip .wrap{gap:10px 22px;font-size:10.5px;letter-spacing:.14em;}
+    .sec-head{margin-bottom:30px;}
+    .map{min-height:300px;}
+    .info .btn-main{align-self:stretch !important;justify-content:center;}
+    .topbar{font-size:10.5px;letter-spacing:.03em;line-height:1.45;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar"><span>Propuesta de diseño · maqueta no oficial · moderniza · Ángel Rubio</span></div>
+
+<header class="wrap">
+  <div class="nav">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="#4a2f33"/>
+        <path d="M14 34c4-10 10-16 20-22" stroke="#e9c3a6" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M14 34c8-4 14-10 17-18" stroke="#c8926d" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <circle cx="14" cy="34" r="3.4" fill="#e9c3a6"/>
+      </svg>
+      <div>
+        <b>La Pelü</b>
+        <small>Peluquería y estética</small>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#visita">Tu primera visita</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" style="padding-top:34px;">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Guadalajara · Travesía de San Roque</p>
+        <h1>Peluquería y <em>centro de estética</em> en el centro de Guadalajara.</h1>
+        <p class="lead">Corte, color y cuidado del cabello junto a tratamientos faciales, capilares y manicura. Un mismo sitio para ponerte en buenas manos.</p>
+        <div class="hero-cta">
+          <a class="btn btn-main" href="tel:+34949235452">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            Pedir cita: 949 235 452
+          </a>
+          <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+        </div>
+        <p class="hero-note">Atención por teléfono · Travesía de San Roque, 31, Guadalajara</p>
+      </div>
+
+      <div class="hero-art">
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="#fdf3ea" stroke-opacity=".5" stroke-width="1.6">
+            <path d="M-20 360C70 300 90 200 60 90"/>
+            <path d="M20 390C120 330 140 210 110 70"/>
+            <path d="M60 420C170 360 190 220 160 60"/>
+            <path d="M420 150C330 210 320 320 350 430"/>
+            <path d="M380 120C290 190 280 320 312 450"/>
+          </g>
+          <circle cx="300" cy="120" r="78" fill="url(#g1)"/>
+          <circle cx="300" cy="120" r="48" fill="#fdf3ea" fill-opacity=".22"/>
+          <g stroke="#fdf3ea" stroke-opacity=".75" stroke-width="2" fill="none" stroke-linecap="round">
+            <circle cx="120" cy="150" r="13"/>
+            <circle cx="120" cy="196" r="13"/>
+            <path d="M131 158l72 52M131 188l72-52"/>
+            <path d="M203 210l34 24M203 158l34-24"/>
+          </g>
+          <g opacity=".85">
+            <ellipse cx="210" cy="420" rx="120" ry="26" fill="#3b2326" fill-opacity=".22"/>
+          </g>
+        </svg>
+        <div class="hero-chip">
+          <strong>Cita por teléfono, sin apps ni registros</strong>
+          <span>Llama y te confirmamos hueco al momento.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <span>Peluquería</span><span>Color</span><span>Tratamientos capilares</span><span>Faciales</span><span>Manicura</span>
+    </div>
+  </div>
+
+  <section id="servicios" class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Servicios</p>
+      <h2>Lo que puedes resolver en una sola visita</h2>
+      <p>Peluquería y estética bajo el mismo techo, para que no tengas que repartir el cuidado entre varios sitios.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="3" stroke="#a5704c" stroke-width="1.7"/><circle cx="6" cy="18" r="3" stroke="#a5704c" stroke-width="1.7"/><path d="M8.5 7.5L20 19M8.5 16.5L20 5" stroke="#a5704c" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Peluquería</h3>
+        <p>Corte, peinado y color adaptados a tu pelo y a tu rutina diaria.</p>
+        <ul>
+          <li>Corte y peinado</li>
+          <li>Color, mechas y matices</li>
+          <li>Recogidos para eventos</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c3.5 3.2 5.5 6 5.5 9a5.5 5.5 0 11-11 0c0-3 2-5.8 5.5-9z" stroke="#a5704c" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Tratamientos capilares</h3>
+        <p>Cuidado del cuero cabelludo y de la fibra capilar con diagnóstico previo.</p>
+        <ul>
+          <li>Hidratación y nutrición</li>
+          <li>Cuidado del cuero cabelludo</li>
+          <li>Rutina de mantenimiento en casa</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="#a5704c" stroke-width="1.7"/><path d="M9 10.5c.6-.8 1.5-.8 2.1 0M13 10.5c.6-.8 1.5-.8 2.1 0M9.5 14.5c1.6 1.2 3.4 1.2 5 0" stroke="#a5704c" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Estética facial</h3>
+        <p>Tratamientos faciales con limpieza, hidratación y consejo de rutina.</p>
+        <ul>
+          <li>Limpieza facial</li>
+          <li>Hidratación y luminosidad</li>
+          <li>Cuidado de cejas</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="3" width="8" height="13" rx="4" stroke="#a5704c" stroke-width="1.7"/><path d="M8 16h8v3a2 2 0 01-2 2h-4a2 2 0 01-2-2v-3z" stroke="#a5704c" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Manicura</h3>
+        <p>Manos cuidadas, con acabado natural o de color según lo que busques.</p>
+        <ul>
+          <li>Manicura y limado</li>
+          <li>Esmaltado</li>
+          <li>Cuidado de cutículas</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18c3-1 5-3 6-6M20 6c-3 1-5 3-6 6" stroke="#a5704c" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="2.4" stroke="#a5704c" stroke-width="1.7"/></svg>
+        </div>
+        <h3>Asesoramiento</h3>
+        <p>Te contamos qué necesita tu pelo o tu piel antes de empezar cualquier tratamiento.</p>
+        <ul>
+          <li>Diagnóstico en cabina</li>
+          <li>Plan de cuidados</li>
+          <li>Productos de mantenimiento</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" stroke="#a5704c" stroke-width="1.7"/><path d="M3.5 10h17M8 3.5v3M16 3.5v3" stroke="#a5704c" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Citas combinadas</h3>
+        <p>Peluquería y estética en la misma tarde, organizadas al reservar por teléfono.</p>
+        <ul>
+          <li>Varios servicios seguidos</li>
+          <li>Citas para dos personas</li>
+          <li>Preparación de eventos</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="visita" class="steps-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Tu primera visita</p>
+        <h2>Tres pasos y ya está</h2>
+        <p>Así funciona desde que llamas hasta que sales por la puerta.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="num">PASO 01</span>
+          <h3>Llamas y reservas</h3>
+          <p>Nos cuentas qué servicio quieres y buscamos el hueco que mejor te venga. Si tienes dudas, te orientamos por teléfono antes de cerrar la cita.</p>
+        </div>
+        <div class="step">
+          <span class="num">PASO 02</span>
+          <h3>Hablamos antes de empezar</h3>
+          <p>Al llegar valoramos tu pelo o tu piel y acordamos contigo el resultado que buscas, sin sorpresas a mitad del proceso.</p>
+        </div>
+        <div class="step">
+          <span class="num">PASO 03</span>
+          <h3>Te llevas el cuidado a casa</h3>
+          <p>Terminamos explicándote cómo mantener el resultado y, si procede, cuándo conviene volver.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Contacto</p>
+      <h2>Pide tu cita en La Pelü</h2>
+      <p>Estamos en Travesía de San Roque, en Guadalajara. La forma más rápida de reservar es llamarnos.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="info">
+        <div class="info-row">
+          <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z" stroke="#a5704c" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+          <div>
+            <div class="k">Teléfono</div>
+            <div class="v"><a href="tel:+34949235452">949 235 452</a></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z" stroke="#a5704c" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" stroke="#a5704c" stroke-width="1.7"/></svg></div>
+          <div>
+            <div class="k">Dirección</div>
+            <div class="v">Travesía de San Roque, 31<small>Guadalajara</small></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="#a5704c" stroke-width="1.7"/><path d="M12 7.5V12l3 2" stroke="#a5704c" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+          <div>
+            <div class="k">Horario</div>
+            <div class="v">Consultar horario<small>Te lo confirmamos al llamar al 949 235 452.</small></div>
+          </div>
+        </div>
+        <a class="btn btn-main" href="tel:+34949235452" style="align-self:flex-start;">Llamar ahora</a>
+      </div>
+
+      <div class="map">
+        <svg viewBox="0 0 520 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Dibujo esquemático de calles, no es un mapa real">
+          <rect width="520" height="420" fill="#f4e8dc"/>
+          <g fill="#ece854" opacity="0">
+            <rect width="1" height="1"/>
+          </g>
+          <!-- manzanas -->
+          <g fill="#e8d8c6">
+            <rect x="24" y="24" width="150" height="110" rx="8"/>
+            <rect x="214" y="24" width="120" height="110" rx="8"/>
+            <rect x="374" y="24" width="122" height="150" rx="8"/>
+            <rect x="24" y="174" width="110" height="130" rx="8"/>
+            <rect x="214" y="174" width="120" height="90" rx="8"/>
+            <rect x="374" y="214" width="122" height="90" rx="8"/>
+            <rect x="24" y="344" width="150" height="56" rx="8"/>
+            <rect x="214" y="304" width="120" height="96" rx="8"/>
+            <rect x="374" y="344" width="122" height="56" rx="8"/>
+          </g>
+          <!-- calles -->
+          <g stroke="#fdf6ee" stroke-width="18" stroke-linecap="round">
+            <path d="M194 0V420"/>
+            <path d="M354 0V420"/>
+            <path d="M0 154H520"/>
+            <path d="M0 324H520"/>
+          </g>
+          <g stroke="#d9c3ac" stroke-width="1.6" stroke-dasharray="7 9">
+            <path d="M194 0V420"/>
+            <path d="M0 154H520"/>
+          </g>
+          <!-- calle en diagonal -->
+          <path d="M134 420L354 154" stroke="#fdf6ee" stroke-width="14" stroke-linecap="round"/>
+          <!-- zona verde -->
+          <circle cx="94" cy="239" r="42" fill="#dcd0b8"/>
+          <path d="M94 258v-26M94 232l-11-11M94 236l12-12" stroke="#b6a483" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- marcador -->
+          <g transform="translate(252,136)">
+            <ellipse cx="0" cy="46" rx="22" ry="6" fill="#4a2f33" opacity=".18"/>
+            <path d="M0 44s-21-17-21-30a21 21 0 1142 0c0 13-21 30-21 30z" fill="#4a2f33"/>
+            <circle cx="0" cy="14" r="7.5" fill="#f3dcc9"/>
+          </g>
+          <text x="258" y="106" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#4a2f33">La Pelü</text>
+        </svg>
+        <div class="map-cap">Esquema orientativo de la zona. No es un mapa real ni a escala.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <b>La Pelü</b>
+        <p style="margin-top:10px;">Peluquería y centro de estética en Guadalajara.</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <p><a href="tel:+34949235452">949 235 452</a></p>
+        <p><a href="mailto:lapelucb@gmail.com">lapelucb@gmail.com</a></p>
+        <p>Consultar horario</p>
+      </div>
+      <div>
+        <h4>Dónde estamos</h4>
+        <p>Travesía de San Roque, 31</p>
+        <p>Guadalajara</p>
+      </div>
+    </div>
+    <p class="foot-note">
+      Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante<br>
+      <a href="https://moderniza.es/?o=correo">moderniza.es</a> · Maqueta no oficial sin relación con el negocio; los datos de contacto son públicos y el diseño es una propuesta.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
