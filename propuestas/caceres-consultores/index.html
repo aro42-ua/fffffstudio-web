@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cáceres Consultores · Asesoría de empresa en Santa Marta (Badajoz) — propuesta de moderniza</title>
+<meta name="description" content="Propuesta de rediseño web, no oficial, para Cáceres Consultores: asesoría fiscal, contable y laboral, correduría de seguros, formación y servicios inmobiliarios en Santa Marta (Badajoz). Maqueta elaborada por moderniza.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --ink:#0d1b2a;
+    --ink-2:#1b3047;
+    --slate:#4a5c70;
+    --line:#dfe4ea;
+    --paper:#ffffff;
+    --mist:#f4f6f9;
+    --gold:#9a7634;
+    --gold-soft:#c9a765;
+    --teal:#1f5f5b;
+    --radius:14px;
+    --wrap:1160px;
+    --ff:"Helvetica Neue",Helvetica,Arial,"Segoe UI",system-ui,sans-serif;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;font-family:var(--ff);color:var(--ink);background:var(--paper);
+    font-size:17px;line-height:1.65;overflow-x:hidden;
+  }
+  img,svg{max-width:100%}
+  h1,h2,h3{line-height:1.18;margin:0;letter-spacing:-.015em;font-weight:700}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;
+    color:var(--gold);margin-bottom:14px
+  }
+  .eyebrow.on-dark{color:var(--gold-soft)}
+
+  /* ---------- Cabecera fija ---------- */
+  .site-head{position:sticky;top:0;z-index:50}
+  .propuesta-bar{
+    background:var(--ink);color:#e9eef4;font-size:12.5px;letter-spacing:.04em;
+    border-bottom:1px solid rgba(255,255,255,.12)
+  }
+  .propuesta-bar .wrap{display:flex;justify-content:center;align-items:center;min-height:36px;padding-top:7px;padding-bottom:7px}
+  .propuesta-bar span{text-align:center}
+  .navbar{
+    background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line)
+  }
+  .navbar .wrap{display:flex;align-items:center;gap:18px;min-height:66px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto}
+  .brand .mark{width:34px;height:34px;flex:0 0 34px}
+  .brand-name{font-weight:700;font-size:16.5px;letter-spacing:-.01em;line-height:1.15}
+  .brand-sub{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--slate);line-height:1.2}
+  .nav-links{display:flex;gap:22px;font-size:14.5px}
+  .nav-links a{text-decoration:none;color:var(--ink-2);padding:4px 0;border-bottom:2px solid transparent}
+  .nav-links a:hover{border-bottom-color:var(--gold)}
+  .nav-tel{
+    text-decoration:none;font-weight:700;font-size:14.5px;color:#fff;background:var(--ink-2);
+    padding:10px 16px;border-radius:999px;white-space:nowrap
+  }
+  .nav-tel:hover{background:var(--teal)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:0;
+    position:relative;color:#eef2f7;overflow:hidden;
+    background:
+      radial-gradient(900px 480px at 82% 12%, rgba(201,167,101,.26), transparent 62%),
+      radial-gradient(700px 520px at 8% 88%, rgba(31,95,91,.35), transparent 60%),
+      linear-gradient(145deg,#0b1724 0%,#12263a 48%,#0d1b2a 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:56px 56px;
+  }
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center;padding-top:84px;padding-bottom:84px}
+  .hero h1{font-size:clamp(30px,4.2vw,50px);color:#fff}
+  .hero h1 em{font-style:normal;color:var(--gold-soft)}
+  .hero p.lead{margin-top:20px;font-size:clamp(16px,1.5vw,19px);color:#c9d4e0;max-width:46ch}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;
+    padding:14px 24px;border-radius:999px;font-size:16px;border:1.5px solid transparent;white-space:nowrap
+  }
+  .btn-primary{background:var(--gold-soft);color:#1a1205}
+  .btn-primary:hover{background:#dcbd80}
+  .btn-ghost{border-color:rgba(255,255,255,.4);color:#fff}
+  .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+  .hero-note{margin-top:22px;font-size:13.5px;color:#9fb0c2}
+  .hero-card{
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+    border-radius:var(--radius);padding:26px;backdrop-filter:blur(4px)
+  }
+  .hero-card h2{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-soft);font-weight:700}
+  .hero-card ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+  .hero-card li{display:flex;gap:11px;align-items:flex-start;font-size:15.5px;color:#dce4ec}
+  .tick{flex:0 0 18px;margin-top:4px}
+
+  /* ---------- Secciones ---------- */
+  section{padding:76px 0;scroll-margin-top:112px}
+  .sec-head{max-width:62ch;margin-bottom:40px}
+  .sec-head h2{font-size:clamp(25px,3vw,36px)}
+  .sec-head p{margin-top:14px;color:var(--slate);font-size:17px}
+  .mist{background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  .grid-serv{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px 26px;display:flex;flex-direction:column;gap:14px
+  }
+  .card .ico{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(140deg,#13293f,#1f5f5b)}
+  .card h3{font-size:19.5px}
+  .card p{color:var(--slate);font-size:15.5px}
+  .card ul{margin:0;padding-left:18px;color:var(--slate);font-size:15px;display:grid;gap:5px}
+
+  /* ---------- Pasos ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:paso}
+  .step{
+    background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold);
+    border-radius:var(--radius);padding:28px 26px
+  }
+  .step .num{
+    font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;
+    display:block;margin-bottom:10px
+  }
+  .step h3{font-size:20px;margin-bottom:10px}
+  .step p{color:var(--slate);font-size:15.5px}
+
+  /* ---------- Contacto ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+  .contact-list{display:grid;gap:18px;margin-top:4px}
+  .cline{display:flex;gap:14px;align-items:flex-start;padding-bottom:18px;border-bottom:1px solid var(--line)}
+  .cline:last-child{border-bottom:0;padding-bottom:0}
+  .cline .ico-s{flex:0 0 22px;margin-top:3px}
+  .cline .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);font-weight:700}
+  .cline .v{font-size:19px;font-weight:700;text-decoration:none;display:block;margin-top:3px;word-break:break-word}
+  .cline a.v:hover{color:var(--teal)}
+  .cline .v-small{font-size:17px;font-weight:600;margin-top:3px;display:block}
+  .map-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .map-card figcaption{margin-top:12px;font-size:13.5px;color:var(--slate)}
+  .map-card svg{display:block;width:100%;height:auto;border-radius:9px}
+
+  /* ---------- Pie ---------- */
+  footer{background:var(--ink);color:#c2cedb;padding:56px 0 34px;font-size:15px}
+  .foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:34px}
+  footer h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);margin:0 0 14px;font-weight:700}
+  footer a{color:#e4ebf2}
+  footer .fname{color:#fff;font-weight:700;font-size:18px;margin-bottom:8px}
+  footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .foot-bottom{
+    margin-top:38px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);
+    display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:13.5px;color:#9db0c2
+  }
+  .foot-bottom a{color:var(--gold-soft)}
+  .skip{position:absolute;left:-9999px}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1000px){
+    .hero .wrap{grid-template-columns:1fr;gap:38px;padding-top:62px;padding-bottom:62px}
+    .grid-serv,.steps{grid-template-columns:repeat(2,1fr)}
+    .contact-grid{grid-template-columns:1fr;gap:28px}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    section{padding:54px 0}
+    .grid-serv,.steps{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr;gap:26px}
+    .propuesta-bar{font-size:11.5px;letter-spacing:.02em;line-height:1.45}
+    .propuesta-bar .wrap{min-height:0;padding-top:6px;padding-bottom:6px}
+    .hero .wrap{padding-top:46px;padding-bottom:52px}
+    .navbar .wrap{min-height:60px;gap:12px}
+    .brand-sub{display:none}
+    .nav-tel{padding:9px 14px;font-size:13.5px}
+    .btn{width:100%;justify-content:center}
+    .hero-card{padding:22px 20px}
+    .card,.step{padding:24px 20px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+
+<header class="site-head">
+  <div class="propuesta-bar">
+    <div class="wrap"><span>Propuesta de diseño · maqueta no oficial · moderniza · Ángel Rubio</span></div>
+  </div>
+  <nav class="navbar" aria-label="Principal">
+    <div class="wrap">
+      <a class="brand" href="#inicio">
+        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="9" fill="#0d1b2a"/>
+          <path d="M11 27V13h3.2l5.3 8.6L24.8 13H28v14h-3V18.6l-4.3 6.9h-1.4L15 18.6V27z" fill="#c9a765"/>
+        </svg>
+        <span>
+          <span class="brand-name">Cáceres Consultores</span>
+          <span class="brand-sub">Santa Marta · Badajoz</span>
+        </span>
+      </a>
+      <div class="nav-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#metodo">Cómo trabajamos</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <a class="nav-tel" href="tel:+34924681469">924 681 469</a>
+    </div>
+  </nav>
+</header>
+
+<main id="contenido">
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow on-dark">Asesoría de empresa · Seguros · Formación · Inmobiliaria</p>
+      <h1>Su empresa, al día en lo <em>fiscal, lo contable y lo laboral</em>.</h1>
+      <p class="lead">Asesoramiento integral para autónomos, pymes y particulares en Santa Marta y su comarca, con correduría de seguros, formación y servicios inmobiliarios bajo un mismo techo.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="tel:+34924681469">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 3h3l1.5 4-2 1.4a12 12 0 0 0 5.5 5.5l1.4-2 4 1.5v3A2.6 2.6 0 0 1 17.4 19 14.4 14.4 0 0 1 5 6.6 2.6 2.6 0 0 1 6.6 3Z" stroke="#1a1205" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          Llamar al 924 681 469
+        </a>
+        <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+      </div>
+      <p class="hero-note">Calle Francisco Pizarro, 8 · 06150 Santa Marta (Badajoz) · Consultar horario</p>
+    </div>
+    <aside class="hero-card">
+      <h2>Áreas de trabajo</h2>
+      <ul>
+        <li><svg class="tick" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#c9a765" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Fiscal y tributario</li>
+        <li><svg class="tick" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#c9a765" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Contabilidad y cuentas anuales</li>
+        <li><svg class="tick" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#c9a765" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Laboral y nóminas</li>
+        <li><svg class="tick" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#c9a765" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Correduría de seguros</li>
+        <li><svg class="tick" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#c9a765" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Formación</li>
+        <li><svg class="tick" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#c9a765" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Servicios inmobiliarios</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Servicios</p>
+      <h2>Un despacho, seis áreas de trabajo</h2>
+      <p>Cada área se atiende de forma coordinada, de modo que una misma gestión se resuelve sin tener que repetir la información en varios sitios.</p>
+    </div>
+    <div class="grid-serv">
+
+      <article class="card">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h10v18H7z" stroke="#c9a765" stroke-width="1.6"/><path d="M9.5 7h5M9.5 10.5h5M9.5 14h2.5" stroke="#c9a765" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3>Asesoría fiscal</h3>
+        <p>Planificación y cumplimiento de las obligaciones tributarias del negocio y de sus titulares.</p>
+        <ul>
+          <li>Altas, modificaciones y bajas censales</li>
+          <li>Declaraciones periódicas y resúmenes anuales</li>
+          <li>Renta, sociedades y patrimonio</li>
+          <li>Atención a requerimientos de la Administración</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8" stroke="#c9a765" stroke-width="1.9" stroke-linecap="round"/><path d="M3 21h18" stroke="#c9a765" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3>Contabilidad</h3>
+        <p>Llevanza contable ordenada y al día, pensada para que el negocio sepa en qué punto está.</p>
+        <ul>
+          <li>Contabilidad de sociedades y autónomos</li>
+          <li>Libros oficiales y legalización</li>
+          <li>Cuentas anuales y depósito en el registro</li>
+          <li>Informes de situación para la gerencia</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3.2" stroke="#c9a765" stroke-width="1.7"/><path d="M3.5 19c.6-3.1 2.8-4.7 5.5-4.7S14 15.9 14.5 19" stroke="#c9a765" stroke-width="1.7" stroke-linecap="round"/><path d="M16 9h5M16 12.5h5" stroke="#c9a765" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+        <h3>Laboral</h3>
+        <p>Gestión de la relación con los trabajadores y con la Seguridad Social, mes a mes.</p>
+        <ul>
+          <li>Contratos, altas y bajas</li>
+          <li>Nóminas y seguros sociales</li>
+          <li>Partes de incapacidad temporal</li>
+          <li>Acompañamiento en inspecciones</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2 19 6v5.3c0 4.3-2.9 7.8-7 9.5-4.1-1.7-7-5.2-7-9.5V6l7-2.8Z" stroke="#c9a765" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" stroke="#c9a765" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Correduría de seguros</h3>
+        <p>Mediación independiente: se estudia el riesgo real y se compara antes de contratar.</p>
+        <ul>
+          <li>Seguros de empresa, comercio y responsabilidad civil</li>
+          <li>Hogar, vehículos y comunidades</li>
+          <li>Vida, salud y jubilación</li>
+          <li>Tramitación y seguimiento de siniestros</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8.5 12 4.5l9 4-9 4-9-4Z" stroke="#c9a765" stroke-width="1.7" stroke-linejoin="round"/><path d="M7 11v4.6c0 1.3 2.2 2.4 5 2.4s5-1.1 5-2.4V11" stroke="#c9a765" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+        <h3>Formación</h3>
+        <p>Acciones formativas para empresas y profesionales que necesitan ponerse al día.</p>
+        <ul>
+          <li>Formación para empresas y plantillas</li>
+          <li>Cursos de gestión y materia administrativa</li>
+          <li>Información sobre convocatorias y requisitos</li>
+          <li>Gestión documental de la formación</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11 12 4.5 20 11v8.5h-5.5V14h-5v5.5H4V11Z" stroke="#c9a765" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+        <h3>Servicios inmobiliarios</h3>
+        <p>Compraventa y alquiler acompañados de la parte fiscal y documental, que suele ser la complicada.</p>
+        <ul>
+          <li>Intermediación en compraventa y alquiler</li>
+          <li>Revisión de documentación y cargas</li>
+          <li>Contratos de arrendamiento</li>
+          <li>Tributación de la operación</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO TRABAJAMOS -->
+<section class="mist" id="metodo">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Cómo trabajamos</p>
+      <h2>Tres pasos, sin vueltas</h2>
+      <p>La forma de empezar es siempre la misma, tanto si se trata de una duda puntual como de traspasar toda la gestión del negocio.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <span class="num">Paso 01</span>
+        <h3>Primera conversación</h3>
+        <p>Nos cuenta su situación por teléfono o en el despacho. Escuchamos, preguntamos lo necesario y aclaramos qué áreas entran en juego.</p>
+      </article>
+      <article class="step">
+        <span class="num">Paso 02</span>
+        <h3>Revisión y propuesta</h3>
+        <p>Revisamos la documentación y le explicamos, en lenguaje claro, qué conviene hacer, en qué plazos y con qué obligaciones.</p>
+      </article>
+      <article class="step">
+        <span class="num">Paso 03</span>
+        <h3>Gestión y seguimiento</h3>
+        <p>Nos encargamos de los trámites y mantenemos el seguimiento, avisando de los vencimientos antes de que lleguen.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Contacto</p>
+      <h2>Hablemos de su caso</h2>
+      <p>Puede llamarnos a cualquiera de los dos teléfonos o acercarse al despacho, en el centro de Santa Marta.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-list">
+        <div class="cline">
+          <svg class="ico-s" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 3h3l1.5 4-2 1.4a12 12 0 0 0 5.5 5.5l1.4-2 4 1.5v3A2.6 2.6 0 0 1 17.4 19 14.4 14.4 0 0 1 5 6.6 2.6 2.6 0 0 1 6.6 3Z" stroke="#1f5f5b" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <div>
+            <span class="k">Teléfono fijo</span>
+            <a class="v" href="tel:+34924681469">924 681 469</a>
+          </div>
+        </div>
+        <div class="cline">
+          <svg class="ico-s" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2.6" width="10" height="18.8" rx="2.4" stroke="#1f5f5b" stroke-width="1.8"/><path d="M11 18.3h2" stroke="#1f5f5b" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <div>
+            <span class="k">Teléfono móvil</span>
+            <a class="v" href="tel:+34605078950">605 078 950</a>
+          </div>
+        </div>
+        <div class="cline">
+          <svg class="ico-s" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="#1f5f5b" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" stroke="#1f5f5b" stroke-width="1.8"/></svg>
+          <div>
+            <span class="k">Despacho</span>
+            <span class="v-small">Calle Francisco Pizarro, 8<br>06150 Santa Marta (Badajoz)</span>
+          </div>
+        </div>
+        <div class="cline">
+          <svg class="ico-s" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.6" stroke="#1f5f5b" stroke-width="1.8"/><path d="M12 7v5.3l3.3 2" stroke="#1f5f5b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <span class="k">Horario de atención</span>
+            <span class="v-small">Consultar horario</span>
+          </div>
+        </div>
+        <div class="cline">
+          <svg class="ico-s" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.4" stroke="#1f5f5b" stroke-width="1.8"/><path d="m4 7 8 5.6L20 7" stroke="#1f5f5b" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <div>
+            <span class="k">Correo electrónico</span>
+            <a class="v" href="mailto:info@caceresconsultores.com">info@caceresconsultores.com</a>
+          </div>
+        </div>
+      </div>
+
+      <figure class="map-card" style="margin:0">
+        <svg viewBox="0 0 520 360" role="img" aria-label="Plano esquemático de la ubicación del despacho en Calle Francisco Pizarro, 8, Santa Marta (Badajoz)">
+          <defs>
+            <linearGradient id="mapbg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#eef2f6"/>
+              <stop offset="1" stop-color="#e2e8ef"/>
+            </linearGradient>
+          </defs>
+          <rect width="520" height="360" fill="url(#mapbg)"/>
+          <g fill="#d7dee6">
+            <rect x="28" y="28" width="150" height="92" rx="5"/>
+            <rect x="206" y="28" width="118" height="92" rx="5"/>
+            <rect x="352" y="28" width="140" height="92" rx="5"/>
+            <rect x="28" y="196" width="150" height="70" rx="5"/>
+            <rect x="206" y="196" width="118" height="70" rx="5"/>
+            <rect x="352" y="196" width="140" height="70" rx="5"/>
+            <rect x="28" y="296" width="296" height="40" rx="5"/>
+            <rect x="352" y="296" width="140" height="40" rx="5"/>
+          </g>
+          <g stroke="#c3ccd6" stroke-width="2" fill="none">
+            <path d="M28 158h464M190 20v320M338 20v320M28 282h464"/>
+          </g>
+          <path d="M0 158h520" stroke="#ffffff" stroke-width="22" />
+          <path d="M0 158h520" stroke="#c9a765" stroke-width="3" stroke-dasharray="14 12"/>
+          <g>
+            <rect x="26" y="112" width="228" height="32" rx="16" fill="#ffffff" stroke="#d7dee6"/>
+            <text x="140" y="134" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#2b3e52">Calle Francisco Pizarro</text>
+          </g>
+          <g transform="translate(246 158)">
+            <circle r="30" fill="#1f5f5b" opacity=".12"/>
+            <circle r="17" fill="#0d1b2a"/>
+            <text x="0" y="6" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#c9a765">8</text>
+          </g>
+          <g>
+            <rect x="86" y="190" width="320" height="64" rx="14" fill="#ffffff" stroke="#d7dee6"/>
+            <text x="246" y="214" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#0d1b2a">Cáceres Consultores</text>
+            <text x="246" y="238" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="14.5" fill="#4a5c70">Calle Francisco Pizarro, 8 · Santa Marta (Badajoz)</text>
+          </g>
+        </svg>
+        <figcaption>Plano orientativo del entorno del despacho. No sustituye a un mapa ni refleja distancias reales.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="fname">Cáceres Consultores</div>
+        <p>Asesoría de empresa, correduría de seguros, formación y servicios inmobiliarios en Santa Marta (Badajoz).</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="tel:+34924681469">924 681 469</a></li>
+          <li><a href="tel:+34605078950">605 078 950</a></li>
+          <li><a href="mailto:info@caceresconsultores.com">info@caceresconsultores.com</a></li>
+          <li>Consultar horario</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Despacho</h4>
+        <ul>
+          <li>Calle Francisco Pizarro, 8</li>
+          <li>06150 Santa Marta (Badajoz)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</span>
+      <span><a href="https://moderniza.es/?o=correo">moderniza.es</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

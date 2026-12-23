@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restaurant L'Olivera · Propuesta de diseño web — moderniza</title>
+<meta name="description" content="Propuesta de diseño web para Restaurant L'Olivera, Vinaròs. Maqueta no oficial presentada por moderniza.">
+<meta name="author" content="moderniza">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    --crema:#FBF6EE;
+    --crema-2:#F4EADA;
+    --arena:#E8D9C3;
+    --tinta:#2A2119;
+    --tinta-suave:#5C4F42;
+    --oliva:#5E6B3B;
+    --oliva-claro:#8A9A5B;
+    --terracota:#C25B35;
+    --terracota-osc:#9E4526;
+    --radio:18px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--crema);
+    color:var(--tinta);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.65;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%;display:block;}
+  a{color:inherit;}
+
+  /* ---------- barra fija ---------- */
+  .barra{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:999;
+    background:var(--tinta);
+    color:var(--crema);
+    text-align:center;
+    font-size:12.5px;
+    letter-spacing:.07em;
+    text-transform:uppercase;
+    padding:9px 14px;
+    line-height:1.4;
+    border-bottom:1px solid rgba(251,246,238,.14);
+  }
+  .barra span{display:inline-block;}
+
+  .envoltorio{padding-top:40px;}
+
+  .contenedor{
+    width:100%;
+    max-width:1140px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;margin:0;}
+  p{margin:0;}
+
+  .rotulo{
+    font-family:var(--sans);
+    font-size:12px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--terracota-osc);
+    font-weight:600;
+    margin-bottom:14px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(90% 120% at 12% 0%, #FFFDF8 0%, rgba(255,253,248,0) 58%),
+      radial-gradient(70% 90% at 92% 18%, rgba(194,91,53,.16) 0%, rgba(194,91,53,0) 62%),
+      linear-gradient(168deg, var(--crema-2) 0%, var(--crema) 46%, #F7EFE2 100%);
+    padding:84px 0 92px;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:linear-gradient(90deg,rgba(42,33,25,0),rgba(42,33,25,.16),rgba(42,33,25,0));
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:56px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.5rem,5.4vw,4.1rem);
+    line-height:1.04;
+    margin-bottom:22px;
+  }
+  .hero h1 .acento{
+    display:block;
+    font-size:.44em;
+    letter-spacing:.015em;
+    color:var(--oliva);
+    font-family:var(--sans);
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.2em;
+    margin-bottom:16px;
+  }
+  .hero-texto{
+    font-size:1.1rem;
+    color:var(--tinta-suave);
+    max-width:46ch;
+    margin-bottom:14px;
+  }
+  .hero-lugar{
+    font-size:.95rem;
+    color:var(--tinta-suave);
+    margin-bottom:32px;
+  }
+  .acciones{display:flex;flex-wrap:wrap;gap:14px;align-items:center;}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:1rem;
+    padding:15px 26px;
+    border-radius:999px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primario{
+    background:var(--terracota);
+    color:#FFF8F2;
+    box-shadow:0 10px 24px -12px rgba(158,69,38,.8);
+  }
+  .btn-primario:hover{transform:translateY(-2px);box-shadow:0 16px 30px -14px rgba(158,69,38,.85);}
+  .btn-sec{
+    background:transparent;
+    color:var(--tinta);
+    border:1.5px solid rgba(42,33,25,.3);
+  }
+  .btn-sec:hover{border-color:var(--tinta);}
+  .btn svg{flex:none;}
+
+  /* emblema hero */
+  .emblema{
+    position:relative;
+    aspect-ratio:1/1;
+    width:100%;
+    max-width:380px;
+    margin:0 auto;
+    border-radius:50%;
+    background:linear-gradient(155deg,#6E7C45 0%, #5E6B3B 55%, #4B5730 100%);
+    box-shadow:0 24px 50px -30px rgba(42,33,25,.5);
+    display:grid;
+    place-items:center;
+  }
+  .emblema::before{
+    content:"";
+    position:absolute;inset:16px;
+    border-radius:50%;
+    border:1px solid rgba(251,246,238,.36);
+  }
+
+  /* ---------- secciones ---------- */
+  .seccion{padding:86px 0;}
+  .seccion-alt{background:#FFFCF6;border-top:1px solid var(--arena);border-bottom:1px solid var(--arena);}
+  .cabecera{max-width:60ch;margin-bottom:46px;}
+  .cabecera h2{font-size:clamp(1.8rem,3.2vw,2.5rem);line-height:1.15;margin-bottom:16px;}
+  .cabecera p{color:var(--tinta-suave);font-size:1.05rem;}
+
+  .rejilla{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  .tarjeta{
+    background:var(--crema);
+    border:1px solid var(--arena);
+    border-radius:var(--radio);
+    padding:30px 26px 32px;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .seccion-alt .tarjeta{background:var(--crema);}
+  .tarjeta:hover{transform:translateY(-3px);box-shadow:0 18px 36px -24px rgba(42,33,25,.5);border-color:var(--oliva-claro);}
+  .icono{
+    width:48px;height:48px;
+    border-radius:14px;
+    background:linear-gradient(145deg,#F0E4CF,#E3D2B5);
+    display:grid;place-items:center;
+    margin-bottom:20px;
+    border:1px solid rgba(42,33,25,.08);
+  }
+  .tarjeta h3{font-size:1.2rem;margin-bottom:10px;}
+  .tarjeta p{color:var(--tinta-suave);font-size:.97rem;}
+
+  /* pasos */
+  .pasos{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:26px;
+    counter-reset:paso;
+  }
+  .paso{
+    position:relative;
+    padding:34px 26px 30px;
+    border-radius:var(--radio);
+    background:linear-gradient(170deg,#FFFDF8,#F6EEE0);
+    border:1px solid var(--arena);
+  }
+  .paso-num{
+    width:44px;height:44px;
+    border-radius:50%;
+    background:var(--oliva);
+    color:#FBF6EE;
+    font-family:var(--serif);
+    font-size:1.25rem;
+    display:grid;place-items:center;
+    margin-bottom:18px;
+    box-shadow:0 8px 18px -10px rgba(94,107,59,.9);
+  }
+  .paso h3{font-size:1.12rem;margin-bottom:9px;}
+  .paso p{color:var(--tinta-suave);font-size:.97rem;}
+
+  /* contacto */
+  .contacto-grid{
+    display:grid;
+    grid-template-columns:.95fr 1.05fr;
+    gap:40px;
+    align-items:start;
+  }
+  .datos{
+    display:grid;
+    gap:18px;
+  }
+  .dato{
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+    padding:20px 22px;
+    background:var(--crema);
+    border:1px solid var(--arena);
+    border-radius:14px;
+  }
+  .dato-ico{
+    flex:none;width:38px;height:38px;border-radius:11px;
+    background:linear-gradient(145deg,#EFE1C9,#E0CEAF);
+    display:grid;place-items:center;
+    border:1px solid rgba(42,33,25,.08);
+  }
+  .dato .etiqueta{
+    font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--terracota-osc);font-weight:600;margin-bottom:4px;
+  }
+  .dato .valor{font-size:1.02rem;line-height:1.45;}
+  .dato .valor a{text-decoration:none;border-bottom:1px solid rgba(42,33,25,.22);}
+  .dato .valor a:hover{border-bottom-color:var(--terracota);color:var(--terracota-osc);}
+  .dato .nota{font-size:.88rem;color:var(--tinta-suave);margin-top:3px;}
+
+  .mapa{
+    border:1px solid var(--arena);
+    border-radius:var(--radio);
+    overflow:hidden;
+    background:#F7EFE2;
+  }
+  .mapa svg{width:100%;height:auto;display:block;}
+  .mapa-pie{
+    padding:14px 20px;
+    font-size:.86rem;
+    color:var(--tinta-suave);
+    border-top:1px solid var(--arena);
+    background:var(--crema);
+  }
+
+  /* cta franja */
+  .franja{
+    background:linear-gradient(135deg,#3A2F23 0%, #2A2119 60%, #352A1F 100%);
+    color:var(--crema);
+    border-radius:var(--radio);
+    padding:46px 40px;
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:28px;
+    align-items:center;
+  }
+  .franja h2{font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:10px;}
+  .franja p{color:rgba(251,246,238,.74);font-size:1rem;max-width:52ch;}
+
+  /* pie */
+  .pie{
+    background:#231C15;
+    color:rgba(251,246,238,.82);
+    padding:54px 0 40px;
+    margin-top:0;
+  }
+  .pie-grid{
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:28px;
+    align-items:start;
+    padding-bottom:28px;
+    border-bottom:1px solid rgba(251,246,238,.14);
+  }
+  .pie h3{font-size:1.35rem;color:var(--crema);margin-bottom:8px;}
+  .pie a{color:var(--crema);}
+  .pie .pie-contacto{font-size:.95rem;line-height:1.8;}
+  .pie-legal{
+    padding-top:24px;
+    font-size:.88rem;
+    color:rgba(251,246,238,.6);
+    display:grid;
+    gap:10px;
+  }
+  .pie-legal a{text-decoration:underline;text-underline-offset:3px;}
+
+  @media (max-width:920px){
+    .hero-grid{grid-template-columns:1fr;gap:40px;}
+    .emblema{max-width:300px;}
+    .rejilla,.pasos{grid-template-columns:1fr 1fr;}
+    .contacto-grid{grid-template-columns:1fr;}
+    .franja{grid-template-columns:1fr;}
+    .pie-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:620px){
+    body{font-size:16px;}
+    .contenedor{padding:0 20px;}
+    .envoltorio{padding-top:54px;}
+    .barra{font-size:11px;letter-spacing:.05em;padding:8px 12px;}
+    .hero{padding:52px 0 60px;}
+    .seccion{padding:58px 0;}
+    .rejilla,.pasos{grid-template-columns:1fr;}
+    .acciones{flex-direction:column;align-items:stretch;}
+    .btn{justify-content:center;}
+    .franja{padding:34px 24px;}
+    .emblema{max-width:240px;}
+    .dato{padding:18px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="barra"><span>Propuesta de diseño · maqueta no oficial · moderniza · Ángel Rubio</span></div>
+
+<div class="envoltorio">
+
+  <header class="hero">
+    <div class="contenedor hero-grid">
+      <div>
+        <h1><span class="acento">Cocina casera en Vinaròs</span>Restaurant L'Olivera</h1>
+        <p class="hero-texto">Una propuesta de web sencilla y clara: que quien busque dónde comer en el centro de Vinaròs os encuentre, sepa qué ofrecéis y pueda llamar en un solo gesto.</p>
+        <p class="hero-lugar">Calle Arxipreste Bono, 28 · 12500 Vinaròs (Castellón)</p>
+        <div class="acciones">
+          <a class="btn btn-primario" href="tel:+34964456978">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.9 2.2z"/></svg>
+            Llamar al 964 45 69 78
+          </a>
+          <a class="btn btn-sec" href="#contacto">Ver cómo llegar</a>
+        </div>
+      </div>
+      <div>
+        <div class="emblema" role="img" aria-label="Emblema decorativo con una rama de olivo">
+          <svg width="270" height="270" viewBox="0 0 190 190" fill="none" aria-hidden="true">
+            <circle cx="95" cy="95" r="80" stroke="rgba(251,246,238,.34)" stroke-width="1"/>
+            <circle cx="95" cy="95" r="71" stroke="rgba(251,246,238,.18)" stroke-width="1"/>
+            <path d="M95 144V60" stroke="#FBF6EE" stroke-width="2.6" stroke-linecap="round" opacity=".92"/>
+            <g fill="#FBF6EE" opacity=".93">
+              <ellipse cx="71" cy="106" rx="21" ry="9" transform="rotate(-24 71 106)"/>
+              <ellipse cx="119" cy="94" rx="21" ry="9" transform="rotate(24 119 94)"/>
+              <ellipse cx="73" cy="82" rx="18" ry="8" transform="rotate(-20 73 82)"/>
+              <ellipse cx="117" cy="120" rx="18" ry="8" transform="rotate(20 117 120)"/>
+            </g>
+            <circle cx="95" cy="54" r="9.5" fill="#D9C27F"/>
+            <circle cx="111" cy="64" r="6.5" fill="#D9C27F" opacity=".72"/>
+            <circle cx="79" cy="64" r="6.5" fill="#D9C27F" opacity=".72"/>
+            <text x="95" y="168" text-anchor="middle" font-family="Georgia, serif" font-size="12" letter-spacing="5" fill="rgba(251,246,238,.78)">VINARÒS</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="seccion" id="propuesta">
+    <div class="contenedor">
+      <div class="cabecera">
+        <p class="rotulo">Qué contaría la web</p>
+        <h2>Lo esencial de un restaurante de centro, explicado sin rodeos</h2>
+        <p>Secciones pensadas para resolver las dudas de siempre: qué tipo de cocina es, si hay menú al mediodía, si cabe un grupo y cómo reservar. Los contenidos definitivos los decidís vosotros.</p>
+      </div>
+      <div class="rejilla">
+        <article class="tarjeta">
+          <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E6B3B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4 0 7 3 7 7 0 5-7 11-7 11S5 15 5 10c0-4 3-7 7-7z" opacity=".35"/><path d="M8 11c2-3 6-3 8 0"/><path d="M12 11v8"/></svg></div>
+          <h3>Cocina casera</h3>
+          <p>Un espacio para explicar con vuestras palabras cómo se cocina en casa: producto de cada día y recetas de siempre.</p>
+        </article>
+        <article class="tarjeta">
+          <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E6B3B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5" opacity=".35"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+          <h3>Menú del día</h3>
+          <p>Un apartado fácil de actualizar para publicar el menú del mediodía cuando queráis, sin depender de nadie.</p>
+        </article>
+        <article class="tarjeta">
+          <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E6B3B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14" /><path d="M7 10V6.5a5 5 0 0 1 10 0V10" opacity=".35"/><path d="M4 10a8 8 0 0 0 16 0" /><path d="M3 20h18"/></svg></div>
+          <h3>La carta</h3>
+          <p>La carta ordenada por apartados y legible en el móvil, para consultarla antes de venir o desde la propia mesa.</p>
+        </article>
+        <article class="tarjeta">
+          <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E6B3B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2" opacity=".35"/><circle cx="17" cy="9" r="2.6" opacity=".35"/><path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16 14.2c2.9.2 5 1.9 5 4.8"/></svg></div>
+          <h3>Comidas de grupo</h3>
+          <p>Información clara para celebraciones, comidas de empresa y encuentros familiares, con el aviso de consultar antes.</p>
+        </article>
+        <article class="tarjeta">
+          <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E6B3B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5" opacity=".35"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg></div>
+          <h3>Reservas</h3>
+          <p>El teléfono siempre a la vista y a un toque, que sigue siendo la forma más directa de reservar mesa.</p>
+        </article>
+        <article class="tarjeta">
+          <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5E6B3B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" opacity=".35"/><path d="M20 20l-4.3-4.3"/><path d="M11 8v3l2 1.5"/></svg></div>
+          <h3>Que os encuentren</h3>
+          <p>Hoy vuestra presencia se limita a la ficha del Ajuntament y a la de Google. Una web propia completa ese mapa.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion-alt" id="reservar">
+    <div class="contenedor">
+      <div class="cabecera">
+        <p class="rotulo">Cómo reservar</p>
+        <h2>Tres pasos, sin formularios ni intermediarios</h2>
+        <p>La reserva se resuelve por teléfono, como ya se hace. La web solo lo pone fácil desde el móvil.</p>
+      </div>
+      <div class="pasos">
+        <article class="paso">
+          <div class="paso-num">1</div>
+          <h3>Llamad al restaurante</h3>
+          <p>Desde el móvil basta con tocar el número: fijo <a href="tel:+34964456978" style="color:inherit">964 45 69 78</a> o móvil <a href="tel:+34649074650" style="color:inherit">649 07 46 50</a>.</p>
+        </article>
+        <article class="paso">
+          <div class="paso-num">2</div>
+          <h3>Indicad día, hora y personas</h3>
+          <p>Con el número de comensales y la franja que preferís. Para grupos grandes, conviene avisar con algo de margen.</p>
+        </article>
+        <article class="paso">
+          <div class="paso-num">3</div>
+          <h3>Confirmad la mesa</h3>
+          <p>El restaurante confirma la disponibilidad en la misma llamada. Si hay alguna necesidad especial, se comenta ahí.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="contacto">
+    <div class="contenedor">
+      <div class="cabecera">
+        <p class="rotulo">Contacto</p>
+        <h2>Dónde estamos y cómo contactar</h2>
+      </div>
+      <div class="contacto-grid">
+        <div class="datos">
+          <div class="dato">
+            <div class="dato-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9E4526" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.9 2.2z"/></svg></div>
+            <div>
+              <p class="etiqueta">Teléfonos</p>
+              <p class="valor"><a href="tel:+34964456978">964 45 69 78</a> · <a href="tel:+34649074650">649 07 46 50</a></p>
+            </div>
+          </div>
+          <div class="dato">
+            <div class="dato-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9E4526" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c3.9 0 7 3.1 7 7 0 5.2-7 13-7 13S5 14.2 5 9c0-3.9 3.1-7 7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+            <div>
+              <p class="etiqueta">Dirección</p>
+              <p class="valor">Calle Arxipreste Bono, 28<br>12500 Vinaròs (Castellón)</p>
+            </div>
+          </div>
+          <div class="dato">
+            <div class="dato-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9E4526" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></div>
+            <div>
+              <p class="etiqueta">Horario</p>
+              <p class="valor">Consultar horario</p>
+              <p class="nota">En la web definitiva, el horario lo facilita el propio restaurante.</p>
+            </div>
+          </div>
+          <div class="dato">
+            <div class="dato-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9E4526" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></div>
+            <div>
+              <p class="etiqueta">Correo</p>
+              <p class="valor"><a href="mailto:restaurant.la.olivera@gmail.com">restaurant.la.olivera@gmail.com</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mapa">
+          <svg viewBox="0 0 640 420" role="img" aria-label="Plano esquemático de situación en el centro de Vinaròs">
+            <defs>
+              <linearGradient id="fondoMapa" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#F8F1E4"/>
+                <stop offset="1" stop-color="#EFE3CE"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="420" fill="url(#fondoMapa)"/>
+            <!-- manzanas -->
+            <g fill="#E4D5BA" opacity=".85">
+              <rect x="42" y="38" width="170" height="112" rx="6"/>
+              <rect x="248" y="38" width="138" height="112" rx="6"/>
+              <rect x="422" y="38" width="176" height="112" rx="6"/>
+              <rect x="42" y="190" width="170" height="90" rx="6"/>
+              <rect x="248" y="190" width="138" height="90" rx="6"/>
+              <rect x="422" y="190" width="176" height="90" rx="6"/>
+              <rect x="42" y="318" width="170" height="70" rx="6"/>
+              <rect x="248" y="318" width="138" height="70" rx="6"/>
+              <rect x="422" y="318" width="176" height="70" rx="6"/>
+            </g>
+            <!-- calles -->
+            <g stroke="#FFFDF8" stroke-width="22" stroke-linecap="square">
+              <path d="M0 170h640"/>
+              <path d="M0 299h640"/>
+              <path d="M230 0v420"/>
+              <path d="M404 0v420"/>
+            </g>
+            <g stroke="#E0CFB2" stroke-width="1.4" stroke-dasharray="7 9">
+              <path d="M0 170h640"/>
+              <path d="M0 299h640"/>
+              <path d="M230 0v420"/>
+              <path d="M404 0v420"/>
+            </g>
+            <!-- zona verde -->
+            <rect x="452" y="212" width="116" height="48" rx="8" fill="#C8D3A8" opacity=".9"/>
+            <circle cx="476" cy="236" r="9" fill="#8A9A5B"/>
+            <circle cx="510" cy="230" r="7" fill="#8A9A5B" opacity=".8"/>
+            <circle cx="542" cy="240" r="8" fill="#8A9A5B" opacity=".85"/>
+            <!-- marcador -->
+            <g transform="translate(288,196)">
+              <ellipse cx="0" cy="62" rx="26" ry="8" fill="rgba(42,33,25,.18)"/>
+              <path d="M0 62C0 62 30 30 30 14A30 30 0 1 0-30 14C-30 30 0 62 0 62Z" fill="#C25B35"/>
+              <circle cx="0" cy="14" r="11" fill="#FFF8F2"/>
+            </g>
+            <text x="320" y="122" text-anchor="middle" font-family="Georgia, serif" font-size="27" fill="#2A2119">Restaurant L'Olivera</text>
+            <text x="320" y="148" text-anchor="middle" font-family="-apple-system, Arial, sans-serif" font-size="18" fill="#5C4F42">Calle Arxipreste Bono, 28</text>
+          </svg>
+          <p class="mapa-pie">Plano esquemático, solo orientativo. No representa el trazado real de las calles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion-alt">
+    <div class="contenedor">
+      <div class="franja">
+        <div>
+          <h2>¿Hablamos de la web del restaurante?</h2>
+          <p>Esta maqueta es una propuesta de partida. Si os encaja, se ajustan textos, secciones y detalles con vosotros antes de publicar nada.</p>
+        </div>
+        <a class="btn btn-primario" href="tel:+34964456978">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.9 2.2z"/></svg>
+          964 45 69 78
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie-grid">
+        <div>
+          <h3>Restaurant L'Olivera</h3>
+          <p class="pie-contacto">
+            Calle Arxipreste Bono, 28 · 12500 Vinaròs (Castellón)<br>
+            964 45 69 78 · 649 07 46 50 · Consultar horario
+          </p>
+        </div>
+        <div class="pie-contacto">
+          <a href="mailto:restaurant.la.olivera@gmail.com">restaurant.la.olivera@gmail.com</a>
+        </div>
+      </div>
+      <div class="pie-legal">
+        <p>Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</p>
+        <p><a href="https://moderniza.es/?o=correo">moderniza.es</a></p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

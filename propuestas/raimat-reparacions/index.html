@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raimat Reparacions — propuesta de diseño · moderniza</title>
+<meta name="description" content="Propuesta de rediseño web para Raimat Reparacions, taller mecánico en Barbens (Lleida). Maqueta no oficial de moderniza.">
+<meta name="author" content="moderniza">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --ink:#0b0e13;
+    --ink-2:#12171f;
+    --ink-3:#1b222c;
+    --line:rgba(236,240,246,.12);
+    --paper:#eef1f6;
+    --mute:#9aa6b6;
+    --amber:#f5a623;
+    --amber-d:#c97f08;
+    --steel:#5d7f99;
+    --fs-h1:clamp(2.3rem,7vw,4.6rem);
+    --fs-h2:clamp(1.6rem,3.6vw,2.5rem);
+    --pad:clamp(1.15rem,4vw,2.5rem);
+    --bar:52px;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--sans);
+    background:var(--ink);color:var(--paper);
+    line-height:1.6;overflow-x:hidden;
+    font-feature-settings:"tnum" 0;
+  }
+  img,svg{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{width:100%;max-width:1180px;margin-inline:auto;padding-inline:var(--pad)}
+
+  /* ---- barra fija ---- */
+  .topbar{
+    position:fixed;inset:0 0 auto 0;z-index:90;
+    min-height:var(--bar);display:flex;align-items:center;justify-content:center;
+    background:#07090d;border-bottom:1px solid var(--line);
+    padding:.6rem var(--pad);
+  }
+  .topbar p{
+    font-size:clamp(.66rem,2.1vw,.8rem);letter-spacing:.055em;text-transform:uppercase;
+    color:#c3ccd9;text-align:center;line-height:1.35;font-weight:600;
+  }
+  .topbar b{color:var(--amber);font-weight:700}
+
+  /* ---- cabecera ---- */
+  .nav{
+    position:relative;z-index:20;
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding-block:1.4rem;
+  }
+  .logo{display:flex;align-items:center;gap:.7rem;min-width:0}
+  .logo .mark{flex:none}
+  .logo .txt{display:flex;flex-direction:column;line-height:1.1;min-width:0}
+  .logo .txt strong{
+    font-size:clamp(.95rem,2.6vw,1.1rem);letter-spacing:.02em;
+    text-transform:uppercase;font-weight:800;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;
+  }
+  .logo .txt span{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+  .nav .links{display:none;gap:1.8rem;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  .nav .links a{text-decoration:none;padding-block:.3rem;border-bottom:1px solid transparent}
+  .nav .links a:hover{color:var(--paper);border-bottom-color:var(--amber)}
+
+  /* ---- hero ---- */
+  .hero{
+    position:relative;padding-top:var(--bar);
+    background:
+      radial-gradient(120% 90% at 85% 0%,rgba(245,166,35,.16) 0%,rgba(245,166,35,0) 55%),
+      radial-gradient(100% 80% at 0% 100%,rgba(93,127,153,.22) 0%,rgba(93,127,153,0) 60%),
+      linear-gradient(180deg,#0b0e13 0%,#10151d 100%);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:auto 0 0 0;height:1px;background:var(--line);
+  }
+  .grid-lines{
+    position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(90% 70% at 50% 25%,#fff,transparent 75%);
+    mask-image:radial-gradient(90% 70% at 50% 25%,#fff,transparent 75%);
+  }
+  .hero-inner{position:relative;z-index:10;padding-block:clamp(2.6rem,7vw,5.4rem) clamp(3rem,7vw,5.6rem)}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.6rem;
+    font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);
+    border:1px solid rgba(245,166,35,.35);border-radius:999px;
+    padding:.4rem .85rem;margin-bottom:1.4rem;background:rgba(245,166,35,.07);
+  }
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--amber);flex:none}
+  h1{
+    font-size:var(--fs-h1);line-height:.98;letter-spacing:-.025em;font-weight:800;
+    text-transform:uppercase;max-width:14ch;
+  }
+  h1 em{font-style:normal;display:block;color:var(--amber)}
+  .lede{margin-top:1.3rem;max-width:52ch;color:#c7d0dc;font-size:clamp(1rem,2.3vw,1.16rem)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:.6rem;
+    text-decoration:none;font-weight:700;letter-spacing:.04em;
+    padding:.9rem 1.35rem;border-radius:4px;font-size:.92rem;
+    border:1px solid transparent;transition:transform .15s ease,background .15s ease;
+    max-width:100%;
+  }
+  .btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .btn-primary{background:var(--amber);color:#1a1205;box-shadow:0 10px 30px -12px rgba(245,166,35,.8)}
+  .btn-primary:hover{background:#ffb939;transform:translateY(-1px)}
+  .btn-ghost{border-color:var(--line);color:var(--paper);background:rgba(255,255,255,.03)}
+  .btn-ghost:hover{border-color:var(--steel)}
+  .hero-facts{
+    display:flex;flex-wrap:wrap;gap:.6rem 2rem;margin-top:2.4rem;
+    padding-top:1.5rem;border-top:1px solid var(--line);
+    font-size:.84rem;color:var(--mute);letter-spacing:.03em;
+  }
+  .hero-facts div{display:flex;align-items:center;gap:.55rem}
+  .hero-facts strong{color:var(--paper);font-weight:600}
+
+  /* ---- secciones ---- */
+  section{padding-block:clamp(3.2rem,8vw,5.6rem)}
+  .sec-head{max-width:60ch;margin-bottom:clamp(1.8rem,4vw,2.8rem)}
+  .kicker{
+    font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--amber);
+    display:flex;align-items:center;gap:.7rem;margin-bottom:.9rem;
+  }
+  .kicker::after{content:"";height:1px;flex:1;background:var(--line);max-width:90px}
+  h2{font-size:var(--fs-h2);line-height:1.08;letter-spacing:-.02em;font-weight:800;text-transform:uppercase}
+  .sec-head p{margin-top:.9rem;color:#b4bfcd}
+
+  #servicios{background:var(--ink-2);border-block:1px solid var(--line)}
+  .cards{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  @media(min-width:640px){.cards{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:980px){.cards{grid-template-columns:repeat(3,1fr)}}
+  .card{background:var(--ink-2);padding:clamp(1.3rem,3vw,1.9rem);display:flex;flex-direction:column;gap:.85rem;transition:background .2s ease}
+  .card:hover{background:#171e28}
+  .card .ico{width:38px;height:38px;color:var(--amber);flex:none}
+  .card h3{font-size:1.02rem;letter-spacing:.03em;text-transform:uppercase;font-weight:700}
+  .card p{font-size:.93rem;color:var(--mute);margin:0}
+
+  /* ---- pasos ---- */
+  .steps{display:grid;gap:1.1rem;counter-reset:s}
+  @media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr);gap:1.4rem}}
+  .step{
+    position:relative;border:1px solid var(--line);border-radius:6px;
+    padding:clamp(1.3rem,3vw,1.8rem);background:linear-gradient(160deg,#141a23,#10151d);
+  }
+  .step::before{
+    content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--amber);opacity:.85;
+    border-radius:6px 0 0 6px;
+  }
+  .step .num{
+    font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--steel);
+    display:block;margin-bottom:.7rem;font-weight:700;
+  }
+  .step h3{font-size:1.08rem;text-transform:uppercase;letter-spacing:.02em;margin-bottom:.55rem;font-weight:700}
+  .step p{color:var(--mute);font-size:.94rem}
+
+  /* ---- contacto ---- */
+  #contacto{background:var(--ink-2);border-block:1px solid var(--line)}
+  .contact-grid{display:grid;gap:1.6rem;align-items:stretch}
+  @media(min-width:900px){.contact-grid{grid-template-columns:1fr 1.05fr;gap:2rem}}
+  .info{display:flex;flex-direction:column;gap:1rem}
+  .info-item{
+    display:flex;gap:.95rem;align-items:flex-start;
+    border:1px solid var(--line);border-radius:6px;padding:1.05rem 1.15rem;background:var(--ink);
+    min-width:0;
+  }
+  .info-item .ico{width:22px;height:22px;color:var(--amber);flex:none;margin-top:.2rem}
+  .info-item .k{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);display:block;margin-bottom:.25rem}
+  .info-item .v{font-weight:600;font-size:.98rem;overflow-wrap:anywhere}
+  .info-item a{text-decoration:none;border-bottom:1px solid rgba(245,166,35,.5);padding-bottom:1px}
+  .info-item a:hover{color:var(--amber)}
+  .info-note{font-size:.86rem;color:var(--mute);margin-top:.2rem}
+  .map{
+    border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0d1117;
+    display:flex;flex-direction:column;min-height:260px;
+  }
+  .map svg{width:100%;height:auto;flex:1;display:block}
+  .map figcaption{
+    padding:.75rem 1rem;border-top:1px solid var(--line);
+    font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);
+  }
+
+  /* ---- pie ---- */
+  footer{background:#07090d;border-top:1px solid var(--line);padding-block:clamp(2.2rem,5vw,3.2rem)}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:1.6rem;justify-content:space-between;align-items:flex-start}
+  .foot-brand strong{display:block;text-transform:uppercase;letter-spacing:.04em;font-weight:800;font-size:1.02rem}
+  .foot-brand p{color:var(--mute);font-size:.88rem;margin-top:.35rem;overflow-wrap:anywhere}
+  .foot-brand a{color:var(--amber);text-decoration:none;border-bottom:1px solid rgba(245,166,35,.45)}
+  .credit{
+    width:100%;margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--line);
+    font-size:.82rem;color:var(--mute);display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;
+  }
+  .credit a{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--amber);padding-bottom:1px}
+  .credit a:hover{color:var(--amber)}
+  @media(min-width:760px){.nav .links{display:flex}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar" role="note">
+  <p>Propuesta de diseño · maqueta no oficial · <b>moderniza</b> · Ángel Rubio</p>
+</div>
+
+<header class="hero">
+  <div class="grid-lines" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="nav" aria-label="Principal">
+      <div class="logo">
+        <svg class="mark" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" rx="5" stroke="#f5a623" stroke-width="1.6"/>
+          <circle cx="20" cy="20" r="7.5" stroke="#eef1f6" stroke-width="1.8"/>
+          <circle cx="20" cy="20" r="2.4" fill="#f5a623"/>
+          <path d="M20 6.5v4M20 29.5v4M6.5 20h4M29.5 20h4M10.4 10.4l2.9 2.9M26.7 26.7l2.9 2.9M29.6 10.4l-2.9 2.9M13.3 26.7l-2.9 2.9" stroke="#eef1f6" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span class="txt">
+          <strong>Raimat Reparacions</strong>
+          <span>Taller mecánico</span>
+        </span>
+      </div>
+      <div class="links">
+        <a href="#servicios">Servicios</a>
+        <a href="#proceso">Cómo trabajamos</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </nav>
+
+    <div class="hero-inner">
+      <span class="eyebrow"><i></i> Barbens · Lleida</span>
+      <h1>Raimat <em>Reparacions</em></h1>
+      <p class="lede">Taller mecánico de automoción en Barbens. Mantenimiento, diagnosis y reparación del vehículo con un trato directo y explicaciones claras antes de tocar nada.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:info@raimat-reparacions.com"><span>Pide cita por correo</span></a>
+        <a class="btn btn-ghost" href="#servicios"><span>Ver servicios</span></a>
+      </div>
+      <div class="hero-facts">
+        <div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="#f5a623" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" stroke="#f5a623" stroke-width="1.8"/></svg><span>Carrer del Pi, <strong>1</strong> · Barbens</span></div>
+        <div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#f5a623" stroke-width="1.8"/><path d="m3.8 6.5 8.2 6 8.2-6" stroke="#f5a623" stroke-width="1.8"/></svg><span><strong>info@raimat-reparacions.com</strong></span></div>
+        <div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#f5a623" stroke-width="1.8"/><path d="M12 7v5.3l3.4 2" stroke="#f5a623" stroke-width="1.8" stroke-linecap="round"/></svg><span>Consultar horario</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="servicios">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Servicios</p>
+        <h2>Lo que hacemos en el taller</h2>
+        <p>Trabajo de taller generalista: revisiones periódicas, averías y puesta a punto del vehículo. Cada intervención se valora antes de empezar.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M31 11a8 8 0 0 0-10.4 10.4L11 31v6h6l9.6-9.6A8 8 0 0 0 37 17l-5 5-4-4 5-5a8 8 0 0 0-2-2Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+          <h3>Mecánica general</h3>
+          <p>Reparación de averías de motor, embrague, transmisión, suspensión y dirección, con diagnóstico previo del alcance del trabajo.</p>
+        </article>
+        <article class="card">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="8" y="7" width="26" height="34" rx="3" stroke="currentColor" stroke-width="2.2"/><path d="M15 17h12M15 24h12M15 31h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="m34 30 5-5 3 3-5 5-3-3Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+          <h3>Mantenimiento y revisiones</h3>
+          <p>Cambio de aceite y filtros, correas, líquidos y puntos de desgaste según el plan de mantenimiento que marca cada vehículo.</p>
+        </article>
+        <article class="card">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="3" stroke="currentColor" stroke-width="2.2"/><path d="M12 28h6l3-8 4 14 3-9 3 3h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Diagnosis electrónica</h3>
+          <p>Lectura de centralita y comprobación de sensores y avisos del cuadro para localizar el origen real del fallo antes de sustituir piezas.</p>
+        </article>
+        <article class="card">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="2.2"/><circle cx="24" cy="24" r="6.5" stroke="currentColor" stroke-width="2.2"/><path d="M24 8v9.5M24 30.5V40M8 24h9.5M30.5 24H40" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <h3>Neumáticos</h3>
+          <p>Montaje, equilibrado y revisión de presión y desgaste, con recomendación de sustitución cuando el estado del neumático lo pide.</p>
+        </article>
+        <article class="card">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="15" stroke="currentColor" stroke-width="2.2"/><circle cx="24" cy="24" r="7" stroke="currentColor" stroke-width="2.2"/><path d="M24 9v8M24 31v8M9 24h8M31 24h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M13.4 13.4 19 19M29 29l5.6 5.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <h3>Frenos</h3>
+          <p>Revisión y sustitución de pastillas, discos y líquido de frenos, comprobando el comportamiento del sistema antes de entregar el coche.</p>
+        </article>
+        <article class="card">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M10 34V20l5-8h18l5 8v14" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 27h28" stroke="currentColor" stroke-width="2.2"/><circle cx="16" cy="34" r="3.5" stroke="currentColor" stroke-width="2.2"/><circle cx="32" cy="34" r="3.5" stroke="currentColor" stroke-width="2.2"/><path d="m20 20 3 3 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Preparación para la ITV</h3>
+          <p>Repaso de los puntos que se revisan en la inspección y corrección de lo que haga falta para pasarla sin sorpresas.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Cómo trabajamos</p>
+        <h2>Tres pasos, sin sorpresas</h2>
+        <p>Un recorrido sencillo desde que escribes hasta que recoges el vehículo.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="num">Paso uno</span>
+          <h3>Nos escribes</h3>
+          <p>Cuéntanos por correo qué le pasa al vehículo y qué necesitas. Te contestamos para concretar día de entrada en el taller.</p>
+        </article>
+        <article class="step">
+          <span class="num">Paso dos</span>
+          <h3>Revisamos y te lo explicamos</h3>
+          <p>Comprobamos el vehículo, identificamos qué hay que hacer y te lo contamos en claro, con la valoración del trabajo, antes de intervenir.</p>
+        </article>
+        <article class="step">
+          <span class="num">Paso tres</span>
+          <h3>Reparamos y entregamos</h3>
+          <p>Hacemos el trabajo acordado, lo comprobamos y te avisamos cuando el coche está listo para recoger.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Contacto</p>
+        <h2>Escríbenos</h2>
+        <p>La vía de contacto es el correo electrónico. Respondemos para fijar la cita y resolver dudas previas.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="info">
+          <div class="info-item">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg>
+            <div>
+              <span class="k">Dirección</span>
+              <span class="v">Carrer del Pi, 1 · Barbens (Lleida)</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="m3.8 6.5 8.2 6 8.2-6" stroke="currentColor" stroke-width="1.8"/></svg>
+            <div>
+              <span class="k">Correo</span>
+              <span class="v"><a href="mailto:info@raimat-reparacions.com">info@raimat-reparacions.com</a></span>
+              <p class="info-note">Vía de contacto para pedir cita o consultar una avería.</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5.3l3.4 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <div>
+              <span class="k">Horario</span>
+              <span class="v">Consultar horario</span>
+            </div>
+          </div>
+          <a class="btn btn-primary" href="mailto:info@raimat-reparacions.com"><span>Escríbenos por correo</span></a>
+        </div>
+
+        <figure class="map">
+          <svg viewBox="0 0 520 340" role="img" aria-label="Mapa esquemático de la zona del taller en Barbens">
+            <defs>
+              <linearGradient id="mapbg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#121820"/>
+                <stop offset="100%" stop-color="#0b1016"/>
+              </linearGradient>
+            </defs>
+            <rect width="520" height="340" fill="url(#mapbg)"/>
+            <g stroke="#1f2a36" stroke-width="1">
+              <path d="M0 40h520M0 100h520M0 160h520M0 220h520M0 280h520"/>
+              <path d="M60 0v340M140 0v340M220 0v340M300 0v340M380 0v340M460 0v340"/>
+            </g>
+            <g stroke="#2b3a49" stroke-width="16" stroke-linecap="square" fill="none">
+              <path d="M-10 212h540"/>
+              <path d="M148 -10v360"/>
+              <path d="M352 60v290"/>
+              <path d="M0 96h330"/>
+            </g>
+            <g stroke="#3d5468" stroke-width="2" stroke-dasharray="12 10" fill="none">
+              <path d="M-10 212h540"/>
+              <path d="M148 -10v360"/>
+            </g>
+            <g stroke="#223040" stroke-width="8" fill="none">
+              <path d="M148 150h120"/>
+              <path d="M268 150v62"/>
+              <path d="M352 260h110"/>
+            </g>
+            <g fill="#141c25" stroke="#223040" stroke-width="1.5">
+              <rect x="30" y="118" width="86" height="60" rx="3"/>
+              <rect x="186" y="238" width="104" height="56" rx="3"/>
+              <rect x="386" y="120" width="92" height="64" rx="3"/>
+              <rect x="40" y="252" width="72" height="46" rx="3"/>
+            </g>
+            <rect x="196" y="118" width="120" height="74" rx="4" fill="rgba(245,166,35,.12)" stroke="#f5a623" stroke-width="1.6"/>
+            <g>
+              <circle cx="256" cy="155" r="26" fill="rgba(245,166,35,.16)"/>
+              <path d="M256 128a15 15 0 0 0-15 15c0 11 15 25 15 25s15-14 15-25a15 15 0 0 0-15-15Z" fill="#f5a623"/>
+              <circle cx="256" cy="143" r="5.4" fill="#12171f"/>
+            </g>
+            <g font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" letter-spacing="1.6" fill="#7e8da0">
+              <text x="16" y="203" >CARRER DEL PI</text>
+              <text x="158" y="36" >TRAVESSIA</text>
+              <text x="364" y="86" >CAMÍ</text>
+            </g>
+            <text x="196" y="208" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="700" letter-spacing="1.4" fill="#f5a623">EL TALLER</text>
+          </svg>
+          <figcaption>Esquema orientativo · no es un mapa a escala</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Raimat Reparacions</strong>
+        <p>Carrer del Pi, 1 · Barbens (Lleida)<br>
+        <a href="mailto:info@raimat-reparacions.com">info@raimat-reparacions.com</a></p>
+      </div>
+      <div class="foot-brand">
+        <strong>Contacto</strong>
+        <p>Escríbenos por correo para pedir cita.<br>Consultar horario.</p>
+      </div>
+    </div>
+    <p class="credit">
+      <span>Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</span>
+      <a href="https://moderniza.es/?o=correo">moderniza.es</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

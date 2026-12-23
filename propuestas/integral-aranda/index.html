@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integral Aranda · Propuesta de rediseño — moderniza</title>
+<meta name="description" content="Propuesta de rediseño no oficial para Integral Aranda: asesoría fiscal, contable y laboral, correduría de seguros y gestoría administrativa en Aranda de Duero. Maqueta realizada por moderniza.">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --azul:#123a5e;
+    --azul-2:#1d5684;
+    --azul-claro:#e8eff5;
+    --tinta:#14202b;
+    --gris:#5b6a77;
+    --linea:#dbe3ea;
+    --fondo:#f7f9fb;
+    --acento:#b07d3a;
+    --barra:52px;
+    --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  }
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--font);
+    color:var(--tinta);
+    background:var(--fondo);
+    line-height:1.6;
+    overflow-x:hidden;
+    padding-top:var(--barra);
+  }
+  img,svg{max-width:100%;display:block}
+  a{color:inherit}
+
+  /* ---------- barra fija propuesta ---------- */
+  .aviso{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    min-height:var(--barra);
+    display:flex;align-items:center;justify-content:center;
+    background:#0e1a24;
+    color:#e9eef3;
+    font-size:.82rem;
+    letter-spacing:.03em;
+    text-align:center;
+    padding:9px 16px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .aviso span{max-width:72ch}
+
+  /* ---------- cabecera ---------- */
+  .nav{
+    position:sticky;top:var(--barra);z-index:90;
+    background:rgba(255,255,255,.96);
+    border-bottom:1px solid var(--linea);
+  }
+  .nav-in{
+    max-width:1140px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  }
+  .logo{display:flex;align-items:center;gap:11px;min-width:0}
+  .logo-mark{
+    width:38px;height:38px;flex:none;border-radius:9px;
+    background:linear-gradient(140deg,var(--azul) 0%,var(--azul-2) 100%);
+    display:grid;place-items:center;color:#fff;font-weight:700;font-size:.95rem;letter-spacing:.02em;
+  }
+  .logo-txt strong{display:block;font-size:1.02rem;letter-spacing:.01em;line-height:1.2}
+  .logo-txt small{display:block;font-size:.72rem;color:var(--gris);letter-spacing:.09em;text-transform:uppercase}
+  .nav-links{display:flex;gap:26px;font-size:.9rem;color:var(--gris)}
+  .nav-links a{text-decoration:none}
+  .nav-links a:hover{color:var(--azul)}
+  .nav-tel{
+    text-decoration:none;font-weight:600;font-size:.92rem;
+    border:1px solid var(--azul);color:var(--azul);
+    padding:9px 16px;border-radius:7px;white-space:nowrap;
+  }
+  .nav-tel:hover{background:var(--azul);color:#fff}
+  @media(max-width:900px){.nav-links{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 480px at 85% -5%,rgba(29,86,132,.55) 0%,rgba(18,58,94,0) 62%),
+      linear-gradient(160deg,#0f3152 0%,#123a5e 45%,#0c2740 100%);
+    color:#fff;
+  }
+  .hero-in{
+    max-width:1140px;margin:0 auto;padding:84px 24px 96px;
+    display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center;
+    position:relative;z-index:2;
+  }
+  .kicker{
+    display:inline-block;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;
+    color:#cfe0ee;border:1px solid rgba(255,255,255,.28);border-radius:999px;
+    padding:6px 14px;margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(1.95rem,4.2vw,3.1rem);line-height:1.14;font-weight:700;letter-spacing:-.02em;
+    margin-bottom:18px;
+  }
+  .hero h1 em{font-style:normal;color:#9fc6e4}
+  .hero p.sub{font-size:1.04rem;color:#d4e2ee;max-width:48ch;margin-bottom:30px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    text-decoration:none;font-weight:600;font-size:1rem;
+    padding:14px 24px;border-radius:8px;
+  }
+  .btn-prim{background:#fff;color:var(--azul)}
+  .btn-prim:hover{background:#eef4f9}
+  .btn-sec{border:1px solid rgba(255,255,255,.4);color:#fff}
+  .btn-sec:hover{background:rgba(255,255,255,.1)}
+  .hero-note{margin-top:20px;font-size:.84rem;color:#a9c3d8}
+
+  .panel{
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.16);
+    border-radius:14px;padding:24px;
+  }
+  .panel h2{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:#bcd4e6;margin-bottom:16px;font-weight:600}
+  .panel ul{list-style:none;display:grid;gap:14px}
+  .panel li{display:flex;gap:12px;align-items:flex-start;font-size:.95rem;color:#e6eef5}
+  .tick{flex:none;width:20px;height:20px;margin-top:2px}
+
+  /* ---------- secciones ---------- */
+  section{scroll-margin-top:calc(var(--barra) + 70px)}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  .bloque{padding:76px 0}
+  .bloque.alt{background:#fff;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+  .enc{max-width:62ch;margin-bottom:42px}
+  .enc .eti{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--azul-2);font-weight:600;display:block;margin-bottom:12px}
+  .enc h2{font-size:clamp(1.5rem,2.6vw,2.05rem);line-height:1.2;letter-spacing:-.015em;margin-bottom:12px}
+  .enc p{color:var(--gris);font-size:1rem}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{
+    background:#fff;border:1px solid var(--linea);border-radius:13px;padding:26px;
+    display:flex;flex-direction:column;
+  }
+  .bloque.alt .card{background:var(--fondo)}
+  .card .ico{
+    width:46px;height:46px;border-radius:10px;flex:none;margin-bottom:18px;
+    background:linear-gradient(140deg,var(--azul) 0%,var(--azul-2) 100%);
+    display:grid;place-items:center;
+  }
+  .card h3{font-size:1.12rem;letter-spacing:-.01em;margin-bottom:10px;line-height:1.3}
+  .card > p{color:var(--gris);font-size:.94rem;margin-bottom:16px}
+  .card ul{list-style:none;display:grid;gap:8px;font-size:.9rem;color:var(--tinta);margin-top:auto}
+  .card ul li{position:relative;padding-left:17px;color:#3c4b58}
+  .card ul li::before{
+    content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;
+    background:var(--azul-2);
+  }
+
+  /* pasos */
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:p}
+  .paso{
+    background:#fff;border:1px solid var(--linea);border-radius:13px;padding:26px;position:relative;
+  }
+  .bloque.alt .paso{background:var(--fondo)}
+  .paso .num{
+    width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+    background:var(--azul-claro);color:var(--azul);font-weight:700;font-size:1.02rem;
+    margin-bottom:16px;border:1px solid #cfdeea;
+  }
+  .paso h3{font-size:1.08rem;margin-bottom:9px}
+  .paso p{color:var(--gris);font-size:.94rem}
+
+  /* contacto */
+  .cont{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+  .datos{display:grid;gap:18px}
+  .dato{
+    display:flex;gap:14px;align-items:flex-start;
+    background:#fff;border:1px solid var(--linea);border-radius:12px;padding:18px 20px;
+  }
+  .dato .di{width:38px;height:38px;flex:none;border-radius:9px;background:var(--azul-claro);display:grid;place-items:center}
+  .dato span.lab{display:block;font-size:.73rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);margin-bottom:4px}
+  .dato .val{font-size:1.02rem;font-weight:600;color:var(--tinta);text-decoration:none;word-break:break-word}
+  a.val:hover{color:var(--azul-2)}
+  .dato .val.tel{font-size:1.2rem;letter-spacing:.01em}
+
+  .mapa{
+    background:#fff;border:1px solid var(--linea);border-radius:13px;padding:18px;
+  }
+  .mapa figcaption{font-size:.8rem;color:var(--gris);margin-top:12px;text-align:center}
+  .mapa svg{width:100%;height:auto;border-radius:8px}
+
+  /* pie */
+  footer{background:#0e1a24;color:#c7d3dd;padding:52px 0 40px;margin-top:0}
+  .pie-top{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.12)}
+  footer h3{color:#fff;font-size:1.02rem;margin-bottom:12px}
+  footer p,footer a{font-size:.92rem}
+  footer a{color:#e3ebf2}
+  .pie-bottom{padding-top:24px;display:grid;gap:10px;font-size:.86rem;color:#9fb0bd}
+  .pie-bottom a{color:#9fc6e4}
+
+  @media(max-width:980px){
+    .hero-in{grid-template-columns:1fr;gap:38px;padding:62px 22px 78px}
+    .grid3,.pasos{grid-template-columns:1fr 1fr}
+    .cont{grid-template-columns:1fr}
+    .pie-top{grid-template-columns:1fr}
+  }
+  @media(max-width:700px){
+    :root{--barra:62px}
+    .aviso{font-size:.72rem;letter-spacing:.01em;line-height:1.4}
+    .grid3,.pasos{grid-template-columns:1fr}
+    .bloque{padding:56px 0}
+    .wrap,.nav-in{padding-left:18px;padding-right:18px}
+    .hero-in{padding:48px 18px 64px}
+    .btn{width:100%;justify-content:center}
+    .nav-in{gap:10px}
+    .nav-tel{padding:8px 13px;font-size:.86rem}
+    .logo-mark{width:34px;height:34px;font-size:.86rem}
+    .logo-txt strong{font-size:.95rem}
+    .logo-txt small{font-size:.65rem;letter-spacing:.06em}
+    .dato .val.tel{font-size:1.1rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="aviso"><span>Propuesta de diseño · maqueta no oficial · moderniza · Ángel Rubio</span></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <div class="logo">
+      <div class="logo-mark">IA</div>
+      <div class="logo-txt">
+        <strong>Integral Aranda</strong>
+        <small>Asesoría · Seguros · Gestoría</small>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#metodo">Cómo trabajamos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="nav-tel" href="tel:+34947509696">947 509 696</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-in">
+      <div>
+        <span class="kicker">Aranda de Duero · Burgos</span>
+        <h1>Su empresa, al día en lo fiscal, lo laboral y <em>lo que no puede fallar</em>.</h1>
+        <p class="sub">Asesoría de empresas, correduría de seguros y gestoría administrativa en un mismo despacho. Un único interlocutor para los trámites, las cuentas y la cobertura de su negocio.</p>
+        <div class="cta-row">
+          <a class="btn btn-prim" href="tel:+34947509696">
+            <svg class="tick" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.8 2.1z"/></svg>
+            Llamar al 947 509 696
+          </a>
+          <a class="btn btn-sec" href="#servicios">Ver servicios</a>
+        </div>
+        <p class="hero-note">Calle Postas, 14 · 09400 Aranda de Duero (Burgos)</p>
+      </div>
+
+      <aside class="panel">
+        <h2>Tres áreas, un mismo despacho</h2>
+        <ul>
+          <li>
+            <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="#9fc6e4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Asesoría fiscal, contable y laboral para empresas y autónomos</span>
+          </li>
+          <li>
+            <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="#9fc6e4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Correduría de seguros: comparativa y gestión de pólizas</span>
+          </li>
+          <li>
+            <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="#9fc6e4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Gestoría administrativa: trámites ante la Administración</span>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="bloque alt" id="servicios">
+    <div class="wrap">
+      <div class="enc">
+        <span class="eti">Servicios</span>
+        <h2>Las tres patas del despacho</h2>
+        <p>Cada área funciona por separado y, cuando hace falta, en conjunto: la misma información sirve para las cuentas, para los seguros y para el trámite.</p>
+      </div>
+      <div class="grid3">
+
+        <article class="card">
+          <div class="ico">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+          </div>
+          <h3>Asesoría fiscal, contable y laboral</h3>
+          <p>Las obligaciones periódicas de la empresa, llevadas con calendario propio y sin sobresaltos.</p>
+          <ul>
+            <li>Impuestos y declaraciones periódicas</li>
+            <li>Contabilidad y cuentas anuales</li>
+            <li>Nóminas, contratos y seguros sociales</li>
+            <li>Altas y bajas de trabajadores</li>
+            <li>Atención a requerimientos</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="ico">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.8v5.4c0 4.6 3.1 8.4 7.5 10.3 4.4-1.9 7.5-5.7 7.5-10.3V5.8z"/><path d="M9 12.2l2.1 2.1L15.4 10"/></svg>
+          </div>
+          <h3>Correduría de seguros</h3>
+          <p>Asesoramiento independiente: se compara el mercado y se defiende al cliente también cuando toca reclamar.</p>
+          <ul>
+            <li>Análisis de riesgos del negocio</li>
+            <li>Comparativa entre compañías</li>
+            <li>Seguros de empresa, comercio y flota</li>
+            <li>Seguros personales y de hogar</li>
+            <li>Tramitación de siniestros</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="ico">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5h18"/><path d="M5 20.5V9.5M19 20.5V9.5M9.5 20.5V9.5M14.5 20.5V9.5"/><path d="M12 3 2.8 8h18.4z"/></svg>
+          </div>
+          <h3>Gestoría administrativa</h3>
+          <p>Los trámites ante la Administración, presentados y seguidos hasta su resolución.</p>
+          <ul>
+            <li>Constitución y cambios societarios</li>
+            <li>Altas de actividad y licencias</li>
+            <li>Trámites de vehículos</li>
+            <li>Certificados y escritos oficiales</li>
+            <li>Seguimiento de expedientes</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO TRABAJAMOS -->
+  <section class="bloque" id="metodo">
+    <div class="wrap">
+      <div class="enc">
+        <span class="eti">Cómo trabajamos</span>
+        <h2>Tres pasos, sin vueltas</h2>
+        <p>Una forma de trabajar sencilla, pensada para que el cliente sepa en todo momento qué se está haciendo con sus asuntos.</p>
+      </div>
+      <div class="pasos">
+        <article class="paso">
+          <div class="num">1</div>
+          <h3>Hablamos de su caso</h3>
+          <p>Una primera conversación para entender la actividad, la situación actual y qué necesita resolver. Presencial en el despacho o por teléfono.</p>
+        </article>
+        <article class="paso">
+          <div class="num">2</div>
+          <h3>Propuesta por escrito</h3>
+          <p>Le indicamos qué áreas intervienen, qué documentación hace falta y cómo quedan repartidas las obligaciones y los plazos.</p>
+        </article>
+        <article class="paso">
+          <div class="num">3</div>
+          <h3>Gestión continuada</h3>
+          <p>Nos ocupamos de las presentaciones, las pólizas y los trámites, y le avisamos antes de cada vencimiento. Un único interlocutor para las tres áreas.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="bloque alt" id="contacto">
+    <div class="wrap">
+      <div class="enc">
+        <span class="eti">Contacto</span>
+        <h2>Dónde estamos</h2>
+        <p>El despacho está en pleno centro de Aranda de Duero. Si prefiere, llame y lo vemos por teléfono.</p>
+      </div>
+
+      <div class="cont">
+        <div class="datos">
+          <div class="dato">
+            <div class="di">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#123a5e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.8 2.1z"/></svg>
+            </div>
+            <div>
+              <span class="lab">Teléfono</span>
+              <a class="val tel" href="tel:+34947509696">947 509 696</a>
+            </div>
+          </div>
+
+          <div class="dato">
+            <div class="di">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#123a5e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.5c0 6-8 11.5-8 11.5s-8-5.5-8-11.5a8 8 0 0 1 16 0z"/><circle cx="12" cy="10.3" r="2.8"/></svg>
+            </div>
+            <div>
+              <span class="lab">Dirección</span>
+              <div class="val">Calle Postas, 14<br>09400 Aranda de Duero (Burgos)</div>
+            </div>
+          </div>
+
+          <div class="dato">
+            <div class="di">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#123a5e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.2 1.9"/></svg>
+            </div>
+            <div>
+              <span class="lab">Horario</span>
+              <div class="val">Consultar horario</div>
+            </div>
+          </div>
+
+          <div class="dato">
+            <div class="di">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#123a5e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 6.5L21 6"/></svg>
+            </div>
+            <div>
+              <span class="lab">Correo</span>
+              <a class="val" href="mailto:correduria@integralaranda.com">correduria@integralaranda.com</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="mapa">
+          <svg viewBox="0 0 520 360" role="img" aria-label="Mapa esquemático de la ubicación del despacho en Calle Postas, 14">
+            <defs>
+              <linearGradient id="g-fondo" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#eef3f7"/>
+                <stop offset="1" stop-color="#e2eaf1"/>
+              </linearGradient>
+            </defs>
+            <rect width="520" height="360" fill="url(#g-fondo)"/>
+            <!-- manzanas -->
+            <g fill="#dde6ee">
+              <rect x="28" y="28" width="150" height="104" rx="5"/>
+              <rect x="206" y="28" width="118" height="104" rx="5"/>
+              <rect x="352" y="28" width="140" height="150" rx="5"/>
+              <rect x="28" y="182" width="150" height="150" rx="5"/>
+              <rect x="206" y="206" width="118" height="126" rx="5"/>
+              <rect x="352" y="228" width="140" height="104" rx="5"/>
+            </g>
+            <!-- calles -->
+            <g stroke="#ffffff" stroke-width="16" stroke-linecap="square">
+              <path d="M192 14V346"/>
+              <path d="M338 14V346"/>
+              <path d="M14 157H506"/>
+              <path d="M14 192H338"/>
+            </g>
+            <!-- calle Postas destacada -->
+            <path d="M14 157H506" stroke="#c9d8e5" stroke-width="16"/>
+            <path d="M14 157H506" stroke="#123a5e" stroke-width="2.5" stroke-dasharray="10 9" opacity=".45"/>
+            <text x="38" y="150" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#123a5e">Calle Postas</text>
+            <!-- marcador -->
+            <g transform="translate(248,118)">
+              <circle cx="16" cy="40" r="15" fill="#123a5e" opacity=".13"/>
+              <path d="M16 6c-7.2 0-13 5.8-13 13 0 9.7 13 21 13 21s13-11.3 13-21c0-7.2-5.8-13-13-13z" fill="#123a5e"/>
+              <circle cx="16" cy="19" r="5" fill="#ffffff"/>
+            </g>
+            <g transform="translate(248,88)">
+              <rect x="-62" y="-26" width="156" height="30" rx="6" fill="#ffffff" stroke="#cfdbe6"/>
+              <text x="16" y="-6" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#14202b">Integral Aranda · nº 14</text>
+            </g>
+            <!-- rosa de los vientos -->
+            <g transform="translate(462,310)" opacity=".55">
+              <circle r="20" fill="#ffffff" stroke="#cfdbe6"/>
+              <path d="M0 -13 4 0 0 13 -4 0z" fill="#123a5e"/>
+              <text x="0" y="-22" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10" fill="#5b6a77">N</text>
+            </g>
+          </svg>
+          <figcaption>Plano esquemático, no a escala. Dirección exacta: Calle Postas, 14 · Aranda de Duero.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pie-top">
+      <div>
+        <h3>Integral Aranda</h3>
+        <p>Asesoría de empresas (fiscal, contable y laboral), correduría de seguros y gestoría administrativa.<br>Calle Postas, 14 · 09400 Aranda de Duero (Burgos)</p>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <p>
+          <a href="tel:+34947509696">947 509 696</a><br>
+          <a href="mailto:correduria@integralaranda.com">correduria@integralaranda.com</a><br>
+          Consultar horario
+        </p>
+      </div>
+    </div>
+    <div class="pie-bottom">
+      <div>Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</div>
+      <div><a href="https://moderniza.es/?o=correo">moderniza.es</a></div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

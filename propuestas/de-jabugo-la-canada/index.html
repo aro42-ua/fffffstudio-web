@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De Jabugo La Cañada · Propuesta de diseño — moderniza</title>
+<meta name="description" content="Propuesta de rediseño web para De Jabugo La Cañada: jamón ibérico, paletas, embutidos, queso de oveja y productos sin gluten y sin lactosa. Maqueta no oficial presentada por moderniza.">
+<meta name="author" content="moderniza">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    --crema:#faf5ec;
+    --crema-2:#f3ebdd;
+    --papel:#fffdf8;
+    --tinta:#241611;
+    --tinta-2:#4a362c;
+    --tinta-3:#6f5949;
+    --iberico:#8e2f26;
+    --iberico-osc:#5e1d18;
+    --dorado:#b9873c;
+    --dorado-cl:#dcb97a;
+    --verde:#4d5a3a;
+    --linea:rgba(36,22,17,.14);
+    --barra-h:44px;
+    --r:14px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --serif:ui-serif,Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--crema);
+    color:var(--tinta);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.65;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;line-height:1.1;margin:0}
+  p{margin:0}
+  a{color:inherit}
+
+  /* ---------- barra fija ---------- */
+  .barra{
+    position:fixed;inset:0 0 auto 0;z-index:90;
+    height:var(--barra-h);
+    display:flex;align-items:center;justify-content:center;
+    background:var(--tinta);
+    color:#f0e4d4;
+    font-size:12.5px;letter-spacing:.04em;
+    padding:0 14px;text-align:center;
+    border-bottom:1px solid rgba(220,185,122,.35);
+  }
+  .barra span{
+    display:block;max-width:100%;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .barra b{color:var(--dorado-cl);font-weight:600}
+
+  .marco{max-width:1120px;margin:0 auto;padding:0 28px}
+  section{position:relative}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:calc(var(--barra-h) + 64px) 0 72px;
+    background:
+      radial-gradient(900px 520px at 78% -8%, rgba(185,135,60,.26), transparent 62%),
+      radial-gradient(760px 620px at 6% 102%, rgba(142,47,38,.16), transparent 66%),
+      linear-gradient(176deg,#fffdf8 0%, var(--crema) 46%, var(--crema-2) 100%);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--linea);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center}
+  .kicker{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;
+    color:var(--iberico);font-weight:700;
+    background:rgba(142,47,38,.07);
+    border:1px solid rgba(142,47,38,.2);
+    border-radius:999px;padding:7px 15px;
+  }
+  .kicker i{width:6px;height:6px;border-radius:50%;background:var(--iberico);display:block}
+  h1{
+    font-size:clamp(2.5rem,6.2vw,4.3rem);
+    margin:22px 0 0;
+    color:var(--tinta);
+  }
+  h1 em{display:block;font-style:normal;color:var(--iberico)}
+  .lede{
+    margin-top:20px;max-width:34em;
+    font-size:1.08rem;color:var(--tinta-2);
+  }
+  .rule{
+    width:74px;height:3px;margin:28px 0 0;
+    background:linear-gradient(90deg,var(--dorado),rgba(185,135,60,0));
+    border-radius:2px;
+  }
+  .acciones{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    text-decoration:none;font-weight:650;font-size:1rem;
+    padding:15px 25px;border-radius:999px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-pri{
+    background:linear-gradient(165deg,var(--iberico),var(--iberico-osc));
+    color:#fff6ee;box-shadow:0 12px 26px -14px rgba(94,29,24,.85);
+  }
+  .btn-pri:hover{transform:translateY(-2px);box-shadow:0 18px 32px -14px rgba(94,29,24,.9)}
+  .btn-sec{
+    background:transparent;color:var(--tinta);
+    border:1px solid rgba(36,22,17,.28);
+  }
+  .btn-sec:hover{border-color:var(--iberico);color:var(--iberico)}
+  .hero-nota{margin-top:18px;font-size:.84rem;color:var(--tinta-3)}
+
+  /* tarjeta ilustrada del hero */
+  .hero-art{
+    position:relative;border-radius:22px;overflow:hidden;
+    background:linear-gradient(160deg,#30211a,#140c09 70%);
+    box-shadow:0 30px 60px -32px rgba(36,22,17,.75);
+    border:1px solid rgba(220,185,122,.25);
+    padding:22px;
+  }
+  .hero-art svg{display:block;width:100%;height:auto;border-radius:12px}
+  .art-pie{
+    display:flex;justify-content:space-between;gap:12px;
+    margin-top:16px;color:#e9d9c2;font-size:11.5px;
+    letter-spacing:.12em;text-transform:uppercase;
+  }
+  .art-pie span:last-child{color:var(--dorado-cl)}
+
+  /* ---------- tira ---------- */
+  .tira{
+    background:var(--tinta);color:#eadcc9;
+    padding:16px 0;
+  }
+  .tira .marco{display:flex;flex-wrap:wrap;gap:12px 34px;justify-content:center;
+    font-size:12.5px;letter-spacing:.11em;text-transform:uppercase}
+  .tira s{text-decoration:none;color:var(--dorado-cl)}
+
+  /* ---------- secciones ---------- */
+  .bloque{padding:86px 0}
+  .bloque.alt{background:linear-gradient(180deg,var(--crema-2),var(--crema))}
+  .cab{max-width:36em;margin-bottom:46px}
+  .cab .eti{
+    font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--dorado);font-weight:700;
+  }
+  .cab h2{font-size:clamp(1.85rem,3.6vw,2.6rem);margin:12px 0 0}
+  .cab p{margin-top:16px;color:var(--tinta-2)}
+
+  .rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .carta{
+    background:var(--papel);
+    border:1px solid var(--linea);
+    border-radius:var(--r);
+    padding:26px 24px 28px;
+    display:flex;flex-direction:column;gap:12px;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .carta:hover{transform:translateY(-3px);box-shadow:0 18px 34px -24px rgba(36,22,17,.55);border-color:rgba(185,135,60,.5)}
+  .ico{
+    width:52px;height:52px;border-radius:13px;
+    background:linear-gradient(155deg,rgba(185,135,60,.2),rgba(142,47,38,.14));
+    border:1px solid rgba(185,135,60,.3);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .ico svg{width:28px;height:28px;display:block}
+  .carta h3{font-size:1.2rem}
+  .carta p{color:var(--tinta-2);font-size:.96rem}
+  .carta .marca{
+    margin-top:auto;padding-top:8px;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-3);
+  }
+
+  /* ---------- pasos ---------- */
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:p}
+  .paso{
+    position:relative;overflow:hidden;padding:30px 26px 28px;
+    background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);
+  }
+  .paso .num{
+    font-family:var(--serif);font-size:2.6rem;line-height:1;
+    color:var(--iberico);opacity:.9;
+  }
+  .paso h3{font-size:1.15rem;margin:14px 0 10px}
+  .paso p{color:var(--tinta-2);font-size:.96rem}
+  .paso::after{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--dorado) 0%,var(--dorado-cl) 42%,rgba(185,135,60,0) 100%);
+  }
+
+  /* ---------- contacto ---------- */
+  .contacto-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+  .tiendas{display:grid;gap:18px}
+  .tienda{
+    background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);
+    padding:24px;
+  }
+  .tienda h3{font-size:1.18rem}
+  .tienda .dir{margin-top:10px;color:var(--tinta-2);font-size:.97rem}
+  .tienda .tel{
+    display:inline-flex;align-items:center;gap:9px;margin-top:16px;
+    text-decoration:none;font-weight:650;color:var(--iberico);
+    border-bottom:1px solid rgba(142,47,38,.35);padding-bottom:2px;
+    font-size:1.02rem;
+  }
+  .tienda .tel:hover{color:var(--iberico-osc);border-color:var(--iberico-osc)}
+  .horario{
+    margin-top:16px;display:inline-flex;align-items:center;gap:8px;
+    font-size:.86rem;color:var(--tinta-3);
+    background:var(--crema-2);border:1px solid var(--linea);
+    border-radius:999px;padding:6px 13px;
+  }
+  .mapa{
+    background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);
+    padding:18px;
+  }
+  .mapa svg{display:block;width:100%;height:auto;border-radius:10px}
+  .leyenda{
+    display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;
+    font-size:.84rem;color:var(--tinta-3);
+  }
+  .leyenda span{display:inline-flex;align-items:center;gap:7px}
+  .pt{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .pt.a{background:var(--iberico)}
+  .pt.b{background:var(--dorado)}
+  .mapa-nota{margin-top:10px;font-size:.78rem;color:var(--tinta-3)}
+
+  /* ---------- pie ---------- */
+  footer{
+    background:var(--tinta);color:#e6d6c2;padding:56px 0 40px;
+  }
+  footer h3{color:#fff8ef;font-size:1.5rem}
+  .pie-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:start}
+  .pie-grid p{color:#c9b6a2;font-size:.95rem;margin-top:12px}
+  .pie-mail{
+    display:inline-block;margin-top:16px;color:var(--dorado-cl);
+    font-weight:600;word-break:break-word;text-decoration:none;
+    border-bottom:1px solid rgba(220,185,122,.4);padding-bottom:2px;
+  }
+  .pie-mail:hover{color:#fff}
+  .pie-tels{display:grid;gap:8px;margin-top:14px}
+  .pie-tels a{color:#e6d6c2;text-decoration:none;font-size:.95rem}
+  .pie-tels a:hover{color:var(--dorado-cl)}
+  .firma{
+    margin-top:40px;padding-top:22px;border-top:1px solid rgba(220,185,122,.22);
+    display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;
+    font-size:.86rem;color:#bda894;
+  }
+  .firma a{color:var(--dorado-cl);font-weight:600}
+  .firma a:hover{color:#fff}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero-grid,.contacto-grid,.pie-grid{grid-template-columns:1fr}
+    .rejilla,.pasos{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    :root{--barra-h:52px}
+    body{font-size:16px}
+    .marco{padding:0 20px}
+    .barra{font-size:11px;letter-spacing:.02em;line-height:1.3;padding:0 12px}
+    .barra span{white-space:normal;overflow:visible;text-overflow:clip}
+    .hero{padding:calc(var(--barra-h) + 40px) 0 54px}
+    .hero-grid{gap:34px}
+    .bloque{padding:62px 0}
+    .rejilla,.pasos{grid-template-columns:1fr;gap:16px}
+    .acciones{gap:11px}
+    .btn{width:100%;justify-content:center;padding:15px 18px;font-size:.97rem}
+    .cab{margin-bottom:32px}
+    .hero-art{padding:16px;border-radius:18px}
+    .firma{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<div class="barra" role="note"><span>Propuesta de diseño · maqueta no oficial · <b>moderniza</b> · Ángel Rubio</span></div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="marco hero-grid">
+    <div>
+      <span class="kicker"><i></i>Jabugo · Aracena · Huelva</span>
+      <h1>De Jabugo<em>La Cañada</em></h1>
+      <p class="lede">Jamón ibérico, paletas, embutidos ibéricos y queso de oveja, con una selección de productos sin gluten y sin lactosa. Dos tiendas en la sierra de Huelva, atención directa y encargos a medida.</p>
+      <div class="rule"></div>
+      <div class="acciones">
+        <a class="btn btn-pri" href="tel:+34959121207">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.5a2 2 0 0 1-2.2 2 19.5 19.5 0 0 1-8.5-3 19.2 19.2 0 0 1-5.9-5.9 19.5 19.5 0 0 1-3-8.6A2 2 0 0 1 3.4 1.7h2.5a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7 9.4a16 16 0 0 0 5.9 5.9l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          Llamar a Jabugo · 959 12 12 07
+        </a>
+        <a class="btn btn-sec" href="#contacto">Ver tiendas y contacto</a>
+      </div>
+      <p class="hero-nota">Maqueta de presentación. Los textos de producto son descriptivos y genéricos del sector.</p>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 420 320" role="img">
+        <defs>
+          <linearGradient id="g-fondo" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3b2820"/><stop offset="1" stop-color="#17100c"/>
+          </linearGradient>
+          <linearGradient id="g-jamon" x1="0" y1="0" x2="0.6" y2="1">
+            <stop offset="0" stop-color="#a8392d"/><stop offset="55%" stop-color="#7e241d"/><stop offset="1" stop-color="#4a150f"/>
+          </linearGradient>
+          <linearGradient id="g-grasa" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f6e7cd"/><stop offset="1" stop-color="#dcc3a0"/>
+          </linearGradient>
+          <linearGradient id="g-queso" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e8cf96"/><stop offset="1" stop-color="#c2a062"/>
+          </linearGradient>
+          <radialGradient id="g-luz" cx="0.3" cy="0.2" r="0.9">
+            <stop offset="0" stop-color="#dcb97a" stop-opacity=".32"/><stop offset="1" stop-color="#dcb97a" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="420" height="320" rx="10" fill="url(#g-fondo)"/>
+        <rect width="420" height="320" rx="10" fill="url(#g-luz)"/>
+
+        <!-- vetas decorativas -->
+        <g stroke="#dcb97a" stroke-opacity=".12" stroke-width="1">
+          <path d="M0 250 C 90 220 150 268 420 232"/>
+          <path d="M0 274 C 110 246 180 290 420 258"/>
+        </g>
+
+        <!-- tabla -->
+        <rect x="42" y="236" width="336" height="14" rx="7" fill="#20150f" stroke="#dcb97a" stroke-opacity=".3"/>
+
+        <!-- pieza de jamón estilizada -->
+        <g transform="translate(96 60)">
+          <path id="pieza" d="M58 6 C 84 6 96 26 102 50 C 110 82 140 96 156 124 C 172 152 156 192 118 202 C 80 212 36 196 20 166 C 4 136 10 96 24 66 C 34 44 38 6 58 6 Z" fill="url(#g-jamon)"/>
+          <use href="#pieza" fill="none" stroke="#dcb97a" stroke-opacity=".4" stroke-width="1.5"/>
+          <!-- vetas de grasa -->
+          <g stroke="url(#g-grasa)" stroke-opacity=".7" stroke-width="2.3" stroke-linecap="round" fill="none">
+            <path d="M34 46 C 52 44 66 56 74 72"/>
+            <path d="M26 82 C 52 76 84 92 108 116"/>
+            <path d="M22 116 C 50 112 86 128 114 152"/>
+            <path d="M30 152 C 56 150 86 164 104 182"/>
+          </g>
+          <!-- caña -->
+          <rect x="45" y="-36" width="24" height="48" rx="11" fill="#2a1b14" stroke="#dcb97a" stroke-opacity=".45"/>
+          <rect x="39" y="-8" width="36" height="12" rx="6" fill="#dcb97a" fill-opacity=".55"/>
+        </g>
+
+        <!-- cuña de queso -->
+        <g transform="translate(276 150)">
+          <path d="M4 78 L 4 24 L 92 50 L 92 86 Z" fill="url(#g-queso)"/>
+          <path d="M4 24 L 92 50 L 60 62 L 4 40 Z" fill="#f2e2b8"/>
+          <path d="M4 78 L 4 24 L 92 50 L 92 86 Z" fill="none" stroke="#8e6a2c" stroke-opacity=".5" stroke-width="1.4"/>
+          <circle cx="30" cy="60" r="3.4" fill="#b9873c" fill-opacity=".45"/>
+          <circle cx="52" cy="72" r="2.6" fill="#b9873c" fill-opacity=".4"/>
+        </g>
+
+        <!-- lonchas -->
+        <g transform="translate(58 196)">
+          <ellipse cx="26" cy="22" rx="26" ry="11" fill="#8e2f26" fill-opacity=".9"/>
+          <ellipse cx="26" cy="18" rx="22" ry="9" fill="#a8392d"/>
+          <path d="M10 18 C 18 13 34 13 42 18" stroke="#f6e7cd" stroke-opacity=".7" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="art-pie"><span>Ilustración de maqueta</span><span>moderniza</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="tira">
+  <div class="marco">
+    <div>Jamón ibérico <s>·</s> Paletas</div>
+    <div>Embutidos ibéricos <s>·</s> Queso de oveja</div>
+    <div>Sin gluten <s>·</s> Sin lactosa</div>
+    <div>Encargos</div>
+  </div>
+</div>
+
+<!-- ============ PRODUCTOS ============ -->
+<section class="bloque" id="productos">
+  <div class="marco">
+    <div class="cab">
+      <span class="eti">Lo que encontrarás en la tienda</span>
+      <h2>Producto ibérico y de la sierra, pieza a pieza</h2>
+      <p>Una selección pensada para la mesa de cada día y también para regalo. Si buscas algo concreto, lo mejor es preguntar por teléfono: te contamos qué hay disponible en cada momento.</p>
+    </div>
+
+    <div class="rejilla">
+      <article class="carta">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8e2f26" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v4h-4z"/><path d="M12 7c4.5 0 8 3.6 8 8 0 3.3-2.7 6-6 6H9c-3 0-5-2.3-5-5.4C4 11 7 7 12 7Z"/><path d="M8 13c2.5-.6 5 .4 7 2.6"/></svg>
+        </div>
+        <h3>Jamón ibérico</h3>
+        <p>Piezas enteras para casa o para regalo, con la opción de loncheado y envasado en la propia tienda.</p>
+        <span class="marca">Pieza · loncheado</span>
+      </article>
+
+      <article class="carta">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8e2f26" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4h3v3.2h-3z"/><path d="M12.5 7.2c3.6 0 6.5 2.9 6.5 6.5 0 3-2.3 5.3-5.3 5.3h-3.6C7.2 19 5 16.8 5 13.9 5 10.2 8.2 7.2 12.5 7.2Z"/><path d="M8.6 12.8c2-.5 4 .3 5.6 2.1"/></svg>
+        </div>
+        <h3>Paletas ibéricas</h3>
+        <p>Formato más manejable que el jamón, ideal para consumo frecuente en casa. También disponibles loncheadas.</p>
+        <span class="marca">Pieza · loncheado</span>
+      </article>
+
+      <article class="carta">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8e2f26" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9.5 C 4.5 6.5 7 5 10 5 h4c3 0 5.5 1.5 5.5 4.5S17 14 14 14h-4C7 14 4.5 12.5 4.5 9.5Z"/><path d="M7 14.5c0 2.5 2 4.5 5 4.5s5-2 5-4.5"/><path d="M8.5 9.3h.01M12 8.6h.01M15.4 9.8h.01M10.4 11.2h.01M13.8 11.4h.01"/></svg>
+        </div>
+        <h3>Embutidos ibéricos</h3>
+        <p>Chorizo, salchichón, lomo y otras piezas de la charcutería ibérica, en pieza o cortadas al momento.</p>
+        <span class="marca">Pieza · al corte</span>
+      </article>
+
+      <article class="carta">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#b9873c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17V9l15 4.2V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M3 9l15 4.2L21 11 6 6.8Z"/><circle cx="8" cy="14.6" r="1"/><circle cx="13" cy="16.4" r="1"/></svg>
+        </div>
+        <h3>Queso de oveja</h3>
+        <p>Queso de oveja en distintos puntos de curación, en cuña o pieza, para tabla o para llevar.</p>
+        <span class="marca">Cuña · pieza</span>
+      </article>
+
+      <article class="carta">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4d5a3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 18 18 6"/><path d="M12 7.5c-1.4 1-1.8 2.6-1.2 4.2"/><path d="M14.6 11c-1 1.4-2.6 1.9-4.2 1.3"/></svg>
+        </div>
+        <h3>Sin gluten y sin lactosa</h3>
+        <p>Selección de productos sin gluten y sin lactosa. Pregunta en tienda por las referencias disponibles.</p>
+        <span class="marca">Selección específica</span>
+      </article>
+
+      <article class="carta">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#b9873c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M3 5h18v3H3z"/><path d="M12 5v15"/><path d="M12 5c-1.4-2.3-4.8-2.3-4.8 0 0 1 1.3 1.6 4.8 0Z"/><path d="M12 5c1.4-2.3 4.8-2.3 4.8 0 0 1-1.3 1.6-4.8 0Z"/></svg>
+        </div>
+        <h3>Encargos y lotes</h3>
+        <p>Preparamos encargos y lotes combinando las piezas que elijas. Conviene avisar con antelación por teléfono.</p>
+        <span class="marca">Bajo pedido</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PASOS ============ -->
+<section class="bloque alt" id="encargos">
+  <div class="marco">
+    <div class="cab">
+      <span class="eti">Cómo hacer un encargo</span>
+      <h2>Tres pasos y lo tienes listo</h2>
+      <p>Sin formularios ni intermediarios: una llamada, una confirmación y la recogida en la tienda que te venga mejor.</p>
+    </div>
+    <div class="pasos">
+      <div class="paso">
+        <div class="num">01</div>
+        <h3>Llámanos y cuéntanos</h3>
+        <p>Dinos qué buscas y para cuándo: pieza entera, loncheado, una tabla de quesos o un lote combinado.</p>
+      </div>
+      <div class="paso">
+        <div class="num">02</div>
+        <h3>Te confirmamos</h3>
+        <p>Revisamos disponibilidad, te decimos qué podemos preparar y acordamos el día y la tienda de recogida.</p>
+      </div>
+      <div class="paso">
+        <div class="num">03</div>
+        <h3>Recoge en tienda</h3>
+        <p>Dejamos el encargo preparado y envasado para que solo tengas que pasar a recogerlo en Jabugo o en Aracena.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="bloque" id="contacto">
+  <div class="marco">
+    <div class="cab">
+      <span class="eti">Dónde estamos</span>
+      <h2>Dos tiendas en la sierra de Huelva</h2>
+      <p>Atendemos por teléfono en las dos tiendas. Para horarios y disponibilidad del día, lo más rápido es llamar.</p>
+    </div>
+
+    <div class="contacto-grid">
+      <div class="tiendas">
+        <div class="tienda">
+          <h3>Tienda de Jabugo</h3>
+          <p class="dir">Carretera San Juan del Puerto, 2<br>21290 Jabugo (Huelva)</p>
+          <a class="tel" href="tel:+34959121207">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.5a2 2 0 0 1-2.2 2 19.5 19.5 0 0 1-8.5-3 19.2 19.2 0 0 1-5.9-5.9 19.5 19.5 0 0 1-3-8.6A2 2 0 0 1 3.4 1.7h2.5a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7 9.4a16 16 0 0 0 5.9 5.9l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+            959 12 12 07
+          </a>
+          <div class="horario">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Consultar horario
+          </div>
+        </div>
+
+        <div class="tienda">
+          <h3>Tienda de Aracena</h3>
+          <p class="dir">C/ Gran Vía de los Infantes, 4<br>21200 Aracena (Huelva)</p>
+          <a class="tel" href="tel:+34959126756">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.5a2 2 0 0 1-2.2 2 19.5 19.5 0 0 1-8.5-3 19.2 19.2 0 0 1-5.9-5.9 19.5 19.5 0 0 1-3-8.6A2 2 0 0 1 3.4 1.7h2.5a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7 9.4a16 16 0 0 0 5.9 5.9l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+            959 12 67 56
+          </a>
+          <div class="horario">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Consultar horario
+          </div>
+        </div>
+      </div>
+
+      <div class="mapa">
+        <svg viewBox="0 0 520 420" role="img" aria-label="Mapa esquemático con las dos tiendas">
+          <defs>
+            <linearGradient id="g-mapa" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f6efe1"/><stop offset="1" stop-color="#eadfc9"/>
+            </linearGradient>
+          </defs>
+          <rect width="520" height="420" rx="10" fill="url(#g-mapa)"/>
+
+          <!-- manchas de monte -->
+          <g fill="#4d5a3a" fill-opacity=".14">
+            <path d="M0 300 C 90 268 160 318 240 296 C 320 274 420 316 520 288 L520 420 L0 420 Z"/>
+            <ellipse cx="88" cy="86" rx="76" ry="46"/>
+            <ellipse cx="452" cy="138" rx="62" ry="40"/>
+          </g>
+
+          <!-- carreteras principales -->
+          <g stroke="#b9873c" stroke-opacity=".85" fill="none" stroke-linecap="round">
+            <path d="M-10 196 C 120 168 180 232 268 216 C 356 200 420 254 530 232" stroke-width="14" stroke-opacity=".35"/>
+            <path d="M-10 196 C 120 168 180 232 268 216 C 356 200 420 254 530 232" stroke-width="5"/>
+            <path d="M150 430 C 160 330 128 268 170 190 C 206 124 188 60 200 -10" stroke-width="10" stroke-opacity=".3"/>
+            <path d="M150 430 C 160 330 128 268 170 190 C 206 124 188 60 200 -10" stroke-width="4"/>
+            <path d="M372 430 C 366 350 392 300 376 240 C 360 180 388 110 380 -10" stroke-width="10" stroke-opacity=".3"/>
+            <path d="M372 430 C 366 350 392 300 376 240 C 360 180 388 110 380 -10" stroke-width="4"/>
+          </g>
+
+          <!-- calles secundarias -->
+          <g stroke="#241611" stroke-opacity=".2" stroke-width="2.4" fill="none" stroke-linecap="round">
+            <path d="M60 268 H 318"/>
+            <path d="M92 330 H 440"/>
+            <path d="M240 20 C 252 90 236 140 268 216"/>
+            <path d="M430 76 C 410 130 440 170 420 230"/>
+            <path d="M46 130 H 196"/>
+          </g>
+
+          <!-- marcador Jabugo -->
+          <g transform="translate(170 216)">
+            <circle r="26" fill="#8e2f26" fill-opacity=".14"/>
+            <path d="M0 -30 C 11 -30 19 -22 19 -11 C 19 0 0 20 0 20 C 0 20 -19 0 -19 -11 C -19 -22 -11 -30 0 -30 Z" fill="#8e2f26"/>
+            <circle cy="-12" r="6.5" fill="#f6efe1"/>
+            <rect x="-46" y="26" width="92" height="26" rx="13" fill="#fffdf8" fill-opacity=".92" stroke="#8e2f26" stroke-opacity=".25"/>
+            <text x="0" y="44" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#241611">Jabugo</text>
+          </g>
+
+          <!-- marcador Aracena -->
+          <g transform="translate(376 238)">
+            <circle r="24" fill="#b9873c" fill-opacity=".16"/>
+            <path d="M0 -28 C 10 -28 18 -20 18 -10 C 18 0 0 18 0 18 C 0 18 -18 0 -18 -10 C -18 -20 -10 -28 0 -28 Z" fill="#b9873c"/>
+            <circle cy="-11" r="6" fill="#f6efe1"/>
+            <rect x="-52" y="24" width="104" height="26" rx="13" fill="#fffdf8" fill-opacity=".92" stroke="#b9873c" stroke-opacity=".35"/>
+            <text x="0" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#241611">Aracena</text>
+          </g>
+
+          <!-- rosa de los vientos -->
+          <g transform="translate(468 364)" opacity=".55">
+            <circle r="22" fill="none" stroke="#241611" stroke-opacity=".3"/>
+            <path d="M0 -17 L5 0 L0 17 L-5 0 Z" fill="#8e2f26"/>
+            <text x="0" y="-26" text-anchor="middle" font-size="11" font-family="Georgia, serif" fill="#241611">N</text>
+          </g>
+        </svg>
+        <div class="leyenda">
+          <span><i class="pt a"></i>Tienda de Jabugo</span>
+          <span><i class="pt b"></i>Tienda de Aracena</span>
+        </div>
+        <p class="mapa-nota">Mapa esquemático de orientación: las calles y distancias son representativas, no reales.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PIE ============ -->
+<footer>
+  <div class="marco">
+    <div class="pie-grid">
+      <div>
+        <h3>De Jabugo La Cañada</h3>
+        <p>Jamón ibérico, paletas, embutidos ibéricos, queso de oveja y productos sin gluten y sin lactosa. Tiendas en Jabugo y Aracena (Huelva).</p>
+        <a class="pie-mail" href="mailto:dejabugolacanadasl@ymail.com">dejabugolacanadasl@ymail.com</a>
+      </div>
+      <div>
+        <h3 style="font-size:1.05rem">Teléfonos</h3>
+        <div class="pie-tels">
+          <a href="tel:+34959121207">Jabugo · 959 12 12 07</a>
+          <a href="tel:+34959126756">Aracena · 959 12 67 56</a>
+        </div>
+        <p style="margin-top:14px">Consultar horario</p>
+      </div>
+    </div>
+
+    <div class="firma">
+      <span>Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</span>
+      <a href="https://moderniza.es/?o=correo">moderniza.es</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
