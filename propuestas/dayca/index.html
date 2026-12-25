@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propuesta de web para Dayca</title>
+<meta name="claude:search" content="Propuesta de web para Suministros Industriales Dayca, ferretería industrial de Alicante. Tiene un buscador de tornillos por medida con el tornillo dibujado en 3D, el catálogo con precios, y una lista de material que se envía por WhatsApp. Naranja y azul, como el rótulo de la tienda.">
+<meta name="description" content="Ferretería industrial en Alicante desde 1984. Tornillería por medida, herramienta, EPIs y adhesivos con precio. Pla de la Vallonga, C/ Aurora Boreal 1.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/favicon.webp">
+<link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+<p class="propuesta">Propuesta de diseño de <a href="https://moderniza.es">moderniza</a>, por Ángel Rubio. Maqueta no oficial: la web de Dayca es <a href="https://dayca.com">dayca.com</a>.</p>
+<header>
+  <a class="logo" href="#contenido"><img src="img/logo-blanco.webp" width="300" height="68" alt="Suministros Industriales Dayca, S.L."></a>
+  <nav aria-label="Principal"><a href="#tornillos">Tornillos</a><a href="#catalogo">Catálogo</a><a href="#tienda">La tienda</a><a href="#contacto">Contacto</a></nav>
+  <a class="tel" href="tel:+34965106378">965 10 63 78</a>
+  <button id="abre-lista" type="button">Mi lista <b id="cuenta">0</b></button>
+</header>
+
+<main id="contenido">
+<section id="tornillos" aria-labelledby="h-tor">
+  <div class="escena">
+    <div class="lema">
+      <h1 id="h-tor">El tornillo exacto, por medida</h1>
+      <p>Más de 2.900 medidas con su precio, de M4 a M52 y en pulgadas, en paso normal y en paso fino.</p>
+      <form id="f-medida" role="search">
+        <label for="medida">¿Ya la sabes? Escríbela</label>
+        <span><input id="medida" type="text" autocomplete="off" placeholder="M10x1x60 12.9"><button>Ver</button></span>
+        <output id="aviso-medida" for="medida"></output>
+      </form>
+    </div>
+    <div class="visor">
+      <canvas id="tornillo" aria-label="Tornillo elegido, en tres dimensiones. Arrastra para girarlo."></canvas>
+      <svg id="cotas" aria-hidden="true"></svg>
+      <span class="cota" id="c-largo"></span><span class="cota" id="c-llave"></span><span class="cota suave" id="c-moneda">1 €, para comparar</span>
+    </div>
+  </div>
+  <div class="cajonera">
+    <div class="fila-caj"><h2 id="t-rosca">Diámetro de la rosca</h2>
+      <div class="sis" role="group" aria-label="Sistema de medida"><button type="button" data-sis="m">Métrica</button><button type="button" data-sis="p">Pulgadas</button></div></div>
+    <div id="cajones" role="group" aria-labelledby="t-rosca"></div>
+  </div>
+  <div class="mesa">
+    <div class="ajustes">
+      <div class="aj"><h3 id="t-paso">Paso</h3><div class="ops" id="pasos" role="group" aria-labelledby="t-paso"></div></div>
+      <div class="aj"><h3><label for="largo">Largo, sin contar la cabeza</label></h3>
+        <div class="regla"><button type="button" id="menos" aria-label="Más corto">−</button><input id="largo" type="range" min="0" step="1"><button type="button" id="mas" aria-label="Más largo">+</button><output id="v-largo" for="largo"></output></div></div>
+      <div class="aj"><h3 id="t-cal">Calidad y precio de la caja</h3><div class="ops cal" id="calidades" role="group" aria-labelledby="t-cal"></div></div>
+      <div class="aj"><h3 id="t-din">Rosca</h3><div class="ops" id="dines" role="group" aria-labelledby="t-din"></div></div>
+    </div>
+    <div class="ficha" aria-live="polite">
+      <p id="f-nombre"></p><p class="precio" id="f-precio"></p><p id="f-unidad"></p>
+      <div class="anadir"><label for="cajas">Cajas</label><input id="cajas" type="number" min="1" max="999" value="1" inputmode="numeric"><button type="button" id="mete">Añadir a mi lista</button></div>
+      <p class="ref" id="f-ref"></p>
+    </div>
+  </div>
+  <figure class="cita"><blockquote>Tuve problemas en otros sitios para encontrar roscas en paso fino y aqui encontré de todo.</blockquote><figcaption>Coe Mcrae, reseña de Google publicada en dayca.com</figcaption></figure>
+</section>
+
+<section id="catalogo" aria-labelledby="h-cat">
+  <h2 id="h-cat">Y el resto del taller</h2>
+  <div id="familias" role="group" aria-label="Familias de producto"></div>
+  <div class="filtros">
+    <label class="busca" for="busca">Buscar<input id="busca" type="search" placeholder="Loctite 243, guante, eslinga 2T…" autocomplete="off"></label>
+    <label for="sub">Tipo<select id="sub"></select></label>
+    <label for="marca">Marca<select id="marca"></select></label>
+    <label for="orden">Orden<select id="orden"><option value="">Por familia</option><option value="asc">Más barato primero</option><option value="desc">Más caro primero</option></select></label>
+  </div>
+  <p id="resumen" role="status"></p>
+  <div id="productos"></div>
+  <button type="button" id="ver-mas">Ver más</button>
+</section>
+
+<section id="tienda" aria-labelledby="h-tie">
+  <img class="fachada" src="img/fachada.webp" width="1302" height="624" loading="lazy" alt="Fachada de Dayca en el polígono Pla de la Vallonga, con el rótulo naranja y azul">
+  <div class="datos">
+    <div class="abierto"><h2 id="h-tie">Ven al mostrador</h2><p id="estado"></p>
+      <table><tbody><tr><th>Lunes a viernes</th><td>8:00 a 14:00<br>16:00 a 19:00</td></tr><tr><th>Sábado</th><td>9:00 a 13:00</td></tr><tr><th>Domingo</th><td>Cerrado</td></tr></tbody></table>
+      <p><a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Suministros+Industriales+Dayca+Alicante">Cómo llegar</a></p></div>
+    <dl>
+      <div><dt>Te lo llevamos</dt><dd>Reparto con flota propia. Envío gratis en la península a partir de 100 € en productos del catálogo general. Lo habitual son de 3 a 7 días laborables.</dd></div>
+      <div><dt>Vamos a verte</dt><dd>¿Compras para una empresa? Escribe a <a href="mailto:info@dayca.com">info@dayca.com</a> con tus datos y pasa un comercial.</dd></div>
+      <div><dt>Si no está, pregunta</dt><dd>En esta web están los productos de la tienda online. Para lo demás, WhatsApp al <a href="https://wa.me/34618269938">618 26 99 38</a>.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="historia" aria-labelledby="h-his">
+  <figure><img src="img/2001.webp" width="1536" height="779" loading="lazy" alt="La misma nave de Dayca vista desde arriba en 2001"><figcaption>La nave en 2001</figcaption></figure>
+  <figure><img src="img/tienda1.webp" width="1024" height="768" loading="lazy" alt="Interior de la tienda, con expositores de herramienta y equipos de soldadura"><figcaption>El mostrador, ahora</figcaption></figure>
+  <div class="texto"><h2 id="h-his">En Alicante desde 1984</h2>
+    <p>Dayca suministra a industria, talleres y particulares desde hace más de 40 años. Forma parte del Grupo Format Plus Herramientas, presente en 23 países y con más de 150 distribuidores.</p>
+    <p class="iso"><img src="img/iso.png" width="573" height="473" loading="lazy" alt="Certificados Applus+ ISO 9001 e ISO 14001"><span>Calidad ISO 9001 y gestión ambiental ISO 14001, certificadas por Applus+.</span></p></div>
+</section>
+
+<section id="marcas" aria-labelledby="h-mar"><h2 id="h-mar">Marcas con las que trabaja</h2><div id="muro"></div></section>
+</main>
+
+<footer id="contacto">
+  <div><img src="img/logo-blanco.webp" width="300" height="68" loading="lazy" alt="Dayca">
+    <p>Pol. Ind. Pla de la Vallonga<br>C/ Aurora Boreal, 1<br>03006 Alicante</p></div>
+  <div><p class="grande"><a href="tel:+34965106378">965 10 63 78</a></p><p><a href="https://wa.me/34618269938">WhatsApp 618 26 99 38</a><br><a href="mailto:info@dayca.com">info@dayca.com</a></p></div>
+  <div><p><a href="https://www.instagram.com/suministros_dayca">Instagram</a><br><a href="https://www.facebook.com/suministrosdayca">Facebook</a><br><a href="https://x.com/Dayca_SL">X</a></p></div>
+  <div><p><a href="https://dayca.com/politica-de-ventas/">Política de ventas</a><br><a href="https://dayca.com/aviso-legal/">Aviso legal</a><br><a href="https://dayca.com/politica-de-privacidad/">Privacidad</a></p></div>
+  <p class="nota">Propuesta de diseño, no es la web oficial. Productos, fotos y precios tomados de dayca.com el 25 de diciembre de 2026.</p>
+</footer>
+
+<dialog id="d-producto" aria-labelledby="dp-n"><button type="button" class="cierra" aria-label="Cerrar">×</button><div id="dp"></div></dialog>
+<dialog id="d-lista" aria-labelledby="dl-t"><button type="button" class="cierra" aria-label="Cerrar">×</button>
+  <h2 id="dl-t">Mi lista de material</h2><div id="items"></div>
+  <label for="nota">¿Falta algo? Apúntalo aquí</label><textarea id="nota" rows="3" placeholder="Por ejemplo: 20 varillas roscadas M12 de un metro"></textarea>
+  <div class="pie"><p id="total"></p><p id="envio"></p><a class="boton" id="wa" href="#">Enviar por WhatsApp</a><button type="button" id="copia">Copiar la lista</button></div>
+</dialog>
+<div id="aviso" role="status"></div>
+<script type="module" src="tienda.js"></script>
+</body>
+</html>
