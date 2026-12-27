@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Legado Pulpería Restaurante · Propuesta de diseño — moderniza</title>
+<meta name="description" content="Maqueta no oficial de web para O Legado Pulpería Restaurante, Monforte de Lemos. Propuesta de diseño de moderniza — Ángel Rubio.">
+<meta name="author" content="moderniza">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2A1410">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:hidden}
+img,svg{max-width:100%}
+:root{
+  --tinta:#2A1410;
+  --tinta-80:rgba(42,20,16,.80);
+  --tinta-60:rgba(42,20,16,.62);
+  --crema:#FBF4E8;
+  --crema-2:#F4E7D2;
+  --pemento:#C0461F;
+  --pemento-escuro:#8E2F13;
+  --ouro:#E0A032;
+  --loura:#6E7A4B;
+  --borde:rgba(42,20,16,.14);
+  --sombra:0 2px 4px rgba(42,20,16,.05), 0 14px 34px rgba(42,20,16,.10);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --barra:46px;
+}
+body{
+  font-family:var(--sans);
+  color:var(--tinta);
+  background:var(--crema);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0;letter-spacing:-.015em}
+p{margin:0}
+a{color:inherit}
+
+/* ---------- barra fixa ---------- */
+.aviso{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  min-height:var(--barra);
+  display:flex;align-items:center;justify-content:center;
+  gap:.5em;flex-wrap:wrap;
+  padding:8px 16px;
+  background:var(--tinta);
+  color:var(--crema);
+  font-size:12px;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  text-align:center;
+  border-bottom:1px solid rgba(251,244,232,.16);
+}
+.aviso span{display:inline-block}
+.aviso .marca{color:var(--ouro);font-weight:700}
+
+.envoltorio{padding-top:var(--barra)}
+.limite{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
+.etq{
+  display:inline-flex;align-items:center;gap:.6em;
+  font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:700;color:var(--pemento-escuro);
+}
+.etq::before{content:"";width:26px;height:2px;background:var(--pemento);border-radius:2px;flex:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(120% 90% at 85% 8%, rgba(224,160,50,.30) 0%, rgba(224,160,50,0) 55%),
+  radial-gradient(100% 80% at 8% 100%, rgba(192,70,31,.28) 0%, rgba(192,70,31,0) 60%),
+  linear-gradient(168deg,#3B1C14 0%,#2A1410 58%,#1E0E0B 100%);
+  color:var(--crema)}
+.hero .limite{position:relative;z-index:2;padding-top:72px;padding-bottom:76px}
+.hero-fondo{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.55}
+.hero .etq{color:var(--ouro)}
+.hero .etq::before{background:var(--ouro)}
+.hero h1{
+  font-size:clamp(2.5rem,9vw,4.6rem);
+  margin:.3em 0 0;
+  max-width:14ch;
+  text-wrap:balance;
+}
+.hero h1 em{font-style:normal;color:var(--ouro);display:block}
+.hero-sub{
+  margin-top:1.1em;max-width:48ch;
+  font-size:clamp(1rem,2.6vw,1.2rem);
+  color:rgba(251,244,232,.82);
+}
+.hero-datos{
+  margin-top:1.6em;display:flex;flex-wrap:wrap;gap:.55em .8em;
+  font-size:13px;letter-spacing:.04em;color:rgba(251,244,232,.72)
+}
+.hero-datos li{list-style:none;display:flex;align-items:center;gap:.6em}
+.hero-datos li+li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--ouro);display:block}
+.hero-datos ul,.hero-datos{padding:0;margin-left:0}
+ul.hero-datos{margin:1.6em 0 0}
+
+.acciones{margin-top:2em;display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-flex;align-items:center;gap:.6em;
+  padding:15px 26px;border-radius:999px;
+  font-weight:700;font-size:15.5px;text-decoration:none;
+  border:1.5px solid transparent;
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.btn-primario{background:var(--pemento);color:#fff;box-shadow:0 10px 26px rgba(192,70,31,.42)}
+.btn-primario:hover{background:#D25127;transform:translateY(-2px)}
+.btn-fantasma{border-color:rgba(251,244,232,.38);color:var(--crema)}
+.btn-fantasma:hover{background:rgba(251,244,232,.10);transform:translateY(-2px)}
+.btn svg{flex:none}
+
+/* tarxeta prato no hero */
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.prato{position:relative;width:100%;max-width:400px;margin:0 auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
+
+/* ---------- cinta ---------- */
+.cinta{background:var(--ouro);color:var(--tinta);overflow:hidden}
+.cinta .limite{display:flex;flex-wrap:wrap;gap:.5em 1.4em;justify-content:center;
+  padding-top:13px;padding-bottom:13px;font-size:12.5px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;text-align:center}
+.cinta span{display:inline-flex;align-items:center;gap:.9em}
+.cinta span::after{content:"";width:5px;height:5px;background:var(--pemento-escuro);border-radius:50%;display:block}
+.cinta span:last-child::after{display:none}
+
+/* ---------- seccións ---------- */
+section{position:relative}
+.bloque{padding:84px 0}
+.bloque-claro{background:var(--crema)}
+.bloque-crema2{background:linear-gradient(180deg,var(--crema-2) 0%, #EFDFC6 100%)}
+.cabeceira{max-width:62ch}
+.cabeceira h2{font-size:clamp(1.9rem,5.2vw,3rem);margin:.35em 0 0;text-wrap:balance}
+.cabeceira p{margin-top:.9em;color:var(--tinta-80);font-size:clamp(1rem,2.4vw,1.1rem)}
+
+.nota{
+  margin-top:26px;display:flex;gap:14px;align-items:flex-start;
+  padding:16px 18px;border-radius:14px;
+  background:rgba(192,70,31,.08);
+  border:1px solid rgba(192,70,31,.22);
+  font-size:14.5px;color:var(--tinta-80);max-width:70ch;
+}
+.nota svg{flex:none;margin-top:2px}
+.nota strong{color:var(--pemento-escuro)}
+
+.tarxetas{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tarxeta{
+  background:#fff;border:1px solid var(--borde);border-radius:20px;
+  padding:26px 24px 28px;box-shadow:var(--sombra);
+  display:flex;flex-direction:column;gap:12px;
+}
+.tarxeta .icona{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#FDEBD2,#F6D7A8);flex:none}
+.tarxeta h3{font-size:1.32rem}
+.tarxeta p{color:var(--tinta-80);font-size:15.5px}
+.tarxeta ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.tarxeta li{
+  font-size:12.5px;letter-spacing:.04em;padding:5px 11px;border-radius:999px;
+  background:var(--crema-2);color:var(--tinta-80);border:1px solid var(--borde);
+}
+
+/* pasos */
+.pasos{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:p}
+.paso{
+  position:relative;background:#fff;border:1px solid var(--borde);border-radius:20px;
+  padding:30px 24px 26px;box-shadow:var(--sombra)
+}
+.paso .num{
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--tinta);color:var(--ouro);font-family:var(--serif);font-size:1.3rem;
+  font-weight:700;margin-bottom:16px
+}
+.paso h3{font-size:1.2rem}
+.paso p{margin-top:9px;color:var(--tinta-80);font-size:15.5px}
+.paso .tel{
+  margin-top:16px;display:inline-flex;align-items:center;gap:.5em;font-weight:700;
+  color:var(--pemento-escuro);text-decoration:none;font-size:16px;
+  border-bottom:2px solid rgba(192,70,31,.3);padding-bottom:2px
+}
+
+/* contacto */
+.contacto-grid{margin-top:42px;display:grid;grid-template-columns:.95fr 1.05fr;gap:28px;align-items:stretch}
+.ficha{background:#fff;border:1px solid var(--borde);border-radius:20px;padding:28px 26px;box-shadow:var(--sombra)}
+.ficha dl{margin:0;display:grid;gap:20px}
+.ficha dt{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-60);font-weight:700}
+.ficha dd{margin:5px 0 0;font-size:17px;line-height:1.5}
+.ficha dd a{color:var(--pemento-escuro);font-weight:700;text-decoration:none;border-bottom:2px solid rgba(192,70,31,.3)}
+.ficha .horario{display:inline-flex;align-items:center;gap:.55em;font-weight:700}
+.ficha .horario::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--loura);display:block;flex:none}
+.ficha .btn{margin-top:26px;width:100%;justify-content:center}
+
+.mapa{
+  background:#fff;border:1px solid var(--borde);border-radius:20px;overflow:hidden;
+  box-shadow:var(--sombra);display:flex;flex-direction:column
+}
+.mapa figcaption{
+  padding:14px 20px;font-size:13px;color:var(--tinta-60);
+  border-top:1px solid var(--borde);background:var(--crema)
+}
+.mapa svg{display:block;width:100%;height:auto}
+
+/* pé */
+.pe{background:var(--tinta);color:rgba(251,244,232,.78);padding:56px 0 40px}
+.pe-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:start}
+.pe h3{color:var(--crema);font-size:1.5rem}
+.pe p{margin-top:10px;font-size:15px;max-width:46ch}
+.pe a{color:var(--ouro);text-decoration:none;border-bottom:1px solid rgba(224,160,50,.4);word-break:break-word}
+.pe-contacto{display:grid;gap:10px;font-size:15px}
+.pe-legal{
+  margin-top:40px;padding-top:22px;border-top:1px solid rgba(251,244,232,.16);
+  font-size:13px;line-height:1.7;color:rgba(251,244,232,.68)
+}
+.pe-legal strong{color:var(--crema);font-weight:600}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:38px}
+  .prato{max-width:320px}
+  .tarxetas,.pasos{grid-template-columns:1fr 1fr}
+  .contacto-grid,.pe-grid{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  :root{--barra:62px}
+  body{font-size:16px}
+  .limite{padding:0 18px}
+  .bloque{padding:58px 0}
+  .hero .limite{padding-top:48px;padding-bottom:54px}
+  .tarxetas,.pasos{grid-template-columns:1fr}
+  .acciones{flex-direction:column;align-items:stretch}
+  .btn{justify-content:center}
+  .aviso{font-size:11px;letter-spacing:.05em;line-height:1.45}
+  .hero h1{max-width:none}
+  .cinta .limite{justify-content:flex-start}
+  .hero-datos li+li::before{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="aviso">
+  <span>Propuesta de diseño</span><span>·</span><span>maqueta no oficial</span><span>·</span><span class="marca">moderniza</span><span>·</span><span>Ángel Rubio</span>
+</div>
+
+<div class="envoltorio">
+
+  <!-- ====== 1. HERO ====== -->
+  <header class="hero">
+    <svg class="hero-fondo" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#E0A032" stop-opacity=".30"/>
+          <stop offset="1" stop-color="#C0461F" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <circle cx="1010" cy="120" r="260" fill="url(#g1)"/>
+      <g stroke="#E0A032" stroke-opacity=".22" fill="none" stroke-width="1.5">
+        <path d="M-40 560 C 180 470, 300 640, 520 540 S 900 470, 1240 580"/>
+        <path d="M-40 610 C 200 520, 320 690, 540 590 S 920 520, 1240 630"/>
+        <path d="M-40 505 C 160 430, 290 585, 500 495 S 880 425, 1240 530"/>
+      </g>
+      <g fill="#FBF4E8" fill-opacity=".05">
+        <circle cx="140" cy="140" r="70"/><circle cx="300" cy="80" r="26"/><circle cx="90" cy="300" r="18"/>
+      </g>
+    </svg>
+
+    <div class="limite">
+      <div class="hero-grid">
+        <div>
+          <span class="etq">Monforte de Lemos · Ribeira Sacra</span>
+          <h1>O Legado<em>Pulpería Restaurante</em></h1>
+          <p class="hero-sub">Pulpo á feira y cocina gallega en el corazón de Monforte de Lemos. Una web propia para que quien te busque encuentre tu teléfono, tu dirección y tu mesa, y no la ficha de otro.</p>
+          <ul class="hero-datos">
+            <li>Rúa Chantada, 48</li>
+            <li>27400 Monforte de Lemos (Lugo)</li>
+            <li>Consultar horario</li>
+          </ul>
+          <div class="acciones">
+            <a class="btn btn-primario" href="tel:678844498">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.8 2.2z"/></svg>
+              Reservar: 678 844 498
+            </a>
+            <a class="btn btn-fantasma" href="#carta">Ver qué se come</a>
+          </div>
+        </div>
+
+        <div>
+          <svg class="prato" viewBox="0 0 400 400" role="img" aria-label="Ilustración de un plato de madera con pulpo á feira, pimentón y aceite">
+            <defs>
+              <radialGradient id="madeira" cx="40%" cy="32%" r="78%">
+                <stop offset="0" stop-color="#C08B52"/><stop offset="55%" stop-color="#9A6534"/><stop offset="1" stop-color="#6B4220"/>
+              </radialGradient>
+              <radialGradient id="madeira2" cx="42%" cy="34%" r="72%">
+                <stop offset="0" stop-color="#D7A66B"/><stop offset="1" stop-color="#A97239"/>
+              </radialGradient>
+              <radialGradient id="pulpoG" cx="38%" cy="30%" r="70%">
+                <stop offset="0" stop-color="#E8A58F"/><stop offset="60%" stop-color="#C96F55"/><stop offset="1" stop-color="#9C4731"/>
+              </radialGradient>
+            </defs>
+            <circle cx="200" cy="200" r="178" fill="url(#madeira)"/>
+            <circle cx="200" cy="200" r="158" fill="url(#madeira2)"/>
+            <g stroke="#8A5A2B" stroke-opacity=".45" fill="none" stroke-width="2">
+              <circle cx="200" cy="200" r="138"/><circle cx="200" cy="200" r="118"/>
+            </g>
+            <g fill="none" stroke="#7A4D24" stroke-opacity=".30" stroke-width="2" stroke-linecap="round">
+              <path d="M70 150 Q 200 170 330 145"/><path d="M62 210 Q 200 232 338 205"/><path d="M78 262 Q 200 284 322 258"/>
+            </g>
+            <!-- rodajas de pulpo -->
+            <g>
+              <g>
+                <circle cx="150" cy="168" r="30" fill="url(#pulpoG)"/><circle cx="150" cy="168" r="11" fill="#F2E3D2" fill-opacity=".85"/>
+              </g>
+              <g>
+                <circle cx="232" cy="150" r="26" fill="url(#pulpoG)"/><circle cx="232" cy="150" r="9" fill="#F2E3D2" fill-opacity=".85"/>
+              </g>
+              <g>
+                <circle cx="268" cy="222" r="31" fill="url(#pulpoG)"/><circle cx="268" cy="222" r="11" fill="#F2E3D2" fill-opacity=".85"/>
+              </g>
+              <g>
+                <circle cx="176" cy="248" r="28" fill="url(#pulpoG)"/><circle cx="176" cy="248" r="10" fill="#F2E3D2" fill-opacity=".85"/>
+              </g>
+              <g>
+                <circle cx="118" cy="226" r="22" fill="url(#pulpoG)"/><circle cx="118" cy="226" r="8" fill="#F2E3D2" fill-opacity=".85"/>
+              </g>
+              <g>
+                <circle cx="214" cy="205" r="24" fill="url(#pulpoG)"/><circle cx="214" cy="205" r="8.5" fill="#F2E3D2" fill-opacity=".85"/>
+              </g>
+              <g>
+                <circle cx="246" cy="282" r="19" fill="url(#pulpoG)"/><circle cx="246" cy="282" r="7" fill="#F2E3D2" fill-opacity=".85"/>
+              </g>
+            </g>
+            <!-- pimentón -->
+            <g fill="#B5330F" fill-opacity=".8">
+              <circle cx="128" cy="146" r="2.6"/><circle cx="196" cy="140" r="2.2"/><circle cx="262" cy="176" r="2.8"/>
+              <circle cx="300" cy="238" r="2.4"/><circle cx="208" cy="284" r="2.6"/><circle cx="140" cy="266" r="2.2"/>
+              <circle cx="178" cy="196" r="2.4"/><circle cx="236" cy="246" r="2.2"/><circle cx="104" cy="186" r="2.4"/>
+              <circle cx="286" cy="150" r="2.2"/><circle cx="160" cy="300" r="2.4"/><circle cx="252" cy="118" r="2"/>
+            </g>
+            <!-- aceite -->
+            <g fill="#E0A032" fill-opacity=".55">
+              <ellipse cx="192" cy="222" rx="13" ry="7"/><ellipse cx="248" cy="186" rx="9" ry="5"/><ellipse cx="146" cy="206" rx="8" ry="4.5"/>
+            </g>
+            <!-- palillos -->
+            <g fill="none" stroke="#F0DCBE" stroke-width="5" stroke-linecap="round" stroke-opacity=".9">
+              <path d="M300 300 L 346 338"/><path d="M312 292 L 356 326"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- cinta -->
+  <div class="cinta">
+    <div class="limite">
+      <span>Pulpo á feira</span><span>Cocina gallega</span><span>Ribeira Sacra</span><span>Reservas por teléfono</span>
+    </div>
+  </div>
+
+  <!-- ====== 2. CARTA ====== -->
+  <section class="bloque bloque-claro" id="carta">
+    <div class="limite">
+      <div class="cabeceira">
+        <span class="etq">Así se vería la carta</span>
+        <h2>Qué se come en una pulpería gallega</h2>
+        <p>Bloques de ejemplo para enseñar cómo quedaría la carta de O Legado una vez publicada en su propia web: ordenada por géneros, legible en el móvil y actualizable por el restaurante cuando quiera.</p>
+      </div>
+
+      <div class="nota">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8E2F13" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.6v5.2"/><path d="M12 16.4h.01"/></svg>
+        <p><strong>Ejemplo de maqueta.</strong> Estos bloques no son la carta real de O Legado ni incluyen precios: solo muestran la estructura. Los platos, las raciones y los importes los pondría el restaurante.</p>
+      </div>
+
+      <div class="tarxetas">
+        <article class="tarxeta">
+          <div class="icona">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8E2F13" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4.5"/><path d="M7.6 12.5c-1.4 2-1 4.4.6 5.6 1.4 1 1.6 2.4.6 3.4"/><path d="M16.4 12.5c1.4 2 1 4.4-.6 5.6-1.4 1-1.6 2.4-.6 3.4"/><path d="M12 13v8.5"/></svg>
+          </div>
+          <h3>Pulpo á feira</h3>
+          <p>El plato por el que la gente cruza la provincia: cocido al punto, cortado a tijera y servido en prato de madeira.</p>
+          <ul><li>Al corte</li><li>Prato de madeira</li><li>Pimentón y aceite</li></ul>
+        </article>
+
+        <article class="tarxeta">
+          <div class="icona">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8E2F13" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5h17"/><path d="M5 10.5a7 7 0 0 0 14 0"/><path d="M4 18.5h16"/><path d="M9 6.5c0-1.2 1-1.6 1-2.6"/><path d="M13 6.5c0-1.2 1-1.6 1-2.6"/></svg>
+          </div>
+          <h3>Raciones para compartir</h3>
+          <p>El formato de siempre: fuentes al centro de la mesa para que una comida de cuatro se decida sin prisas.</p>
+          <ul><li>Para compartir</li><li>Media y entera</li><li>Mesa larga</li></ul>
+        </article>
+
+        <article class="tarxeta">
+          <div class="icona">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8E2F13" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5v8a2.5 2.5 0 0 0 5 0v-8"/><path d="M9.5 13.5v7"/><path d="M17.5 3.5c-1.6 1.4-2.4 3.4-2.4 5.6 0 1.6.6 2.6 2.4 2.9v8.5"/></svg>
+          </div>
+          <h3>Cocina gallega</h3>
+          <p>Lo que acompaña al pulpo en una casa de comidas de Monforte: producto de la tierra y recetas de siempre.</p>
+          <ul><li>Producto local</li><li>Cocina de casa</li><li>Guisos</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== 3. CÓMO RESERVAR ====== -->
+  <section class="bloque bloque-crema2" id="reservar">
+    <div class="limite">
+      <div class="cabeceira">
+        <span class="etq">Cómo reservar</span>
+        <h2>Tres pasos, una llamada</h2>
+        <p>Hoy quien encuentra O Legado en internet no tiene ni un botón al que llamar. Así de simple quedaría la reserva en una web propia.</p>
+      </div>
+
+      <div class="pasos">
+        <article class="paso">
+          <div class="num">1</div>
+          <h3>Llama al restaurante</h3>
+          <p>Un solo número, visible en todas las pantallas de la web y pulsable desde el móvil.</p>
+          <a class="tel" href="tel:678844498">678 844 498</a>
+        </article>
+        <article class="paso">
+          <div class="num">2</div>
+          <h3>Di día, hora y personas</h3>
+          <p>Cuántos sois y para cuándo. El horario del día se confirma en la misma llamada: consultar horario.</p>
+        </article>
+        <article class="paso">
+          <div class="num">3</div>
+          <h3>Ven a Rúa Chantada, 48</h3>
+          <p>En Monforte de Lemos, con el plano de situación y la dirección completa siempre a mano.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== 4. CONTACTO ====== -->
+  <section class="bloque bloque-claro" id="contacto">
+    <div class="limite">
+      <div class="cabeceira">
+        <span class="etq">Contacto</span>
+        <h2>Dónde estamos</h2>
+        <p>Los datos que hoy hay que ir a buscar a una ficha de terceros, reunidos en una sola página que controla el restaurante.</p>
+      </div>
+
+      <div class="contacto-grid">
+        <div class="ficha">
+          <dl>
+            <div>
+              <dt>Dirección</dt>
+              <dd>Rúa Chantada, 48<br>27400 Monforte de Lemos (Lugo)</dd>
+            </div>
+            <div>
+              <dt>Teléfono</dt>
+              <dd><a href="tel:678844498">678 844 498</a></dd>
+            </div>
+            <div>
+              <dt>Horario</dt>
+              <dd><span class="horario">Consultar horario</span></dd>
+            </div>
+            <div>
+              <dt>Zona</dt>
+              <dd>Monforte de Lemos · Ribeira Sacra</dd>
+            </div>
+          </dl>
+          <a class="btn btn-primario" href="tel:678844498">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.8 2.2z"/></svg>
+            Llamar al 678 844 498
+          </a>
+        </div>
+
+        <figure class="mapa" style="margin:0">
+          <svg viewBox="0 0 640 430" role="img" aria-label="Plano esquemático dibujado a mano: Rúa Chantada número 48, en Monforte de Lemos">
+            <rect width="640" height="430" fill="#F4E7D2"/>
+            <!-- manzanas -->
+            <g fill="#E6D3B4" stroke="#CBB18A" stroke-width="2">
+              <rect x="34" y="34" width="190" height="120" rx="6"/>
+              <rect x="248" y="34" width="150" height="120" rx="6"/>
+              <rect x="422" y="34" width="184" height="86" rx="6"/>
+              <rect x="34" y="256" width="150" height="140" rx="6"/>
+              <rect x="208" y="256" width="206" height="140" rx="6"/>
+              <rect x="438" y="188" width="168" height="208" rx="6"/>
+              <rect x="422" y="144" width="100" height="18" rx="4"/>
+            </g>
+            <!-- rúas -->
+            <g fill="none" stroke="#FBF4E8" stroke-width="30" stroke-linecap="square">
+              <path d="M0 205 H 640"/>
+              <path d="M236 0 V 430"/>
+              <path d="M426 120 V 430"/>
+            </g>
+            <g fill="none" stroke="#D9BF98" stroke-width="2" stroke-dasharray="12 12">
+              <path d="M0 205 H 640"/><path d="M236 0 V 430"/><path d="M426 120 V 430"/>
+            </g>
+            <!-- zona verde -->
+            <g>
+              <rect x="248" y="34" width="150" height="120" rx="6" fill="#6E7A4B" fill-opacity=".20"/>
+              <circle cx="296" cy="84" r="16" fill="#6E7A4B" fill-opacity=".45"/>
+              <circle cx="344" cy="112" r="20" fill="#6E7A4B" fill-opacity=".38"/>
+            </g>
+            <!-- marcador -->
+            <g>
+              <circle cx="152" cy="232" r="9" fill="#2A1410" fill-opacity=".18"/>
+              <path d="M152 186c-13 0-23 10-23 23 0 16 23 32 23 32s23-16 23-32c0-13-10-23-23-23z" fill="#C0461F" stroke="#8E2F13" stroke-width="2.5"/>
+              <circle cx="152" cy="208" r="8" fill="#FBF4E8"/>
+            </g>
+            <!-- etiquetas -->
+            <g font-family="ui-sans-serif,system-ui,sans-serif" fill="#2A1410">
+              <rect x="34" y="118" width="226" height="54" rx="10" fill="#FBF4E8" stroke="#2A1410" stroke-opacity=".18" stroke-width="2"/>
+              <text x="48" y="140" font-size="16" font-weight="700">O Legado</text>
+              <text x="48" y="161" font-size="14" fill-opacity=".7">Rúa Chantada, 48</text>
+              <text x="252" y="222" font-size="13" font-weight="700" letter-spacing="1.5" fill-opacity=".55">RÚA CHANTADA</text>
+              <text x="470" y="176" font-size="13" font-weight="700" letter-spacing="1.5" fill-opacity=".45">MONFORTE</text>
+            </g>
+            <!-- norte -->
+            <g>
+              <circle cx="588" cy="402" r="22" fill="#FBF4E8" stroke="#2A1410" stroke-opacity=".18" stroke-width="2"/>
+              <path d="M588 388 L 594 406 L 588 401 L 582 406 Z" fill="#C0461F"/>
+              <text x="588" y="418" font-size="10" font-weight="700" text-anchor="middle" fill="#2A1410" fill-opacity=".6" font-family="ui-sans-serif,system-ui,sans-serif">N</text>
+            </g>
+          </svg>
+          <figcaption>Plano esquemático dibujado para la maqueta. No es un mapa real ni está a escala: solo sitúa la calle y el número.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== 5. PIE ====== -->
+  <footer class="pe">
+    <div class="limite">
+      <div class="pe-grid">
+        <div>
+          <h3>O Legado Pulpería Restaurante</h3>
+          <p>Maqueta de una web propia: carta, dirección, teléfono y reserva en una sola página que el restaurante controla.</p>
+        </div>
+        <div class="pe-contacto">
+          <div>Rúa Chantada, 48 · 27400 Monforte de Lemos (Lugo)</div>
+          <div>Teléfono: <a href="tel:678844498">678 844 498</a></div>
+          <div>Email: <a href="mailto:olegadopulperia@gmail.com">olegadopulperia@gmail.com</a></div>
+          <div>Horario: consultar horario</div>
+        </div>
+      </div>
+      <div class="pe-legal">
+        <p><strong>Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</strong></p>
+        <p>Maqueta no oficial, sin vínculo con el negocio. Los textos y las imágenes son de ejemplo y los datos de contacto son públicos. <a href="https://moderniza.es/?o=correo">moderniza.es</a></p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

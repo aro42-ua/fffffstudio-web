@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bar Beltran · Camarles — proposta de web (maqueta moderniza)</title>
+<meta name="description" content="Maqueta de proposta de pàgina web per a Bar Beltran (Camarles, Terres de l'Ebre). Proposta de disseny no oficial feta per moderniza.">
+<meta name="author" content="moderniza">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1d1b19">
+<style>
+  :root{
+    --ink:#1d1b19;
+    --ink-soft:#4b453f;
+    --paper:#fbf6ef;
+    --paper-2:#f3ebdf;
+    --line:#e2d6c4;
+    --brand:#b4452a;
+    --brand-deep:#8a3119;
+    --olive:#5b6341;
+    --gold:#d9a441;
+    --radius:18px;
+    --maxw:1120px;
+    --bar-h:46px;
+    --font:"Helvetica Neue",Helvetica,Arial,"Segoe UI",system-ui,sans-serif;
+    --serif:Georgia,"Times New Roman",Times,serif;
+  }
+  *{box-sizing:border-box}
+  html,body{max-width:100%;overflow-x:hidden}
+  body{
+    margin:0;
+    font-family:var(--font);
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-text-size-adjust:100%;
+    line-height:1.6;
+  }
+  img,svg{max-width:100%;display:block}
+  h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;line-height:1.12;margin:0}
+  p{margin:0}
+  a{color:inherit}
+
+  /* ====== BARRA FIXA ====== */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    min-height:var(--bar-h);
+    display:flex;align-items:center;justify-content:center;
+    background:#121110;color:#f6efe4;
+    padding:7px 14px;
+    font-size:12px;letter-spacing:.02em;
+    text-align:center;
+    border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .topbar span{max-width:100%}
+  .topbar b{font-weight:600;color:#fff}
+  .page{padding-top:var(--bar-h)}
+
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--brand-deep);font-weight:700;
+  }
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--brand);display:block;flex:none}
+
+  /* ====== HERO ====== */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 500px at 82% -10%, rgba(217,164,65,.42), transparent 62%),
+      radial-gradient(700px 520px at 6% 108%, rgba(91,99,65,.30), transparent 60%),
+      linear-gradient(168deg,#fdf9f3 0%, #f6ecdd 55%, #efe2cf 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;
+    padding:72px 0 76px;
+  }
+  .hero h1{font-size:clamp(2.1rem,5.4vw,3.6rem);margin:18px 0 0}
+  .hero h1 em{font-style:normal;color:var(--brand-deep)}
+  .hero .lede{margin-top:18px;font-size:clamp(1rem,2.4vw,1.18rem);color:var(--ink-soft);max-width:34em}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:15px 22px;border-radius:999px;text-decoration:none;
+    font-weight:700;font-size:1rem;line-height:1.2;
+    border:1.5px solid transparent;transition:transform .15s ease;
+    max-width:100%;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px -12px rgba(138,49,25,.85)}
+  .btn-primary:hover{background:var(--brand-deep)}
+  .btn-ghost{background:rgba(255,255,255,.72);border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{background:#fff}
+  .cta-note{margin-top:14px;font-size:.86rem;color:var(--ink-soft)}
+
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .badge{
+    font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;font-weight:700;
+    background:rgba(255,255,255,.7);border:1px solid var(--line);
+    padding:7px 12px;border-radius:999px;color:var(--ink-soft);
+  }
+
+  /* tarjeta "cartell" del hero */
+  .signboard{
+    background:linear-gradient(160deg,#20201d,#33302a 60%,#242220);
+    border-radius:24px;padding:26px 24px;color:#f7efe2;
+    box-shadow:0 26px 50px -28px rgba(0,0,0,.6);
+    border:1px solid rgba(255,255,255,.08);
+  }
+  .signboard .sb-top{display:flex;align-items:center;gap:12px}
+  .sb-mark{flex:none}
+  .signboard h2{font-size:1.5rem;color:#fff;line-height:1.1}
+  .signboard .sb-sub{font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-top:4px}
+  .sb-list{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+  .sb-list li{display:flex;gap:10px;align-items:flex-start;font-size:.95rem;color:#e6dccd}
+  .sb-list li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:.55em;flex:none}
+  .sb-foot{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:.83rem;color:#bdb3a4}
+
+  /* ====== SECCIONES ====== */
+  section{padding:66px 0}
+  .sec-head{max-width:40em}
+  .sec-head h2{font-size:clamp(1.6rem,3.8vw,2.3rem);margin-top:16px}
+  .sec-head p{margin-top:14px;color:var(--ink-soft)}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px 22px;display:flex;flex-direction:column;min-width:0;
+  }
+  .card .ico{margin-bottom:16px}
+  .card h3{font-size:1.25rem}
+  .card p{margin-top:10px;color:var(--ink-soft);font-size:.97rem}
+  .card .slots{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:9px}
+  .card .slots li{
+    border:1px dashed var(--line);border-radius:10px;
+    background:var(--paper-2);
+    padding:9px 12px;font-size:.86rem;color:var(--ink-soft);
+    min-width:0;overflow-wrap:anywhere;
+  }
+  .card .tag{
+    margin-top:18px;font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;
+    font-weight:700;color:var(--olive);
+  }
+
+  .note-strip{
+    margin-top:30px;background:var(--paper-2);border:1px solid var(--line);
+    border-left:4px solid var(--olive);border-radius:12px;padding:16px 18px;
+    font-size:.93rem;color:var(--ink-soft);
+  }
+
+  /* pasos */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px;counter-reset:s}
+  .step{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 22px;position:relative;min-width:0;
+  }
+  .step .num{
+    width:42px;height:42px;border-radius:50%;
+    background:var(--brand);color:#fff;font-family:var(--serif);font-size:1.25rem;font-weight:700;
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  }
+  .step h3{font-size:1.15rem}
+  .step p{margin-top:10px;color:var(--ink-soft);font-size:.96rem}
+
+  .band{background:linear-gradient(180deg,#f7eee1,#fbf6ef);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  /* contacto */
+  .contact-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:28px;margin-top:36px;align-items:start}
+  .info-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;min-width:0}
+  .info-row{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);min-width:0}
+  .info-row:first-of-type{padding-top:0}
+  .info-row:last-of-type{border-bottom:0;padding-bottom:0}
+  .info-row .ico{flex:none;margin-top:2px}
+  .info-row .k{font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:var(--ink-soft)}
+  .info-row .v{font-size:1.02rem;font-weight:600;margin-top:3px;overflow-wrap:anywhere}
+  .info-row .v a{text-decoration:none;color:var(--brand-deep);border-bottom:1px solid rgba(180,69,42,.35)}
+  .info-row .v small{display:block;font-weight:400;color:var(--ink-soft);font-size:.84rem;margin-top:4px}
+  .map-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;min-width:0;
+  }
+  .map-card figcaption{margin-top:12px;font-size:.84rem;color:var(--ink-soft)}
+  .map-card svg{width:100%;height:auto}
+
+  /* footer */
+  footer{background:#141312;color:#ded5c7;padding:52px 0 40px}
+  footer a{color:#f3e7d4}
+  .f-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:start}
+  .f-brand{font-family:var(--serif);font-size:1.5rem;color:#fff}
+  .f-mail{margin-top:14px;font-size:1.05rem;overflow-wrap:anywhere}
+  .f-mail a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+  .f-small{margin-top:16px;font-size:.86rem;color:#a89d8e;max-width:42em}
+  .f-legal{
+    margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.13);
+    font-size:.85rem;color:#b8ac9c;
+  }
+  .f-legal a{color:#f3e7d4;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+  .f-side{font-size:.9rem;color:#b8ac9c}
+  .f-side .k{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;display:block;margin-bottom:8px}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:34px;padding:48px 0 54px}
+    .cards,.steps{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr}
+    .f-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:430px){
+    :root{--bar-h:58px}
+    .wrap{padding:0 16px}
+    section{padding:48px 0}
+    .topbar{font-size:11px;line-height:1.35}
+    .btn{width:100%;padding:15px 18px;font-size:.98rem}
+    .signboard{padding:22px 18px;border-radius:20px}
+    .card,.step,.info-card{padding:20px 17px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar"><span>Propuesta de diseño · maqueta no oficial · moderniza · <b>Ángel Rubio</b></span></div>
+
+<div class="page">
+
+  <!-- 1. HERO -->
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Camarles · Delta de l'Ebre</span>
+        <h1>Bar Beltran<br><em>esmorzars de forquilla</em> al cor de Camarles</h1>
+        <p class="lede">Una pàgina senzilla per a qui, a mig matí, busca al mòbil on anar a esmorzar al poble. Tota la informació del bar en un sol lloc i explicada pel bar mateix.</p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:jenaromiguel@gmail.com?subject=Consulta%20Bar%20Beltran">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg>
+            Escriu-nos un correu
+          </a>
+          <a class="btn btn-ghost" href="#on-som">Com arribar-hi</a>
+        </div>
+        <p class="cta-note">Encara no publiquem telèfon en aquesta maqueta: el posaria el bar quan validi la pàgina.</p>
+
+        <div class="badges">
+          <span class="badge">Bar de poble</span>
+          <span class="badge">Menú del dia</span>
+          <span class="badge">Carrer de les Flors, 48</span>
+        </div>
+      </div>
+
+      <aside class="signboard">
+        <div class="sb-top">
+          <svg class="sb-mark" width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="23" stroke="#d9a441" stroke-width="1.6"/>
+            <path d="M14 15h12v9a6 6 0 0 1-12 0z" stroke="#f7efe2" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M26 17h4a3.5 3.5 0 0 1 0 7h-4" stroke="#f7efe2" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M13 34h18" stroke="#d9a441" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <h2>Bar Beltran</h2>
+            <div class="sb-sub">Camarles · Tarragona</div>
+          </div>
+        </div>
+        <ul class="sb-list">
+          <li>Esmorzars de forquilla, com es fan a la zona</li>
+          <li>Menú del dia, actualitzat pel bar</li>
+          <li>Carta de tapes i plats de sempre</li>
+          <li>A peu de carrer, al centre del poble</li>
+        </ul>
+        <p class="sb-foot">Aquesta targeta és un exemple de maquetació. Els textos definitius els decidiria el bar.</p>
+      </aside>
+    </div>
+  </header>
+
+  <!-- 2. QUÈ ES MENJA -->
+  <section id="que-es-menja">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Què es menja</span>
+        <h2>Tres blocs preparats perquè el bar hi posi el seu contingut</h2>
+        <p>Així es veurien les seccions de menjar. El contingut real —plats, quantitats i preus— el posaria el Bar Beltran; aquí només es mostra l'estructura, deliberadament buida.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <svg class="ico" width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="#b4452a" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <path d="M7 4v10a3 3 0 0 0 6 0V4M10 14v14"/>
+            <path d="M22 4c-2.2 1.8-3 4.2-3 7s.9 4 3 4.4V28"/>
+          </svg>
+          <h3>Esmorzars</h3>
+          <p>L'esmorzar de forquilla és el que més es busca a mig matí. Aquest bloc està pensat per llistar-los de forma clara i llegible al mòbil.</p>
+          <ul class="slots">
+            <li>Espai per a l'esmorzar — text del bar</li>
+            <li>Espai per a l'esmorzar — text del bar</li>
+            <li>Espai per a l'esmorzar — text del bar</li>
+          </ul>
+          <span class="tag">Contingut a càrrec del bar</span>
+        </article>
+
+        <article class="card">
+          <svg class="ico" width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="#b4452a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="4" width="20" height="24" rx="2.5"/>
+            <path d="M10 11h12M10 16h12M10 21h7"/>
+          </svg>
+          <h3>Menú del dia</h3>
+          <p>Un espai fix que el bar pot canviar cada dia o cada setmana, perquè qui mira el mòbil vegi el menú d'avui i no el d'una fitxa antiga d'un agregador.</p>
+          <ul class="slots">
+            <li>Primers — llista que escriu el bar</li>
+            <li>Segons — llista que escriu el bar</li>
+            <li>Postres i beguda — ho indica el bar</li>
+          </ul>
+          <span class="tag">Sense preus en aquesta maqueta</span>
+        </article>
+
+        <article class="card">
+          <svg class="ico" width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="#b4452a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="16" cy="16" r="11"/>
+            <circle cx="16" cy="16" r="5"/>
+          </svg>
+          <h3>Carta</h3>
+          <p>Tapes, plats i begudes agrupats per categories. Es pot llegir sencera des del telèfon, sense descarregar cap PDF ni fer zoom.</p>
+          <ul class="slots">
+            <li>Categoria — la defineix el bar</li>
+            <li>Categoria — la defineix el bar</li>
+            <li>Categoria — la defineix el bar</li>
+          </ul>
+          <span class="tag">Estructura d'exemple</span>
+        </article>
+      </div>
+
+      <p class="note-strip"><strong>Per què és important:</strong> ara mateix el Bar Beltran no té web pròpia. El que es troba al mòbil són fitxes d'agregadors amb dades que el bar no controla: ni carta, ni menú, ni horari, ni fotografies seves. Amb una pàgina pròpia, la informació la decideix el bar.</p>
+    </div>
+  </section>
+
+  <!-- 3. COM FUNCIONA -->
+  <section class="band" id="com-funciona">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Com funciona</span>
+        <h2>Tres passos, sense complicacions</h2>
+        <p>La idea és que mantenir la pàgina costi menys que contestar el mateix per telèfon vint vegades al dia.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="num">1</div>
+          <h3>El bar diu què hi va</h3>
+          <p>Esmorzars, menú, carta, horari i com s'hi arriba. Res s'inventa: cada text surt del bar.</p>
+        </article>
+        <article class="step">
+          <div class="num">2</div>
+          <h3>Es munta la pàgina</h3>
+          <p>Una sola pàgina, ràpida i llegible al telèfon, amb el correu de contacte sempre a la vista.</p>
+        </article>
+        <article class="step">
+          <div class="num">3</div>
+          <h3>S'actualitza quan convé</h3>
+          <p>Canviar el menú del dia o l'horari és editar un text. La informació correcta la publica el bar, no un tercer.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CONTACTE -->
+  <section id="on-som">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">On som</span>
+        <h2>Al Carrer de les Flors, a Camarles</h2>
+        <p>Dades de contacte tal com apareixerien a la pàgina definitiva.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="info-card">
+          <div class="info-row">
+            <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b4452a" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7.5-6.2 7.5-12a7.5 7.5 0 1 0-15 0C4.5 15.8 12 22 12 22z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            <div>
+              <div class="k">Adreça</div>
+              <div class="v">Carrer de les Flors, 48<br>43894 Camarles (Tarragona)</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b4452a" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.3l3.4 2" stroke-linecap="round"/></svg>
+            <div>
+              <div class="k">Horari</div>
+              <div class="v">Consultar horari<small>No es publica cap horari en aquesta maqueta: el confirmaria el bar.</small></div>
+            </div>
+          </div>
+          <div class="info-row">
+            <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b4452a" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg>
+            <div>
+              <div class="k">Correu</div>
+              <div class="v"><a href="mailto:jenaromiguel@gmail.com">jenaromiguel@gmail.com</a><small>Única via de contacte en aquesta maqueta.</small></div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="map-card" style="margin:0">
+          <svg viewBox="0 0 520 340" role="img" aria-label="Croquis esquemàtic de la situació del Bar Beltran al Carrer de les Flors, 48, Camarles">
+            <defs>
+              <linearGradient id="mapbg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f7efe2"/>
+                <stop offset="1" stop-color="#efe3d0"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="520" height="340" rx="12" fill="url(#mapbg)"/>
+            <!-- manzanas -->
+            <g fill="#e4d7c2" stroke="#d6c6ad" stroke-width="1.5">
+              <rect x="28" y="30" width="150" height="92" rx="5"/>
+              <rect x="28" y="196" width="150" height="112" rx="5"/>
+              <rect x="256" y="30" width="118" height="92" rx="5"/>
+              <rect x="256" y="196" width="118" height="112" rx="5"/>
+              <rect x="406" y="30" width="86" height="92" rx="5"/>
+              <rect x="406" y="196" width="86" height="112" rx="5"/>
+            </g>
+            <!-- calles -->
+            <g stroke="#cdbb9f" stroke-width="2" stroke-dasharray="9 8">
+              <path d="M20 160h480"/>
+              <path d="M216 20v300"/>
+              <path d="M390 20v300"/>
+            </g>
+            <!-- carrer de les Flors destacado -->
+            <path d="M20 160h480" stroke="#b4452a" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+            <text x="34" y="150" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#8a3119">Carrer de les Flors</text>
+            <!-- marcador -->
+            <g transform="translate(216,160)">
+              <circle r="30" fill="#b4452a" opacity=".13"/>
+              <circle r="11" fill="#b4452a" stroke="#fff" stroke-width="3.5"/>
+            </g>
+            <g transform="translate(238,120)">
+              <rect x="0" y="-26" width="176" height="40" rx="9" fill="#20201d"/>
+              <text x="14" y="0" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#ffffff">Bar Beltran · 48</text>
+            </g>
+            <text x="406" y="328" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#8c8071">Camarles</text>
+          </svg>
+          <figcaption>Croquis orientatiu dibuixat a mà per a la maqueta. No és un mapa real ni està a escala.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PEU -->
+  <footer>
+    <div class="wrap">
+      <div class="f-grid">
+        <div>
+          <div class="f-brand">Bar Beltran</div>
+          <div class="f-mail"><a href="mailto:jenaromiguel@gmail.com">jenaromiguel@gmail.com</a></div>
+          <p class="f-small">Carrer de les Flors, 48 · 43894 Camarles (Tarragona) · Consultar horari</p>
+          <p class="f-small">Aquesta pàgina és una maqueta de proposta. No és la web oficial del negoci i cap dada s'ha inventat: només s'hi mostra la informació facilitada.</p>
+        </div>
+        <div class="f-side">
+          <span class="k">Marca de la proposta</span>
+          <a href="https://moderniza.es/?o=correo">moderniza.es</a>
+        </div>
+      </div>
+      <p class="f-legal">Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</p>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

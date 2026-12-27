@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medicartaya · Centro de Especialidades Médicas — propuesta de diseño (moderniza)</title>
+<meta name="description" content="Propuesta de rediseño para Medicartaya, Centro de Especialidades Médicas en Cartaya (Huelva). Maqueta no oficial realizada por moderniza.">
+<meta name="author" content="moderniza">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    --azul:#0f3047;
+    --azul-2:#17496b;
+    --verde:#1b8f86;
+    --verde-claro:#e6f3f1;
+    --tinta:#14222c;
+    --gris:#5a6a75;
+    --linea:#dfe6ea;
+    --papel:#ffffff;
+    --crema:#f5f8f9;
+    --barra:46px;
+    --radio:14px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--tinta);
+    background:var(--papel);
+    line-height:1.6;
+    font-size:17px;
+    overflow-x:hidden;
+  }
+  img,svg{max-width:100%}
+  h1,h2,h3{line-height:1.2;margin:0 0 .5em;letter-spacing:-.015em;font-weight:650}
+  p{margin:0 0 1em}
+  a{color:var(--azul-2)}
+
+  /* ---------- barra fija ---------- */
+  .aviso{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    min-height:var(--barra);
+    display:flex;align-items:center;justify-content:center;
+    background:var(--tinta);
+    color:#fff;
+    font-size:13px;
+    letter-spacing:.02em;
+    padding:8px 14px;
+    text-align:center;
+    box-shadow:0 1px 0 rgba(255,255,255,.08);
+  }
+  .aviso span{display:inline-block;max-width:100%}
+
+  /* ---------- navegación ---------- */
+  .nav{
+    position:sticky;top:var(--barra);z-index:90;
+    background:rgba(255,255,255,.96);
+    border-bottom:1px solid var(--linea);
+    backdrop-filter:saturate(1.2) blur(6px);
+  }
+  .nav-in{
+    max-width:1140px;margin:0 auto;padding:12px 22px;
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  }
+  .marca{display:flex;align-items:center;gap:11px;margin-right:auto;text-decoration:none;color:inherit}
+  .marca .cruz{flex:0 0 auto}
+  .marca b{display:block;font-size:17px;letter-spacing:-.01em;line-height:1.15}
+  .marca small{display:block;font-size:11.5px;color:var(--gris);letter-spacing:.07em;text-transform:uppercase;line-height:1.4}
+  .menu{display:flex;gap:4px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+  .menu a{
+    display:block;padding:7px 11px;border-radius:8px;
+    font-size:14.5px;text-decoration:none;color:var(--gris);font-weight:550;
+  }
+  .menu a:hover{background:var(--crema);color:var(--azul)}
+  .nav .tel{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--azul);color:#fff;text-decoration:none;
+    padding:9px 15px;border-radius:999px;font-size:14.5px;font-weight:600;white-space:nowrap;
+  }
+  .nav .tel:hover{background:var(--azul-2)}
+
+  .envol{max-width:1140px;margin:0 auto;padding:0 22px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 480px at 88% -12%, rgba(27,143,134,.28), transparent 62%),
+      linear-gradient(160deg,#0f3047 0%, #14415e 52%, #17496b 100%);
+    color:#fff;
+    padding:72px 0 78px;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:auto -10% -40% 55%;height:70%;
+    background:radial-gradient(closest-side, rgba(255,255,255,.07), transparent);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;position:relative;z-index:1}
+  .pildora{
+    display:inline-flex;align-items:center;gap:9px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.22);
+    color:#dff0ee;
+    padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.02em;
+    margin-bottom:20px;
+  }
+  .hero h1{font-size:clamp(30px,4.4vw,50px);color:#fff;margin-bottom:18px}
+  .hero h1 em{font-style:normal;color:#8fd7cf}
+  .hero p.entrada{font-size:18.5px;color:#cfdde6;max-width:33em;margin-bottom:28px}
+  .acciones{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    text-decoration:none;font-weight:650;font-size:16px;
+    padding:14px 22px;border-radius:999px;white-space:nowrap;
+  }
+  .btn-p{background:#fff;color:var(--azul)}
+  .btn-p:hover{background:#eaf3f5}
+  .btn-s{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+  .btn-s:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+  .hero-datos{
+    margin-top:32px;display:flex;gap:30px;flex-wrap:wrap;
+    font-size:14.5px;color:#b8cdd9;
+  }
+  .hero-datos div b{display:block;color:#fff;font-size:20px;line-height:1.3}
+  .tarjeta-hero{
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:18px;padding:26px;
+  }
+  .tarjeta-hero h2{font-size:16px;color:#8fd7cf;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+  .lista-limpia{list-style:none;margin:0;padding:0}
+  .lista-limpia li{
+    display:flex;gap:11px;align-items:flex-start;
+    padding:9px 0;border-top:1px solid rgba(255,255,255,.12);
+    font-size:15.5px;color:#e4eef3;
+  }
+  .lista-limpia li:first-child{border-top:0}
+  .lista-limpia svg{flex:0 0 auto;margin-top:3px}
+
+  /* ---------- secciones ---------- */
+  section{scroll-margin-top:calc(var(--barra) + 72px)}
+  @media (max-width:640px){section{scroll-margin-top:calc(var(--barra) + 8px)}}
+  .bloque{padding:74px 0}
+  .bloque.alt{background:var(--crema);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+  .rotulo{
+    font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--verde);font-weight:700;margin-bottom:12px;
+  }
+  .bloque h2{font-size:clamp(25px,3vw,35px);color:var(--azul)}
+  .intro{color:var(--gris);font-size:17.5px;max-width:46em}
+
+  .rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+  .esp{
+    background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio);
+    padding:24px 22px;display:flex;flex-direction:column;
+  }
+  .bloque:not(.alt) .esp{background:var(--crema)}
+  .esp .icono{
+    width:46px;height:46px;border-radius:12px;background:var(--verde-claro);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;flex:0 0 auto;
+  }
+  .esp h3{font-size:19px;color:var(--azul);margin-bottom:8px}
+  .esp p{font-size:15.5px;color:var(--gris);margin:0}
+  .esp .etiqueta{
+    margin-top:16px;font-size:13px;font-weight:650;color:var(--verde);
+    letter-spacing:.04em;text-transform:uppercase;
+  }
+
+  /* ---------- pasos ---------- */
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px;counter-reset:p}
+  .paso{
+    background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio);
+    padding:26px 24px;position:relative;
+  }
+  .paso .num{
+    width:38px;height:38px;border-radius:50%;background:var(--azul);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;margin-bottom:15px;
+  }
+  .paso h3{font-size:18.5px;color:var(--azul)}
+  .paso p{font-size:15.5px;color:var(--gris);margin:0}
+
+  /* ---------- contacto ---------- */
+  .contacto-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:38px;align-items:start}
+  .ficha{
+    background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio);
+    padding:26px;
+  }
+  .dato{display:flex;gap:14px;padding:15px 0;border-top:1px solid var(--linea)}
+  .dato:first-of-type{border-top:0;padding-top:0}
+  .dato .ic{
+    width:38px;height:38px;border-radius:10px;background:var(--verde-claro);
+    display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+  }
+  .dato h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);margin-bottom:4px;font-weight:700}
+  .dato p{margin:0;font-size:16.5px}
+  .dato a{font-weight:600;text-decoration:none}
+  .dato a:hover{text-decoration:underline}
+  .telefonos{display:flex;flex-direction:column;gap:2px}
+  .mapa{
+    background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio);
+    padding:18px;
+  }
+  .mapa svg{display:block;width:100%;height:auto;border-radius:8px}
+  .mapa .pie-mapa{font-size:13.5px;color:var(--gris);margin:14px 0 0}
+
+  /* ---------- pie ---------- */
+  footer{background:var(--tinta);color:#c3d2db;padding:54px 0 34px;font-size:15px}
+  footer a{color:#8fd7cf}
+  .pie-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:start}
+  footer h3{color:#fff;font-size:17px;margin-bottom:10px}
+  .firma{
+    margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);
+    font-size:14px;color:#9fb2bd;
+    display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  }
+  .firma a{text-decoration:none;font-weight:600}
+  .firma a:hover{text-decoration:underline}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:34px}
+    .rejilla{grid-template-columns:repeat(2,1fr)}
+    .pasos{grid-template-columns:1fr}
+    .contacto-grid{grid-template-columns:1fr}
+    .pie-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    .envol,.nav-in{padding-left:18px;padding-right:18px}
+    body{padding-top:62px}
+    .nav{position:static}
+    .nav-in{gap:10px 12px;padding-top:11px;padding-bottom:9px}
+    .marca b{font-size:16px}
+    .marca small{font-size:10.5px;letter-spacing:.05em}
+    .nav nav{width:100%;order:3;border-top:1px solid var(--linea);padding-top:7px}
+    .menu{gap:2px}
+    .menu a{padding:5px 9px;font-size:14px}
+    .nav .tel{padding:8px 13px;font-size:14px}
+    .hero{padding:48px 0 54px}
+    .hero p.entrada{font-size:17px}
+    .bloque{padding:52px 0}
+    .rejilla{grid-template-columns:1fr;gap:16px}
+    .acciones{flex-direction:column;align-items:stretch}
+    .btn{justify-content:center}
+    .hero-datos{gap:18px 26px}
+    .aviso{font-size:12px;line-height:1.35}
+    .firma{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<div class="aviso"><span>Propuesta de diseño · maqueta no oficial · moderniza · Ángel Rubio</span></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="marca" href="#inicio">
+      <svg class="cruz" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <rect width="34" height="34" rx="9" fill="#0f3047"/>
+        <path d="M17 9v16M9 17h16" stroke="#8fd7cf" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span>
+        <b>Medicartaya</b>
+        <small>Centro de Especialidades Médicas</small>
+      </span>
+    </a>
+    <nav aria-label="Secciones">
+      <ul class="menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#especialidades">Especialidades</a></li>
+        <li><a href="#primera-visita">Tu primera visita</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="tel" href="tel:+34959392219">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6.6 3h3l1.5 4.2-2 1.4a12 12 0 0 0 5.3 5.3l1.4-2L20 13.4v3A2.6 2.6 0 0 1 17.4 19 14.4 14.4 0 0 1 5 6.6 2.6 2.6 0 0 1 6.6 3Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+      959 392 219
+    </a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="envol hero-grid">
+      <div>
+        <span class="pildora">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3 4 6v5.5c0 5 3.4 8.4 8 9.5 4.6-1.1 8-4.5 8-9.5V6l-8-3Z" stroke="#8fd7cf" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+          Centro médico privado en Cartaya desde 2013
+        </span>
+        <h1>Siete especialidades médicas, <em>a diez minutos de casa</em></h1>
+        <p class="entrada">Escleroterapia de varices, reconocimientos y psicotécnicos, psicología, medicina de familia, otorrinolaringología, podología y cirugía menor. Atención en Cartaya y también en Lepe.</p>
+        <div class="acciones">
+          <a class="btn btn-p" href="tel:+34959392219">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6.6 3h3l1.5 4.2-2 1.4a12 12 0 0 0 5.3 5.3l1.4-2L20 13.4v3A2.6 2.6 0 0 1 17.4 19 14.4 14.4 0 0 1 5 6.6 2.6 2.6 0 0 1 6.6 3Z" stroke="#0f3047" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+            Llamar al 959 392 219
+          </a>
+          <a class="btn btn-s" href="#especialidades">Ver especialidades</a>
+        </div>
+        <div class="hero-datos">
+          <div><b>2013</b>Año de apertura</div>
+          <div><b>7</b>Especialidades</div>
+          <div><b>2</b>Localidades: Cartaya y Lepe</div>
+        </div>
+      </div>
+      <aside class="tarjeta-hero">
+        <h2>Cómo pedir cita</h2>
+        <ul class="lista-limpia">
+          <li>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 3h3l1.5 4.2-2 1.4a12 12 0 0 0 5.3 5.3l1.4-2L20 13.4v3A2.6 2.6 0 0 1 17.4 19 14.4 14.4 0 0 1 5 6.6 2.6 2.6 0 0 1 6.6 3Z" stroke="#8fd7cf" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <span>Por teléfono: <a href="tel:+34959392219" style="color:#fff">959 392 219</a> o <a href="tel:+34608103713" style="color:#fff">608 103 713</a></span>
+          </li>
+          <li>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="#8fd7cf" stroke-width="1.8"/><path d="m3.8 6.5 8.2 6 8.2-6" stroke="#8fd7cf" stroke-width="1.8"/></svg>
+            <span>Por correo: <a href="mailto:info@medicartaya.com" style="color:#fff">info@medicartaya.com</a></span>
+          </li>
+          <li>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z" stroke="#8fd7cf" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="#8fd7cf" stroke-width="1.8"/></svg>
+            <span>En consulta: Calle Almendral, 17 Bajo, Cartaya</span>
+          </li>
+          <li>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="#8fd7cf" stroke-width="1.8"/><path d="M12 7.4V12l3 1.8" stroke="#8fd7cf" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>Consultar horario</span>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== ESPECIALIDADES ===== -->
+  <section class="bloque" id="especialidades">
+    <div class="envol">
+      <p class="rotulo">Especialidades</p>
+      <h2>Siete áreas de atención bajo un mismo techo</h2>
+      <p class="intro">Cada especialidad con su propia consulta, sin derivaciones a otra ciudad y con la misma referencia desde 2013.</p>
+
+      <div class="rejilla">
+
+        <article class="esp">
+          <div class="icono">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M8 3c0 6 8 6 8 12a4 4 0 0 1-8 0" stroke="#1b8f86" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M5 7h6M13 14h6" stroke="#1b8f86" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Escleroterapia de varices</h3>
+          <p>Tratamiento de varices y arañas vasculares en consulta, sin quirófano.</p>
+          <span class="etiqueta">Valoración gratuita</span>
+        </article>
+
+        <article class="esp">
+          <div class="icono">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="4" y="3" width="16" height="18" rx="2.5" stroke="#1b8f86" stroke-width="1.8"/>
+              <path d="M8 8h8M8 12h8M8 16h5" stroke="#1b8f86" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Reconocimientos y psicotécnicos</h3>
+          <p>Certificados para permiso de conducir, armas, animales peligrosos y otros trámites oficiales.</p>
+          <span class="etiqueta">Trámites oficiales</span>
+        </article>
+
+        <article class="esp">
+          <div class="icono">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 4a6 6 0 0 0-6 6c0 2 1 3 1 5h10c0-2 1-3 1-5a6 6 0 0 0-6-6Z" stroke="#1b8f86" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M9.5 18h5M10.5 21h3" stroke="#1b8f86" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Psicología</h3>
+          <p>Consulta de psicología para adultos y adolescentes, con seguimiento continuado.</p>
+          <span class="etiqueta">Consulta privada</span>
+        </article>
+
+        <article class="esp">
+          <div class="icono">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 9a8 8 0 0 1 16 0v6a3 3 0 0 1-3 3h-3" stroke="#1b8f86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="12" r="2.6" stroke="#1b8f86" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <h3>Medicina de familia</h3>
+          <p>El médico de siempre para revisiones, analíticas, control de crónicos y dudas del día a día.</p>
+          <span class="etiqueta">Atención general</span>
+        </article>
+
+        <article class="esp">
+          <div class="icono">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M8 9a4 4 0 1 1 8 0c0 3-2.5 3.5-2.5 6.5A2.5 2.5 0 0 1 11 18" stroke="#1b8f86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="11.6" cy="9.2" r="1.3" fill="#1b8f86"/>
+            </svg>
+          </div>
+          <h3>Otorrinolaringología</h3>
+          <p>Oído, nariz y garganta: otitis, vértigos, problemas de voz, ronquido y pérdida de audición.</p>
+          <span class="etiqueta">Exploración en consulta</span>
+        </article>
+
+        <article class="esp">
+          <div class="icono">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 5c2.5 0 4 2 4 5s1.5 4 1.5 6.5A2.5 2.5 0 0 1 10 19c-3 0-4.5-2.5-4.5-6S5 5 7 5Z" stroke="#1b8f86" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M14.5 8.5c1.6 0 2.5 1.2 2.5 3" stroke="#1b8f86" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Podología</h3>
+          <p>Cuidado del pie: uñas encarnadas, durezas, pie diabético y estudio de la pisada.</p>
+          <span class="etiqueta">Tratamiento en consulta</span>
+        </article>
+
+        <article class="esp">
+          <div class="icono">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m4 20 9.5-9.5M14 5.5 18.5 10 20 7.5 16.5 4 14 5.5Z" stroke="#1b8f86" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="m12 12.5 2.5-2.5" stroke="#1b8f86" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Cirugía menor</h3>
+          <p>Extirpación de lunares, quistes, verrugas y lipomas en consulta y con anestesia local.</p>
+          <span class="etiqueta">Cirugía ambulatoria</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRIMERA VISITA ===== -->
+  <section class="bloque alt" id="primera-visita">
+    <div class="envol">
+      <p class="rotulo">Tu primera visita</p>
+      <h2>Tres pasos y nada más</h2>
+      <p class="intro">Para que sepas qué esperar antes de venir por primera vez a la consulta de Calle Almendral.</p>
+
+      <div class="pasos">
+        <div class="paso">
+          <div class="num">1</div>
+          <h3>Pides cita por teléfono</h3>
+          <p>Llamas al 959 392 219 o al 608 103 713, dices qué especialidad necesitas y acordamos el día. Si no sabes a qué especialidad acudir, te ayudamos a elegirla.</p>
+        </div>
+        <div class="paso">
+          <div class="num">2</div>
+          <h3>Llegas a la consulta</h3>
+          <p>Calle Almendral, 17 Bajo, en el centro de Cartaya. Trae tu documentación y los informes o pruebas previas que tengas, si los hay.</p>
+        </div>
+        <div class="paso">
+          <div class="num">3</div>
+          <h3>Sales con un plan claro</h3>
+          <p>El especialista te explica el diagnóstico y los pasos siguientes, y antes de irte dejas cerrada la próxima cita si hace falta seguimiento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACTO ===== -->
+  <section class="bloque" id="contacto">
+    <div class="envol">
+      <p class="rotulo">Contacto</p>
+      <h2>Dónde estamos y cómo localizarnos</h2>
+      <p class="intro">Consulta en Cartaya, con atención también en Lepe.</p>
+
+      <div class="contacto-grid">
+        <div class="ficha">
+          <div class="dato">
+            <span class="ic">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 3h3l1.5 4.2-2 1.4a12 12 0 0 0 5.3 5.3l1.4-2L20 13.4v3A2.6 2.6 0 0 1 17.4 19 14.4 14.4 0 0 1 5 6.6 2.6 2.6 0 0 1 6.6 3Z" stroke="#1b8f86" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <h3>Teléfonos</h3>
+              <div class="telefonos">
+                <p><a href="tel:+34959392219">959 392 219</a></p>
+                <p><a href="tel:+34608103713">608 103 713</a></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="dato">
+            <span class="ic">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z" stroke="#1b8f86" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="#1b8f86" stroke-width="1.8"/></svg>
+            </span>
+            <div>
+              <h3>Dirección</h3>
+              <p>Calle Almendral, 17 Bajo<br>21450 Cartaya (Huelva)</p>
+            </div>
+          </div>
+
+          <div class="dato">
+            <span class="ic">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="#1b8f86" stroke-width="1.8"/><path d="M12 7.4V12l3 1.8" stroke="#1b8f86" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <h3>Horario</h3>
+              <p>Consultar horario</p>
+            </div>
+          </div>
+
+          <div class="dato">
+            <span class="ic">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="#1b8f86" stroke-width="1.8"/><path d="m3.8 6.5 8.2 6 8.2-6" stroke="#1b8f86" stroke-width="1.8"/></svg>
+            </span>
+            <div>
+              <h3>Correo</h3>
+              <p><a href="mailto:info@medicartaya.com">info@medicartaya.com</a></p>
+            </div>
+          </div>
+
+          <div class="dato">
+            <span class="ic">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18V8l8-4 8 4v10" stroke="#1b8f86" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 18v-5h6v5" stroke="#1b8f86" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <h3>También en</h3>
+              <p>Atendemos también en Lepe</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mapa">
+          <svg viewBox="0 0 520 330" role="img" aria-label="Plano esquemático de la situación de la consulta en Calle Almendral, 17 Bajo, Cartaya.">
+            <rect width="520" height="330" fill="#eef4f5"/>
+            <g fill="#e2ebed">
+              <rect x="22" y="22" width="150" height="86" rx="4"/>
+              <rect x="206" y="22" width="130" height="86" rx="4"/>
+              <rect x="372" y="22" width="126" height="130" rx="4"/>
+              <rect x="22" y="146" width="150" height="72" rx="4"/>
+              <rect x="206" y="146" width="130" height="72" rx="4"/>
+              <rect x="22" y="252" width="150" height="56" rx="4"/>
+              <rect x="206" y="252" width="292" height="56" rx="4"/>
+              <rect x="372" y="190" width="126" height="28" rx="4"/>
+            </g>
+            <g stroke="#ffffff" stroke-width="18" stroke-linecap="square">
+              <path d="M190 10v312"/>
+              <path d="M354 10v312"/>
+              <path d="M10 127h500"/>
+              <path d="M10 235h500"/>
+            </g>
+            <g stroke="#c3d4d8" stroke-width="1.5" stroke-dasharray="7 7">
+              <path d="M190 10v312"/>
+              <path d="M10 127h500"/>
+            </g>
+            <text x="200" y="22" font-family="Arial, sans-serif" font-size="13" fill="#5a6a75" transform="rotate(90 200 22)">Calle Almendral</text>
+            <text x="20" y="122" font-family="Arial, sans-serif" font-size="13" fill="#5a6a75">Travesía</text>
+            <text x="20" y="230" font-family="Arial, sans-serif" font-size="13" fill="#5a6a75">Hacia el centro de Cartaya</text>
+            <g>
+              <circle cx="190" cy="127" r="34" fill="#1b8f86" opacity=".14"/>
+              <circle cx="190" cy="127" r="19" fill="#0f3047"/>
+              <path d="M190 119v16M182 127h16" stroke="#8fd7cf" stroke-width="3.4" stroke-linecap="round"/>
+            </g>
+            <g>
+              <rect x="222" y="98" width="196" height="46" rx="9" fill="#0f3047"/>
+              <text x="236" y="118" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">Medicartaya</text>
+              <text x="236" y="135" font-family="Arial, sans-serif" font-size="12.5" fill="#b8cdd9">Calle Almendral, 17 Bajo</text>
+            </g>
+          </svg>
+          <p class="pie-mapa">Plano esquemático de situación. La consulta está en Calle Almendral, 17 Bajo, 21450 Cartaya (Huelva).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="envol">
+    <div class="pie-grid">
+      <div>
+        <h3>Medicartaya · Centro de Especialidades Médicas</h3>
+        <p>Calle Almendral, 17 Bajo, 21450 Cartaya (Huelva). Atención también en Lepe.<br>
+        Teléfonos <a href="tel:+34959392219">959 392 219</a> y <a href="tel:+34608103713">608 103 713</a> · Consultar horario</p>
+        <p>Correo: <a href="mailto:info@medicartaya.com">info@medicartaya.com</a></p>
+      </div>
+      <div>
+        <h3>Secciones</h3>
+        <p>
+          <a href="#inicio">Inicio</a> · <a href="#especialidades">Especialidades</a> ·
+          <a href="#primera-visita">Tu primera visita</a> · <a href="#contacto">Contacto</a>
+        </p>
+      </div>
+    </div>
+    <div class="firma">
+      <span>Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</span>
+      <a href="https://moderniza.es/?o=correo">moderniza.es</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

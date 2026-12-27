@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lo Mercadet · Frutería y verdulería en Camarles — propuesta de diseño · moderniza</title>
+<meta name="description" content="Maqueta no oficial de web para Lo Mercadet, frutería y verdulería en Camarles (Tarragona). Propuesta de diseño presentada por moderniza — Ángel Rubio.">
+<meta name="author" content="moderniza">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --verde:#1f4d2e;
+    --verde-claro:#3f7d4a;
+    --lima:#b9d84a;
+    --tomate:#d4452c;
+    --naranja:#e7853a;
+    --crema:#fbf7ee;
+    --crema-2:#f3ecdc;
+    --tinta:#1b2219;
+    --tinta-suave:#4a5447;
+    --linea:#e0d8c4;
+    --barra:62px;
+    --radio:18px;
+  }
+  html,body{max-width:100%;overflow-x:hidden}
+  body{padding-top:var(--barra)}
+  body{
+    margin:0;
+    background:var(--crema);
+    color:var(--tinta);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.ui{font-family:"Helvetica Neue",Helvetica,Arial,"Segoe UI",system-ui,sans-serif}
+  h1,h2,h3{line-height:1.12;letter-spacing:-.02em;margin:0}
+  p{margin:0}
+  a{color:inherit}
+  img,svg{max-width:100%}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 28px}
+
+  /* ---------- barra fija ---------- */
+  .barra{
+    position:fixed;inset:0 0 auto 0;z-index:90;
+    min-height:var(--barra);
+    display:flex;align-items:center;justify-content:center;
+    background:var(--tinta);
+    color:#f6f3e8;
+    border-bottom:1px solid rgba(255,255,255,.14);
+    padding:9px 16px;
+  }
+  .barra span{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:13px;letter-spacing:.055em;
+    text-align:center;line-height:1.45;
+  }
+  .barra b{font-weight:700;color:var(--lima)}
+
+  /* ---------- cabecera del sitio ---------- */
+  .nav{
+    position:relative;z-index:80;
+    background:rgba(251,247,238,.96);
+    border-bottom:1px solid var(--linea);
+  }
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:68px;flex-wrap:wrap}
+  .marca{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .marca .sello{width:38px;height:38px;flex:0 0 38px}
+  .marca-txt{display:flex;flex-direction:column;line-height:1.1}
+  .marca-txt strong{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:18px;letter-spacing:-.01em}
+  .marca-txt small{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta-suave);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  .menu{display:flex;gap:24px;align-items:center}
+  .menu a{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:14px;text-decoration:none;color:var(--tinta-suave);
+    padding-bottom:2px;border-bottom:1.5px solid transparent;
+  }
+  .menu a:hover{color:var(--verde);border-bottom-color:var(--lima)}
+
+  /* ---------- botones ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:15px;font-weight:600;letter-spacing:.01em;
+    text-decoration:none;border-radius:999px;
+    padding:14px 24px;border:1.5px solid transparent;
+  }
+  .btn-pri{background:var(--verde);color:#fff;box-shadow:0 10px 24px -14px rgba(31,77,46,.9)}
+  .btn-pri:hover{background:#173b23}
+  .btn-sec{background:transparent;color:var(--verde);border-color:var(--verde)}
+  .btn-sec:hover{background:rgba(31,77,46,.07)}
+  .btn svg{width:17px;height:17px;flex:0 0 17px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:0;position:relative;overflow:hidden;background:
+      radial-gradient(900px 480px at 88% -10%, rgba(185,216,74,.42), transparent 62%),
+      radial-gradient(700px 420px at 4% 108%, rgba(231,133,58,.22), transparent 60%),
+      linear-gradient(176deg,#fbf7ee 0%,#f4efe1 100%);
+  }
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center;padding-top:76px;padding-bottom:84px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;
+    color:var(--verde-claro);background:rgba(185,216,74,.3);
+    border:1px solid rgba(63,125,74,.26);
+    padding:7px 14px;border-radius:999px;margin-bottom:22px;
+  }
+  .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--tomate);display:block}
+  .hero h1{font-size:clamp(34px,4.6vw,58px);margin-bottom:20px}
+  .hero h1 em{font-style:normal;color:var(--verde);display:block}
+  .lede{font-size:19px;color:var(--tinta-suave);max-width:46ch;margin-bottom:30px}
+  .acciones{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .nota{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:12.5px;color:var(--tinta-suave);margin-top:18px;
+  }
+  .hero-art{position:relative}
+  .hero-art svg{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 44px rgba(27,34,25,.16))}
+
+  /* ---------- tira ---------- */
+  .tira{background:var(--verde);color:#eef4e6;}
+  .tira .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:center;padding:17px 28px}
+  .tira span{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:13px;letter-spacing:.07em;text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:9px;
+  }
+  .tira span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lima)}
+
+  /* ---------- secciones ---------- */
+  section{padding:78px 0}
+  .cab{max-width:62ch;margin-bottom:40px}
+  .cab .kicker{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:11.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--verde-claro);
+    display:block;margin-bottom:13px;
+  }
+  .cab h2{font-size:clamp(27px,3.2vw,38px);margin-bottom:14px}
+  .cab p{color:var(--tinta-suave);font-size:17.5px}
+
+  .rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .tarjeta{
+    background:#fff;border:1px solid var(--linea);border-radius:var(--radio);
+    padding:26px 24px 28px;display:flex;flex-direction:column;gap:13px;
+  }
+  .tarjeta .icono{width:46px;height:46px}
+  .tarjeta h3{font-size:19px}
+  .tarjeta p{color:var(--tinta-suave);font-size:16px}
+  .tarjeta .pend{
+    margin-top:auto;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#8a8470;
+    border-top:1px dashed var(--linea);padding-top:12px;
+  }
+
+  /* ---------- pasos ---------- */
+  .pasos-sec{background:var(--crema-2)}
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:p}
+  .paso{
+    background:#fff;border:1px solid var(--linea);border-radius:var(--radio);
+    padding:28px 24px;position:relative;
+  }
+  .paso .num{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:13px;font-weight:700;letter-spacing:.1em;
+    width:38px;height:38px;border-radius:50%;
+    background:var(--verde);color:#fff;
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  }
+  .paso h3{font-size:19px;margin-bottom:9px}
+  .paso p{color:var(--tinta-suave);font-size:16px}
+
+  /* ---------- argumento ---------- */
+  .argumento{background:var(--tinta);color:#f1eee2}
+  .argumento .wrap{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+  .argumento h2{font-size:clamp(26px,3vw,34px);margin-bottom:16px;color:#fff}
+  .argumento p{color:#c9c9b8;font-size:17.5px}
+  .argumento p + p{margin-top:14px}
+  .quote{
+    border-left:3px solid var(--lima);padding-left:20px;
+    font-size:20px;line-height:1.5;color:#f6f3e8;
+  }
+
+  /* ---------- contacto ---------- */
+  .contacto .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .ficha{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:30px 28px}
+  .dato{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--linea)}
+  .dato:last-child{border-bottom:0;padding-bottom:0}
+  .dato svg{width:22px;height:22px;flex:0 0 22px;margin-top:3px}
+  .dato .et{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8a8470;display:block;margin-bottom:4px;
+  }
+  .dato .val{font-size:17px;word-break:break-word}
+  .dato .val a{color:var(--verde);text-decoration:underline;text-underline-offset:3px}
+  .mapa{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:20px;overflow:hidden}
+  .mapa svg{display:block;width:100%;height:auto}
+  .mapa .pie-mapa{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#8a8470;margin-top:14px;text-align:center;
+  }
+
+  /* ---------- cta final ---------- */
+  .cta-final{background:linear-gradient(170deg,#214f30,#15351f);color:#fff;text-align:center}
+  .cta-final h2{font-size:clamp(26px,3.3vw,38px);margin-bottom:14px}
+  .cta-final p{color:#cfe0c6;max-width:56ch;margin:0 auto 28px}
+  .cta-final .btn-pri{background:var(--lima);color:#16321f}
+  .cta-final .btn-pri:hover{background:#cbe865}
+
+  /* ---------- pie ---------- */
+  footer{background:var(--crema-2);border-top:1px solid var(--linea);padding:52px 0 40px}
+  .pie-rej{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px;margin-bottom:34px}
+  footer h4{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;color:#8a8470;margin:0 0 12px;
+  }
+  footer p,footer a{font-size:16px;color:var(--tinta-suave)}
+  footer a{color:var(--verde)}
+  .pie-legal{
+    border-top:1px solid var(--linea);padding-top:22px;
+    display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;
+  }
+  .pie-legal p{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:13px;color:var(--tinta-suave);
+  }
+  .pie-legal a{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13px;font-weight:600}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:36px;padding-top:50px;padding-bottom:58px}
+    .rejilla,.pasos{grid-template-columns:1fr 1fr}
+    .argumento .wrap,.contacto .wrap{grid-template-columns:1fr;gap:30px}
+    .pie-rej{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    :root{--barra:74px}
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    section{padding:54px 0}
+    .nav .wrap{min-height:0;padding-top:12px;padding-bottom:12px;gap:10px}
+    .menu{display:none}
+    .hero h1{font-size:clamp(30px,8.6vw,38px)}
+    .lede{font-size:17px}
+    .acciones{flex-direction:column;align-items:stretch}
+    .acciones .btn{justify-content:center;width:100%}
+    .rejilla,.pasos{grid-template-columns:1fr}
+    .pie-rej{grid-template-columns:1fr;gap:26px}
+    .tira .wrap{flex-direction:column;align-items:flex-start;gap:9px;padding-left:18px;padding-right:18px}
+    .pie-legal{flex-direction:column;align-items:flex-start}
+    .ficha,.mapa{padding:22px 18px}
+    .quote{font-size:18px}
+  }
+</style>
+</head>
+<body>
+
+<div class="barra" role="note">
+  <span>Propuesta de diseño · maqueta no oficial · <b>moderniza</b> · Ángel Rubio</span>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="marca" href="#inicio">
+      <svg class="sello" viewBox="0 0 48 48" aria-hidden="true">
+        <defs><linearGradient id="g-sello" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#3f7d4a"/><stop offset="1" stop-color="#1f4d2e"/>
+        </linearGradient></defs>
+        <circle cx="24" cy="24" r="23" fill="url(#g-sello)"/>
+        <path d="M14 29c0-5 4.4-9 10-9s10 4 10 9c0 3.2-2.6 5.6-6 5.6h-8c-3.4 0-6-2.4-6-5.6z" fill="#b9d84a"/>
+        <path d="M24 20c0-4 2.6-7.4 6.4-8.6-.4 4-2.8 7.2-6.4 8.6z" fill="#e7853a"/>
+        <path d="M24 20c-2.6-1.6-4.2-4.2-4.4-7.2 2.8 1 4.4 3.8 4.4 7.2z" fill="#d4452c"/>
+      </svg>
+      <span class="marca-txt">
+        <strong>Lo Mercadet</strong>
+        <small>Frutería y verdulería · Camarles</small>
+      </span>
+    </a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#producto">Producto</a>
+      <a href="#como">Cómo trabajamos</a>
+      <a href="#tienda">La tienda</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-pri ui" href="mailto:alatoal2@gmail.com?subject=Consulta%20para%20Lo%20Mercadet">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/>
+      </svg>
+      Escríbenos
+    </a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><i></i> Fruta y verdura de proximidad</span>
+        <h1>El género del día,<em>sin tener que preguntar.</em></h1>
+        <p class="lede">Lo Mercadet es la frutería y verdulería de Camarles. Aquí verás qué hay fresco hoy, qué entra esta semana y cómo dejarnos el encargo preparado antes de pasar a recogerlo.</p>
+        <div class="acciones">
+          <a class="btn btn-pri" href="mailto:alatoal2@gmail.com?subject=Encargo%20o%20consulta%20-%20Lo%20Mercadet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/>
+            </svg>
+            Hacer un encargo por correo
+          </a>
+          <a class="btn btn-sec" href="#tienda">Ver dónde estamos</a>
+        </div>
+        <p class="nota">Dirección: Carrer Trenta, 66 — 43894 Camarles (Tarragona). Consultar horario.</p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 520 440" role="img">
+          <defs>
+            <linearGradient id="caja" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3c492"/><stop offset="1" stop-color="#c79f67"/></linearGradient>
+            <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1ead9"/></linearGradient>
+            <linearGradient id="tom" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef6a4d"/><stop offset="1" stop-color="#c7351f"/></linearGradient>
+            <linearGradient id="nar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7ab52"/><stop offset="1" stop-color="#df7c24"/></linearGradient>
+            <linearGradient id="ver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ec94f"/><stop offset="1" stop-color="#3f7d4a"/></linearGradient>
+            <linearGradient id="mor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f6aa8"/><stop offset="1" stop-color="#523566"/></linearGradient>
+          </defs>
+
+          <rect x="18" y="20" width="484" height="400" rx="26" fill="url(#fondo)" stroke="#e0d8c4"/>
+          <!-- toldo -->
+          <path d="M38 40h444v40H38z" fill="#1f4d2e"/>
+          <path d="M38 80h444v26c-18 0-18-14-37-14s-19 14-37 14-19-14-37-14-19 14-37 14-19-14-37-14-19 14-37 14-19-14-37-14-19 14-37 14-19-14-37-14-19 14-37 14-19-14-37-14-19 14-37 14z" fill="#b9d84a" opacity=".85"/>
+
+          <!-- cajas -->
+          <g>
+            <rect x="60" y="300" width="180" height="94" rx="10" fill="url(#caja)"/>
+            <rect x="60" y="316" width="180" height="7" fill="#b1884f" opacity=".5"/>
+            <rect x="268" y="300" width="180" height="94" rx="10" fill="url(#caja)"/>
+            <rect x="268" y="316" width="180" height="7" fill="#b1884f" opacity=".5"/>
+          </g>
+
+          <!-- tomates -->
+          <g>
+            <circle cx="104" cy="278" r="29" fill="url(#tom)"/>
+            <circle cx="162" cy="282" r="25" fill="url(#tom)"/>
+            <circle cx="210" cy="276" r="27" fill="url(#tom)"/>
+            <path d="M104 251c-7-4-9-11-8-17 7 1 12 6 13 13z" fill="#3f7d4a"/>
+            <path d="M210 249c-6-4-8-10-7-16 6 1 11 6 12 12z" fill="#3f7d4a"/>
+          </g>
+          <!-- naranjas y verdura -->
+          <g>
+            <circle cx="310" cy="276" r="28" fill="url(#nar)"/>
+            <circle cx="366" cy="282" r="24" fill="url(#nar)"/>
+            <ellipse cx="420" cy="276" rx="26" ry="29" fill="url(#ver)"/>
+            <path d="M420 247c-3-9 1-17 8-21 2 9-2 17-8 21z" fill="#3f7d4a"/>
+          </g>
+          <!-- berenjena / uvas colgando -->
+          <g>
+            <ellipse cx="128" cy="176" rx="26" ry="38" fill="url(#mor)"/>
+            <path d="M128 140c-5-8-3-17 3-22 4 8 2 17-3 22z" fill="#3f7d4a"/>
+            <g fill="url(#ver)">
+              <circle cx="250" cy="150" r="13"/><circle cx="276" cy="150" r="13"/>
+              <circle cx="263" cy="172" r="13"/><circle cx="237" cy="172" r="13"/>
+              <circle cx="289" cy="172" r="13"/><circle cx="250" cy="194" r="13"/>
+              <circle cx="276" cy="194" r="13"/><circle cx="263" cy="214" r="13"/>
+            </g>
+            <path d="M263 137c-4-10 0-18 7-22 2 10-2 18-7 22z" fill="#3f7d4a"/>
+            <g>
+              <path d="M374 212c-22 0-38-14-38-32 0-20 16-36 38-36s38 16 38 36c0 18-16 32-38 32z" fill="url(#ver)" opacity=".92"/>
+              <path d="M374 144c0-14 9-25 22-28-1 15-9 25-22 28z" fill="#3f7d4a"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="tira">
+    <div class="wrap">
+      <span>Fruta y verdura de temporada</span>
+      <span>Encargos para recoger</span>
+      <span>Tienda de pueblo, trato directo</span>
+    </div>
+  </div>
+
+  <!-- PRODUCTO / APARTADOS -->
+  <section id="producto">
+    <div class="wrap">
+      <div class="cab">
+        <span class="kicker">Qué encontrarás</span>
+        <h2>Los apartados de la tienda</h2>
+        <p>Estructura prevista para la web. El contenido de cada apartado lo rellenamos con lo que realmente se vende en Lo Mercadet: nada aquí está cerrado.</p>
+      </div>
+      <div class="rejilla">
+
+        <article class="tarjeta">
+          <svg class="icono" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="19" cy="29" r="13" fill="#ef6a4d"/><circle cx="32" cy="27" r="11" fill="#f7ab52"/>
+            <path d="M19 16c-1-6 2-10 7-12 1 6-2 10-7 12z" fill="#3f7d4a"/>
+          </svg>
+          <h3>Fruta de temporada</h3>
+          <p>Lo que está en su punto en cada época del año, con el origen a la vista cuando es de la zona.</p>
+          <span class="pend">Listado pendiente de la tienda</span>
+        </article>
+
+        <article class="tarjeta">
+          <svg class="icono" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M10 34c0-9 6-16 14-16s14 7 14 16c0 4-3 6-7 6H17c-4 0-7-2-7-6z" fill="#9ec94f"/>
+            <path d="M24 18c0-7 4-12 10-14-1 7-4 12-10 14z" fill="#1f4d2e"/>
+          </svg>
+          <h3>Verdura y hortaliza</h3>
+          <p>El género del día: lo que entra fresco y se corta o pesa en el momento, como en el mostrador.</p>
+          <span class="pend">Listado pendiente de la tienda</span>
+        </article>
+
+        <article class="tarjeta">
+          <svg class="icono" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="8" y="18" width="32" height="20" rx="4" fill="#e3c492"/>
+            <rect x="8" y="22" width="32" height="3" fill="#b1884f" opacity=".6"/>
+            <circle cx="18" cy="14" r="6" fill="#ef6a4d"/><circle cx="30" cy="14" r="6" fill="#9ec94f"/>
+          </svg>
+          <h3>Cajas y pedidos a medida</h3>
+          <p>Combinaciones preparadas según lo que necesite cada cliente, sin un formato fijo cerrado de antemano.</p>
+          <span class="pend">Formatos por definir</span>
+        </article>
+
+        <article class="tarjeta">
+          <svg class="icono" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 8 8 16v10c0 9 7 14 16 14s16-5 16-14V16z" fill="#3f7d4a"/>
+            <path d="m17 25 5 5 10-10" stroke="#fbf7ee" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>Producto de proximidad</h3>
+          <p>Apartado reservado para explicar de dónde viene el género que llega de productores cercanos.</p>
+          <span class="pend">Información a confirmar</span>
+        </article>
+
+        <article class="tarjeta">
+          <svg class="icono" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="12" y="8" width="24" height="32" rx="4" fill="#fff" stroke="#1f4d2e" stroke-width="2.4"/>
+            <path d="M18 18h12M18 24h12M18 30h7" stroke="#3f7d4a" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <h3>El género de hoy</h3>
+          <p>Un espacio corto y fácil de actualizar para anunciar qué ha llegado, sin tener que rehacer la web.</p>
+          <span class="pend">Se actualiza desde el móvil</span>
+        </article>
+
+        <article class="tarjeta">
+          <svg class="icono" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M9 24a15 15 0 1 1 7 12.7L9 39l2.4-6.8A14.9 14.9 0 0 1 9 24z" fill="#3f7d4a"/>
+            <path d="M18 21c1 5 4 8 9 9l2-3 4 2c-1 4-6 5-10 3-5-2-8-7-8-11z" fill="#fbf7ee"/>
+          </svg>
+          <h3>Encargo por mensaje</h3>
+          <p>Dejar el pedido escrito y pasar a recogerlo. En esta maqueta el canal es el correo de la tienda.</p>
+          <span class="pend">Canal definitivo a decidir</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO TRABAJAMOS -->
+  <section id="como" class="pasos-sec">
+    <div class="wrap">
+      <div class="cab">
+        <span class="kicker">Cómo trabajamos</span>
+        <h2>Tres pasos y el pedido está listo</h2>
+        <p>La idea es que encargar en Lo Mercadet sea tan sencillo como entrar y pedirlo en el mostrador, pero sin tener que esperar.</p>
+      </div>
+      <div class="pasos">
+        <article class="paso">
+          <div class="num ui">01</div>
+          <h3>Nos dices qué necesitas</h3>
+          <p>Escribes tu lista por correo: lo que quieres, la cantidad y el día que piensas pasar a recogerlo.</p>
+        </article>
+        <article class="paso">
+          <div class="num ui">02</div>
+          <h3>Lo preparamos con el género del día</h3>
+          <p>Elegimos pieza a pieza con lo que está mejor esa jornada y te avisamos si algo no ha entrado.</p>
+        </article>
+        <article class="paso">
+          <div class="num ui">03</div>
+          <h3>Pasas a recogerlo por la tienda</h3>
+          <p>Lo tienes preparado en Carrer Trenta, 66. Si necesitas saber cuándo abrimos, consúltanos el horario.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARGUMENTO -->
+  <section class="argumento">
+    <div class="wrap">
+      <div>
+        <h2>Hoy, para saber qué hay, hay que entrar.</h2>
+        <p>En una frutería de pueblo lo que fideliza es el género del día y el encargo hecho con antelación. Es justo lo que ahora mismo solo se sabe pisando la tienda.</p>
+        <p>Lo Mercadet no tiene web: figura en la Guia Comercial 2024 del Ajuntament de Camarles y poco más. Esta maqueta plantea cómo sería contar eso mismo en una página propia.</p>
+      </div>
+      <div>
+        <p class="quote">Una página sencilla, actualizable desde el móvil, que diga qué hay fresco y permita dejar el encargo preparado.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO / TIENDA -->
+  <section id="contacto" class="contacto">
+    <div class="wrap">
+      <div>
+        <div class="cab" id="tienda">
+          <span class="kicker">La tienda</span>
+          <h2>Dónde estamos</h2>
+          <p>En el centro de Camarles, en Carrer Trenta. El horario te lo confirmamos directamente: en esta maqueta no se publica ninguno.</p>
+        </div>
+        <div class="ficha">
+          <div class="dato">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1f4d2e" stroke-width="2" aria-hidden="true">
+              <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>
+            </svg>
+            <div>
+              <span class="et">Dirección</span>
+              <span class="val">Carrer Trenta, 66<br>43894 Camarles (Tarragona)</span>
+            </div>
+          </div>
+          <div class="dato">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1f4d2e" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M12 7v5.4l3.3 2"/>
+            </svg>
+            <div>
+              <span class="et">Horario</span>
+              <span class="val">Consultar horario</span>
+            </div>
+          </div>
+          <div class="dato">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1f4d2e" stroke-width="2" aria-hidden="true">
+              <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/>
+            </svg>
+            <div>
+              <span class="et">Correo</span>
+              <span class="val"><a href="mailto:alatoal2@gmail.com">alatoal2@gmail.com</a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mapa">
+        <svg viewBox="0 0 520 380" role="img" aria-label="Mapa esquemático dibujado a mano de la zona de Carrer Trenta, 66, en Camarles">
+          <rect x="0" y="0" width="520" height="380" rx="14" fill="#f7f3e7"/>
+          <g stroke="#cfc6ae" stroke-width="1" opacity=".7">
+            <path d="M0 60h520M0 130h520M0 200h520M0 270h520M0 340h520"/>
+            <path d="M70 0v380M150 0v380M250 0v380M350 0v380M440 0v380"/>
+          </g>
+          <!-- manzanas urbanas -->
+          <g fill="#e9e2cd" stroke="#cfc6ae" stroke-width="2">
+            <path d="M44 44c70-5 128-4 186 2 4 44 3 76-2 112-62 5-120 5-184 1-5-38-4-73 0-115z"/>
+            <path d="M268 48c58-4 128-5 198 0 5 40 5 76 1 110-70 6-140 6-198 2-4-36-4-74-1-112z"/>
+            <path d="M40 212c74-6 130-5 190 1 4 44 3 76-2 112-64 5-120 5-186 1-6-38-6-74-2-114z"/>
+            <path d="M296 216c58-4 120-5 172 0 5 40 4 76 0 110-56 6-116 6-172 2-5-36-5-74 0-112z"/>
+          </g>
+          <!-- calle principal vertical (Carrer Trenta) -->
+          <path d="M248 10c-9 60-10 130-6 190 3 58 2 120-4 176" stroke="#fbf7ee" stroke-width="30" fill="none" stroke-linecap="round"/>
+          <path d="M248 10c-9 60-10 130-6 190 3 58 2 120-4 176" stroke="#d8cfb6" stroke-width="30" fill="none" stroke-linecap="round" stroke-dasharray="0 0" opacity=".25"/>
+          <path d="M246 24c-8 58-9 126-5 184 3 56 2 112-3 158" stroke="#b9ad90" stroke-width="2" fill="none" stroke-dasharray="11 12"/>
+          <!-- calle horizontal -->
+          <path d="M10 176c80 7 170 6 250 2 80-4 160-5 252 1" stroke="#fbf7ee" stroke-width="26" fill="none" stroke-linecap="round"/>
+          <path d="M14 176c82 7 168 6 248 2 80-4 158-5 248 1" stroke="#b9ad90" stroke-width="2" fill="none" stroke-dasharray="10 12"/>
+          <!-- arbolitos -->
+          <g>
+            <circle cx="96" cy="312" r="13" fill="#9ec94f" opacity=".85"/><path d="M96 325v15" stroke="#8a6b43" stroke-width="3"/>
+            <circle cx="452" cy="312" r="11" fill="#9ec94f" opacity=".85"/><path d="M452 323v14" stroke="#8a6b43" stroke-width="3"/>
+            <circle cx="66" cy="112" r="12" fill="#9ec94f" opacity=".8"/><path d="M66 124v14" stroke="#8a6b43" stroke-width="3"/>
+          </g>
+          <!-- chincheta de la tienda -->
+          <g>
+            <path d="M292 206c0 22-30 46-30 46s-30-24-30-46a30 30 0 1 1 60 0z" fill="#d4452c"/>
+            <circle cx="262" cy="206" r="11" fill="#fbf7ee"/>
+            <ellipse cx="262" cy="258" rx="20" ry="5" fill="#1b2219" opacity=".16"/>
+          </g>
+          <!-- etiquetas a mano -->
+          <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#4a5447">
+            <text x="304" y="198" font-size="17" font-weight="700" fill="#1f4d2e">Lo Mercadet</text>
+            <text x="304" y="218" font-size="14">Carrer Trenta, 66</text>
+            <text x="22" y="170" font-size="13" letter-spacing="1.4">CAMARLES</text>
+          </g>
+          <!-- brújula -->
+          <g transform="translate(470,46)">
+            <circle r="20" fill="#fbf7ee" stroke="#cfc6ae" stroke-width="2"/>
+            <path d="M0-13 5 2h-10z" fill="#d4452c"/><path d="M0 13 5 2h-10z" fill="#4a5447"/>
+            <text x="-4" y="-22" font-size="11" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#4a5447">N</text>
+          </g>
+        </svg>
+        <p class="pie-mapa">Croquis dibujado a mano · no es un mapa real</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-final">
+    <div class="wrap">
+      <h2>¿Te preparamos el encargo?</h2>
+      <p>Escríbenos con tu lista y el día que vas a pasar. Te confirmamos qué hay y te lo dejamos listo en la tienda.</p>
+      <a class="btn btn-pri" href="mailto:alatoal2@gmail.com?subject=Encargo%20-%20Lo%20Mercadet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/>
+        </svg>
+        alatoal2@gmail.com
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pie-rej">
+      <div>
+        <h4>Lo Mercadet</h4>
+        <p>Frutería y verdulería en Camarles (Tarragona). Fruta y verdura de temporada y encargos para recoger en tienda.</p>
+      </div>
+      <div>
+        <h4>Dónde</h4>
+        <p>Carrer Trenta, 66<br>43894 Camarles (Tarragona)<br>Consultar horario</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <p><a href="mailto:alatoal2@gmail.com">alatoal2@gmail.com</a></p>
+      </div>
+    </div>
+    <div class="pie-legal">
+      <p>Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</p>
+      <a href="https://moderniza.es/?o=correo">moderniza.es</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
