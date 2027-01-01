@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tallers Ca'n Biel · Propuesta de rediseño — moderniza</title>
+<meta name="description" content="Maqueta de propuesta para Tallers Ca'n Biel: mecánica general en Inca y chapa, pintura y lunas en Lloseta. Propuesta de diseño no oficial presentada por moderniza.">
+<meta name="author" content="moderniza">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Tallers Ca'n Biel · Propuesta de rediseño — moderniza">
+<meta property="og:description" content="Propuesta de diseño · maqueta no oficial · moderniza">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --ink:#0d1117;
+    --ink-2:#151c26;
+    --ink-3:#1d2733;
+    --line:rgba(255,255,255,.10);
+    --line-strong:rgba(255,255,255,.18);
+    --txt:#e9eef5;
+    --txt-dim:#9aa7b7;
+    --amber:#ffb224;
+    --amber-2:#ff8a00;
+    --steel:#5f8dd3;
+    --ok:#3fcf8e;
+    --bar:52px;
+    --maxw:1180px;
+    --r:16px;
+    font-synthesis-weight:none;
+  }
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+  body{
+    background:var(--ink);
+    color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    font-size:17px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding-top:var(--bar);
+  }
+  img,svg{max-width:100%}
+  h1,h2,h3,h4{line-height:1.12;margin:0;letter-spacing:-.02em;font-weight:700}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 22px}
+
+  /* ===== Barra fija de propuesta ===== */
+  .proposal-bar{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    min-height:var(--bar);display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(90deg,#1b1205,#2a1a06 45%,#1b1205);
+    border-bottom:1px solid rgba(255,178,36,.35);
+    color:#ffd98a;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;
+    text-align:center;padding:8px 14px;font-weight:600;
+  }
+  .proposal-bar span{display:inline-block;max-width:100%}
+
+  /* ===== Nav ===== */
+  @media (max-width:520px){
+    .proposal-bar{font-size:11px;letter-spacing:.04em;padding:7px 12px;line-height:1.35}
+  }
+  .nav{
+    position:sticky;top:var(--bar);z-index:90;
+    background:rgba(13,17,23,.82);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;gap:18px;min-height:72px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.03em;font-size:19px;text-decoration:none}
+  .brand .mark{width:38px;height:38px;flex:0 0 38px}
+  .brand small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.14em;color:var(--txt-dim);text-transform:uppercase;margin-top:2px}
+  .nav-links{display:flex;gap:22px;margin-left:auto;align-items:center}
+  .nav-links a{text-decoration:none;color:var(--txt-dim);font-size:14.5px;font-weight:600}
+  .nav-links a:hover{color:var(--txt)}
+  .nav-links a.nav-cta,.nav-cta{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    background:linear-gradient(135deg,var(--amber),var(--amber-2));color:#1a1206;
+    font-weight:800;font-size:14.5px;padding:11px 16px;border-radius:999px;white-space:nowrap;
+  }
+  @media (max-width:860px){ .nav-links a{display:none} .nav-links{margin-left:auto} }
+
+  /* ===== Hero ===== */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero-bg{position:absolute;inset:0;
+    background:
+      radial-gradient(900px 480px at 78% 8%, rgba(255,178,36,.20), transparent 62%),
+      radial-gradient(760px 520px at 8% 92%, rgba(95,141,211,.18), transparent 60%),
+      linear-gradient(170deg,#121823 0%, #0d1117 55%, #10151d 100%);
+  }
+  .hero-grid-svg{position:absolute;inset:0;opacity:.5;pointer-events:none}
+  .hero-in{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center;padding:86px 0 92px}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(255,178,36,.32);background:rgba(255,178,36,.07);padding:7px 14px;border-radius:999px}
+  .hero h1{font-size:clamp(34px,5.4vw,62px);margin:22px 0 18px}
+  .hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--amber),#ffd98a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{color:var(--txt-dim);font-size:clamp(16px,2.1vw,19.5px);max-width:40ch}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:16px;padding:15px 22px;border-radius:12px;border:1px solid transparent;cursor:pointer;font-family:inherit}
+  .btn-primary{background:linear-gradient(135deg,var(--amber),var(--amber-2));color:#1a1206;box-shadow:0 10px 30px -12px rgba(255,138,0,.75)}
+  .btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line-strong);color:var(--txt)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;color:var(--txt-dim);font-size:14.5px}
+  .hero-meta b{color:var(--txt);font-weight:700}
+
+  .hero-card{
+    position:relative;border:1px solid var(--line-strong);border-radius:22px;
+    background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
+    padding:22px;backdrop-filter:blur(4px);
+  }
+  .hero-card h3{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt-dim);font-weight:700}
+  .center-list{display:grid;gap:12px;margin-top:16px}
+  .center{display:flex;gap:13px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(0,0,0,.22)}
+  .center .dot{width:11px;height:11px;border-radius:50%;margin-top:7px;flex:0 0 11px}
+  .center .dot.a{background:var(--amber);box-shadow:0 0 0 4px rgba(255,178,36,.15)}
+  .center .dot.b{background:var(--steel);box-shadow:0 0 0 4px rgba(95,141,211,.15)}
+  .center strong{display:block;font-size:16.5px}
+  .center span{display:block;color:var(--txt-dim);font-size:14px;margin-top:3px}
+  .center a.tel{display:inline-block;margin-top:8px;font-weight:800;text-decoration:none;color:var(--amber);font-size:15.5px}
+  @media (max-width:900px){
+    .hero-in{grid-template-columns:1fr;gap:34px;padding:56px 0 64px}
+    .hero p.lead{max-width:none}
+  }
+
+  /* ===== Secciones ===== */
+  section{position:relative}
+  .sec{padding:84px 0}
+  .sec-head{max-width:680px;margin-bottom:42px}
+  .sec-head .kicker{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+  .sec-head h2{font-size:clamp(27px,3.6vw,42px);margin:13px 0 14px}
+  .sec-head p{color:var(--txt-dim);font-size:17px}
+  .alt{background:linear-gradient(180deg,#0f141c,#0d1117);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  /* Servicios */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{
+    border:1px solid var(--line);border-radius:var(--r);padding:24px;
+    background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.012));
+    transition:border-color .2s,transform .2s;
+  }
+  .card:hover{border-color:rgba(255,178,36,.4);transform:translateY(-3px)}
+  .card .ico{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(255,178,36,.11);border:1px solid rgba(255,178,36,.26);margin-bottom:16px}
+  .card h3{font-size:19.5px;margin-bottom:9px}
+  .card p{color:var(--txt-dim);font-size:15.5px}
+  .card .tag{display:inline-block;margin-top:14px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--txt-dim);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+  .card .tag.inca{color:var(--amber);border-color:rgba(255,178,36,.3)}
+  .card .tag.llo{color:var(--steel);border-color:rgba(95,141,211,.32)}
+  @media (max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:640px){.cards{grid-template-columns:1fr}}
+
+  /* Pasos */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+  .step{position:relative;border:1px solid var(--line);border-radius:var(--r);padding:28px 24px 24px;background:rgba(255,255,255,.028)}
+  .step .num{
+    width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:19px;color:#1a1206;background:linear-gradient(135deg,var(--amber),var(--amber-2));margin-bottom:16px;
+  }
+  .step h3{font-size:20px;margin-bottom:9px}
+  .step p{color:var(--txt-dim);font-size:15.5px}
+  @media (max-width:860px){.steps{grid-template-columns:1fr}}
+
+  /* Cita / presupuesto */
+  .booking{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  form.quote{border:1px solid var(--line-strong);border-radius:20px;padding:26px;background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.015))}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--txt-dim);margin-bottom:7px}
+  .field input,.field select,.field textarea{
+    width:100%;font-family:inherit;font-size:16px;color:var(--txt);
+    background:rgba(0,0,0,.35);border:1px solid var(--line-strong);border-radius:11px;padding:12px 13px;
+  }
+  .field textarea{min-height:92px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid rgba(255,178,36,.55);outline-offset:1px;border-color:transparent}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:520px){.row2{grid-template-columns:1fr}}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .seg button{
+    font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;color:var(--txt-dim);
+    background:rgba(0,0,0,.3);border:1px solid var(--line-strong);border-radius:11px;padding:12px 10px;text-align:left;line-height:1.3;
+  }
+  .seg button small{display:block;font-weight:600;font-size:12px;color:var(--txt-dim);margin-top:3px}
+  .seg button[aria-pressed="true"]{border-color:var(--amber);color:var(--txt);background:rgba(255,178,36,.10)}
+  .form-note{font-size:13px;color:var(--txt-dim);margin-top:14px}
+  .msg{display:none;margin-top:16px;border:1px solid rgba(63,207,142,.4);background:rgba(63,207,142,.1);color:#bff3dc;border-radius:12px;padding:13px 15px;font-size:15px}
+  .msg.show{display:block}
+  .why{display:grid;gap:14px}
+  .why li{list-style:none;display:flex;gap:13px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:17px;background:rgba(255,255,255,.025)}
+  .why svg{flex:0 0 22px;margin-top:2px}
+  .why strong{display:block;font-size:16.5px}
+  .why span{color:var(--txt-dim);font-size:15px}
+  ul.why{padding:0;margin:0}
+  @media (max-width:900px){.booking{grid-template-columns:1fr}}
+
+  /* Contacto */
+  .contact{display:grid;grid-template-columns:.95fr 1.05fr;gap:28px;align-items:start}
+  .contact-cards{display:grid;gap:16px;align-content:start}
+  .ccard{border:1px solid var(--line-strong);border-radius:var(--r);padding:22px;background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.012))}
+  .ccard h3{font-size:21px;display:flex;align-items:center;gap:10px}
+  .ccard h3 i{width:10px;height:10px;border-radius:50%;display:inline-block;font-style:normal}
+  .ccard .addr{color:var(--txt-dim);font-size:15.5px;margin-top:10px}
+  .ccard .svc{font-size:13.5px;color:var(--txt-dim);margin-top:6px}
+  .ccard .tel{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:19px;margin-top:14px;color:var(--txt)}
+  .ccard .tel svg{flex:0 0 18px}
+  .hours{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;font-weight:700;color:var(--txt-dim);border:1px dashed var(--line-strong);border-radius:999px;padding:7px 13px}
+  .mapbox{border:1px solid var(--line-strong);border-radius:var(--r);background:#0b1017;padding:18px;display:flex;flex-direction:column}
+  .mapbox h3{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt-dim);margin-bottom:6px}
+  .mapbox p.sub{font-size:13.5px;color:var(--txt-dim);margin-bottom:12px}
+  .mapbox svg{width:100%;height:auto;display:block;border-radius:10px;background:#0a0f16}
+  .map-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:13px;font-size:13.5px;color:var(--txt-dim)}
+  .map-legend i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:7px;font-style:normal}
+  .email-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+  .email-row a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;border:1px solid var(--line-strong);border-radius:11px;padding:11px 15px;font-weight:700;font-size:15.5px;background:rgba(255,255,255,.03)}
+  @media (max-width:980px){.contact{grid-template-columns:1fr}}
+
+  /* Footer */
+  footer{border-top:1px solid var(--line);background:#0a0e14;padding:46px 0 34px}
+  .foot-top{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px}
+  .foot-top h4{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--txt-dim);margin-bottom:12px}
+  .foot-top p,.foot-top a{color:var(--txt-dim);font-size:15px;text-decoration:none;display:block;margin-bottom:7px;word-break:break-word}
+  .foot-top a:hover{color:var(--txt)}
+  .foot-note{
+    margin-top:34px;padding-top:20px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;
+    font-size:13.5px;color:var(--txt-dim);
+  }
+  .foot-note .mz{color:#ffd98a}
+  .foot-note a.mzlink{color:var(--amber);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(255,178,36,.4)}
+  @media (max-width:860px){.foot-top{grid-template-columns:1fr}}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="proposal-bar" role="note"><span>Propuesta de diseño · maqueta no oficial · moderniza · Ángel Rubio</span></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffb224"/><stop offset="1" stop-color="#ff8a00"/>
+        </linearGradient></defs>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="13" fill="none" stroke="url(#g1)" stroke-width="2.5"/>
+        <circle cx="24" cy="24" r="8.5" fill="none" stroke="url(#g1)" stroke-width="2.5"/>
+        <circle cx="24" cy="24" r="2.6" fill="url(#g1)"/>
+        <g stroke="url(#g1)" stroke-width="2.5" stroke-linecap="round">
+          <path d="M24 9.5v4"/><path d="M24 34.5v4"/><path d="M9.5 24h4"/><path d="M34.5 24h4"/>
+        </g>
+      </svg>
+      <span>Tallers Ca'n Biel<small>Inca · Lloseta</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#cita">Cita y presupuesto</a>
+      <a href="#contacto">Contacto</a>
+      <a class="nav-cta" href="tel:+34971504586">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        971 504 586
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <svg class="hero-grid-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1200 600">
+      <defs>
+        <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+          <path d="M48 0H0V48" fill="none" stroke="rgba(255,255,255,.045)" stroke-width="1"/>
+        </pattern>
+        <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <mask id="m"><rect width="1200" height="600" fill="url(#fade)"/></mask>
+      </defs>
+      <rect width="1200" height="600" fill="url(#grid)" mask="url(#m)"/>
+    </svg>
+
+    <div class="wrap hero-in">
+      <div>
+        <span class="eyebrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+          Dos centros · Inca y Lloseta
+        </span>
+        <h1>Tu coche, <em>en buenas manos</em> desde el primer día.</h1>
+        <p class="lead">Mecánica general en Inca y chapa, pintura y lunas en Lloseta. Pide cita o un presupuesto sin salir de esta página, o llámanos directamente.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="tel:+34971504586">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+            Llamar: 971 504 586
+          </a>
+          <a class="btn btn-ghost" href="#cita">Pedir cita o presupuesto</a>
+        </div>
+        <div class="hero-meta">
+          <span><b>Inca</b> · mecánica general</span>
+          <span><b>Lloseta</b> · chapa, pintura y lunas</span>
+          <span><b>Consultar horario</b></span>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <h3>Nuestros centros</h3>
+        <div class="center-list">
+          <div class="center">
+            <span class="dot a" aria-hidden="true"></span>
+            <div>
+              <strong>Inca · Mecánica general</strong>
+              <span>Carrer Joan Alcover, 64<br>07300 Inca (Illes Balears)</span>
+              <a class="tel" href="tel:+34971504586">971 504 586</a>
+            </div>
+          </div>
+          <div class="center">
+            <span class="dot b" aria-hidden="true"></span>
+            <div>
+              <strong>Lloseta · Chapa, pintura y lunas</strong>
+              <span>Carrer Sabaters, 9<br>Pol. Lloseta, 07360 Lloseta</span>
+              <a class="tel" href="tel:+34971514274">971 514 274</a>
+            </div>
+          </div>
+        </div>
+        <p class="form-note">¿No sabes a qué centro ir? Cuéntanos qué le pasa al coche en el formulario y te lo decimos nosotros.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="sec" id="servicios">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Servicios</span>
+        <h2>Lo que hacemos en el taller</h2>
+        <p>Dos centros y un mismo equipo: la parte mecánica en Inca y todo lo de carrocería y cristales en Lloseta.</p>
+      </div>
+      <div class="cards">
+
+        <article class="card">
+          <div class="ico">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffb224" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0 5 5l-9.6 9.6a2.1 2.1 0 0 1-3-3z"/><path d="M14.7 6.3 18 3a4 4 0 0 1 3 3l-3.3 3.3"/></svg>
+          </div>
+          <h3>Mecánica general</h3>
+          <p>Mantenimiento, revisiones y reparación mecánica del vehículo.</p>
+          <span class="tag inca">Inca</span>
+        </article>
+
+        <article class="card">
+          <div class="ico">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffb224" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l1.8-5a2 2 0 0 1 1.9-1.3h10.6A2 2 0 0 1 19.2 8L21 13"/><path d="M3 13h18v4a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-1h-11v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><circle cx="7" cy="15.5" r=".9" fill="#ffb224" stroke="none"/><circle cx="17" cy="15.5" r=".9" fill="#ffb224" stroke="none"/></svg>
+          </div>
+          <h3>Diagnosis y electricidad</h3>
+          <p>Localización de averías y revisión de los sistemas eléctricos y electrónicos.</p>
+          <span class="tag inca">Inca</span>
+        </article>
+
+        <article class="card">
+          <div class="ico">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffb224" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.3"/><path d="M12 3v5.7M12 15.3V21M3 12h5.7M15.3 12H21"/></svg>
+          </div>
+          <h3>Frenos, neumáticos y suspensión</h3>
+          <p>Revisión y sustitución de los elementos de rodaje y seguridad.</p>
+          <span class="tag inca">Inca</span>
+        </article>
+
+        <article class="card">
+          <div class="ico">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffb224" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V8.5a1.5 1.5 0 0 1 1.5-1.5H9l1.5-2h5L17 7h1.5A1.5 1.5 0 0 1 20 8.5V19"/><path d="M4 19h16"/><path d="M8.5 12.5h7"/></svg>
+          </div>
+          <h3>Chapa y carrocería</h3>
+          <p>Reparación de golpes, abolladuras y trabajos de carrocería.</p>
+          <span class="tag llo">Lloseta</span>
+        </article>
+
+        <article class="card">
+          <div class="ico">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffb224" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9v6H5z"/><path d="M14 6h3.5A2.5 2.5 0 0 1 20 8.5V11a2 2 0 0 1-2 2h-3"/><path d="M9.5 13h0a1.5 1.5 0 0 1 1.5 1.5V20a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-5.5A1.5 1.5 0 0 1 9.5 13z"/></svg>
+          </div>
+          <h3>Pintura</h3>
+          <p>Pintado de piezas y acabados de color en cabina.</p>
+          <span class="tag llo">Lloseta</span>
+        </article>
+
+        <article class="card">
+          <div class="ico">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffb224" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 16 6 7.5A2 2 0 0 1 8 6h8a2 2 0 0 1 2 1.5L20.5 16"/><path d="M3.5 16h17"/><path d="M12 6v10"/><path d="M15.5 9.5 18 12"/></svg>
+          </div>
+          <h3>Lunas y cristales</h3>
+          <p>Reparación y sustitución de lunas y cristales del vehículo.</p>
+          <span class="tag llo">Lloseta</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="sec alt" id="proceso">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Cómo trabajamos</span>
+        <h2>Tres pasos y sabes a qué atenerte</h2>
+        <p>Sin sorpresas: primero miramos el coche, después te contamos qué necesita y solo entonces se toca nada.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="num">1</div>
+          <h3>Nos cuentas qué pasa</h3>
+          <p>Por teléfono o desde el formulario de esta página. Con la matrícula y una descripción del problema ya podemos orientarte y decirte a qué centro llevarlo.</p>
+        </article>
+        <article class="step">
+          <div class="num">2</div>
+          <h3>Revisamos y te damos presupuesto</h3>
+          <p>Vemos el vehículo en el taller, localizamos la avería o el daño y te pasamos el presupuesto con lo que hay que hacer, explicado en claro.</p>
+        </article>
+        <article class="step">
+          <div class="num">3</div>
+          <h3>Reparamos y te avisamos</h3>
+          <p>Con tu visto bueno hacemos el trabajo y te avisamos en cuanto el coche está listo para recoger.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITA / PRESUPUESTO -->
+  <section class="sec" id="cita">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Cita y presupuesto online</span>
+        <h2>Pide cita o presupuesto en un minuto</h2>
+        <p>Rellena los datos, elige el centro y te contestamos con una propuesta de día y hora.</p>
+      </div>
+
+      <div class="booking">
+        <form class="quote" id="quoteForm" novalidate>
+          <div class="field">
+            <label id="centroLabel">Centro</label>
+            <div class="seg" role="group" aria-labelledby="centroLabel">
+              <button type="button" class="seg-btn" data-centro="Inca" aria-pressed="true">Inca<small>Mecánica general</small></button>
+              <button type="button" class="seg-btn" data-centro="Lloseta" aria-pressed="false">Lloseta<small>Chapa, pintura y lunas</small></button>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="nombre">Nombre</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Nombre y apellidos">
+            </div>
+            <div class="field">
+              <label for="tel">Teléfono</label>
+              <input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="Para avisarte">
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="vehiculo">Vehículo</label>
+              <input id="vehiculo" name="vehiculo" type="text" placeholder="Modelo y matrícula">
+            </div>
+            <div class="field">
+              <label for="tipo">Qué necesitas</label>
+              <select id="tipo" name="tipo">
+                <option>Cita de taller</option>
+                <option>Presupuesto</option>
+                <option>No lo tengo claro</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="detalle">Cuéntanos qué le pasa</label>
+            <textarea id="detalle" name="detalle" placeholder="Un ruido, una luz del cuadro, un golpe, una luna rota..."></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Enviar solicitud</button>
+          <p class="form-note">Maqueta de demostración: el formulario no envía datos a ningún sitio.</p>
+          <p class="msg" id="formMsg" role="status"></p>
+        </form>
+
+        <ul class="why">
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3fcf8e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <div><strong>Un solo correo, y que funcione</strong><span>Todas las solicitudes llegan a info@tallerscanbiel.com, sin direcciones antiguas que reboten.</span></div>
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3fcf8e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <div><strong>Los dos centros, bien diferenciados</strong><span>Mecánica en Inca, chapa, pintura y lunas en Lloseta: cada servicio con su dirección y su teléfono.</span></div>
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3fcf8e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <div><strong>Ubicación clara, sin mapas rotos</strong><span>Esquema propio de los dos talleres que carga siempre, también desde el móvil.</span></div>
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3fcf8e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <div><strong>Información que se mantiene al día</strong><span>Nada de horarios caducados ni botones de redes que ya no existen.</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="sec alt" id="contacto">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Contacto</span>
+        <h2>Dónde estamos</h2>
+        <p>Dos talleres en el centro de Mallorca, a pocos minutos uno del otro.</p>
+      </div>
+
+      <div class="contact">
+        <div class="contact-cards">
+          <article class="ccard">
+            <h3><i style="background:#ffb224" aria-hidden="true"></i> Taller de Inca</h3>
+            <p class="svc">Mecánica general</p>
+            <p class="addr">Carrer Joan Alcover, 64<br>07300 Inca (Illes Balears)</p>
+            <a class="tel" href="tel:+34971504586">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffb224" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+              971 504 586
+            </a>
+            <div><span class="hours">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              Consultar horario
+            </span></div>
+          </article>
+
+          <article class="ccard">
+            <h3><i style="background:#5f8dd3" aria-hidden="true"></i> Taller de Lloseta</h3>
+            <p class="svc">Chapa, pintura y lunas</p>
+            <p class="addr">Carrer Sabaters, 9<br>Pol. Lloseta, 07360 Lloseta</p>
+            <a class="tel" href="tel:+34971514274">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5f8dd3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+              971 514 274
+            </a>
+            <div><span class="hours">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              Consultar horario
+            </span></div>
+          </article>
+
+          <div class="email-row">
+            <a href="mailto:info@tallerscanbiel.com">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffb224" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
+              info@tallerscanbiel.com
+            </a>
+          </div>
+        </div>
+
+        <div class="mapbox">
+          <h3>Esquema de ubicación</h3>
+          <p class="sub">Mapa esquemático orientativo de los dos centros.</p>
+          <svg viewBox="0 0 640 430" role="img" aria-label="Esquema con la situación del taller de Inca, en Carrer Joan Alcover, y el taller de Lloseta, en el polígono de Lloseta">
+            <defs>
+              <linearGradient id="land" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#101822"/><stop offset="1" stop-color="#0a0f16"/>
+              </linearGradient>
+              <pattern id="mgrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+              </pattern>
+            </defs>
+
+            <rect width="640" height="430" fill="url(#land)"/>
+            <rect width="640" height="430" fill="url(#mgrid)"/>
+
+            <!-- manchas urbanas -->
+            <path d="M330 70h230v150H330z" fill="rgba(255,178,36,.055)" stroke="rgba(255,178,36,.22)" stroke-width="1.5" rx="8"/>
+            <path d="M60 240h210v140H60z" fill="rgba(95,141,211,.06)" stroke="rgba(95,141,211,.24)" stroke-width="1.5"/>
+
+            <!-- vía principal -->
+            <path d="M20 300 C 180 300, 250 160, 420 150 S 600 130, 620 120" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="16" stroke-linecap="round"/>
+            <path d="M20 300 C 180 300, 250 160, 420 150 S 600 130, 620 120" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="12 14" stroke-linecap="round"/>
+
+            <!-- calles secundarias -->
+            <g stroke="rgba(255,255,255,.10)" stroke-width="7" stroke-linecap="round">
+              <path d="M360 95h190"/><path d="M360 200h190"/><path d="M400 80v140"/><path d="M500 80v140"/>
+              <path d="M90 260v110"/><path d="M180 255v120"/><path d="M70 320h190"/>
+            </g>
+
+            <!-- etiquetas de zona -->
+            <text x="340" y="60" fill="#8d9aab" font-family="sans-serif" font-size="19" font-weight="700" letter-spacing="2">INCA</text>
+            <text x="62" y="230" fill="#8d9aab" font-family="sans-serif" font-size="19" font-weight="700" letter-spacing="2">LLOSETA</text>
+
+            <!-- marcador Inca -->
+            <g>
+              <circle cx="455" cy="150" r="22" fill="rgba(255,178,36,.16)"/>
+              <circle cx="455" cy="150" r="11" fill="#ffb224" stroke="#1a1206" stroke-width="2.5"/>
+              <rect x="348" y="184" width="246" height="62" rx="10" fill="rgba(10,15,22,.92)" stroke="rgba(255,178,36,.4)"/>
+              <text x="364" y="208" fill="#ffd98a" font-family="sans-serif" font-size="19" font-weight="700">Taller de Inca</text>
+              <text x="364" y="232" fill="#b4c0cf" font-family="sans-serif" font-size="16">Carrer Joan Alcover, 64</text>
+            </g>
+
+            <!-- marcador Lloseta -->
+            <g>
+              <circle cx="150" cy="320" r="22" fill="rgba(95,141,211,.18)"/>
+              <circle cx="150" cy="320" r="11" fill="#5f8dd3" stroke="#0a0f16" stroke-width="2.5"/>
+              <rect x="44" y="350" width="272" height="62" rx="10" fill="rgba(10,15,22,.92)" stroke="rgba(95,141,211,.42)"/>
+              <text x="60" y="374" fill="#b7cdf0" font-family="sans-serif" font-size="19" font-weight="700">Taller de Lloseta</text>
+              <text x="60" y="398" fill="#b4c0cf" font-family="sans-serif" font-size="16">Carrer Sabaters, 9 · Pol. Lloseta</text>
+            </g>
+
+            <!-- conexión entre centros -->
+            <path d="M172 305 C 260 250, 340 190, 436 158" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2" stroke-dasharray="7 9"/>
+
+            <!-- rosa de los vientos -->
+            <g transform="translate(596,372)" opacity=".75">
+              <circle r="20" fill="rgba(0,0,0,.45)" stroke="rgba(255,255,255,.18)"/>
+              <path d="M0 -14 L5 3 L0 -1 L-5 3 Z" fill="#ffb224"/>
+              <text x="0" y="-22" fill="#9aa7b7" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle">N</text>
+            </g>
+          </svg>
+          <div class="map-legend">
+            <span><i style="background:#ffb224"></i>Inca · mecánica general</span>
+            <span><i style="background:#5f8dd3"></i>Lloseta · chapa, pintura y lunas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <h4>Tallers Ca'n Biel</h4>
+        <p>Taller mecánico de mecánica general en Inca y taller de chapa, pintura y lunas en Lloseta.</p>
+        <p>Consultar horario</p>
+      </div>
+      <div>
+        <h4>Centros</h4>
+        <p>Carrer Joan Alcover, 64 · 07300 Inca</p>
+        <a href="tel:+34971504586">971 504 586</a>
+        <p>Carrer Sabaters, 9 · Pol. Lloseta, 07360 Lloseta</p>
+        <a href="tel:+34971514274">971 514 274</a>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <a href="mailto:info@tallerscanbiel.com">info@tallerscanbiel.com</a>
+        <a href="#cita">Cita y presupuesto online</a>
+        <a href="#servicios">Servicios</a>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span class="mz">Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</span>
+      <a class="mzlink" href="https://moderniza.es/?o=correo" target="_blank" rel="noopener">moderniza.es</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var bar = document.querySelector('.proposal-bar');
+  function syncBar(){
+    document.documentElement.style.setProperty('--bar', bar.offsetHeight + 'px');
+  }
+  syncBar();
+  window.addEventListener('resize', syncBar);
+  window.addEventListener('load', syncBar);
+
+  var btns = document.querySelectorAll('.seg-btn');
+  var centro = 'Inca';
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      centro = b.getAttribute('data-centro');
+    });
+  });
+
+  var form = document.getElementById('quoteForm');
+  var msg  = document.getElementById('formMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var nombre = document.getElementById('nombre').value.trim();
+    var tel    = document.getElementById('tel').value.trim();
+    if(!nombre || !tel){
+      msg.className = 'msg show';
+      msg.style.borderColor = 'rgba(255,178,36,.5)';
+      msg.style.background  = 'rgba(255,178,36,.10)';
+      msg.style.color       = '#ffd98a';
+      msg.textContent = 'Necesitamos al menos tu nombre y un teléfono para poder avisarte.';
+      return;
+    }
+    msg.className = 'msg show';
+    msg.style.borderColor = 'rgba(63,207,142,.4)';
+    msg.style.background  = 'rgba(63,207,142,.10)';
+    msg.style.color       = '#bff3dc';
+    msg.textContent = 'Gracias, ' + nombre + '. En la web real esta solicitud llegaría al centro de ' + centro + ' y a info@tallerscanbiel.com. Esto es una maqueta, así que no se ha enviado nada.';
+    form.reset();
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      var id = a.getAttribute('href');
+      if(id.length < 2) return;
+      var t = document.querySelector(id);
+      if(!t) return;
+      ev.preventDefault();
+      var y = t.getBoundingClientRect().top + window.pageYOffset - 118;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    });
+  });
+})();
+</script>
+</body>
+</html>

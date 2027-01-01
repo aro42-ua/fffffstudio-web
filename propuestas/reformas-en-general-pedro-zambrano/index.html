@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reformas en general Pedro Zambrano S.L. — propuesta de diseño · moderniza</title>
+<meta name="description" content="Propuesta de diseño no oficial para Reformas en general Pedro Zambrano S.L. (Almansa, Albacete), realizada por moderniza. Reformas integrales, baños, cocinas, electricidad, suelos, pintura y ventanas.">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --ink:#15181d;
+    --ink-2:#3d444f;
+    --muted:#6b7380;
+    --line:#e3e6eb;
+    --bg:#fbfbfa;
+    --card:#ffffff;
+    --brand:#1f4f3f;
+    --brand-2:#2f7a5f;
+    --accent:#d4762a;
+    --bar:#111418;
+    --r:16px;
+  }
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+    font-size:16px;
+  }
+  img,svg{max-width:100%}
+  a{color:inherit}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* ---- barra fija ---- */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:var(--bar);color:#f2f3f5;
+    font-size:12.5px;letter-spacing:.02em;
+    padding:9px 16px;text-align:center;
+    border-bottom:1px solid rgba(255,255,255,.12);
+    min-height:38px;display:flex;align-items:center;justify-content:center;
+  }
+  .topbar span{display:block;max-width:100%}
+
+  /* ---- hero ---- */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:132px 0 72px;
+    background:
+      radial-gradient(900px 420px at 88% 8%, rgba(47,122,95,.16), transparent 62%),
+      radial-gradient(700px 380px at 6% 92%, rgba(212,118,42,.12), transparent 60%),
+      linear-gradient(180deg,#ffffff 0%, #f6f7f5 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--brand);
+    background:rgba(47,122,95,.10);border:1px solid rgba(47,122,95,.22);
+    padding:6px 12px;border-radius:999px;margin:0 0 20px;
+  }
+  h1{
+    font-size:clamp(30px,5.2vw,54px);line-height:1.08;margin:0 0 18px;
+    letter-spacing:-.02em;font-weight:800;
+  }
+  h1 .thin{display:block;font-weight:500;color:var(--ink-2);font-size:.52em;letter-spacing:-.01em;margin-top:10px}
+  .lede{font-size:clamp(16px,2vw,19px);color:var(--ink-2);max-width:56ch;margin:0 0 30px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 22px;border-radius:12px;text-decoration:none;
+    font-weight:700;font-size:16.5px;letter-spacing:.01em;
+    border:1px solid transparent;transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-main{background:var(--brand);color:#fff;box-shadow:0 10px 24px -12px rgba(31,79,63,.8)}
+  .btn-main:hover{transform:translateY(-1px)}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .hero-note{font-size:13.5px;color:var(--muted);margin-top:18px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .hero-art{width:100%;height:auto;display:block;border-radius:var(--r);border:1px solid var(--line);background:#fff}
+
+  /* ---- secciones ---- */
+  section{padding:76px 0;scroll-margin-top:52px}
+  .sec-head{max-width:62ch;margin:0 0 40px}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  h2{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:0 0 12px;letter-spacing:-.015em;font-weight:800}
+  .sec-head p{color:var(--ink-2);margin:0;font-size:16.5px}
+
+  .services{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    padding:24px;display:flex;flex-direction:column;gap:12px;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .card:hover{border-color:#c9cfd8;transform:translateY(-2px)}
+  .card .ico{width:44px;height:44px;border-radius:11px;background:rgba(31,79,63,.07);display:flex;align-items:center;justify-content:center}
+  .card h3{margin:0;font-size:17.5px;font-weight:750;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .card.wide{grid-column:span 3;flex-direction:row;align-items:center;gap:18px;background:linear-gradient(135deg,#f7faf8,#ffffff)}
+  .card.wide .txt{flex:1;min-width:0}
+
+  /* ---- pasos ---- */
+  .steps{display:grid;gap:18px;grid-template-columns:repeat(3,1fr);counter-reset:s}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px 24px}
+  .step .num{
+    width:38px;height:38px;border-radius:50%;background:var(--brand);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;margin-bottom:14px;
+  }
+  .step h3{margin:0 0 8px;font-size:18px;font-weight:750}
+  .step p{margin:0;color:var(--muted);font-size:15px}
+
+  /* ---- contacto ---- */
+  .contact{background:#fff;border-top:1px solid var(--line)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .info-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+  .info-list li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:18px 0;border-bottom:1px solid var(--line);
+  }
+  .info-list li:last-child{border-bottom:0}
+  .info-list .ico{flex:0 0 auto;width:38px;height:38px;border-radius:10px;background:rgba(31,79,63,.07);display:flex;align-items:center;justify-content:center}
+  .info-list .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+  .info-list .v{font-size:17px;font-weight:650;color:var(--ink);text-decoration:none;display:block;
+    overflow-wrap:anywhere;word-break:break-word;line-height:1.35}
+  .info-list .v.small{font-size:15.5px;font-weight:600}
+  .map-card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#f4f6f4}
+  .map-card svg{display:block;width:100%;height:auto}
+  .map-cap{padding:12px 16px;font-size:13px;color:var(--muted);background:#fff;border-top:1px solid var(--line)}
+
+  /* ---- pie ---- */
+  footer{background:#0f1215;color:#c9ced6;padding:46px 0 36px;margin-top:0}
+  .foot-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:start}
+  footer .biz{color:#fff;font-weight:700;font-size:17px;margin:0 0 8px}
+  footer a{color:#e8ebef}
+  footer .mail{overflow-wrap:anywhere;word-break:break-word;font-size:15px;line-height:1.5;display:inline-block;max-width:100%}
+  .foot-rule{height:1px;background:rgba(255,255,255,.14);margin:28px 0 18px}
+  .foot-note{font-size:13.5px;color:#9aa3ad;line-height:1.6}
+  .foot-note a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:34px}
+    .grid,.steps{grid-template-columns:repeat(2,1fr)}
+    .card.wide{grid-column:span 2}
+    .contact-grid{grid-template-columns:1fr;gap:28px}
+    .foot-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:620px){
+    .wrap{padding:0 18px}
+    .hero{padding:118px 0 56px}
+    section{padding:54px 0}
+    .grid,.steps{grid-template-columns:1fr}
+    .card.wide{grid-column:span 1;flex-direction:column;align-items:flex-start}
+    .btn{width:100%;justify-content:center}
+    .topbar{font-size:11px;padding:8px 12px;line-height:1.35}
+    .info-list .v{font-size:16px}
+    .info-list .v.small{font-size:12.6px;letter-spacing:-.1px;font-weight:650}
+    footer .mail{font-size:13.2px;letter-spacing:-.1px}
+    section{scroll-margin-top:46px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar"><span>Propuesta de diseño · maqueta no oficial · moderniza · Ángel Rubio</span></div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Almansa · Albacete</p>
+      <h1>Reformas en general Pedro Zambrano
+        <span class="thin">Reformas integrales y oficios en Almansa</span>
+      </h1>
+      <p class="lede">Reformas integrales, baños, cocinas, electricidad, suelos, pintura y ventanas. Cuéntanos qué quieres cambiar y lo vemos contigo.</p>
+      <div class="cta-row">
+        <a class="btn btn-main" href="tel:+34647003581">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+          Llamar al 647 00 35 81
+        </a>
+        <a class="btn btn-ghost" href="#contacto">Ver dirección y contacto</a>
+      </div>
+      <p class="hero-note">Reformas en general Pedro Zambrano S.L. · C/ San Antonio, 02640 Almansa, Albacete</p>
+    </div>
+    <div>
+      <svg class="hero-art" viewBox="0 0 420 330" role="img" aria-label="Ilustración esquemática de una vivienda en reforma">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f3f7f4"/><stop offset="1" stop-color="#e8efea"/>
+          </linearGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2f7a5f"/><stop offset="1" stop-color="#1f4f3f"/>
+          </linearGradient>
+        </defs>
+        <rect width="420" height="330" fill="url(#g1)"/>
+        <g stroke="#cfd8d2" stroke-width="1">
+          <path d="M0 40h420M0 80h420M0 120h420M0 160h420M0 200h420M0 240h420M0 280h420"/>
+          <path d="M40 0v330M80 0v330M120 0v330M160 0v330M200 0v330M240 0v330M280 0v330M320 0v330M360 0v330"/>
+        </g>
+        <path d="M60 150 210 58l150 92v126H60z" fill="#fff" stroke="#1f4f3f" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M44 156 210 48l166 108" fill="none" stroke="url(#g2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="92" y="176" width="64" height="48" rx="4" fill="#eef3f0" stroke="#1f4f3f" stroke-width="2"/>
+        <path d="M124 176v48M92 200h64" stroke="#1f4f3f" stroke-width="2"/>
+        <rect x="188" y="176" width="64" height="48" rx="4" fill="#eef3f0" stroke="#1f4f3f" stroke-width="2"/>
+        <path d="M220 176v48M188 200h64" stroke="#1f4f3f" stroke-width="2"/>
+        <rect x="282" y="186" width="52" height="90" rx="4" fill="#fff" stroke="#1f4f3f" stroke-width="2"/>
+        <circle cx="324" cy="232" r="3.5" fill="#d4762a"/>
+        <g stroke="#d4762a" stroke-width="3.5" stroke-linecap="round">
+          <path d="M96 258h60M96 270h36"/>
+        </g>
+        <g fill="none" stroke="#1f4f3f" stroke-width="2.5" stroke-linecap="round">
+          <path d="M186 258h66M186 270h40"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="services" id="servicios">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Qué hacemos</p>
+      <h2>Los oficios, cada uno en su sitio</h2>
+      <p>Trabajos que realiza Reformas en general Pedro Zambrano S.L. Si no ves lo que buscas, pregúntanos por teléfono.</p>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f4f3f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v11h14V10"/><path d="M10 21v-6h4v6"/></svg></div>
+        <h3>Reformas integrales</h3>
+        <p>Vivienda o local completo, coordinando todos los oficios de principio a fin.</p>
+      </article>
+
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f4f3f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M7 12V6a2.5 2.5 0 0 1 5 0v1"/><path d="M6 20l-1 2M18 20l1 2"/></svg></div>
+        <h3>Baños</h3>
+        <p>Reforma de baño: alicatado, sanitarios, fontanería y cambio de bañera o plato de ducha.</p>
+      </article>
+
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f4f3f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 12h18"/><circle cx="7.5" cy="8" r="1.2"/><circle cx="11" cy="8" r="1.2"/><path d="M7 16h6"/></svg></div>
+        <h3>Cocinas</h3>
+        <p>Renovación de cocina: distribución, muebles, revestimientos e instalaciones.</p>
+      </article>
+
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f4f3f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h3>Electricidad</h3>
+        <p>Instalaciones y renovación eléctrica: cuadros, puntos de luz y enchufes.</p>
+      </article>
+
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f4f3f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div>
+        <h3>Suelos</h3>
+        <p>Colocación y sustitución de pavimentos en toda la vivienda o por estancias.</p>
+      </article>
+
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f4f3f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="13" height="7" rx="1.5"/><path d="M16 6.5h3a2 2 0 0 1 2 2V12a2 2 0 0 1-2 2h-7"/><rect x="9.5" y="14" width="5" height="7" rx="1.5"/></svg></div>
+        <h3>Pintura</h3>
+        <p>Pintura interior y exterior, con preparación previa de paredes y techos.</p>
+      </article>
+
+      <article class="card wide">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f4f3f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/><path d="M7 17.5h2"/></svg></div>
+        <div class="txt">
+          <h3>Ventanas</h3>
+          <p>Sustitución e instalación de ventanas, incluida la albañilería que requiere el cambio.</p>
+        </div>
+        <a class="btn btn-main" href="tel:+34647003581" style="flex:0 0 auto">Preguntar por teléfono</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="proceso">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Cómo trabajamos</p>
+      <h2>Tres pasos, sin sorpresas</h2>
+      <p>Así es el recorrido habitual desde la primera llamada hasta la entrega del trabajo.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Nos llamas y lo hablamos</h3>
+        <p>Cuentas qué quieres reformar y en qué estado está. Resolvemos las primeras dudas por teléfono.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Visitamos y presupuestamos</h3>
+        <p>Vemos la vivienda o el local, tomamos medidas y te pasamos un presupuesto con el trabajo detallado.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Ejecutamos la obra</h3>
+        <p>Coordinamos los oficios necesarios y te mantenemos al tanto de cómo avanza hasta terminar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Contacto</p>
+      <h2>Dónde estamos y cómo llamarnos</h2>
+      <p>Reformas en general Pedro Zambrano S.L., en Almansa (Albacete).</p>
+    </div>
+    <div class="contact-grid">
+      <ul class="info-list">
+        <li>
+          <span class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1f4f3f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+          <div><span class="k">Teléfono</span><a class="v" href="tel:+34647003581">647 00 35 81</a></div>
+        </li>
+        <li>
+          <span class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1f4f3f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div><span class="k">Dirección</span><span class="v">C/ San Antonio<br>02640 Almansa, Albacete</span></div>
+        </li>
+        <li>
+          <span class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1f4f3f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg></span>
+          <div><span class="k">Email</span><a class="v small" href="mailto:reformasengeneralpedrozambrano@gmail.com">reformasengeneralpedrozambrano@gmail.com</a></div>
+        </li>
+        <li>
+          <span class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1f4f3f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div><span class="k">Horario</span><span class="v">Consultar horario</span></div>
+        </li>
+      </ul>
+
+      <div class="map-card">
+        <svg viewBox="0 0 520 340" role="img" aria-label="Mapa esquemático con la calle San Antonio en Almansa">
+          <rect width="520" height="340" fill="#eef1ee"/>
+          <g fill="#e2e7e3">
+            <rect x="28" y="28" width="150" height="86" rx="6"/>
+            <rect x="214" y="28" width="118" height="86" rx="6"/>
+            <rect x="368" y="28" width="124" height="120" rx="6"/>
+            <rect x="28" y="210" width="130" height="104" rx="6"/>
+            <rect x="196" y="226" width="150" height="88" rx="6"/>
+            <rect x="384" y="226" width="108" height="88" rx="6"/>
+          </g>
+          <g stroke="#ffffff" stroke-width="22" stroke-linecap="square">
+            <path d="M0 180h520"/>
+            <path d="M190 0v340"/>
+            <path d="M358 148h162"/>
+            <path d="M0 208h190"/>
+          </g>
+          <g stroke="#c8d0ca" stroke-width="1.5" stroke-dasharray="7 9">
+            <path d="M0 180h520M190 0v340"/>
+          </g>
+          <text x="248" y="174" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="bold" fill="#1f4f3f">C/ San Antonio</text>
+          <text x="36" y="200" font-family="Arial,Helvetica,sans-serif" font-size="12.5" fill="#7b8580">Almansa (Albacete)</text>
+          <g>
+            <circle cx="214" cy="180" r="16" fill="rgba(212,118,42,.22)"/>
+            <circle cx="214" cy="180" r="7.5" fill="#d4762a" stroke="#fff" stroke-width="2.5"/>
+          </g>
+        </svg>
+        <div class="map-cap">Mapa esquemático, orientativo. No refleja el trazado real de la zona.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="biz">Reformas en general Pedro Zambrano S.L.</p>
+        <p style="margin:0 0 6px"><a class="mail" href="mailto:reformasengeneralpedrozambrano@gmail.com">reformasengeneralpedrozambrano@gmail.com</a></p>
+        <p style="margin:0"><a href="tel:+34647003581">647 00 35 81</a> · C/ San Antonio, 02640 Almansa, Albacete</p>
+      </div>
+      <div>
+        <p style="margin:0 0 6px;color:#fff;font-weight:650">Servicios</p>
+        <p style="margin:0;font-size:14.5px;color:#9aa3ad">Reformas integrales · Baños · Cocinas · Electricidad · Suelos · Pintura · Ventanas</p>
+      </div>
+    </div>
+    <div class="foot-rule"></div>
+    <p class="foot-note">
+      Propuesta de rediseño presentada por <a href="https://moderniza.es/?o=correo">moderniza</a> — Ángel Rubio, diseñador web · Alicante
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

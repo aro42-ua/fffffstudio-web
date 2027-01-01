@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ca Martinet · Comidas para llevar en Alzira — maqueta de moderniza</title>
+<meta name="description" content="Maqueta de propuesta web para Ca Martinet, comidas para llevar en Alzira. Propuesta de diseño no oficial presentada por moderniza.">
+<meta name="author" content="moderniza">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1d1a16">
+<style>
+  :root{
+    --ink:#1d1a16;
+    --ink-soft:#4a4238;
+    --cream:#fdf7ec;
+    --cream-2:#f6ecdb;
+    --paper:#fffaf2;
+    --tomato:#c6412a;
+    --tomato-dk:#a3301d;
+    --ember:#e8833a;
+    --olive:#3f5340;
+    --line:rgba(29,26,22,.14);
+    --bar-h:44px;
+    --r:18px;
+    --sh:0 14px 40px rgba(29,26,22,.10);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    font-size:17px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3{line-height:1.08;margin:0;letter-spacing:-.02em;font-weight:700}
+  p{margin:0}
+  .sans{font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif}
+
+  /* ---------- barra fija ---------- */
+  .topbar{
+    position:fixed;inset:0 0 auto 0;z-index:100;height:var(--bar-h);
+    display:flex;align-items:center;justify-content:center;
+    background:var(--ink);color:#f3e7d5;
+    font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    font-size:12.5px;letter-spacing:.07em;text-transform:none;
+    padding:0 14px;text-align:center;
+    border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .topbar span{display:block;max-width:100%;overflow-wrap:anywhere}
+  .page{padding-top:var(--bar-h)}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:var(--bar-h);z-index:90;
+    background:rgba(253,247,236,.94);
+    backdrop-filter:saturate(140%) blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{
+    max-width:1120px;margin:0 auto;padding:12px 20px;
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:19px}
+  .brand .mark{flex:0 0 auto}
+  .nav-links{display:flex;gap:18px;margin-left:auto;font-size:14.5px;letter-spacing:.01em}
+  .nav-links a{text-decoration:none;color:var(--ink-soft)}
+  .nav-links a:hover{color:var(--tomato)}
+  .nav-cta{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--tomato);color:#fff;text-decoration:none;
+    padding:9px 16px;border-radius:999px;font-size:14.5px;font-weight:700;
+    box-shadow:0 6px 16px rgba(198,65,42,.28);
+  }
+  .nav-cta:hover{background:var(--tomato-dk)}
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  section{padding:76px 0}
+  .eyebrow{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--tomato);font-weight:700;margin-bottom:14px;
+  }
+  .lead{color:var(--ink-soft);font-size:18px;max-width:58ch}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:72px 0 64px;
+    background:
+      radial-gradient(900px 420px at 88% 8%, rgba(232,131,58,.30), transparent 62%),
+      radial-gradient(700px 480px at 4% 92%, rgba(63,83,64,.20), transparent 60%),
+      linear-gradient(170deg,var(--cream-2),var(--cream) 60%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center}
+  .hero h1{font-size:clamp(38px,5.4vw,66px)}
+  .hero h1 em{font-style:normal;color:var(--tomato);display:block}
+  .hero .lead{margin-top:20px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;
+    padding:15px 24px;border-radius:999px;font-size:16px;
+  }
+  .btn-primary{background:var(--tomato);color:#fff;box-shadow:0 10px 26px rgba(198,65,42,.30)}
+  .btn-primary:hover{background:var(--tomato-dk)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--ink);background:rgba(29,26,22,.04)}
+  .hero-note{margin-top:18px;font-size:14px;color:var(--ink-soft);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+
+  .hero-art{
+    position:relative;border-radius:26px;padding:0;overflow:hidden;
+    background:linear-gradient(150deg,#2a2521,#3f3630);
+    box-shadow:var(--sh);
+  }
+  .hero-art svg{width:100%;height:auto;display:block}
+
+  /* ---------- tiras de datos ---------- */
+  .strip{background:var(--ink);color:#f1e5d3;padding:0}
+  .strip-in{
+    max-width:1120px;margin:0 auto;padding:22px 20px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  .strip-item{display:flex;gap:12px;align-items:flex-start;min-width:0}
+  .strip-item .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#b9a68c}
+  .strip-item .v{font-size:15.5px;font-weight:600;overflow-wrap:anywhere}
+  .strip-item a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+
+  /* ---------- carta ---------- */
+  .carta{background:var(--paper)}
+  .head-row{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap;margin-bottom:38px}
+  .head-row h2{font-size:clamp(28px,3.4vw,42px);flex:1 1 340px}
+  .pending{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12.5px;font-weight:700;
+    letter-spacing:.04em;color:var(--olive);background:rgba(63,83,64,.10);
+    border:1px dashed rgba(63,83,64,.45);border-radius:999px;padding:8px 14px;display:inline-block;
+  }
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--r);
+    padding:24px 22px 26px;display:flex;flex-direction:column;gap:14px;min-width:0;
+    box-shadow:0 2px 0 rgba(29,26,22,.03);
+  }
+  .card .ico{width:46px;height:46px;flex:0 0 auto}
+  .card h3{font-size:21px}
+  .card p{color:var(--ink-soft);font-size:15.5px}
+  .card .slot{
+    margin-top:auto;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:12.5px;color:var(--ink-soft);
+    border-top:1px dashed var(--line);padding-top:12px;
+  }
+  .card .slot b{color:var(--olive)}
+  .carta-foot{
+    margin-top:26px;background:var(--cream-2);border-radius:var(--r);
+    padding:22px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;
+    border:1px solid var(--line);
+  }
+  .carta-foot p{font-size:15.5px;color:var(--ink-soft);flex:1 1 320px}
+
+  /* ---------- pasos ---------- */
+  .steps{background:var(--cream)}
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+  .step{
+    position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);
+    padding:28px 24px;min-width:0;
+  }
+  .step .n{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;
+    font-size:14px;letter-spacing:.06em;color:#fff;background:var(--ink);
+    width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    margin-bottom:16px;
+  }
+  .step h3{font-size:20px;margin-bottom:8px}
+  .step p{color:var(--ink-soft);font-size:15.5px}
+
+  /* ---------- contacto ---------- */
+  .contacto{background:var(--paper)}
+  .cont-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:34px;align-items:start;margin-top:34px}
+  .info-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  .info-list li{
+    display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);min-width:0;
+  }
+  .info-list li:last-child{border-bottom:0}
+  .info-list .ico{width:26px;height:26px;flex:0 0 auto;margin-top:3px}
+  .info-list .k{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11px;
+    letter-spacing:.16em;text-transform:uppercase;color:#8c7f6d;
+  }
+  .info-list .v{font-size:17px;overflow-wrap:anywhere}
+  .info-list .v a{text-decoration:none;border-bottom:1.5px solid rgba(198,65,42,.45)}
+  .info-list .v a:hover{color:var(--tomato)}
+  .info-list .sub{font-size:14px;color:var(--ink-soft);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  .map{
+    border-radius:var(--r);overflow:hidden;border:1px solid var(--line);
+    background:#eee3cf;box-shadow:var(--sh);
+  }
+  .map svg{width:100%;height:auto;display:block}
+  .map-cap{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12.5px;color:var(--ink-soft);
+    padding:12px 16px;background:#fff;border-top:1px solid var(--line);
+  }
+  .cta-band{
+    margin-top:46px;background:linear-gradient(135deg,var(--tomato),#d9642f);
+    color:#fff;border-radius:24px;padding:34px 32px;
+    display:flex;gap:24px;align-items:center;flex-wrap:wrap;
+  }
+  .cta-band h3{font-size:clamp(22px,2.6vw,30px);flex:1 1 320px}
+  .cta-band .btn-white{background:#fff;color:var(--tomato-dk)}
+  .cta-band .btn-white:hover{background:#fff4ec}
+
+  /* ---------- pie ---------- */
+  footer{background:var(--ink);color:#e9dcc9;padding:52px 0 38px}
+  .foot-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:start}
+  footer h4{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11px;
+    letter-spacing:.16em;text-transform:uppercase;color:#b9a68c;margin:0 0 12px;font-weight:700;
+  }
+  footer p,footer a{font-size:15.5px;overflow-wrap:anywhere}
+  footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+  .foot-rule{height:1px;background:rgba(255,255,255,.14);margin:34px 0 22px}
+  .foot-note{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13.5px;color:#c3b39a;
+    display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center;
+  }
+  .foot-note a{color:#fff;border-bottom-color:rgba(255,255,255,.35)}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero-grid,.cont-grid,.foot-grid{grid-template-columns:1fr}
+    .cards,.steps-grid{grid-template-columns:1fr 1fr}
+    .strip-in{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    :root{--bar-h:56px}
+    body{font-size:16.5px}
+    section{padding:54px 0}
+    .wrap{padding:0 16px}
+    .nav-in{padding:10px 16px;gap:10px}
+    .nav-links{display:none}
+    .brand{font-size:17.5px}
+    .nav-cta{margin-left:auto;padding:9px 14px;font-size:14px}
+    .hero{padding:44px 0 48px}
+    .hero-grid{gap:30px}
+    .hero-actions .btn{width:100%;justify-content:center}
+    .cards,.steps-grid,.strip-in{grid-template-columns:1fr}
+    .strip-in{padding:18px 16px;gap:14px}
+    .cta-band{padding:26px 20px;border-radius:20px}
+    .cta-band .btn{width:100%;justify-content:center}
+    .carta-foot{padding:18px}
+    .topbar{font-size:12px;letter-spacing:.03em;line-height:1.3}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar"><span>Propuesta de diseño · maqueta no oficial · moderniza · Ángel Rubio</span></div>
+
+<div class="page">
+
+  <nav class="nav">
+    <div class="nav-in">
+      <div class="brand">
+        <svg class="mark" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <circle cx="17" cy="17" r="16" fill="#c6412a"/>
+          <path d="M9 20c2.4-5.6 5-8.4 8-8.4s5.6 2.8 8 8.4" fill="none" stroke="#fdf7ec" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M8 22.4h18" stroke="#fdf7ec" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="17" cy="9.6" r="1.7" fill="#fdf7ec"/>
+        </svg>
+        <span>Ca Martinet</span>
+      </div>
+      <div class="nav-links sans">
+        <a href="#carta">Carta</a>
+        <a href="#encargar">Cómo encargar</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <a class="nav-cta sans" href="tel:+34962015368">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z" fill="currentColor"/></svg>
+        96 201 53 68
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow sans">Comidas para llevar · Alzira</div>
+        <h1>De la cocina de siempre<em>a tu mesa de hoy</em></h1>
+        <p class="lead">Ca Martinet prepara comida para llevar en el centro de Alzira. Llamas, encargas y pasas a recogerlo. Sin complicaciones.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="tel:+34962015368">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z" fill="currentColor"/></svg>
+            Llamar al 96 201 53 68
+          </a>
+          <a class="btn btn-ghost" href="#carta">Ver apartados de la carta</a>
+        </div>
+        <p class="hero-note">Los encargos se gestionan por teléfono. Consultar horario antes de pasar a recoger.</p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 520 460" role="presentation">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e8833a"/><stop offset="1" stop-color="#c6412a"/>
+            </linearGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fdf7ec"/><stop offset="1" stop-color="#e7d7bd"/>
+            </linearGradient>
+            <linearGradient id="g3" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#3f5340"/><stop offset="1" stop-color="#6d8a63"/>
+            </linearGradient>
+          </defs>
+          <rect width="520" height="460" fill="#2a2521"/>
+          <circle cx="400" cy="92" r="150" fill="url(#g1)" opacity=".55"/>
+          <circle cx="92" cy="400" r="130" fill="url(#g3)" opacity=".45"/>
+          <!-- bolsa de comida para llevar -->
+          <g transform="translate(130 108)">
+            <path d="M18 70h224l-20 220a26 26 0 01-26 24H64a26 26 0 01-26-24z" fill="url(#g2)"/>
+            <path d="M18 70h224l-6 64H24z" fill="#f0e2c8"/>
+            <path d="M74 70V48a56 56 0 01112 0v22" fill="none" stroke="#fdf7ec" stroke-width="9" stroke-linecap="round"/>
+            <rect x="92" y="150" width="76" height="76" rx="12" fill="#c6412a" opacity=".9"/>
+            <path d="M118 170c0 16 24 16 24 32" fill="none" stroke="#fdf7ec" stroke-width="6" stroke-linecap="round"/>
+            <path d="M60 268h140" stroke="#cbb795" stroke-width="7" stroke-linecap="round"/>
+            <path d="M60 292h96" stroke="#cbb795" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <!-- vapor -->
+          <g stroke="#fdf7ec" stroke-width="7" stroke-linecap="round" opacity=".5" fill="none">
+            <path d="M210 86c14-16-14-30 0-46"/>
+            <path d="M258 78c14-16-14-30 0-46"/>
+            <path d="M306 86c14-16-14-30 0-46"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- TIRA DE DATOS -->
+  <div class="strip">
+    <div class="strip-in">
+      <div class="strip-item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#e8833a" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg>
+        <div><div class="k">Encargos</div><div class="v"><a href="tel:+34962015368">96 201 53 68</a></div></div>
+      </div>
+      <div class="strip-item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#e8833a" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+        <div><div class="k">Dónde estamos</div><div class="v">Calle Josep Maria Llopico, 1 · Alzira</div></div>
+      </div>
+      <div class="strip-item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" color="#e8833a" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5.3l3.6 2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <div><div class="k">Horario</div><div class="v">Consultar horario</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARTA -->
+  <section class="carta" id="carta">
+    <div class="wrap">
+      <div class="head-row">
+        <h2>La carta, por apartados</h2>
+        <span class="pending sans">Apartados pendientes de rellenar con los datos del negocio</span>
+      </div>
+      <p class="lead" style="margin-bottom:34px">Así quedaría organizada la carta en la web. Cada apartado se completa con los platos y precios que facilite Ca Martinet: la maqueta deja el espacio listo, sin inventar contenido.</p>
+
+      <div class="cards">
+        <article class="card">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="#f6ecdb"/>
+            <path d="M14 29c3-8 6-12 10-12s7 4 10 12" stroke="#c6412a" stroke-width="3" stroke-linecap="round"/>
+            <path d="M12 32h24" stroke="#c6412a" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <h3>Para empezar</h3>
+          <p>El apartado de entrantes y raciones para compartir, con su descripción breve y el tamaño de ración.</p>
+          <div class="slot sans"><b>Pendiente:</b> listado de platos y precios</div>
+        </article>
+
+        <article class="card">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="#f6ecdb"/>
+            <circle cx="24" cy="24" r="12" stroke="#3f5340" stroke-width="3"/>
+            <circle cx="24" cy="24" r="5" fill="#3f5340"/>
+          </svg>
+          <h3>Platos principales</h3>
+          <p>El bloque central de la carta: cada plato con nombre, descripción y precio, ordenados por familia.</p>
+          <div class="slot sans"><b>Pendiente:</b> listado de platos y precios</div>
+        </article>
+
+        <article class="card">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="#f6ecdb"/>
+            <rect x="14" y="16" width="20" height="18" rx="4" stroke="#e8833a" stroke-width="3"/>
+            <path d="M14 23h20" stroke="#e8833a" stroke-width="3"/>
+          </svg>
+          <h3>Formatos para llevar</h3>
+          <p>Cómo se sirve cada cosa: raciones individuales, formato familiar o bandejas por encargo.</p>
+          <div class="slot sans"><b>Pendiente:</b> formatos y equivalencias</div>
+        </article>
+
+        <article class="card">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="#f6ecdb"/>
+            <path d="M18 18h12l-2 16H20z" stroke="#c6412a" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M16 14h16" stroke="#c6412a" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <h3>Postres</h3>
+          <p>Espacio reservado al apartado de postres, con la misma ficha que el resto de la carta.</p>
+          <div class="slot sans"><b>Pendiente:</b> listado de postres y precios</div>
+        </article>
+
+        <article class="card">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="#f6ecdb"/>
+            <path d="M19 15h10v8a5 5 0 01-10 0z" stroke="#3f5340" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M24 28v6M20 34h8" stroke="#3f5340" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <h3>Bebidas</h3>
+          <p>Apartado de bebidas para acompañar el pedido, si el negocio quiere mostrarlo en la web.</p>
+          <div class="slot sans"><b>Pendiente:</b> confirmar si se publica</div>
+        </article>
+
+        <article class="card">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="#f6ecdb"/>
+            <path d="M15 33l6-18h6l6 18" stroke="#e8833a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M19 27h10" stroke="#e8833a" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <h3>Encargos especiales</h3>
+          <p>Un apartado para pedidos de mayor volumen o preparaciones que requieren aviso previo.</p>
+          <div class="slot sans"><b>Pendiente:</b> condiciones y plazo de aviso</div>
+        </article>
+      </div>
+
+      <div class="carta-foot">
+        <p><strong>Hoy la carta no está publicada:</strong> cada consulta de plato o precio se responde por teléfono. Publicarla en la web ahorra llamadas repetidas y permite al cliente decidir antes de llamar.</p>
+        <a class="btn btn-primary" href="tel:+34962015368">Consultar por teléfono</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO ENCARGAR -->
+  <section class="steps" id="encargar">
+    <div class="wrap">
+      <div class="eyebrow sans">Cómo encargar</div>
+      <h2 style="font-size:clamp(28px,3.4vw,42px)">Tres pasos y listo</h2>
+      <div class="steps-grid">
+        <div class="step">
+          <div class="n sans">1</div>
+          <h3>Llama por teléfono</h3>
+          <p>Marca el <a href="tel:+34962015368" style="text-decoration:none;border-bottom:1.5px solid rgba(198,65,42,.45)">96 201 53 68</a> y di qué quieres encargar. También atienden en el 603 633 494 y en el móvil 678 662 619.</p>
+        </div>
+        <div class="step">
+          <div class="n sans">2</div>
+          <h3>Acuerda la hora de recogida</h3>
+          <p>En la misma llamada se confirma cuándo estará preparado. Conviene consultar horario para ajustar la hora.</p>
+        </div>
+        <div class="step">
+          <div class="n sans">3</div>
+          <h3>Pasa a recogerlo</h3>
+          <p>Recoges en Calle Josep Maria Llopico, 1, en Alzira, y te lo llevas listo para comer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contacto" id="contacto">
+    <div class="wrap">
+      <div class="eyebrow sans">Contacto</div>
+      <h2 style="font-size:clamp(28px,3.4vw,42px)">Dónde estamos y cómo localizarnos</h2>
+
+      <div class="cont-grid">
+        <ul class="info-list">
+          <li>
+            <svg class="ico" viewBox="0 0 24 24" fill="#c6412a" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg>
+            <div>
+              <div class="k">Teléfono</div>
+              <div class="v"><a href="tel:+34962015368">96 201 53 68</a></div>
+              <div class="sub">También: 603 633 494 · Móvil: 678 662 619</div>
+            </div>
+          </li>
+          <li>
+            <svg class="ico" viewBox="0 0 24 24" fill="#c6412a" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+            <div>
+              <div class="k">Dirección</div>
+              <div class="v">Calle Josep Maria Llopico, 1<br>46600 Alzira (Valencia)</div>
+            </div>
+          </li>
+          <li>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" color="#c6412a" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5.3l3.6 2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <div>
+              <div class="k">Horario</div>
+              <div class="v">Consultar horario</div>
+              <div class="sub">Se confirma por teléfono en el momento del encargo.</div>
+            </div>
+          </li>
+          <li>
+            <svg class="ico" viewBox="0 0 24 24" fill="#c6412a" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="#c6412a" stroke-width="2"/><path d="M3 6l9 7 9-7" fill="none" stroke="#c6412a" stroke-width="2"/></svg>
+            <div>
+              <div class="k">Correo</div>
+              <div class="v"><a href="mailto:mikelfac23@hotmail.com">mikelfac23@hotmail.com</a></div>
+            </div>
+          </li>
+          <li>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" color="#c6412a" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#c6412a" stroke-width="2"/><path d="M12 3c3 3.6 3 14.4 0 18M3 12h18" fill="none" stroke="#c6412a" stroke-width="2"/></svg>
+            <div>
+              <div class="k">En redes</div>
+              <div class="v"><a href="https://facebook.com/ca.martinet">facebook.com/ca.martinet</a></div>
+              <div class="sub"><a href="https://instagram.com/camartinet" style="color:var(--ink-soft)">instagram.com/camartinet</a></div>
+            </div>
+          </li>
+        </ul>
+
+        <div>
+          <div class="map">
+            <svg viewBox="0 0 560 420" role="img" aria-label="Plano esquemático de la zona: Ca Martinet en Calle Josep Maria Llopico, 1, Alzira">
+              <rect width="560" height="420" fill="#efe3cd"/>
+              <!-- manzanas -->
+              <g fill="#e3d4ba">
+                <rect x="36" y="34" width="180" height="120" rx="6"/>
+                <rect x="256" y="34" width="124" height="120" rx="6"/>
+                <rect x="420" y="34" width="104" height="120" rx="6"/>
+                <rect x="36" y="196" width="180" height="92" rx="6"/>
+                <rect x="256" y="196" width="124" height="92" rx="6"/>
+                <rect x="420" y="196" width="104" height="92" rx="6"/>
+                <rect x="36" y="328" width="488" height="58" rx="6"/>
+              </g>
+              <!-- calles -->
+              <g stroke="#fdf7ec" stroke-linecap="square">
+                <path d="M0 175h560" stroke-width="26"/>
+                <path d="M0 308h560" stroke-width="20"/>
+                <path d="M236 0v420" stroke-width="24"/>
+                <path d="M400 0v420" stroke-width="18"/>
+              </g>
+              <g stroke="#dcc9a9" stroke-width="2" stroke-dasharray="10 10">
+                <path d="M0 175h560"/><path d="M236 0v420"/>
+              </g>
+              <!-- rótulos de calle -->
+              <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#8c7f6d">
+                <text x="300" y="170">Calle Josep Maria Llopico</text>
+                <text x="44" y="303">Calle del barrio</text>
+                <text x="244" y="196" transform="rotate(90 244 196)">Calle transversal</text>
+              </g>
+              <!-- marcador -->
+              <g transform="translate(206 128)">
+                <circle cx="0" cy="56" r="16" fill="rgba(198,65,42,.18)"/>
+                <path d="M0 8a22 22 0 00-22 22c0 16 22 34 22 34s22-18 22-34A22 22 0 000 8z" fill="#c6412a"/>
+                <circle cx="0" cy="30" r="8" fill="#fdf7ec"/>
+              </g>
+              <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+                <rect x="112" y="48" width="186" height="52" rx="10" fill="#1d1a16"/>
+                <text x="128" y="72" font-size="15" font-weight="700" fill="#fdf7ec">Ca Martinet</text>
+                <text x="128" y="90" font-size="12" fill="#b9a68c">Josep Maria Llopico, 1</text>
+              </g>
+              <!-- norte -->
+              <g transform="translate(500 360)" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+                <path d="M0-16 L7 8 L0 2 L-7 8 Z" fill="#3f5340"/>
+                <text x="-4" y="24" font-size="12" fill="#3f5340">N</text>
+              </g>
+            </svg>
+            <div class="map-cap">Plano esquemático orientativo, dibujado para la maqueta. No sustituye a un mapa real.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-band">
+        <h3>¿Encargamos? Una llamada y lo tienes preparado.</h3>
+        <a class="btn btn-white" href="tel:+34962015368">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg>
+          96 201 53 68
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <h4>Ca Martinet</h4>
+          <p>Comidas para llevar · Calle Josep Maria Llopico, 1, 46600 Alzira (Valencia)</p>
+          <p style="margin-top:10px">Teléfono <a href="tel:+34962015368">96 201 53 68</a> · Correo <a href="mailto:mikelfac23@hotmail.com">mikelfac23@hotmail.com</a></p>
+          <p style="margin-top:10px">Horario: consultar horario.</p>
+        </div>
+        <div>
+          <h4>Sobre esta página</h4>
+          <p>Maqueta de propuesta. Los apartados de la carta, los precios y el horario quedan a falta de los datos del negocio.</p>
+        </div>
+      </div>
+      <div class="foot-rule"></div>
+      <div class="foot-note">
+        <span>Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</span>
+        <a href="https://moderniza.es/?o=correo">moderniza.es</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

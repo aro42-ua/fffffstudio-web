@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Lloc — Entrepans i Cassoletes · Alzira | Propuesta de diseño de moderniza</title>
+<meta name="description" content="Propuesta de rediseño no oficial para El Lloc — Entrepans i Cassoletes, bar-cafetería en Alzira. Maqueta creada por moderniza.">
+<meta name="author" content="moderniza">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  *,*::before,*::after{box-sizing:border-box;}
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden;}
+  :root{
+    --masa:#f6ede0;
+    --masa-2:#efe1ce;
+    --tinta:#241a12;
+    --tinta-2:#4b3a2b;
+    --brasa:#b4421e;
+    --brasa-2:#8c2f13;
+    --oliva:#4e5c3a;
+    --dorado:#d9962b;
+    --linea:rgba(36,26,18,.14);
+    --sombra:0 14px 40px rgba(36,26,18,.12);
+    --r:18px;
+    --barra:46px;
+  }
+  body{
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    color:var(--tinta);
+    background:var(--masa);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+    font-size:17px;
+  }
+  h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.015em;}
+  p{margin:0;}
+  a{color:inherit;}
+  .wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 22px;}
+  .sans{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+
+  /* ---------- barra fija ---------- */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:99;
+    min-height:var(--barra);
+    display:flex;align-items:center;justify-content:center;
+    background:#241a12;color:#f3e7d6;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;
+    padding:9px 16px;text-align:center;
+    border-bottom:1px solid rgba(255,255,255,.14);
+  }
+  .topbar span{display:inline-block;max-width:100%;}
+  body{padding-top:var(--barra);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 440px at 78% 12%, rgba(217,150,43,.30), transparent 62%),
+      radial-gradient(760px 520px at 10% 88%, rgba(180,66,30,.22), transparent 64%),
+      linear-gradient(170deg,#fbf4e9 0%, #f3e6d3 58%, #ecd9c0 100%);
+    border-bottom:1px solid var(--linea);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;
+    padding:76px 22px 84px;
+  }
+  .eyebrow{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--brasa-2);font-weight:700;margin-bottom:18px;
+  }
+  .eyebrow .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--brasa);margin-right:9px;vertical-align:middle;}
+  h1{font-size:clamp(2.2rem,4.9vw,3.5rem);font-weight:400;}
+  h1 em{font-style:italic;color:var(--brasa-2);}
+  .lede{margin-top:22px;font-size:clamp(1.02rem,1.5vw,1.21rem);color:var(--tinta-2);max-width:34em;}
+  .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:15px;font-weight:700;letter-spacing:.01em;
+    padding:15px 26px;border-radius:999px;text-decoration:none;
+    border:1.5px solid transparent;transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-main{background:var(--brasa);color:#fff;box-shadow:0 10px 26px rgba(180,66,30,.33);}
+  .btn-ghost{background:rgba(255,255,255,.55);border-color:rgba(36,26,18,.22);color:var(--tinta);}
+  .btn svg{flex:0 0 auto;}
+  .hero-note{
+    margin-top:22px;font-size:14px;color:var(--tinta-2);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  /* ilustración hero */
+  .hero-art{display:flex;justify-content:center;}
+  .hero-art svg{width:100%;max-width:400px;height:auto;filter:drop-shadow(0 18px 34px rgba(36,26,18,.18));}
+
+  /* ---------- secciones ---------- */
+  section{padding:74px 0;}
+  .sec-head{max-width:40em;margin-bottom:40px;}
+  .kicker{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--oliva);font-weight:700;margin-bottom:14px;
+  }
+  h2{font-size:clamp(1.75rem,3.4vw,2.6rem);font-weight:400;}
+  .sec-head p{margin-top:16px;color:var(--tinta-2);}
+
+  .carta{background:linear-gradient(180deg,#fbf4e9,#f4e8d7);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .card{
+    background:#fffaf2;border:1px solid var(--linea);border-radius:var(--r);
+    padding:26px 22px 28px;box-shadow:var(--sombra);
+    display:flex;flex-direction:column;gap:12px;min-width:0;
+  }
+  .card .ico{width:54px;height:54px;}
+  .card h3{font-size:1.28rem;font-weight:400;}
+  .card p{font-size:15.5px;color:var(--tinta-2);}
+  .card .tag{
+    margin-top:auto;padding-top:14px;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--brasa-2);font-weight:700;
+  }
+
+  /* ---------- pasos ---------- */
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .paso{
+    position:relative;background:#fffaf2;border:1px solid var(--linea);
+    border-radius:var(--r);padding:30px 24px 28px;min-width:0;
+  }
+  .num{
+    display:flex;align-items:center;justify-content:center;
+    width:44px;height:44px;border-radius:50%;
+    background:var(--tinta);color:#f6ede0;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:16px;
+    margin-bottom:16px;
+  }
+  .paso h3{font-size:1.22rem;font-weight:400;margin-bottom:10px;}
+  .paso p{font-size:15.5px;color:var(--tinta-2);}
+
+  /* ---------- contacto ---------- */
+  .contacto{background:linear-gradient(165deg,#2a1e15 0%,#3a281a 60%,#2d2015 100%);color:#f3e7d6;}
+  .contacto h2,.contacto .kicker{color:#f6ede0;}
+  .contacto .kicker{color:#e3b667;}
+  .contacto .sec-head p{color:rgba(243,231,214,.78);}
+  .cont-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:start;}
+  .datos{display:flex;flex-direction:column;gap:18px;}
+  .dato{
+    background:rgba(255,255,255,.055);border:1px solid rgba(243,231,214,.18);
+    border-radius:16px;padding:20px 22px;min-width:0;
+  }
+  .dato .lbl{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:#e3b667;font-weight:700;margin-bottom:8px;
+  }
+  .dato .val{font-size:1.18rem;line-height:1.45;overflow-wrap:anywhere;word-break:break-word;}
+  .dato .val a{text-decoration:none;border-bottom:1px solid rgba(227,182,103,.5);}
+  .dato .sub{font-size:14px;color:rgba(243,231,214,.7);margin-top:6px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;}
+  .mapa{
+    background:rgba(255,255,255,.055);border:1px solid rgba(243,231,214,.18);
+    border-radius:16px;padding:18px;
+  }
+  .mapa svg{width:100%;height:auto;display:block;border-radius:10px;}
+  .mapa .pie{
+    margin-top:12px;font-size:13px;color:rgba(243,231,214,.72);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+
+  /* ---------- footer ---------- */
+  footer{background:#1d140d;color:#e8dac6;padding:52px 0 44px;}
+  .foot-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:start;}
+  .foot-grid h3{font-size:1.4rem;font-weight:400;margin-bottom:12px;}
+  .foot-grid p,.foot-grid a{font-size:15px;color:rgba(232,218,198,.82);}
+  .foot-mail{display:inline-block;margin-top:10px;font-size:1.02rem;color:#f0c67e;text-decoration:none;overflow-wrap:anywhere;word-break:break-word;max-width:100%;}
+  .redes{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;}
+  .red{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+    border:1px solid rgba(232,218,198,.28);border-radius:999px;
+    padding:9px 16px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13.5px;
+    color:#e8dac6;
+  }
+  .firma{
+    margin-top:40px;padding-top:24px;border-top:1px solid rgba(232,218,198,.18);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13.5px;
+    color:rgba(232,218,198,.72);
+  }
+  .firma a{color:#f0c67e;text-decoration:none;overflow-wrap:anywhere;}
+  .firma strong{color:#f3e7d6;font-weight:700;}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:34px;padding:52px 22px 58px;}
+    .hero-art{order:-1;}
+    .hero-art svg{max-width:320px;}
+    .cards{grid-template-columns:repeat(2,1fr);}
+    .pasos{grid-template-columns:1fr;}
+    .cont-grid{grid-template-columns:1fr;gap:28px;}
+    .foot-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:620px){
+    :root{--barra:62px;}
+    body{font-size:16px;}
+    .wrap{padding:0 18px;}
+    .topbar{font-size:11px;letter-spacing:.05em;line-height:1.45;padding:8px 14px;}
+    section{padding:52px 0;}
+    .cards{grid-template-columns:1fr;}
+    .hero-grid{padding:40px 18px 48px;}
+    .ctas{flex-direction:column;align-items:stretch;}
+    .btn{justify-content:center;}
+    .dato .val{font-size:1.06rem;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar"><span>Propuesta de diseño · maqueta no oficial · moderniza · Ángel Rubio</span></div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>Alzira · Bar-cafetería</div>
+      <h1>El Lloc<br><em>Entrepans i Cassoletes</em></h1>
+      <p class="lede">Un bar de barrio en el centro de Alzira, de los de entrar, sentarse y comer bien. Entrepans hechos al momento y cassoletes de cuchara, para comer y para cenar.</p>
+      <div class="ctas">
+        <a class="btn btn-main" href="tel:+34607310859">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2z"/></svg>
+          Llamar y reservar mesa
+        </a>
+        <a class="btn btn-ghost" href="#contacto">Cómo llegar</a>
+      </div>
+      <p class="hero-note">Calle Sant Vicent Ferrer, 19 · 46600 Alzira (Valencia)</p>
+    </div>
+    <div class="hero-art">
+      <!-- Ilustración: entrepà y cassoleta, SVG hecho a mano -->
+      <svg viewBox="0 0 400 340" role="img" aria-label="Ilustración de un entrepà y una cassoleta">
+        <defs>
+          <linearGradient id="pan" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e8b96a"/><stop offset="1" stop-color="#c88e3d"/>
+          </linearGradient>
+          <linearGradient id="barro" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#b4654a"/><stop offset="1" stop-color="#7d3d28"/>
+          </linearGradient>
+          <linearGradient id="caldo" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#d98c2c"/><stop offset="1" stop-color="#b4421e"/>
+          </linearGradient>
+        </defs>
+        <circle cx="200" cy="168" r="150" fill="#fffaf2" opacity=".75"/>
+        <circle cx="200" cy="168" r="150" fill="none" stroke="rgba(36,26,18,.14)" stroke-width="1.5"/>
+        <!-- entrepà -->
+        <g transform="translate(0,-14)">
+          <path d="M86 128 q114 -52 228 0 q10 18 -6 24 H92 q-16 -6 -6 -24 Z" fill="url(#pan)"/>
+          <path d="M92 152 h216 q6 14 -10 18 H102 q-16 -4 -10 -18 Z" fill="#6f8a44"/>
+          <path d="M96 170 h208 q8 12 -8 16 H104 q-16 -4 -8 -16 Z" fill="#c0442a"/>
+          <path d="M100 186 h200 q14 20 -8 30 H108 q-22 -10 -8 -30 Z" fill="url(#pan)"/>
+          <circle cx="160" cy="140" r="3.4" fill="#f6e3c0"/>
+          <circle cx="212" cy="131" r="3.4" fill="#f6e3c0"/>
+          <circle cx="258" cy="144" r="3.4" fill="#f6e3c0"/>
+        </g>
+        <!-- cassoleta -->
+        <g transform="translate(0,16)">
+          <ellipse cx="200" cy="268" rx="96" ry="16" fill="rgba(36,26,18,.12)"/>
+          <path d="M118 226 q82 30 164 0 q-10 44 -82 44 q-72 0 -82 -44 Z" fill="url(#barro)"/>
+          <ellipse cx="200" cy="226" rx="82" ry="22" fill="url(#caldo)"/>
+          <ellipse cx="200" cy="226" rx="82" ry="22" fill="none" stroke="#8d4a30" stroke-width="4"/>
+          <ellipse cx="175" cy="222" rx="11" ry="5" fill="#f1d79f" opacity=".85"/>
+          <ellipse cx="216" cy="230" rx="9" ry="4.4" fill="#f1d79f" opacity=".75"/>
+          <ellipse cx="203" cy="217" rx="7" ry="3.6" fill="#6f8a44" opacity=".9"/>
+          <path d="M110 232 q-14 2 -14 10 q0 8 16 8" fill="none" stroke="#7d3d28" stroke-width="7" stroke-linecap="round"/>
+          <path d="M290 232 q14 2 14 10 q0 8 -16 8" fill="none" stroke="#7d3d28" stroke-width="7" stroke-linecap="round"/>
+          <!-- vapor -->
+          <path d="M178 196 q8 -14 0 -26 q-8 -12 0 -22" fill="none" stroke="rgba(36,26,18,.22)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M222 198 q8 -12 0 -22 q-8 -10 0 -18" fill="none" stroke="rgba(36,26,18,.16)" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="carta" id="carta">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Lo que se cuece aquí</div>
+        <h2>Entrepans, cassoletes y mesa puesta</h2>
+        <p>Cuatro maneras de pasar por El Lloc. La carta se consulta en el bar o por teléfono: te contamos qué hay hecho hoy.</p>
+      </div>
+      <div class="cards">
+
+        <article class="card">
+          <svg class="ico" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M8 26 q24 -14 48 0 q4 6 -3 8 H11 q-7 -2 -3 -8 Z" fill="#dfa94f"/>
+            <path d="M11 36 h42 q3 7 -5 9 H16 q-8 -2 -5 -9 Z" fill="#6f8a44"/>
+            <path d="M13 47 h38 q6 9 -4 13 H17 q-10 -4 -4 -13 Z" fill="#dfa94f"/>
+            <circle cx="26" cy="29" r="1.8" fill="#f6e3c0"/><circle cx="40" cy="28" r="1.8" fill="#f6e3c0"/>
+          </svg>
+          <h3>Entrepans</h3>
+          <p>Bocadillos preparados en el momento, en pan del día y con relleno generoso. Para llevar o para comer en la barra.</p>
+          <div class="tag">Al momento</div>
+        </article>
+
+        <article class="card">
+          <svg class="ico" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <ellipse cx="32" cy="52" rx="24" ry="4" fill="rgba(36,26,18,.12)"/>
+            <path d="M11 34 q21 9 42 0 q-3 17 -21 17 q-18 0 -21 -17 Z" fill="#9b4e32"/>
+            <ellipse cx="32" cy="34" rx="21" ry="7" fill="#c9622a"/>
+            <ellipse cx="32" cy="34" rx="21" ry="7" fill="none" stroke="#7d3d28" stroke-width="2.4"/>
+            <path d="M8 37 q-4 1 -4 4 q0 3 5 3" fill="none" stroke="#7d3d28" stroke-width="3" stroke-linecap="round"/>
+            <path d="M56 37 q4 1 4 4 q0 3 -5 3" fill="none" stroke="#7d3d28" stroke-width="3" stroke-linecap="round"/>
+            <path d="M26 22 q4 -6 0 -11" fill="none" stroke="rgba(36,26,18,.25)" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M38 23 q4 -5 0 -9" fill="none" stroke="rgba(36,26,18,.18)" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+          <h3>Cassoletes</h3>
+          <p>Cocina de cazuela, servida caliente en su barro. Platos de cuchara para sentarse con tiempo y mojar pan.</p>
+          <div class="tag">De cuchara</div>
+        </article>
+
+        <article class="card">
+          <svg class="ico" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="21" fill="#f3e3c7" stroke="#c89a53" stroke-width="2.4"/>
+            <circle cx="32" cy="32" r="12" fill="none" stroke="#c89a53" stroke-width="1.6"/>
+            <path d="M13 18 v16 a4 4 0 0 0 4 4" stroke="#8c6a3c" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <path d="M13 18 v10 M17 18 v10" stroke="#8c6a3c" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M51 18 q4 6 1 12 h-3 v10" stroke="#8c6a3c" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          </svg>
+          <h3>Para comer</h3>
+          <p>Mediodía de menú de bar: entra, se come y se vuelve al trabajo. Mesas dentro y servicio rápido.</p>
+          <div class="tag">Mediodía</div>
+        </article>
+
+        <article class="card">
+          <svg class="ico" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M40 6 a24 24 0 1 0 17 40 a19 19 0 0 1 -17 -40 Z" fill="#d9962b"/>
+            <path d="M14 10 l1.6 4.4 L20 16 l-4.4 1.6 L14 22 l-1.6 -4.4 L8 16 l4.4 -1.6 Z" fill="#b4421e"/>
+            <circle cx="11" cy="34" r="2.2" fill="#b4421e"/>
+            <circle cx="20" cy="47" r="1.6" fill="#c89a53"/>
+          </svg>
+          <h3>Para cenar</h3>
+          <p>Por la noche, el bar cambia de ritmo: cena tranquila de entrepans y cassoletes, en grupo o de dos en dos.</p>
+          <div class="tag">Noches</div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="reservar">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Cómo funciona</div>
+        <h2>Reservar mesa, en tres pasos</h2>
+        <p>Sin formularios ni aplicaciones: una llamada y listo. Así es como lo hace todo el mundo en el barrio.</p>
+      </div>
+      <div class="pasos">
+        <div class="paso">
+          <div class="num">1</div>
+          <h3>Llama al bar</h3>
+          <p>Marca el 96 240 60 16 o el móvil 607 310 859. Te atendemos desde la misma barra.</p>
+        </div>
+        <div class="paso">
+          <div class="num">2</div>
+          <h3>Dinos cuántos y cuándo</h3>
+          <p>Número de personas, día y si es para comer o para cenar. Aprovecha para preguntar qué hay hecho ese día.</p>
+        </div>
+        <div class="paso">
+          <div class="num">3</div>
+          <h3>Ven a Sant Vicent Ferrer, 19</h3>
+          <p>Te guardamos la mesa en el centro de Alzira. Si se te hace tarde o cambia el plan, una llamada y lo arreglamos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Dónde estamos</div>
+        <h2>En el centro de Alzira</h2>
+        <p>Dos teléfonos, una dirección y la puerta abierta. Para horarios y disponibilidad, lo mejor es preguntar directamente.</p>
+      </div>
+      <div class="cont-grid">
+        <div class="datos">
+          <div class="dato">
+            <div class="lbl">Teléfono del bar</div>
+            <div class="val"><a href="tel:+34962406016">96 240 60 16</a></div>
+            <div class="sub">Fijo del local</div>
+          </div>
+          <div class="dato">
+            <div class="lbl">Contacto directo</div>
+            <div class="val"><a href="tel:+34607310859">607 310 859</a></div>
+            <div class="sub">Móvil para reservas y encargos</div>
+          </div>
+          <div class="dato">
+            <div class="lbl">Dirección</div>
+            <div class="val">Calle Sant Vicent Ferrer, 19<br>46600 Alzira (Valencia)</div>
+          </div>
+          <div class="dato">
+            <div class="lbl">Horario</div>
+            <div class="val">Consultar horario</div>
+            <div class="sub">Llama al bar y te lo confirmamos</div>
+          </div>
+        </div>
+
+        <div class="mapa">
+          <svg viewBox="0 0 440 320" role="img" aria-label="Mapa esquemático de la situación de El Lloc en la calle Sant Vicent Ferrer de Alzira">
+            <rect x="0" y="0" width="440" height="320" rx="10" fill="#f3e7d2"/>
+            <g stroke="#e0cdb0" stroke-width="1">
+              <path d="M0 60 H440 M0 120 H440 M0 180 H440 M0 240 H440"/>
+              <path d="M70 0 V320 M150 0 V320 M230 0 V320 M310 0 V320 M390 0 V320"/>
+            </g>
+            <!-- manzanas -->
+            <g fill="#e6d4b6">
+              <rect x="22" y="36" width="130" height="92" rx="7"/>
+              <rect x="22" y="196" width="130" height="94" rx="7"/>
+              <rect x="268" y="36" width="150" height="92" rx="7"/>
+              <rect x="268" y="196" width="150" height="94" rx="7"/>
+            </g>
+            <!-- calle principal vertical -->
+            <rect x="176" y="0" width="68" height="320" fill="#fffaf2"/>
+            <path d="M210 10 V310" stroke="#d6bf9c" stroke-width="2.5" stroke-dasharray="14 12"/>
+            <!-- calle transversal -->
+            <rect x="0" y="146" width="440" height="40" fill="#fffaf2"/>
+            <!-- rótulos de calles -->
+            <text x="22" y="174" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#7d6a4e">Calle transversal</text>
+            <g transform="translate(192 300) rotate(-90)">
+              <text x="0" y="0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#7d6a4e">C/ Sant Vicent Ferrer</text>
+            </g>
+            <!-- marcador -->
+            <g transform="translate(210 150)">
+              <circle cx="0" cy="0" r="30" fill="rgba(180,66,30,.16)"/>
+              <path d="M0 -34 a18 18 0 0 1 18 18 c0 13 -18 30 -18 30 s-18 -17 -18 -30 a18 18 0 0 1 18 -18 Z" fill="#b4421e"/>
+              <circle cx="0" cy="-16" r="6.5" fill="#f6ede0"/>
+            </g>
+            <g transform="translate(240 200)">
+              <rect x="0" y="0" width="172" height="56" rx="10" fill="#241a12"/>
+              <text x="16" y="24" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#f6ede0">El Lloc</text>
+              <text x="16" y="44" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#d9bb8c">Sant Vicent Ferrer, 19</text>
+            </g>
+            <!-- norte -->
+            <g transform="translate(400 46)">
+              <path d="M0 -16 L7 8 L0 2 L-7 8 Z" fill="#8c7a5f"/>
+              <text x="-5" y="26" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#7d6a4e">N</text>
+            </g>
+          </svg>
+          <p class="pie">Mapa esquemático, orientativo. No sustituye a un plano a escala.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>El Lloc — Entrepans i Cassoletes</h3>
+        <p>Calle Sant Vicent Ferrer, 19 · 46600 Alzira (Valencia)<br>Teléfono 96 240 60 16 · Móvil 607 310 859</p>
+        <a class="foot-mail" href="mailto:elllocalzira@gmail.com">elllocalzira@gmail.com</a>
+      </div>
+      <div>
+        <h3>En redes</h3>
+        <p>Las novedades del día se publican aquí.</p>
+        <div class="redes">
+          <a class="red" href="https://facebook.com/ellloc.alzira" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V5.5h-3c-2.2 0-4 1.8-4 4V12H7.5v3.5H10V22h3.5v-6.5H16l.5-3.5H13.5V9.5c0-.3.2-.5.5-.5Z"/></svg>
+            Facebook
+          </a>
+          <a class="red" href="https://instagram.com/llocalzira" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg>
+            Instagram
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="firma">
+      Propuesta de rediseño presentada por <strong>moderniza</strong> — Ángel Rubio, diseñador web · Alicante —
+      <a href="https://moderniza.es/?o=correo">moderniza.es</a>.
+      Maqueta no oficial, sin relación contractual con el negocio. Los datos mostrados son públicos; horarios y carta están sin publicar a propósito.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

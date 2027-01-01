@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ullibarri Distribución y Construcción — Propuesta de diseño · moderniza</title>
+<meta name="description" content="Propuesta de rediseño no oficial para Ullibarri Distribución y Construcción, venta de materiales de construcción en Vitoria-Gasteiz. Maqueta presentada por moderniza.">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+  :root{
+    --ink:#11161c;
+    --ink-2:#1b232c;
+    --steel:#2b3745;
+    --line:#39475a;
+    --paper:#f4f2ee;
+    --paper-2:#e7e3dc;
+    --amber:#f0a202;
+    --amber-d:#c97f00;
+    --muted:#8b97a6;
+    --txt:#1d242c;
+    --radius:4px;
+    --bar-h:44px;
+  }
+  body{
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--paper);color:var(--txt);
+    font-size:17px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%}
+  a{color:inherit}
+  h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.02em;font-weight:800}
+  p{margin:0}
+
+  /* ---------- barra fija ---------- */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    min-height:var(--bar-h);
+    display:flex;align-items:center;justify-content:center;
+    background:var(--ink);
+    color:#dfe5ec;
+    border-bottom:2px solid var(--amber);
+    padding:9px 14px;
+  }
+  .topbar span{
+    font-size:12.5px;letter-spacing:.015em;
+    text-align:center;font-weight:600;line-height:1.35;
+  }
+
+  .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 28px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      linear-gradient(135deg,#131a22 0%,#1d2733 48%,#26323f 100%);
+    color:#eef2f6;
+    padding-top:calc(var(--bar-h) + 78px);
+    padding-bottom:84px;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 64px),
+      repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 64px);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-180px;top:-140px;width:620px;height:620px;
+    background:radial-gradient(circle at center,rgba(240,162,2,.22),transparent 62%);
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .eyebrow{
+    display:inline-block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--amber);font-weight:700;margin-bottom:20px;
+    border-left:3px solid var(--amber);padding-left:10px;
+  }
+  .hero h1{font-size:clamp(2rem,5.4vw,3.9rem);max-width:17ch}
+  .hero h1 em{font-style:normal;color:var(--amber)}
+  .hero .lead{
+    margin-top:22px;max-width:56ch;font-size:clamp(1rem,2.2vw,1.2rem);
+    color:#c3ccd7;
+  }
+  .cta-row{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 24px;border-radius:var(--radius);
+    font-weight:750;text-decoration:none;font-size:1.02rem;
+    border:2px solid transparent;
+  }
+  .btn-main{background:var(--amber);color:#161b21;border-color:var(--amber)}
+  .btn-main:hover{background:var(--amber-d);border-color:var(--amber-d)}
+  .btn-ghost{border-color:#5b6b7e;color:#e6ecf2}
+  .btn-ghost:hover{border-color:var(--amber);color:var(--amber)}
+  .btn svg{flex:none}
+  .hero-meta{
+    margin-top:42px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);
+    display:flex;flex-wrap:wrap;gap:12px 40px;color:#a9b4c1;font-size:.92rem;
+  }
+  .hero-meta b{color:#eef2f6;font-weight:700;display:block;font-size:.98rem}
+
+  /* ---------- secciones ---------- */
+  section{padding:74px 0}
+  .sec-head{margin-bottom:38px;max-width:62ch}
+  .sec-tag{
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-d);
+    font-weight:750;display:block;margin-bottom:12px;
+  }
+  .sec-head h2{font-size:clamp(1.6rem,3.6vw,2.5rem)}
+  .sec-head p{margin-top:16px;color:#4e5a66}
+
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}
+  .card{
+    background:#fff;border:1px solid #ddd8d0;border-radius:var(--radius);
+    padding:26px 24px;border-top:3px solid var(--steel);
+  }
+  .card:hover{border-top-color:var(--amber)}
+  .card .ico{display:block;margin-bottom:18px}
+  .card h3{font-size:1.12rem;margin-bottom:10px}
+  .card p{color:#5a6673;font-size:.97rem}
+
+  .note{
+    margin-top:26px;font-size:.88rem;color:#6d7883;
+    border-left:3px solid var(--paper-2);padding-left:14px;
+  }
+
+  /* ---------- pasos ---------- */
+  .steps{background:var(--ink-2);color:#e8edf3}
+  .steps .sec-head p{color:#aab5c2}
+  .steps .sec-tag{color:var(--amber)}
+  .steps-grid{display:grid;gap:20px;grid-template-columns:repeat(3,1fr)}
+  .step{
+    background:linear-gradient(160deg,#243040,#1e2834);
+    border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;
+  }
+  .step .num{
+    font-size:2.4rem;font-weight:800;color:var(--amber);line-height:1;
+    display:block;margin-bottom:14px;letter-spacing:-.04em;
+  }
+  .step h3{font-size:1.1rem;margin-bottom:10px}
+  .step p{color:#aeb9c6;font-size:.97rem}
+
+  /* ---------- contacto ---------- */
+  .contact-grid{display:grid;gap:30px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}
+  .contact-list{list-style:none;margin:0;padding:0}
+  .contact-list li{
+    display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--paper-2);
+  }
+  .contact-list li:first-child{padding-top:0}
+  .contact-list li:last-child{border-bottom:none}
+  .contact-list .ci{flex:none;margin-top:3px}
+  .contact-list .lab{
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7a8692;font-weight:750;
+  }
+  .contact-list .val{
+    font-size:1.12rem;font-weight:700;margin-top:4px;color:var(--ink);
+    text-decoration:none;display:block;overflow-wrap:anywhere;word-break:break-word;
+  }
+  a.val:hover{color:var(--amber-d)}
+  .contact-list .sub{font-size:.93rem;color:#5f6b78;margin-top:3px}
+  .map-box{
+    background:#fff;border:1px solid #ddd8d0;border-radius:var(--radius);padding:14px;
+  }
+  .map-box svg{display:block;width:100%;height:auto}
+  .map-cap{font-size:.8rem;color:#78838f;margin-top:10px;padding:0 4px 2px}
+
+  /* ---------- pie ---------- */
+  footer{background:var(--ink);color:#c4ccd6;padding:56px 0 44px}
+  .foot-top{
+    display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;
+    padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .foot-name{color:#fff;font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
+  .foot-top p{font-size:.95rem;margin-top:8px;color:#9fa9b5}
+  .foot-mail{
+    color:var(--amber);text-decoration:none;font-weight:700;
+    overflow-wrap:anywhere;word-break:break-word;display:inline-block;max-width:100%;
+  }
+  .foot-mail:hover{text-decoration:underline}
+  .foot-bottom{margin-top:26px;font-size:.88rem;color:#95a0ad;line-height:1.7}
+  .foot-bottom a{color:var(--amber);text-decoration:none;overflow-wrap:anywhere}
+  .foot-bottom a:hover{text-decoration:underline}
+  .foot-bottom .brandline{display:block;margin-bottom:6px}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .grid,.steps-grid{grid-template-columns:1fr 1fr}
+    .contact-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:620px){
+    :root{--bar-h:58px}
+    body{font-size:16px}
+    .wrap{padding:0 20px}
+    section{padding:54px 0}
+    .hero{padding-top:calc(var(--bar-h) + 54px);padding-bottom:60px}
+    .hero h1{max-width:100%}
+    .grid,.steps-grid{grid-template-columns:1fr}
+    .cta-row{flex-direction:column;align-items:stretch}
+    .btn{justify-content:center}
+    .hero-meta{gap:16px 24px}
+    .contact-list .val{font-size:1.02rem}
+    .topbar span{font-size:11px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar"><span>Propuesta de diseño · maqueta no oficial · moderniza · Ángel Rubio</span></div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Vitoria-Gasteiz</span>
+    <h1>Ullibarri Distribución y <em>Construcción</em></h1>
+    <p class="lead">Venta y distribución de materiales de construcción para talleres, reformas y oficios. Atención directa por teléfono para consultar material y disponibilidad.</p>
+    <div class="cta-row">
+      <a class="btn btn-main" href="tel:+34945280287">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+        Llamar al 945 280 287
+      </a>
+      <a class="btn btn-ghost" href="#contacto">Dónde estamos</a>
+    </div>
+    <div class="hero-meta">
+      <div><b>Materiales de construcción</b>Distribución y venta</div>
+      <div><b>Calle Urartea, 16 · Pabellón 10</b>Vitoria-Gasteiz</div>
+      <div><b>info@ullibarri.net</b>Consultas por correo</div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="productos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">Qué distribuimos</span>
+      <h2>Familias de producto para obra, reforma y taller</h2>
+      <p>Material de construcción agrupado por familias habituales del sector. Para referencias concretas y disponibilidad, lo más rápido es una llamada o un correo.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2b3745" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="9" height="5"/><rect x="13" y="6" width="9" height="5"/><rect x="2" y="13" width="9" height="5"/><rect x="13" y="13" width="9" height="5"/></svg>
+        <h3>Obra y albañilería</h3>
+        <p>Material base para levantar y cerrar: piezas de obra, morteros y productos de agarre para trabajos de albañilería.</p>
+      </article>
+      <article class="card">
+        <svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2b3745" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/></svg>
+        <h3>Reforma y acabados</h3>
+        <p>Productos para la fase de acabado en reformas de vivienda y local: revestimientos, pastas y materiales de remate.</p>
+      </article>
+      <article class="card">
+        <svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2b3745" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5a4 4 0 0 0-5.3 5.3L3 15v6h6l6.2-6.2a4 4 0 0 0 5.3-5.3l-3 3-2.3-2.3 3-3Z"/></svg>
+        <h3>Herramienta y consumible</h3>
+        <p>Lo que se gasta en el día a día del taller y la obra: herramienta de mano, accesorios y consumibles de trabajo.</p>
+      </article>
+      <article class="card">
+        <svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2b3745" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 3 10 2.5-5H21"/></svg>
+        <h3>Aislamiento e impermeabilización</h3>
+        <p>Soluciones para cubiertas, cerramientos y zonas húmedas, orientadas a aislamiento térmico y protección frente al agua.</p>
+      </article>
+      <article class="card">
+        <svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2b3745" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
+        <h3>Fijación y ferretería de obra</h3>
+        <p>Elementos de fijación y pequeño material metálico de uso frecuente en instalación, montaje y estructura ligera.</p>
+      </article>
+      <article class="card">
+        <svg class="ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2b3745" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h13l5 5v5H3z"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></svg>
+        <h3>Suministro a profesionales</h3>
+        <p>Preparación de pedidos de material para profesionales del sector, con recogida en el pabellón de Calle Urartea.</p>
+      </article>
+    </div>
+    <p class="note">Maqueta de diseño: las familias de producto son genéricas del sector. El catálogo real, las referencias y las condiciones los facilita Ullibarri Distribución y Construcción directamente.</p>
+  </div>
+</section>
+
+<section class="steps" id="como-trabajamos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">Cómo trabajamos</span>
+      <h2>Del encargo al material, en tres pasos</h2>
+      <p>Un circuito simple pensado para que el profesional pierda el menor tiempo posible.</p>
+    </div>
+    <div class="steps-grid">
+      <article class="step">
+        <span class="num">01</span>
+        <h3>Nos cuentas qué necesitas</h3>
+        <p>Por teléfono o por correo, con el material y las cantidades que tengas previstas para el trabajo.</p>
+      </article>
+      <article class="step">
+        <span class="num">02</span>
+        <h3>Revisamos y confirmamos</h3>
+        <p>Comprobamos disponibilidad del material y te confirmamos cómo y cuándo lo puedes tener.</p>
+      </article>
+      <article class="step">
+        <span class="num">03</span>
+        <h3>Preparamos el pedido</h3>
+        <p>Dejamos el material listo para su recogida en el pabellón de Calle Urartea, en Vitoria-Gasteiz.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">Contacto</span>
+      <h2>Dónde estamos y cómo localizarnos</h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <ul class="contact-list">
+          <li>
+            <svg class="ci" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c97f00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            <div>
+              <span class="lab">Teléfono</span>
+              <a class="val" href="tel:+34945280287">945 280 287</a>
+            </div>
+          </li>
+          <li>
+            <svg class="ci" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c97f00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div>
+              <span class="lab">Dirección</span>
+              <span class="val">Calle Urartea, 16, Pabellón 10</span>
+              <span class="sub">Vitoria-Gasteiz</span>
+            </div>
+          </li>
+          <li>
+            <svg class="ci" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c97f00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+            <div>
+              <span class="lab">Correo</span>
+              <a class="val" href="mailto:info@ullibarri.net">info@ullibarri.net</a>
+            </div>
+          </li>
+          <li>
+            <svg class="ci" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c97f00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <div>
+              <span class="lab">Horario</span>
+              <span class="val">Consultar horario</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <div class="map-box">
+          <svg viewBox="0 0 520 330" role="img" aria-label="Mapa esquemático de la zona de Calle Urartea, Vitoria-Gasteiz">
+            <rect x="0" y="0" width="520" height="330" fill="#eceae5"/>
+            <g stroke="#dcd8d1" stroke-width="1">
+              <path d="M0 40h520M0 110h520M0 180h520M0 250h520M0 300h520"/>
+              <path d="M70 0v330M160 0v330M330 0v330M430 0v330"/>
+            </g>
+            <g fill="#dfe3d9">
+              <rect x="22" y="48" width="38" height="54"/>
+              <rect x="86" y="48" width="60" height="54"/>
+              <rect x="350" y="52" width="68" height="46"/>
+              <rect x="444" y="196" width="60" height="44"/>
+              <rect x="22" y="196" width="40" height="44"/>
+            </g>
+            <path d="M0 152h520" stroke="#b9b3a8" stroke-width="26" stroke-linecap="butt"/>
+            <path d="M0 152h520" stroke="#fdfcfa" stroke-width="2" stroke-dasharray="16 14"/>
+            <path d="M232 0v330" stroke="#c6c0b5" stroke-width="18"/>
+            <path d="M232 0v330" stroke="#fdfcfa" stroke-width="1.6" stroke-dasharray="12 12"/>
+            <path d="M0 264h520" stroke="#cdc7bc" stroke-width="13"/>
+            <path d="M396 152V330" stroke="#cdc7bc" stroke-width="13"/>
+            <g fill="#cfd8c8" opacity="0.9">
+              <rect x="252" y="186" width="120" height="58" rx="2"/>
+              <rect x="252" y="40" width="58" height="62" rx="2"/>
+            </g>
+            <rect x="256" y="190" width="112" height="50" fill="none" stroke="#b7c0ad" stroke-width="1.5" stroke-dasharray="5 5"/>
+            <g>
+              <circle cx="286" cy="186" r="15" fill="#f0a202" stroke="#11161c" stroke-width="2.5"/>
+              <circle cx="286" cy="186" r="4.5" fill="#11161c"/>
+            </g>
+            <g font-family="ui-sans-serif,system-ui,Arial,sans-serif" font-weight="700">
+              <rect x="12" y="120" width="152" height="28" rx="3" fill="#fdfcfa" stroke="#c9c3b8"/>
+              <text x="24" y="139" font-size="17" fill="#2b3745">Calle Urartea</text>
+              <rect x="304" y="124" width="192" height="30" rx="3" fill="#11161c"/>
+              <text x="316" y="144" font-size="16" fill="#f0a202">Pabellón 10 · nº 16</text>
+              <text x="252" y="30" font-size="15" fill="#6d7783">Zona de pabellones</text>
+              <text x="14" y="300" font-size="15" fill="#6d7783">Vitoria-Gasteiz</text>
+            </g>
+          </svg>
+        </div>
+        <p class="map-cap">Mapa esquemático de orientación, no a escala y sin pretensión de exactitud. Dirección exacta: Calle Urartea, 16, Pabellón 10, Vitoria-Gasteiz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-name">Ullibarri Distribución y Construcción</div>
+        <p>Calle Urartea, 16, Pabellón 10 · Vitoria-Gasteiz</p>
+        <p>Consultar horario</p>
+      </div>
+      <div>
+        <p style="margin-bottom:6px"><a class="foot-mail" href="tel:+34945280287">945 280 287</a></p>
+        <p><a class="foot-mail" href="mailto:info@ullibarri.net">info@ullibarri.net</a></p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="brandline">Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</span>
+      <a href="https://moderniza.es/?o=correo">moderniza.es</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

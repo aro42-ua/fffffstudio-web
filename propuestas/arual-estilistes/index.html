@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arual Estilistes · Peluquería, estética y quiromasaje en Alzira — maqueta de moderniza</title>
+<meta name="description" content="Maqueta de propuesta web para Arual Estilistes (Alzira): peluquería, estética, fotodepilación láser y quiromasaje. Propuesta de diseño de moderniza — Ángel Rubio.">
+<meta name="author" content="moderniza">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:"Avenir Next","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:#2c2420;
+    background:#fdfbf9;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:400;
+    letter-spacing:-0.01em;
+    margin:0;
+    line-height:1.14;
+  }
+  p{margin:0}
+  a{color:inherit}
+  img,svg{max-width:100%}
+
+  /* ---------- barra fija ---------- */
+  .propbar{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:#2c2420;color:#f6ece4;
+    font-size:12px;letter-spacing:.09em;text-transform:uppercase;
+    padding:9px 16px;text-align:center;
+    line-height:1.45;
+  }
+  .propbar span{display:inline-block}
+
+  .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
+  .pad-top{padding-top:44px}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:32px;z-index:40;
+    background:rgba(253,251,249,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid #eadfd6;
+  }
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;max-width:1160px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand .mark{flex:0 0 auto}
+  .brand b{font-family:Georgia,serif;font-weight:400;font-size:19px;letter-spacing:.02em;white-space:nowrap}
+  .brand small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9a8878;margin-top:2px}
+  .nav-links{display:flex;gap:26px;font-size:14px;letter-spacing:.02em}
+  .nav-links a{text-decoration:none;color:#6b5c50}
+  .nav-links a:hover{color:#2c2420}
+  .nav-cta{
+    display:inline-block;text-decoration:none;white-space:nowrap;
+    background:#2c2420;color:#fdfbf9;border-radius:999px;
+    padding:10px 20px;font-size:14px;letter-spacing:.02em;
+  }
+  @media (max-width:900px){.nav-links{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;background:#f7efe8}
+  .hero-bg{position:absolute;inset:0;
+    background:
+      radial-gradient(70% 90% at 82% 18%, #e8c9b4 0%, rgba(232,201,180,0) 62%),
+      radial-gradient(60% 80% at 12% 82%, #d8d9cb 0%, rgba(216,217,203,0) 60%),
+      linear-gradient(160deg,#fbf4ee 0%,#f3e6dc 55%,#efe2d8 100%);
+  }
+  .hero-svg{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+  .hero-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:88px 0 96px}
+  .eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#a07e63;margin-bottom:20px}
+  .hero h1{font-size:clamp(34px,5.4vw,62px)}
+  .hero h1 em{font-style:italic;color:#9c6f4f}
+  .hero p.lead{margin-top:22px;font-size:clamp(16px,1.6vw,19px);color:#5d4f45;max-width:30em}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+    border-radius:999px;padding:15px 26px;font-size:16px;letter-spacing:.01em;
+  }
+  .btn-primary{background:#2c2420;color:#fdfbf9;box-shadow:0 10px 26px rgba(44,36,32,.22)}
+  .btn-ghost{border:1px solid #c9b4a3;color:#5d4f45;background:rgba(255,255,255,.45)}
+  .hero-note{margin-top:18px;font-size:13px;color:#8a7868}
+  .hero-art{position:relative;min-height:300px}
+
+  /* ---------- tiras ---------- */
+  .strip{background:#2c2420;color:#e9dcd1}
+  .strip-in{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:center;padding:16px 24px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+
+  section{padding:84px 0}
+  .sec-head{max-width:34em}
+  .sec-head h2{font-size:clamp(26px,3.4vw,40px)}
+  .sec-head p{margin-top:16px;color:#6b5c50;font-size:17px}
+  .kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#a07e63;margin-bottom:14px}
+
+  /* ---------- servicios ---------- */
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:46px}
+  .card{
+    background:#fff;border:1px solid #eee2d8;border-radius:20px;padding:26px 24px 28px;
+    display:flex;flex-direction:column;gap:14px;
+  }
+  .card .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#f6e7db,#e9d2c0)}
+  .card h3{font-size:21px}
+  .card p{color:#6b5c50;font-size:15px}
+  .tag{
+    align-self:flex-start;margin-top:auto;font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+    color:#8a6a50;background:#f8efe7;border:1px solid #ebdccf;border-radius:999px;padding:6px 12px;
+  }
+
+  /* ---------- pasos ---------- */
+  .steps-sec{background:#f7f1ec}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:46px}
+  .step{background:#fff;border-radius:20px;padding:30px 26px;border:1px solid #ece0d6;position:relative}
+  .step .num{
+    font-family:Georgia,serif;font-size:40px;color:#d9bda6;line-height:1;margin-bottom:14px;display:block;
+  }
+  .step h3{font-size:20px}
+  .step p{margin-top:12px;color:#6b5c50;font-size:15px}
+
+  /* ---------- contacto ---------- */
+  .contact-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;margin-top:44px;align-items:start}
+  .info{display:flex;flex-direction:column;gap:4px}
+  .info-row{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid #ece0d6;align-items:flex-start}
+  .info-row:last-child{border-bottom:0}
+  .info-row .ic{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#f6ece4}
+  .info-row .lab{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:#a0897a}
+  .info-row .val{font-size:18px;margin-top:3px;word-break:break-word}
+  .info-row .val a{text-decoration:none;border-bottom:1px solid #d9c5b5}
+  .info-row .sub{font-size:14px;color:#7d6c5f;margin-top:4px}
+  .mapcard{background:#fff;border:1px solid #ece0d6;border-radius:22px;padding:14px;overflow:hidden}
+  .mapcard figcaption{font-size:12.5px;color:#8a7868;padding:12px 8px 4px;letter-spacing:.02em}
+  .map-svg{display:block;width:100%;height:auto;border-radius:14px}
+
+  /* ---------- cierre ---------- */
+  .closer{background:linear-gradient(135deg,#2c2420 0%,#44342b 60%,#5b4133 100%);color:#f6ece4}
+  .closer h2{color:#fdfbf9;font-size:clamp(26px,3.4vw,38px)}
+  .closer p{color:#dcc9ba;margin-top:16px;max-width:36em;font-size:17px}
+  .closer .btn-primary{background:#f6ece4;color:#2c2420;box-shadow:none;margin-top:30px}
+
+  /* ---------- pie ---------- */
+  footer{background:#201a16;color:#c9b7a8;padding:52px 0 44px;font-size:14px}
+  .foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
+  .foot-grid h4{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8d7868;margin:0 0 12px;font-weight:600;font-family:inherit}
+  .foot-grid a{color:#e6d6c8;text-decoration:none;border-bottom:1px solid #46382f;word-break:break-word}
+  .foot-brand b{font-family:Georgia,serif;font-weight:400;font-size:20px;color:#f6ece4;display:block}
+  .foot-note{margin-top:38px;padding-top:22px;border-top:1px solid #352b24;font-size:13px;color:#9b8878;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+  .foot-note a{color:#cdb8a6}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1024px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:860px){
+    .hero-in{grid-template-columns:1fr;gap:38px;padding:60px 0 68px}
+    .hero-art{min-height:260px;order:2}
+    .contact-grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr;gap:26px}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 18px}
+    .nav-in{padding:12px 18px}
+    .brand b{font-size:17px}
+    .nav-cta{padding:9px 16px;font-size:13px}
+    section{padding:58px 0}
+    .cards{grid-template-columns:1fr;gap:16px}
+    .btn{width:100%;justify-content:center}
+    .cta-row{gap:10px}
+    .propbar{font-size:10.5px;letter-spacing:.06em;padding:8px 12px}
+    .nav{top:40px}
+    .pad-top{padding-top:52px}
+    .strip-in{gap:8px 20px;font-size:10.5px;letter-spacing:.1em}
+    .info-row .val{font-size:17px}
+  }
+</style>
+</head>
+<body>
+
+<div class="propbar"><span>Propuesta de diseño · maqueta no oficial · moderniza · Ángel Rubio</span></div>
+
+<div class="pad-top"></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <div class="brand">
+      <svg class="mark" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#c99470"/><stop offset="1" stop-color="#7d5c45"/>
+        </linearGradient></defs>
+        <circle cx="17" cy="17" r="16" fill="url(#bg1)"/>
+        <path d="M9 23c3-9 6-13 8-13s5 4 8 13" fill="none" stroke="#fdfbf9" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M12.5 18.5h9" fill="none" stroke="#fdfbf9" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span>
+        <b>Arual Estilistes</b>
+        <small>Alzira</small>
+      </span>
+    </div>
+    <nav class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#visita">Tu primera visita</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="nav-cta" href="tel:+34960704585">96 070 45 85</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="hero-bg"></div>
+  <svg class="hero-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="h1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <circle cx="990" cy="150" r="230" fill="url(#h1)"/>
+    <path d="M0 620 C 220 540, 360 690, 620 600 S 1000 520, 1200 580 L1200 700 L0 700Z" fill="#ffffff" opacity=".35"/>
+    <g fill="none" stroke="#b08c6e" stroke-opacity=".28" stroke-width="1.2">
+      <path d="M120 80 C 260 160, 200 300, 330 360"/>
+      <path d="M60 160 C 220 240, 160 380, 300 440"/>
+    </g>
+  </svg>
+
+  <div class="wrap">
+    <div class="hero-in">
+      <div>
+        <p class="eyebrow">Peluquería · Estética · Quiromasaje</p>
+        <h1>Tu pelo, tu piel y tu<br><em>descanso</em>, en un mismo sitio</h1>
+        <p class="lead">Centro de peluquería, estética y quiromasaje en el barrio de Santa Catalina, en Alzira. Pide cita por teléfono y te atendemos sin prisas.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="tel:+34960704585">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2.1z"/>
+            </svg>
+            Llamar al 96 070 45 85
+          </a>
+          <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+        </div>
+        <p class="hero-note">También por móvil: 620 540 237 · Calle Barrio Santa Catalina, 23, bajo — Alzira</p>
+      </div>
+
+      <div class="hero-art">
+        <svg viewBox="0 0 460 420" width="100%" aria-hidden="true">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dfd0"/><stop offset="1" stop-color="#cfa384"/></linearGradient>
+            <linearGradient id="g2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#dfe3d4"/><stop offset="1" stop-color="#aab49b"/></linearGradient>
+            <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#ffffff" stop-opacity=".25"/></linearGradient>
+          </defs>
+          <rect x="24" y="36" width="250" height="330" rx="125" fill="url(#g1)"/>
+          <rect x="196" y="120" width="226" height="246" rx="34" fill="url(#g2)" opacity=".9"/>
+          <circle cx="330" cy="92" r="52" fill="url(#g3)"/>
+          <g fill="none" stroke="#fdfbf9" stroke-width="2.2" stroke-linecap="round" opacity=".85">
+            <path d="M86 300c14-78 36-122 62-122s48 44 62 122"/>
+            <path d="M104 252h88"/>
+            <path d="M122 206h52"/>
+          </g>
+          <g fill="none" stroke="#5e4b3c" stroke-width="2" stroke-linecap="round" opacity=".55">
+            <path d="M246 300c22-26 56-34 92-22"/>
+            <path d="M252 328c30-18 70-20 104-6"/>
+          </g>
+          <circle cx="330" cy="92" r="14" fill="#c99470" opacity=".55"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip"><div class="strip-in">
+  <span>Peluquería con Kerastase</span><span>Estética</span><span>Fotodepilación láser</span><span>Quiromasaje</span>
+</div></div>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Servicios</p>
+      <h2>Cuatro formas de cuidarte</h2>
+      <p>Todo lo que hacemos en el centro, explicado sin letra pequeña. Para saber qué necesitas en tu caso, lo vemos juntos en la primera visita.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="ic">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7d5c45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.1 15.9 18 4"/><path d="M15.9 15.9 6 4"/>
+          </svg>
+        </div>
+        <h3>Peluquería</h3>
+        <p>Corte, color y tratamientos de peluquería, con productos Kerastase.</p>
+        <span class="tag">Kerastase</span>
+      </article>
+
+      <article class="card">
+        <div class="ic">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7d5c45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3c3 4 4.5 6.4 4.5 9a4.5 4.5 0 0 1-9 0c0-2.6 1.5-5 4.5-9z"/><path d="M12 21v-4"/>
+          </svg>
+        </div>
+        <h3>Estética</h3>
+        <p>Tratamientos de estética para el cuidado de la piel y del aspecto, paso a paso.</p>
+        <span class="tag">Cabina</span>
+      </article>
+
+      <article class="card">
+        <div class="ic">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7d5c45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v3"/><path d="M12 19v3"/><path d="M4.2 4.2l2.1 2.1"/><path d="M17.7 17.7l2.1 2.1"/><path d="M2 12h3"/><path d="M19 12h3"/><circle cx="12" cy="12" r="4"/>
+          </svg>
+        </div>
+        <h3>Fotodepilación láser</h3>
+        <p>Fotodepilación láser realizada en el centro, con una valoración previa de tu caso.</p>
+        <span class="tag">Valoración previa</span>
+      </article>
+
+      <article class="card">
+        <div class="ic">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7d5c45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 14c3-1 5-3 7-6"/><path d="M8 19c4-1 7-4 9-9"/><path d="M14 21c4-2 6-6 7-11"/>
+          </svg>
+        </div>
+        <h3>Quiromasaje</h3>
+        <p>Sesiones de quiromasaje para aliviar tensión y recuperar movilidad.</p>
+        <span class="tag">Con cita</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PRIMERA VISITA -->
+<section id="visita" class="steps-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Tu primera visita</p>
+      <h2>Cómo funciona, en tres pasos</h2>
+      <p>Sin formularios ni esperas: una llamada basta para empezar.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="num">01</span>
+        <h3>Llamas y consultas</h3>
+        <p>Nos cuentas qué necesitas por teléfono, al 96 070 45 85 o al móvil 620 540 237, y resolvemos tus dudas.</p>
+      </div>
+      <div class="step">
+        <span class="num">02</span>
+        <h3>Reservamos tu cita</h3>
+        <p>Buscamos juntos un hueco que te venga bien. Consultar horario por teléfono antes de pasarte.</p>
+      </div>
+      <div class="step">
+        <span class="num">03</span>
+        <h3>Te atendemos en el centro</h3>
+        <p>Te esperamos en Calle Barrio Santa Catalina, 23, bajo. Valoramos tu caso y decidimos contigo qué hacer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Contacto</p>
+      <h2>Dónde estamos</h2>
+      <p>En el barrio de Santa Catalina, en Alzira. Pide cita por teléfono.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="info">
+        <div class="info-row">
+          <div class="ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7d5c45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2.1z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="lab">Teléfono</div>
+            <div class="val"><a href="tel:+34960704585">96 070 45 85</a></div>
+            <div class="sub">Móvil: <a href="tel:+34620540237" style="text-decoration:none;border-bottom:1px solid #d9c5b5">620 540 237</a></div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7d5c45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div>
+            <div class="lab">Dirección</div>
+            <div class="val">Calle Barrio Santa Catalina, 23, bajo</div>
+            <div class="sub">46600 Alzira (Valencia)</div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7d5c45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="lab">Horario</div>
+            <div class="val">Consultar horario</div>
+            <div class="sub">Lo confirmamos por teléfono al pedir cita.</div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7d5c45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="lab">Email</div>
+            <div class="val"><a href="mailto:laumarm@hotmail.com">laumarm@hotmail.com</a></div>
+          </div>
+        </div>
+      </div>
+
+      <figure class="mapcard" style="margin:0">
+        <svg class="map-svg" viewBox="0 0 640 440" role="img" aria-label="Plano esquemático del barrio de Santa Catalina con la ubicación del centro">
+          <rect width="640" height="440" rx="14" fill="#f4efe9"/>
+          <g fill="#e8e0d6">
+            <rect x="40" y="40" width="150" height="110" rx="6"/>
+            <rect x="240" y="30" width="190" height="90" rx="6"/>
+            <rect x="470" y="60" width="130" height="120" rx="6"/>
+            <rect x="60" y="230" width="140" height="150" rx="6"/>
+            <rect x="420" y="250" width="180" height="130" rx="6"/>
+          </g>
+          <g stroke="#ffffff" stroke-width="22" stroke-linecap="square">
+            <path d="M0 200 H640"/>
+            <path d="M220 0 V440"/>
+            <path d="M0 410 H640"/>
+            <path d="M450 0 V440"/>
+          </g>
+          <g stroke="#dcd2c6" stroke-width="1.5" stroke-dasharray="7 9">
+            <path d="M0 200 H640"/><path d="M220 0 V440"/><path d="M0 410 H640"/><path d="M450 0 V440"/>
+          </g>
+          <g fill="#9a8878" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="16" letter-spacing="1">
+            <text x="24" y="192">Calle Barrio Santa Catalina</text>
+            <text x="232" y="28" transform="rotate(90 232 28)">Calle</text>
+            <text x="462" y="28" transform="rotate(90 462 28)">Calle</text>
+            <text x="24" y="402">Calle</text>
+          </g>
+          <g transform="translate(300 200)">
+            <circle r="34" fill="#c99470" opacity=".2"/>
+            <circle r="20" fill="#c99470" opacity=".35"/>
+            <circle r="9" fill="#2c2420"/>
+            <circle r="3.2" fill="#fdfbf9"/>
+          </g>
+          <g transform="translate(300 200)">
+            <rect x="18" y="-50" width="276" height="56" rx="12" fill="#2c2420"/>
+            <text x="34" y="-28" fill="#fdfbf9" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="17">Arual Estilistes</text>
+            <text x="34" y="-8" fill="#c9b7a8" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="14">Nº 23, bajo · 46600 Alzira</text>
+          </g>
+        </svg>
+        <figcaption>Plano esquemático, solo orientativo. No es un mapa a escala.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section class="closer">
+  <div class="wrap">
+    <h2>¿Pedimos cita?</h2>
+    <p>Una llamada y te decimos qué podemos hacer por ti, sin compromiso.</p>
+    <a class="btn btn-primary" href="tel:+34960704585">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2.1z"/>
+      </svg>
+      Llamar al 96 070 45 85
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <b>Arual Estilistes</b>
+        <p style="margin-top:10px">Peluquería, estética y quiromasaje<br>Calle Barrio Santa Catalina, 23, bajo<br>46600 Alzira (Valencia)</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <p><a href="tel:+34960704585">96 070 45 85</a></p>
+        <p style="margin-top:6px"><a href="tel:+34620540237">620 540 237</a></p>
+        <p style="margin-top:6px"><a href="mailto:laumarm@hotmail.com">laumarm@hotmail.com</a></p>
+      </div>
+      <div>
+        <h4>Horario</h4>
+        <p>Consultar horario</p>
+        <h4 style="margin-top:20px">Servicios</h4>
+        <p>Peluquería · Estética<br>Fotodepilación láser · Quiromasaje</p>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</span>
+      <span><a href="https://moderniza.es/?o=correo">moderniza.es</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

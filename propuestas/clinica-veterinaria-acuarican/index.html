@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica Veterinaria Acuarican · Propuesta de diseño — moderniza</title>
+<meta name="description" content="Propuesta de rediseño (maqueta no oficial) para Clínica Veterinaria Acuarican, Las Palmas de Gran Canaria. Presentada por moderniza — Ángel Rubio, diseñador web.">
+<meta name="author" content="moderniza">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Clínica Veterinaria Acuarican · Propuesta de diseño — moderniza">
+<meta property="og:description" content="Maqueta no oficial de rediseño web para Clínica Veterinaria Acuarican.">
+<style>
+  :root{
+    --tinta:#10322f;
+    --tinta-2:#1d4f4a;
+    --verde:#17897c;
+    --verde-claro:#34b0a0;
+    --menta:#e4f4f0;
+    --menta-2:#f3faf8;
+    --arena:#fdf6ec;
+    --coral:#e8795a;
+    --gris:#5b706d;
+    --linea:rgba(16,50,47,.12);
+    --blanco:#ffffff;
+    --barra:56px;
+    --radio:18px;
+    --sombra:0 18px 40px -22px rgba(16,50,47,.45);
+    --fuente:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;font-family:var(--fuente);color:var(--tinta);background:var(--blanco);
+    line-height:1.65;font-size:17px;overflow-x:hidden;padding-top:var(--barra);
+  }
+  img,svg{max-width:100%;display:block}
+  h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.02em;font-weight:700}
+  p{margin:0}
+  a{color:inherit}
+
+  /* ---------- barra fija ---------- */
+  .aviso{
+    position:fixed;inset:0 0 auto 0;z-index:100;
+    background:linear-gradient(90deg,#10322f,#1d4f4a 55%,#17897c);
+    color:#eafaf6;min-height:var(--barra);
+    display:flex;align-items:center;justify-content:center;
+    padding:8px 16px;text-align:center;
+    font-size:13px;letter-spacing:.06em;text-transform:uppercase;
+    border-bottom:1px solid rgba(255,255,255,.14);
+  }
+  .aviso span{display:inline-block;max-width:100%}
+  .aviso b{font-weight:700;color:#fff}
+
+  /* ---------- cabecera ---------- */
+  .topbar{
+    position:sticky;top:var(--barra);z-index:90;
+    background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--linea);
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+  .marca{display:flex;align-items:center;gap:11px;min-width:0}
+  .marca .nom{font-weight:700;font-size:16px;letter-spacing:-.01em;line-height:1.2}
+  .marca .sub{font-size:11.5px;color:var(--gris);letter-spacing:.14em;text-transform:uppercase;line-height:1.2}
+  .nav{display:flex;align-items:center;gap:24px;font-size:14.5px}
+  .nav a{text-decoration:none;color:var(--tinta-2);padding:4px 0;border-bottom:2px solid transparent}
+  .nav a:hover{border-bottom-color:var(--verde-claro)}
+
+  .wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;justify-content:center;
+    padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:650;
+    font-size:15.5px;border:1.5px solid transparent;transition:transform .15s ease, box-shadow .15s ease;
+    max-width:100%;
+  }
+  .btn svg{flex:none}
+  .btn-a{background:var(--verde);color:#fff;box-shadow:0 12px 24px -14px rgba(23,137,124,.9)}
+  .btn-a:hover{transform:translateY(-2px)}
+  .btn-b{background:#fff;color:var(--tinta-2);border-color:var(--linea)}
+  .btn-b:hover{border-color:var(--verde-claro)}
+  .btn-c{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.4)}
+  .btn-c:hover{background:rgba(255,255,255,.24)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:#fff;
+    background:
+      radial-gradient(900px 520px at 88% -10%, rgba(52,176,160,.55), transparent 60%),
+      radial-gradient(700px 480px at 4% 110%, rgba(232,121,90,.30), transparent 60%),
+      linear-gradient(155deg,#0d2b29 0%,#14423d 48%,#1b6258 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:auto 0 -1px 0;height:90px;
+    background:linear-gradient(to bottom,rgba(255,255,255,0),#fff);
+    opacity:.08;pointer-events:none;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;
+    padding:74px 0 88px;
+  }
+  .pill{
+    display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:7px 15px;
+    font-size:13px;letter-spacing:.04em;margin-bottom:22px;
+  }
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--verde-claro);display:block}
+  .hero h1{font-size:clamp(34px,4.6vw,56px);margin-bottom:18px}
+  .hero h1 em{font-style:normal;color:#9fe3d5}
+  .hero p.lead{font-size:clamp(16.5px,1.5vw,19px);color:#d6ece7;max-width:46ch}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .hero-meta{
+    margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);
+    display:flex;flex-wrap:wrap;gap:12px 32px;font-size:14.5px;color:#cfe7e2;
+  }
+  .hero-meta div{display:flex;align-items:center;gap:9px}
+
+  .tarjeta-hero{
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);
+    border-radius:26px;padding:26px;backdrop-filter:blur(4px);
+  }
+  .tarjeta-hero h3{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#9fe3d5;margin-bottom:16px;font-weight:650}
+  .lista-hero{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .lista-hero li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:#e7f5f1}
+  .tick{flex:none;width:22px;height:22px;border-radius:50%;background:rgba(159,227,213,.2);display:grid;place-items:center;margin-top:1px}
+
+  /* ---------- secciones ---------- */
+  section{scroll-margin-top:calc(var(--barra) + 70px)}
+  .sec{padding:76px 0}
+  .sec-menta{background:linear-gradient(180deg,var(--menta-2),#fff)}
+  .sec-arena{background:var(--arena)}
+  .eyebrow{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--verde);font-weight:700;margin-bottom:12px}
+  .sec h2{font-size:clamp(26px,3.1vw,38px);margin-bottom:14px}
+  .sec .intro{color:var(--gris);max-width:62ch;font-size:17px}
+  .cab{margin-bottom:42px}
+
+  .servicios{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{
+    background:#fff;border:1px solid var(--linea);border-radius:var(--radio);
+    padding:26px 24px;box-shadow:var(--sombra);transition:transform .16s ease,border-color .16s ease;
+  }
+  .card:hover{transform:translateY(-3px);border-color:rgba(23,137,124,.4)}
+  .icono{
+    width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px;
+    background:linear-gradient(140deg,var(--menta),#cdeae3);color:var(--tinta-2);
+  }
+  .card h3{font-size:18.5px;margin-bottom:8px}
+  .card p{color:var(--gris);font-size:15.5px}
+
+  /* pasos */
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:p}
+  .paso{
+    background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:28px 24px;position:relative;
+  }
+  .num{
+    width:42px;height:42px;border-radius:12px;background:var(--tinta);color:#fff;display:grid;place-items:center;
+    font-weight:700;font-size:18px;margin-bottom:16px;
+  }
+  .paso h3{font-size:19px;margin-bottom:8px}
+  .paso p{color:var(--gris);font-size:15.5px}
+  .conector{display:none}
+
+  /* ---------- contacto ---------- */
+  .contacto-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:34px;align-items:start}
+  .bloque{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:28px;box-shadow:var(--sombra)}
+  .dato{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px dashed var(--linea)}
+  .dato:last-of-type{border-bottom:0;padding-bottom:4px}
+  .dato .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--menta);display:grid;place-items:center;color:var(--tinta-2)}
+  .dato .et{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--verde);font-weight:700}
+  .dato .vl{font-size:17px;font-weight:650;line-height:1.35;overflow-wrap:break-word}
+  .dato a.vl{text-decoration:none;border-bottom:1.5px solid rgba(23,137,124,.35)}
+  .dato a.vl:hover{border-bottom-color:var(--verde)}
+  .dato .nota{font-size:14.5px;color:var(--gris)}
+  .tel-linea{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+
+  .mapa-caja{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:20px;box-shadow:var(--sombra)}
+  .mapa-caja h3{font-size:17px;margin-bottom:4px}
+  .mapa-caja p.pie{font-size:14px;color:var(--gris);margin-top:12px}
+  .mapa{width:100%;height:auto;border-radius:12px;background:#eef6f3;display:block}
+
+  /* ---------- pie ---------- */
+  footer{background:var(--tinta);color:#d9ece8;padding:56px 0 40px}
+  .pie-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:start}
+  footer h3{color:#fff;font-size:19px;margin-bottom:10px}
+  footer a{color:#a8e3d6}
+  .pie-dato{font-size:16px;overflow-wrap:break-word}
+  .pie-dato a{text-decoration:none;border-bottom:1px solid rgba(168,227,214,.45)}
+  .credito{
+    margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16);
+    display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;align-items:center;
+    font-size:14.5px;color:#9dbdb7;
+  }
+  .credito a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45)}
+
+  @media (max-width:980px){
+    .hero-grid,.contacto-grid,.pie-grid{grid-template-columns:1fr}
+    .servicios,.pasos{grid-template-columns:repeat(2,1fr)}
+    .nav{display:none}
+  }
+  @media (max-width:640px){
+    :root{--barra:68px}
+    body{font-size:16.5px}
+    .wrap{width:calc(100% - 36px)}
+    .aviso{font-size:11px;letter-spacing:.04em;line-height:1.4}
+    .hero-grid{padding:46px 0 58px;gap:34px}
+    .sec{padding:54px 0}
+    .servicios,.pasos{grid-template-columns:1fr}
+    .btn{width:100%}
+    .hero-cta{gap:10px}
+    .bloque,.mapa-caja,.card,.paso{padding:22px 18px}
+    .dato .vl{font-size:15.5px}
+    .cab{margin-bottom:30px}
+    .mapa .t-calle{font-size:30px}
+    .mapa .r-calle{width:448px;height:44px;y:112px}
+    .mapa .t-chip{font-size:25px}
+    .mapa .r-chip{x:128px;width:304px;height:54px;y:250px}
+    .mapa .t-cp{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="aviso"><span>Propuesta de diseño · maqueta no oficial · <b>moderniza</b> · Ángel Rubio</span></div>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="marca">
+      <svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#34b0a0"/><stop offset="1" stop-color="#14423d"/>
+        </linearGradient></defs>
+        <rect width="48" height="48" rx="13" fill="url(#g1)"/>
+        <circle cx="17" cy="18" r="4.1" fill="#eafaf6"/><circle cx="31" cy="18" r="4.1" fill="#eafaf6"/>
+        <circle cx="11.5" cy="27.5" r="3.4" fill="#eafaf6"/><circle cx="36.5" cy="27.5" r="3.4" fill="#eafaf6"/>
+        <path d="M24 23.5c4.6 0 8.2 3.4 8.2 7.6 0 3.4-2.6 5.4-6 5.4-1.4 0-1.7-.5-2.2-.5s-.8.5-2.2.5c-3.4 0-6-2-6-5.4 0-4.2 3.6-7.6 8.2-7.6z" fill="#eafaf6"/>
+      </svg>
+      <div>
+        <div class="nom">Clínica Veterinaria Acuarican</div>
+        <div class="sub">Las Palmas de Gran Canaria</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#servicios">Servicios</a>
+      <a href="#visita">Tu primera visita</a>
+      <a href="#contacto">Contacto</a>
+      <a href="tel:+34928226075">928 22 60 75</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><i></i> Clínica veterinaria en el barrio de Guanarteme</span>
+      <h1>El cuidado de tu animal, <em>en buenas manos</em>.</h1>
+      <p class="lead">Consulta, prevención y seguimiento para perros, gatos y pequeños animales. Atención cercana, instalaciones limpias y explicaciones claras en cada visita.</p>
+      <div class="hero-cta">
+        <a class="btn btn-a" href="tel:+34928226075">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.8 2.1z"/></svg>
+          Llamar al 928 22 60 75
+        </a>
+        <a class="btn btn-c" href="#contacto">Cómo llegar</a>
+      </div>
+      <div class="hero-meta">
+        <div>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Calle Fernando Guanarteme, 124
+        </div>
+        <div>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5h20M6 3.5v4M18 3.5v4"/><rect x="2" y="5.5" width="20" height="16" rx="3"/></svg>
+          Consultar horario por teléfono
+        </div>
+      </div>
+    </div>
+
+    <div class="tarjeta-hero">
+      <h3>Contacto directo</h3>
+      <ul class="lista-hero">
+        <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9fe3d5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Teléfono de clínica: <a href="tel:+34928226075" style="color:#fff">928 22 60 75</a></span></li>
+        <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9fe3d5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Móvil: <a href="tel:+34673288831" style="color:#fff">673 28 88 31</a></span></li>
+        <li><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9fe3d5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Correo: <a href="mailto:clinicaveterinariaacuarican@gmail.com" style="color:#fff;overflow-wrap:break-word">clinicaveterinariaacuarican@<wbr>gmail.com</a></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="sec sec-menta" id="servicios">
+  <div class="wrap">
+    <div class="cab">
+      <p class="eyebrow">Servicios</p>
+      <h2>Lo que podemos hacer por tu animal</h2>
+      <p class="intro">Servicios habituales de clínica veterinaria. Para saber disponibilidad y presupuesto de cualquiera de ellos, lo más rápido es una llamada.</p>
+    </div>
+    <div class="servicios">
+
+      <article class="card">
+        <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 3v5a3.2 3.2 0 0 0 6.4 0V3"/><path d="M8 11.2v2.3a5.5 5.5 0 0 0 11 0v-1.1"/><circle cx="19" cy="10.4" r="2.2"/></svg></div>
+        <h3>Consulta general</h3>
+        <p>Revisión, diagnóstico y plan de tratamiento, con seguimiento cuando el caso lo necesita.</p>
+      </article>
+
+      <article class="card">
+        <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17.5 3.5 3 3"/><path d="m14.8 6.2 3 3"/><path d="M16.2 7.6 8.8 15l-3 1 1-3 7.4-7.4"/><path d="M4 21h7"/></svg></div>
+        <h3>Vacunación y desparasitación</h3>
+        <p>Calendario de vacunas y pautas antiparasitarias internas y externas adaptadas a cada animal.</p>
+      </article>
+
+      <article class="card">
+        <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h3>Cirugía</h3>
+        <p>Intervenciones quirúrgicas programadas, con preparación previa y control posoperatorio.</p>
+      </article>
+
+      <article class="card">
+        <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.2L5.4 18A2.4 2.4 0 0 0 7.5 21.5h9A2.4 2.4 0 0 0 18.6 18L14 9.2V3"/><path d="M7.6 14h8.8"/></svg></div>
+        <h3>Analítica y pruebas</h3>
+        <p>Toma de muestras y pruebas diagnósticas para confirmar un diagnóstico o controlar la evolución.</p>
+      </article>
+
+      <article class="card">
+        <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="3"/><path d="M6 10.5h4M6 13.5h2.5"/><circle cx="16.5" cy="12" r="2.2"/></svg></div>
+        <h3>Identificación y microchip</h3>
+        <p>Colocación de microchip y registro de los datos del animal y de su responsable.</p>
+      </article>
+
+      <article class="card">
+        <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="7" r="2.6"/><circle cx="6.5" cy="17" r="2.6"/><path d="M20 5.5 9 14.6M20 18.5 9 9.4"/></svg></div>
+        <h3>Peluquería canina</h3>
+        <p>Baño, corte y cuidado del pelaje, uñas y oídos, adaptado a la raza y al carácter del animal.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRIMERA VISITA -->
+<section class="sec" id="visita">
+  <div class="wrap">
+    <div class="cab">
+      <p class="eyebrow">Tu primera visita</p>
+      <h2>Cómo funciona, en tres pasos</h2>
+      <p class="intro">Sin complicaciones: una llamada, una visita tranquila y un plan claro que te llevas por escrito.</p>
+    </div>
+    <div class="pasos">
+      <article class="paso">
+        <div class="num">1</div>
+        <h3>Llama y cuéntanos</h3>
+        <p>Nos dices qué le pasa a tu animal y qué necesita. Te confirmamos por teléfono el horario disponible para atenderle.</p>
+      </article>
+      <article class="paso">
+        <div class="num">2</div>
+        <h3>Ven a la clínica</h3>
+        <p>Estamos en la calle Fernando Guanarteme, 124. Trae la cartilla o el historial si lo tienes: ayuda a ir más rápido.</p>
+      </article>
+      <article class="paso">
+        <div class="num">3</div>
+        <h3>Revisión y plan</h3>
+        <p>Exploramos al animal, te explicamos qué vemos y acordamos contigo los siguientes pasos, sin prisas ni tecnicismos.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="sec sec-arena" id="contacto">
+  <div class="wrap">
+    <div class="cab">
+      <p class="eyebrow">Contacto</p>
+      <h2>Dónde estamos y cómo localizarnos</h2>
+      <p class="intro">Todos los datos de contacto, en un solo sitio y funcionando: pulsa un teléfono para llamar o el correo para escribir.</p>
+    </div>
+
+    <div class="contacto-grid">
+      <div class="bloque">
+        <div class="dato">
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.8 2.1z"/></svg></span>
+          <div>
+            <div class="et">Teléfonos</div>
+            <div class="tel-linea">
+              <a class="vl" href="tel:+34928226075">928 22 60 75</a>
+              <a class="vl" href="tel:+34673288831">673 28 88 31</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="dato">
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg></span>
+          <div>
+            <div class="et">Correo</div>
+            <a class="vl" href="mailto:clinicaveterinariaacuarican@gmail.com">clinicaveterinariaacuarican@<wbr>gmail.com</a>
+          </div>
+        </div>
+
+        <div class="dato">
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div>
+            <div class="et">Dirección</div>
+            <div class="vl">Calle Fernando Guanarteme, 124</div>
+            <div class="nota">35010 Las Palmas de Gran Canaria</div>
+          </div>
+        </div>
+
+        <div class="dato">
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+          <div>
+            <div class="et">Horario</div>
+            <div class="vl">Consultar horario</div>
+            <div class="nota">Llámanos al 928 22 60 75 y te confirmamos la disponibilidad del día.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn btn-a" href="tel:+34928226075">Llamar ahora</a>
+          <a class="btn btn-b" href="mailto:clinicaveterinariaacuarican@gmail.com">Escribir un correo</a>
+        </div>
+      </div>
+
+      <div class="mapa-caja">
+        <h3>Plano de situación</h3>
+        <p style="font-size:14.5px;color:var(--gris)">Estamos sobre la calle Fernando Guanarteme, en el número 124.</p>
+        <svg class="mapa" viewBox="0 0 560 370" role="img" aria-label="Plano esquemático: la clínica está en el número 124 de la calle Fernando Guanarteme">
+          <defs>
+            <linearGradient id="fondoMapa" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f1f8f6"/><stop offset="1" stop-color="#e3f1ed"/>
+            </linearGradient>
+          </defs>
+          <rect width="560" height="370" rx="12" fill="url(#fondoMapa)"/>
+
+          <!-- manzanas -->
+          <g fill="#d5e8e2">
+            <rect x="34" y="34" width="210" height="108" rx="8"/>
+            <rect x="268" y="34" width="258" height="108" rx="8"/>
+            <rect x="34" y="232" width="164" height="104" rx="8"/>
+            <rect x="222" y="232" width="140" height="104" rx="8"/>
+            <rect x="386" y="232" width="140" height="104" rx="8"/>
+          </g>
+
+          <!-- calle principal -->
+          <rect x="18" y="160" width="524" height="52" fill="#ffffff"/>
+          <line x1="18" y1="160" x2="542" y2="160" stroke="#bcd6cf" stroke-width="2"/>
+          <line x1="18" y1="212" x2="542" y2="212" stroke="#bcd6cf" stroke-width="2"/>
+          <line x1="30" y1="186" x2="530" y2="186" stroke="#9cc3ba" stroke-width="3" stroke-dasharray="20 16"/>
+          <g><rect class="r-calle" x="30" y="126" width="296" height="30" rx="9" fill="#ffffff" stroke="#cfe3dd"/><text x="44" y="147" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#10322f" class="t-calle">Calle Fernando Guanarteme</text></g>
+
+          <!-- marcador -->
+          <g>
+            <line x1="300" y1="212" x2="300" y2="246" stroke="#e8795a" stroke-width="3" stroke-dasharray="6 5"/>
+            <circle cx="300" cy="186" r="21" fill="#ffffff" stroke="#e8795a" stroke-width="3"/>
+            <circle cx="300" cy="186" r="8.5" fill="#e8795a"/>
+            <rect class="r-chip" x="196" y="250" width="208" height="64" rx="13" fill="#10322f"/>
+            <text x="300" y="275" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#ffffff" class="t-chip">Acuarican · nº 124</text>
+            <text x="300" y="297" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#9fe3d5" class="t-cp">35010 Las Palmas de G.C.</text>
+          </g>
+        </svg>
+        <p class="pie">Plano esquemático, solo orientativo. Para indicaciones exactas, llámanos al <a href="tel:+34928226075" style="color:var(--tinta-2)">928 22 60 75</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pie-grid">
+      <div>
+        <h3>Clínica Veterinaria Acuarican</h3>
+        <p class="pie-dato">Calle Fernando Guanarteme, 124<br>35010 Las Palmas de Gran Canaria</p>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <p class="pie-dato">
+          <a href="tel:+34928226075">928 22 60 75</a> · <a href="tel:+34673288831">673 28 88 31</a><br>
+          <a href="mailto:clinicaveterinariaacuarican@gmail.com">clinicaveterinariaacuarican@<wbr>gmail.com</a>
+        </p>
+      </div>
+    </div>
+    <div class="credito">
+      <span>Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</span>
+      <a href="https://moderniza.es/?o=correo" target="_blank" rel="noopener">moderniza.es</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

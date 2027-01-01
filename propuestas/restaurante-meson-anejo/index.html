@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesón Añejo · Aguilar de Campoo — maqueta de moderniza</title>
+<meta name="description" content="Maqueta de propuesta web para Restaurante Mesón Añejo, Aguilar de Campoo (Palencia). Propuesta de diseño no oficial presentada por moderniza.">
+<meta name="author" content="moderniza">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2a1a12">
+<style>
+:root{
+  --tinta:#2a1a12;
+  --tinta-sv:#45291b;
+  --crema:#f7f0e4;
+  --crema-2:#efe3d0;
+  --papel:#fffaf2;
+  --brasa:#a8431f;
+  --brasa-cl:#c75f33;
+  --oro:#c99a3f;
+  --verde:#4a5a3c;
+  --linea:rgba(42,26,18,.14);
+  --sombra:0 1px 2px rgba(42,26,18,.05),0 8px 28px rgba(42,26,18,.08);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --barra:46px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--papel);color:var(--tinta);
+  font-family:var(--sans);font-size:17px;line-height:1.65;
+  overflow-x:hidden;
+}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;margin:0;letter-spacing:-.01em}
+p{margin:0}
+
+/* ---------- barra fija ---------- */
+.barra{
+  position:fixed;inset:0 0 auto 0;z-index:100;
+  background:var(--tinta);color:#f3e7d6;
+  min-height:var(--barra);display:flex;align-items:center;justify-content:center;
+  padding:9px 16px;text-align:center;
+  font-size:12.5px;letter-spacing:.055em;text-transform:uppercase;
+  border-bottom:1px solid rgba(201,154,63,.45);
+}
+.barra span{display:inline-block;max-width:100%}
+
+/* ---------- layout ---------- */
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 28px}
+.seccion{padding:84px 0}
+.eyebrow{
+  font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--brasa);font-weight:700;margin-bottom:14px;
+}
+.lede{font-size:18px;color:var(--tinta-sv);max-width:62ch}
+.regla{height:1px;background:var(--linea);border:0;margin:0}
+
+/* ---------- cabecera ---------- */
+.cabecera{
+  position:relative;padding-top:calc(var(--barra) + 20px);
+  background:
+    radial-gradient(120% 90% at 85% 0%,rgba(201,154,63,.20),transparent 60%),
+    linear-gradient(170deg,#32200f 0%,#2a1a12 48%,#1d1109 100%);
+  color:var(--crema);overflow:hidden;
+}
+.cabecera::after{
+  content:"";position:absolute;inset:auto 0 -1px 0;height:90px;
+  background:linear-gradient(to top,var(--papel),transparent);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-bottom:10px}
+.marca{display:flex;align-items:center;gap:12px}
+.marca .nombre{font-family:var(--serif);font-size:21px;letter-spacing:.02em;line-height:1.1}
+.marca .sub{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(247,240,228,.6)}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:13.5px;letter-spacing:.09em;text-transform:uppercase}
+.nav a{color:rgba(247,240,228,.78);text-decoration:none;padding-bottom:3px;border-bottom:1px solid transparent}
+.nav a:hover{color:#fff;border-bottom-color:var(--oro)}
+
+.hero{position:relative;z-index:2;display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center;padding:58px 0 104px}
+.hero h1{font-size:clamp(38px,5.4vw,66px);letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--oro)}
+.hero .bajada{margin-top:22px;font-size:19px;color:rgba(247,240,228,.8);max-width:46ch}
+.acciones{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 24px;border-radius:999px;text-decoration:none;
+  font-size:15px;font-weight:650;letter-spacing:.01em;border:1px solid transparent;
+}
+.btn-brasa{background:var(--brasa);color:#fff;box-shadow:0 10px 24px rgba(168,67,31,.3)}
+.btn-brasa:hover{background:var(--brasa-cl)}
+.btn-linea{border-color:rgba(247,240,228,.38);color:var(--crema)}
+.btn-linea:hover{border-color:var(--oro);color:#fff}
+.sello{
+  display:inline-flex;align-items:center;gap:12px;margin-top:30px;
+  padding:11px 18px 11px 14px;border:1px solid rgba(201,154,63,.4);border-radius:12px;
+  background:rgba(255,255,255,.04);font-size:13.5px;color:rgba(247,240,228,.85);
+}
+.sello b{font-family:var(--serif);font-size:19px;color:#fff;font-weight:600}
+.estrellas{display:flex;gap:2px;flex:none}
+
+/* emblema svg del hero */
+.emblema{position:relative}
+.emblema svg{width:100%;height:auto;filter:drop-shadow(0 18px 40px rgba(0,0,0,.4))}
+
+/* ---------- tiras ---------- */
+.tira{background:var(--crema);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.tira .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-top:34px;padding-bottom:34px}
+.tira .item{display:flex;gap:14px;align-items:flex-start}
+.tira h3{font-size:16.5px;margin-bottom:4px}
+.tira p{font-size:14.5px;color:var(--tinta-sv)}
+.ico{flex:none;width:38px;height:38px;border-radius:10px;background:var(--papel);border:1px solid var(--linea);display:grid;place-items:center}
+
+/* ---------- carta ---------- */
+.cab-seccion{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;margin-bottom:44px}
+.cab-seccion h2{font-size:clamp(28px,3.6vw,42px)}
+.nota{font-size:13px;color:#7a6453;max-width:30ch;text-align:right;line-height:1.5}
+.carta{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.plato{
+  background:var(--papel);border:1px solid var(--linea);border-radius:16px;
+  padding:26px 24px 24px;box-shadow:var(--sombra);display:flex;flex-direction:column;
+}
+.plato .num{font-family:var(--serif);font-size:13px;letter-spacing:.18em;color:var(--oro);margin-bottom:14px}
+.plato h3{font-size:20px;margin-bottom:10px}
+.plato p{font-size:14.5px;color:var(--tinta-sv)}
+.lineas{margin-top:18px;padding-top:16px;border-top:1px dashed var(--linea);display:grid;gap:11px}
+.linea-plato{display:flex;align-items:baseline;gap:8px;font-size:13px;color:#8b7462}
+.linea-plato .punteado{flex:1;border-bottom:1px dotted rgba(42,26,18,.3);transform:translateY(-3px)}
+.linea-plato .hueco{width:34px;height:9px;border-radius:3px;background:var(--crema-2)}
+.aviso{
+  margin-top:30px;padding:18px 22px;border-left:3px solid var(--oro);
+  background:var(--crema);border-radius:0 12px 12px 0;font-size:14.5px;color:var(--tinta-sv);
+}
+
+/* ---------- pasos ---------- */
+.pasos-sec{background:linear-gradient(180deg,var(--crema) 0%,#e9dbc6 100%);border-top:1px solid var(--linea)}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.paso{background:var(--papel);border:1px solid var(--linea);border-radius:16px;padding:28px 24px;box-shadow:var(--sombra)}
+.paso .cifra{
+  width:44px;height:44px;border-radius:50%;background:var(--tinta);color:var(--oro);
+  display:grid;place-items:center;font-family:var(--serif);font-size:20px;margin-bottom:18px;
+}
+.paso h3{font-size:19px;margin-bottom:9px}
+.paso p{font-size:14.5px;color:var(--tinta-sv)}
+
+/* ---------- contacto ---------- */
+.contacto{display:grid;grid-template-columns:.95fr 1.05fr;gap:44px;align-items:start}
+.datos{display:grid;gap:18px}
+.dato{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border:1px solid var(--linea);border-radius:14px;background:var(--papel);box-shadow:var(--sombra)}
+.dato .k{font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;color:#8b7462;margin-bottom:5px}
+.dato .v{font-family:var(--serif);font-size:19px;line-height:1.3;word-break:break-word}
+.dato .v a{text-decoration:none;border-bottom:1px solid var(--oro)}
+.dato .extra{font-size:13.5px;color:var(--tinta-sv);margin-top:4px}
+.mapa{border:1px solid var(--linea);border-radius:16px;overflow:hidden;background:var(--crema);box-shadow:var(--sombra)}
+.mapa figcaption{padding:13px 18px;font-size:12.5px;color:#7a6453;border-top:1px solid var(--linea);background:var(--papel)}
+
+/* ---------- pie ---------- */
+.pie{background:var(--tinta);color:rgba(247,240,228,.82);padding:56px 0 34px;margin-top:0}
+.pie-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start}
+.pie h3{color:#fff;font-size:22px;margin-bottom:10px}
+.pie a{color:var(--oro)}
+.pie-datos{display:grid;gap:7px;font-size:15px}
+.pie-datos a{text-decoration:none;border-bottom:1px solid rgba(201,154,63,.5)}
+.firma{
+  margin-top:40px;padding-top:22px;border-top:1px solid rgba(247,240,228,.16);
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:center;
+  font-size:13.5px;color:rgba(247,240,228,.7);
+}
+.firma .enlace{text-decoration:none;border-bottom:1px solid rgba(201,154,63,.6);color:var(--oro)}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:38px;padding:40px 0 86px}
+  .emblema{max-width:380px;margin:0 auto}
+  .tira .wrap{grid-template-columns:1fr;gap:20px}
+  .carta,.pasos{grid-template-columns:1fr}
+  .contacto{grid-template-columns:1fr;gap:30px}
+  .pie-grid{grid-template-columns:1fr;gap:26px}
+  .cab-seccion{grid-template-columns:1fr}
+  .nota{text-align:left;max-width:48ch}
+}
+@media (max-width:620px){
+  :root{--barra:58px}
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .seccion{padding:56px 0}
+  .barra{font-size:11px;letter-spacing:.04em;line-height:1.45}
+  .nav{justify-content:center;gap:12px}
+  .nav ul{gap:16px;font-size:11.5px;justify-content:center;flex-wrap:wrap}
+  .hero .bajada{font-size:17px}
+  .acciones{gap:10px}
+  .btn{padding:13px 20px;font-size:14.5px}
+  .acciones .btn{flex:1 1 100%;justify-content:center}
+  .sello{align-items:flex-start;flex-wrap:wrap;gap:9px}
+  .firma{flex-direction:column;align-items:flex-start;gap:10px}
+}
+</style>
+</head>
+<body>
+
+<div class="barra" role="note">
+  <span>Propuesta de diseño · maqueta no oficial · moderniza · Ángel Rubio</span>
+</div>
+
+<header class="cabecera">
+  <div class="wrap">
+    <nav class="nav" aria-label="Navegación de la maqueta">
+      <div class="marca">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="none" stroke="#c99a3f" stroke-width="1.2"/>
+          <path d="M13 11v8a3.4 3.4 0 0 0 6.8 0v-8M16.4 11v9.4M16.4 22.4V29" stroke="#f7f0e4" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M26.2 11c-2 1.6-2.8 4-2.8 6.6 0 2 .9 3.2 2.2 3.6V29" stroke="#f7f0e4" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="nombre">Mesón Añejo<span class="sub">Aguilar de Campoo</span></span>
+      </div>
+      <ul>
+        <li><a href="#carta">La carta</a></li>
+        <li><a href="#visita">Tu primera visita</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <div>
+        <p class="eyebrow" style="color:#c99a3f">Restaurante y mesón · cocina tradicional</p>
+        <h1>Cocina de siempre en el centro de <em>Aguilar de Campoo</em></h1>
+        <p class="bajada">Un mesón de pueblo, mesa larga y cocina tradicional. Esta es una maqueta de cómo podría presentarse el restaurante en internet: lo imprescindible, visible al primer vistazo y listo para que cualquiera llame y reserve desde el móvil.</p>
+        <div class="acciones">
+          <a class="btn btn-brasa" href="tel:+34979122971">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
+            Llamar al 979 12 29 71
+          </a>
+          <a class="btn btn-linea" href="#contacto">Cómo llegar</a>
+        </div>
+        <div class="sello">
+          <span class="estrellas" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#c99a3f"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#c99a3f"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#c99a3f"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#c99a3f"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c99a3f" stroke-width="1.6"><path d="m12 3.6 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6L3.3 10l6-.9Z"/></svg>
+          </span>
+          <span><b>4,3</b> de media en <b>884</b> reseñas de Google</span>
+        </div>
+      </div>
+
+      <div class="emblema" aria-hidden="true">
+        <svg viewBox="0 0 420 420" role="presentation">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#4a2c16"/><stop offset=".55" stop-color="#2f1b0f"/><stop offset="1" stop-color="#1a0f08"/>
+            </linearGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e8b457"/><stop offset="1" stop-color="#a8431f"/>
+            </linearGradient>
+            <radialGradient id="g3" cx=".5" cy=".38" r=".62">
+              <stop offset="0" stop-color="#f7e2bd" stop-opacity=".95"/><stop offset="1" stop-color="#c88a3c" stop-opacity=".15"/>
+            </radialGradient>
+          </defs>
+          <rect x="10" y="10" width="400" height="400" rx="28" fill="url(#g1)"/>
+          <rect x="26" y="26" width="368" height="368" rx="18" fill="none" stroke="#c99a3f" stroke-opacity=".5" stroke-width="1.5"/>
+          <circle cx="210" cy="188" r="118" fill="url(#g3)" opacity=".5"/>
+          <circle cx="210" cy="188" r="96" fill="none" stroke="#c99a3f" stroke-opacity=".75" stroke-width="2"/>
+          <circle cx="210" cy="188" r="74" fill="none" stroke="#f7f0e4" stroke-opacity=".25" stroke-width="1"/>
+          <path d="M210 118v140M170 142c0 24 12 36 28 40M250 142c0 24-12 36-28 40" stroke="#f7e2bd" stroke-opacity=".8" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M150 300h120l-14 44H164z" fill="url(#g2)" opacity=".9"/>
+          <path d="M138 300h144" stroke="#c99a3f" stroke-width="3" stroke-linecap="round"/>
+          <g opacity=".85">
+            <path d="M96 108c0 18 8 26 18 30M324 108c0 18-8 26-18 30" stroke="#c99a3f" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+          <text x="210" y="372" text-anchor="middle" font-family="Georgia,serif" font-size="19" fill="#f7e2bd" letter-spacing="7">AÑEJO</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="tira">
+  <div class="wrap">
+    <div class="item">
+      <span class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#a8431f" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s-7-5.4-7-11a7 7 0 1 1 14 0c0 5.6-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+      <div><h3>En el centro del pueblo</h3><p>C. Comercio, 10 — a pie desde el casco histórico de Aguilar de Campoo.</p></div>
+    </div>
+    <div class="item">
+      <span class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#a8431f" stroke-width="1.8" stroke-linecap="round"><path d="M5 11V4h3v7M8 4h3c0 5-1.5 6.5-3 7v9M17 4c-1.8 1.6-2.6 4-2.6 6.4 0 1.9.9 3 2.2 3.4V20"/></svg></span>
+      <div><h3>Cocina tradicional</h3><p>Mesón de cocina castellana de toda la vida, con la carta y el guiso del día.</p></div>
+    </div>
+    <div class="item">
+      <span class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#a8431f" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.6"/></svg></span>
+      <div><h3>Reservas por teléfono</h3><p>Una llamada y mesa reservada. El teléfono, siempre a un toque en el móvil.</p></div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<section class="seccion" id="carta">
+  <div class="wrap">
+    <div class="cab-seccion">
+      <div>
+        <p class="eyebrow">La carta</p>
+        <h2>Organizada por secciones, lista para rellenar</h2>
+        <p class="lede" style="margin-top:16px">Así quedaría la carta en la web: dividida en apartados claros, con espacio para que el restaurante escriba sus propios platos y precios. En esta maqueta las líneas están en blanco a propósito.</p>
+      </div>
+      <p class="nota">Ningún plato, precio ni menú de esta página es real: son huecos de maqueta.</p>
+    </div>
+
+    <div class="carta">
+      <article class="plato">
+        <p class="num">I</p>
+        <h3>Para empezar</h3>
+        <p>Entrantes y raciones para compartir en el centro de la mesa, al gusto del mesón.</p>
+        <div class="lineas" aria-hidden="true">
+          <span class="linea-plato">Plato por definir <i class="punteado"></i> <i class="hueco"></i></span>
+          <span class="linea-plato">Plato por definir <i class="punteado"></i> <i class="hueco"></i></span>
+          <span class="linea-plato">Plato por definir <i class="punteado"></i> <i class="hueco"></i></span>
+        </div>
+      </article>
+      <article class="plato">
+        <p class="num">II</p>
+        <h3>Cuchara y guisos</h3>
+        <p>El apartado de cocina de cuchara, con el guiso del día que decida la casa.</p>
+        <div class="lineas" aria-hidden="true">
+          <span class="linea-plato">Plato por definir <i class="punteado"></i> <i class="hueco"></i></span>
+          <span class="linea-plato">Plato por definir <i class="punteado"></i> <i class="hueco"></i></span>
+          <span class="linea-plato">Plato por definir <i class="punteado"></i> <i class="hueco"></i></span>
+        </div>
+      </article>
+      <article class="plato">
+        <p class="num">III</p>
+        <h3>Carnes y asados</h3>
+        <p>Espacio reservado a las carnes y asados que el mesón quiera destacar en cada temporada.</p>
+        <div class="lineas" aria-hidden="true">
+          <span class="linea-plato">Plato por definir <i class="punteado"></i> <i class="hueco"></i></span>
+          <span class="linea-plato">Plato por definir <i class="punteado"></i> <i class="hueco"></i></span>
+          <span class="linea-plato">Plato por definir <i class="punteado"></i> <i class="hueco"></i></span>
+        </div>
+      </article>
+      <article class="plato">
+        <p class="num">IV</p>
+        <h3>Pescados</h3>
+        <p>Apartado para los pescados de la carta, según lo que entre cada semana.</p>
+        <div class="lineas" aria-hidden="true">
+          <span class="linea-plato">Plato por definir <i class="punteado"></i> <i class="hueco"></i></span>
+          <span class="linea-plato">Plato por definir <i class="punteado"></i> <i class="hueco"></i></span>
+        </div>
+      </article>
+      <article class="plato">
+        <p class="num">V</p>
+        <h3>Postres</h3>
+        <p>Los postres de la casa, con hueco para los caseros y para los de siempre.</p>
+        <div class="lineas" aria-hidden="true">
+          <span class="linea-plato">Postre por definir <i class="punteado"></i> <i class="hueco"></i></span>
+          <span class="linea-plato">Postre por definir <i class="punteado"></i> <i class="hueco"></i></span>
+        </div>
+      </article>
+      <article class="plato">
+        <p class="num">VI</p>
+        <h3>Bodega y bebidas</h3>
+        <p>Vinos, refrescos y café. Un apartado corto que se actualiza sin tocar el resto de la web.</p>
+        <div class="lineas" aria-hidden="true">
+          <span class="linea-plato">Referencia por definir <i class="punteado"></i> <i class="hueco"></i></span>
+          <span class="linea-plato">Referencia por definir <i class="punteado"></i> <i class="hueco"></i></span>
+        </div>
+      </article>
+    </div>
+
+    <p class="aviso">Los platos, precios y menús se completarían con lo que indique el restaurante. Para alérgenos y disponibilidad del día, lo honesto es que la web remita a una llamada al <a href="tel:+34979122971" style="color:var(--brasa)">979 12 29 71</a>.</p>
+  </div>
+</section>
+
+<hr class="regla">
+
+<section class="seccion pasos-sec" id="visita">
+  <div class="wrap">
+    <div class="cab-seccion">
+      <div>
+        <p class="eyebrow">Tu primera visita</p>
+        <h2>Cómo reservar, en tres pasos</h2>
+      </div>
+      <p class="nota">Pensado para quien llega de fuera y busca dónde comer en Aguilar de Campoo.</p>
+    </div>
+    <div class="pasos">
+      <article class="paso">
+        <div class="cifra">1</div>
+        <h3>Llama al mesón</h3>
+        <p>Un solo número: <strong>979 12 29 71</strong>. Desde el móvil, basta tocar el botón de llamada de esta página. Se indica cuántos sois y para qué día.</p>
+      </article>
+      <article class="paso">
+        <div class="cifra">2</div>
+        <h3>Confirma día y hora</h3>
+        <p>El horario de cocina y los días de apertura los confirma el propio restaurante en esa llamada. Si hay alguna alergia o necesidad especial, es el momento de decirlo.</p>
+      </article>
+      <article class="paso">
+        <div class="cifra">3</div>
+        <h3>Ven a C. Comercio, 10</h3>
+        <p>Pleno centro de Aguilar de Campoo. En la sección de contacto hay un plano esquemático de la calle para situarse antes de salir de casa.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="contacto">
+  <div class="wrap">
+    <div class="cab-seccion">
+      <div>
+        <p class="eyebrow">Contacto</p>
+        <h2>Dónde estamos y cómo localizarnos</h2>
+      </div>
+    </div>
+
+    <div class="contacto">
+      <div class="datos">
+        <div class="dato">
+          <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a8431f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+          <div>
+            <p class="k">Teléfono y reservas</p>
+            <p class="v"><a href="tel:+34979122971">979 12 29 71</a></p>
+          </div>
+        </div>
+        <div class="dato">
+          <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a8431f" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s-7-5.4-7-11a7 7 0 1 1 14 0c0 5.6-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <div>
+            <p class="k">Dirección</p>
+            <p class="v">C. Comercio, 10<br>34800 Aguilar de Campoo, Palencia</p>
+          </div>
+        </div>
+        <div class="dato">
+          <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a8431f" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span>
+          <div>
+            <p class="k">Horario</p>
+            <p class="v">Consultar horario</p>
+            <p class="extra">La maqueta no publica ningún horario: se confirma por teléfono o lo facilita el restaurante para publicarlo.</p>
+          </div>
+        </div>
+        <div class="dato">
+          <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a8431f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.6 6.5 8.4 6 8.4-6"/></svg></span>
+          <div>
+            <p class="k">Correo</p>
+            <p class="v"><a href="mailto:angelanejo@gmail.com">angelanejo@gmail.com</a></p>
+          </div>
+        </div>
+      </div>
+
+      <figure class="mapa" style="margin:0">
+        <svg viewBox="0 0 640 440" role="img" aria-label="Plano esquemático de situación: el mesón se encuentra en la calle Comercio, en el centro de Aguilar de Campoo.">
+          <rect width="640" height="440" fill="#efe3d0"/>
+          <g stroke="#e0cfb4" stroke-width="1">
+            <path d="M0 60h640M0 140h640M0 220h640M0 300h640M0 380h640M80 0v440M180 0v440M300 0v440M420 0v440M540 0v440"/>
+          </g>
+          <g fill="#e5d6bd">
+            <rect x="40" y="36" width="108" height="72" rx="4"/>
+            <rect x="40" y="300" width="124" height="94" rx="4"/>
+            <rect x="420" y="36" width="140" height="76" rx="4"/>
+            <rect x="452" y="300" width="128" height="94" rx="4"/>
+            <rect x="206" y="40" width="92" height="64" rx="4"/>
+          </g>
+          <path d="M-10 230h660" stroke="#fffaf2" stroke-width="46"/>
+          <path d="M-10 230h660" stroke="#d9c6a8" stroke-width="46" fill="none" opacity=".25"/>
+          <path d="M-10 230h660" stroke="#c9b495" stroke-width="1.4" stroke-dasharray="14 12"/>
+          <path d="M340 -10v450" stroke="#fffaf2" stroke-width="34"/>
+          <path d="M340 -10v450" stroke="#c9b495" stroke-width="1.2" stroke-dasharray="12 10"/>
+          <path d="M120 -10v450" stroke="#fffaf2" stroke-width="26"/>
+          <path d="M120 -10v450" stroke="#c9b495" stroke-width="1.2" stroke-dasharray="10 10"/>
+          <path d="M-10 360h660" stroke="#fffaf2" stroke-width="22"/>
+          <path d="M-10 360h660" stroke="#c9b495" stroke-width="1.1" stroke-dasharray="10 10"/>
+          <g fill="#4a5a3c" opacity=".5">
+            <circle cx="196" cy="168" r="13"/><circle cx="238" cy="150" r="9"/><circle cx="168" cy="146" r="8"/>
+            <circle cx="480" cy="170" r="12"/><circle cx="516" cy="152" r="8"/>
+          </g>
+          <text x="22" y="222" font-family="Georgia,serif" font-size="22" fill="#7a6453" letter-spacing="2.5">C. COMERCIO</text>
+          <text x="352" y="92" font-family="Georgia,serif" font-size="17" fill="#9d8670" letter-spacing="1.5">calle transversal</text>
+          <text x="22" y="350" font-family="Georgia,serif" font-size="17" fill="#9d8670" letter-spacing="1.5">calle secundaria</text>
+          <g>
+            <line x1="266" y1="230" x2="266" y2="196" stroke="#a8431f" stroke-width="2.4"/>
+            <path d="M266 160c-13 0-24 10.6-24 23.6 0 17.4 24 38.4 24 38.4s24-21 24-38.4c0-13-11-23.6-24-23.6Z" fill="#a8431f"/>
+            <circle cx="266" cy="183" r="8.4" fill="#f7f0e4"/>
+            <rect x="298" y="154" width="232" height="56" rx="10" fill="#2a1a12"/>
+            <text x="316" y="179" font-family="Georgia,serif" font-size="21" fill="#f7e2bd">Mesón Añejo</text>
+            <text x="316" y="199" font-family="Georgia,serif" font-size="16" fill="#c9b08a">C. Comercio, 10</text>
+          </g>
+          <g transform="translate(588,46)">
+            <circle r="22" fill="#fffaf2" stroke="#d9c6a8"/>
+            <path d="M0-14 5 2h-10Z" fill="#a8431f"/><path d="M0 14 5 2h-10Z" fill="#c9b495"/>
+            <text y="-26" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#8b7462">N</text>
+          </g>
+        </svg>
+        <figcaption>Plano esquemático dibujado para la maqueta: sitúa el mesón en la calle Comercio, no es un mapa a escala.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <div class="pie-grid">
+      <div>
+        <h3>Restaurante Mesón Añejo</h3>
+        <p style="max-width:46ch">Restaurante y mesón de cocina tradicional en Aguilar de Campoo (Palencia). Esta página es una maqueta de propuesta: el restaurante no tiene todavía web propia.</p>
+      </div>
+      <div class="pie-datos">
+        <p class="k" style="font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;color:rgba(247,240,228,.55)">Datos de contacto</p>
+        <p>C. Comercio, 10 · 34800 Aguilar de Campoo, Palencia</p>
+        <p><a href="tel:+34979122971">979 12 29 71</a></p>
+        <p><a href="mailto:angelanejo@gmail.com">angelanejo@gmail.com</a></p>
+        <p>Consultar horario</p>
+      </div>
+    </div>
+    <div class="firma">
+      <p>Propuesta de rediseño presentada por moderniza — Ángel Rubio, diseñador web · Alicante</p>
+      <a class="enlace" href="https://moderniza.es/?o=correo">moderniza.es</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
